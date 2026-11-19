@@ -101,6 +101,12 @@ run_test "Donky Domain Keys" "." "run_donky.sh"
 # 10. HDFI Hardware-assisted Data-Flow Isolation (Rocket)
 run_test "HDFI Tagged Memory" "." "run_hdfi.sh"
 
+# 11. OpenTitan Silicon Root-of-Trust (Dual-Core Lockstep Ibex & PRINCE Scrambler)
+run_test "OpenTitan Silicon RoT" "." "run_opentitan.sh"
+
+# 12. PULP Cheshire Secure Subsystem & Hardware RoT (CVA6)
+run_test "PULP Cheshire Secure Subsystem" "." "run_cheshire.sh"
+
 echo ""
 echo "======================================================================"
 echo "  Verification Summary: $PASSED_COUNT / $TOTAL_COUNT targets PASSED!"

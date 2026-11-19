@@ -8,11 +8,22 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR/JARVIS"
+cd "$SCRIPT_DIR"
+
+REPO_DIR="JARVIS"
+REPO_URL="https://github.com/hardware-fab/JARVIS.git"
 
 echo "======================================================================"
 echo "  [JARVIS] Verifying Dynamic Frequency Scaling (DFS) & SCA Framework  "
 echo "======================================================================"
+
+# 1. Clone repository automatically if not present
+if [ ! -d "$REPO_DIR" ]; then
+    echo "[INFO] Repository '$REPO_DIR' not found. Cloning from $REPO_URL..."
+    git clone --depth 1 "$REPO_URL" "$REPO_DIR"
+fi
+
+cd "$REPO_DIR"
 
 echo "[INFO] Inspecting JARVIS repository structure:"
 ls -lh

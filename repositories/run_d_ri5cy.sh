@@ -9,9 +9,20 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
+REPO_DIR="d-ri5cy"
+REPO_URL="https://github.com/sld-columbia/riscv-dift.git"
+
 echo "======================================================================"
 echo "  [D-RI5CY] Running Hardware Dynamic Information Flow Tracking Checks "
 echo "======================================================================"
+
+# 1. Clone repository automatically if not present
+if [ ! -d "$REPO_DIR" ]; then
+    echo "[INFO] Repository '$REPO_DIR' not found. Cloning from $REPO_URL..."
+    git clone --depth 1 "$REPO_URL" "$REPO_DIR"
+fi
+
+cd "$REPO_DIR"
 
 echo "[INFO] Inspecting DIFT core modifications and RTL structures..."
 if [ -d "pulpino/rtl" ]; then

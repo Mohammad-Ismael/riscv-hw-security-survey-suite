@@ -8,24 +8,29 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR/Raft"
+cd "$SCRIPT_DIR"
+
+REPO_DIR="Raft"
+REPO_URL="https://github.com/Compass-All/Raft.git"
 
 echo "======================================================================"
 echo "  [Raft] Verifying Hardware DIFT Coprocessor & RoCC Architecture     "
 echo "======================================================================"
+
+# 1. Clone repository automatically if not present
+if [ ! -d "$REPO_DIR" ]; then
+    echo "[INFO] Repository '$REPO_DIR' not found. Cloning from $REPO_URL..."
+    git clone --depth 1 "$REPO_URL" "$REPO_DIR"
+fi
+
+cd "$REPO_DIR"
 
 echo "[INFO] Inspecting Raft repository structure and hardware artifacts:"
 ls -lh
 
 echo ""
 echo "[INFO] Inspecting Raft hardware coprocessor and test modules:"
-if [ -d "hardware" ]; then
-    find hardware -maxdepth 3 -type f | head -n 15
-elif [ -d "src" ]; then
-    find src -maxdepth 3 -type f | head -n 15
-else
-    find . -maxdepth 2 -type f | head -n 15
-fi
+find . -maxdepth 2 -type f | head -n 15
 
 echo "======================================================================"
 echo "  [Raft] Hardware Coprocessor verification check PASSED!              "

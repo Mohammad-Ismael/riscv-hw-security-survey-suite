@@ -1,0 +1,214 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\begin{document}
+
+\title{Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Edge Processors: A Systematic Survey of Architectures, Mechanisms, and Design Trade-offs}
+
+\author{%
+\IEEEauthorblockN{Author Name}%
+\IEEEauthorblockA{Affiliation\\Email}%
+}
+
+\maketitle
+
+\begin{abstract}
+% Write last.
+\end{abstract}
+
+\begin{IEEEkeywords}
+RISC-V, hardware-assisted security, trusted execution environments, memory protection, control-flow integrity, information flow tracking, side-channel protection, edge processors, systematic survey.
+\end{IEEEkeywords}
+
+%========================================================
+\section{Introduction}
+\IEEEPARstart{T}{his} paragraph is the drop-cap introduction.
+
+\subsection{Motivation}
+\subsection{Scope and Research Questions}
+\subsection{Contributions}
+\subsection{Related Surveys and Differentiation}
+\subsection{Paper Organization}
+
+%========================================================
+\section{Background and Preliminaries}
+\subsection{RISC-V Edge Processors: Architecture and Constraints}
+\subsection{Sensitive Data in Edge Processors}
+\subsection{Threat Model}
+\subsection{Hardware Root of Trust and Open-Source Verification}
+
+%========================================================
+\section{Survey Methodology}
+\subsection{Search Strategy}
+\subsection{Inclusion and Exclusion Criteria}
+\subsection{Data Extraction Framework}
+% Table: Protection target, Threat, Where to protect, Mechanism, Granularity,
+% Security property, Architectural changes, Software changes, OS/compiler role,
+% PPA, Edge suitability, Open-source/reproducibility.
+\subsection{Classification Scheme}
+% Taxonomy figure.
+\subsection{Selection Results}
+% PRISMA-style flowchart.
+
+%========================================================
+\section{Taxonomy of Hardware-Assisted Mechanisms}
+% Figure + description of classification axes.
+
+%========================================================
+\section{Execution Isolation and Trusted Execution Environments}
+
+\subsection{Enclave Architectures for RISC-V}
+% Keystone (EuroSys 2020)
+% Sanctum (ISCA 2016)
+% HECTOR-V (ACM TECS / ESW 2021)
+% ACE (arXiv 2025)
+
+\subsection{Fine-Grained and Tag-Isolated Enclaves}
+% TIMBER-V (NDSS 2019)
+% SPEAR-V (ASHES 2023)
+
+\subsection{Lightweight and Supervisor-Mode TEEs}
+% Penglai (FOSDEM 2021)
+% SERVAS (arXiv 2021)
+
+\subsection{Enclave Memory Models and Intra-Enclave Isolation}
+% Elasticlave (USENIX Security 2022)
+% Keystone-Vault (IEEE TC 2026)
+
+\subsection{Secure Update and State Continuity}
+% CURE (arXiv 2026)
+
+%========================================================
+\section{Memory Protection, Capabilities, and Tagging}
+
+\subsection{Physical Memory Protection and I/O Protection}
+% Protego / AXI-IOPMP (SSH & SOC Workshop 2023) — listed twice, cite once
+% RISC-V IOPMP Specification and Reference Implementations (RISC-V Int'l, 2023–2024)
+% Memory Protection Table (MPT) for RISC-V (RISC-V Summit Europe 2025/2026)
+
+\subsection{Formal Verification of Memory Protection Units}
+% Formal Verification of RISC-V PMP (arXiv 2022)
+% NOEL-V PMP Testbench and Verification (Chalmers Master's Thesis)
+
+\subsection{Capability-Based Memory Safety}
+% CHERIoT-Ibex (Microsoft Research 2023)
+% CHERIoT (Research publication 2023)
+% RV-CURE (arXiv 2023)
+
+\subsection{Integrity Trees and Memory Protection Engines}
+% Open-Source Hardware Memory Protection Engine (MPE) for TEEs (IEEE CAL 2022)
+
+%========================================================
+\section{Control-Flow Integrity and Return-Address Protection}
+
+\subsection{Shadow Stack and Landing-Pad CFI}
+% CVA6-CFI (arXiv 2025)
+
+\subsection{Return-Address Integrity}
+% RetTag (EuroS&P 2022)
+
+\subsection{Forward-Edge CFI ISA Extensions}
+% Bratter (Sensors 2022)
+
+\subsection{Buffer and Canary Protection}
+% Hardware Assisted Buffer Protection Mechanisms for Embedded RISC-V (IEEE TCAD 2020)
+% FIXER (ACM TECS 2020)
+
+\subsection{RTL-Level Taint and Security Verification}
+% CellIFT (USENIX Security 2022)
+% Compass (ACM 2026)
+% Reconvergence-Informed Information Flow Tracking in the Rocket Core (Princeton Thesis)
+
+% eSC-V is a GitHub project, not a paper — cite as artifact only if needed.
+
+%========================================================
+\section{Information-Flow Tracking and Data-Flow Integrity}
+
+\subsection{DIFT on In-Order Embedded Cores}
+% D-RI5CY (HPEC 2018)
+% DIFTV (2020)
+
+\subsection{DIFT on Out-of-Order and SoC-Level Cores}
+% Hardware-Software Co-Verification with DIFT on Rocket-Chip (JSA 2023)
+% RvDfi (IEEE TC 2022)
+% Raft (2023)
+% Tightly-Coupled DFI in Sargantana Core (2026)
+
+\subsection{Multi-Granularity and Instruction-Level IFT}
+% Secure Instruction and Data-Level IFT Model for RISC-V (arXiv 2023)
+
+%========================================================
+\section{Side-Channel and Speculative Execution Protections}
+
+\subsection{Speculative Cache Side-Channel Mitigations}
+% SpecLFB (USENIX Security 2024)
+% SpecTerminator (USENIX Security 2024)
+
+\subsection{Cache Conflict and Prefetching Defenses}
+% PCG (arXiv 2024)
+
+\subsection{Side-Channel-Resistant Enclaves}
+% Citadel (MIT 2023)
+
+\subsection{Memory Encryption against Side Channels}
+% ARCHER + AMES (Computers 2026)
+
+\subsection{Side-Channel Evaluation Frameworks and Edge AI SoCs}
+% JARVIS (arXiv 2024/2025)
+% FPGA-Based Secure and Privacy-Aware RISC-V SoC with CNN Accelerator for Edge AI (VLSI Design 2026)
+
+%========================================================
+\section{Secure Boot, Root of Trust, and Cryptographic Acceleration}
+
+\subsection{Secure Boot and Remote Attestation}
+% SRACARE (arXiv)
+% Implementing a Secure Boot System on a 32-Bit RISC-V CPU on FPGA (IEEE 2025)
+
+\subsection{Hardware Root of Trust and Device Identity}
+% Hardware-Rooted Device Identity with PUFs and DICE (PoliTo 2024)
+
+\subsection{Cryptographic and Privacy-Preserving Accelerators}
+% RACE (ACM 2022)
+% Secure and Efficient Data Transmission in IoT: RISC-V Processor with AES-GCM and ECC Accelerator (2025)
+
+% Non-paper artifacts (cite as standards/tools if used):
+% OpenTitan, Fraunhofer IIS RISC-V Secure Element, WorldGuard, RfTPM
+
+%========================================================
+\section{Buffer and Memory Safety Mechanisms}
+
+\subsection{Cryptographic Memory Coloring}
+% CrypTag (arXiv 2020)
+
+\subsection{Dynamic In-Address-Space Isolation}
+% DASICS (arXiv 2023/2025)
+
+%========================================================
+\section{Comparative Analysis and Design Trade-offs}
+\subsection{PPA Trade-off Analysis}
+\subsection{Architectural Location and Complexity}
+\subsection{Software Stack Requirements}
+\subsection{Edge Suitability Assessment}
+\subsection{Open-Source and Reproducibility Assessment}
+
+%========================================================
+\section{Open Challenges and Future Directions}
+\subsection{Unified Hardware Security for Edge RISC-V}
+\subsection{Formal Verification and Security Assurance}
+\subsection{Side-Channel Resistance}
+\subsection{Standardization and Interoperability}
+\subsection{Evaluation Harmonization}
+
+%========================================================
+\section{Conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,738 @@
+%% bare_jrnl.tex
+%% V1.4
+%% 2015/08/26
+%% by Michael Shell
+%% see http://www.michaelshell.org/
+%% for current contact information.
+%%
+%% This is a skeleton file demonstrating the use of IEEEtran.cls
+%% (requires IEEEtran.cls version 1.8b or later) with an IEEE
+%% journal paper.
+%%
+%% Support sites:
+%% http://www.michaelshell.org/tex/ieeetran/
+%% http://www.ctan.org/pkg/ieeetran
+%% and
+%% http://www.ieee.org/
+
+%%*************************************************************************
+%% Legal Notice:
+%% This code is offered as-is without any warranty either expressed or
+%% implied; without even the implied warranty of MERCHANTABILITY or
+%% FITNESS FOR A PARTICULAR PURPOSE! 
+%% User assumes all risk.
+%% In no event shall the IEEE or any contributor to this code be liable for
+%% any damages or losses, including, but not limited to, incidental,
+%% consequential, or any other damages, resulting from the use or misuse
+%% of any information contained here.
+%%
+%% All comments are the opinions of their respective authors and are not
+%% necessarily endorsed by the IEEE.
+%%
+%% This work is distributed under the LaTeX Project Public License (LPPL)
+%% ( http://www.latex-project.org/ ) version 1.3, and may be freely used,
+%% distributed and modified. A copy of the LPPL, version 1.3, is included
+%% in the base LaTeX documentation of all distributions of LaTeX released
+%% 2003/12/01 or later.
+%% Retain all contribution notices and credits.
+%% ** Modified files should be clearly indicated as such, including  **
+%% ** renaming them and changing author support contact information. **
+%%*************************************************************************
+
+
+% *** Authors should verify (and, if needed, correct) their LaTeX system  ***
+% *** with the testflow diagnostic prior to trusting their LaTeX platform ***
+% *** with production work. The IEEE's font choices and paper sizes can   ***
+% *** trigger bugs that do not appear when using other class files.       ***                          ***
+% The testflow support page is at:
+% http://www.michaelshell.org/tex/testflow/
+
+
+
+\documentclass[journal]{IEEEtran}
+%
+% If IEEEtran.cls has not been installed into the LaTeX system files,
+% manually specify the path to it like:
+% \documentclass[journal]{../sty/IEEEtran}
+
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue]{hyperref}
+
+\usepackage{graphicx}
+
+% Some very useful LaTeX packages include:
+% (uncomment the ones you want to load)
+
+
+% *** MISC UTILITY PACKAGES ***
+%
+%\usepackage{ifpdf}
+% Heiko Oberdiek's ifpdf.sty is very useful if you need conditional
+% compilation based on whether the output is pdf or dvi.
+% usage:
+% \ifpdf
+%   % pdf code
+% \else
+%   % dvi code
+% \fi
+% The latest version of ifpdf.sty can be obtained from:
+% http://www.ctan.org/pkg/ifpdf
+% Also, note that IEEEtran.cls V1.7 and later provides a builtin
+% \ifCLASSINFOpdf conditional that works the same way.
+% When switching from latex to pdflatex and vice-versa, the compiler may
+% have to be run twice to clear warning/error messages.
+
+
+
+
+
+
+% *** CITATION PACKAGES ***
+%
+%\usepackage{cite}
+% cite.sty was written by Donald Arseneau
+% V1.6 and later of IEEEtran pre-defines the format of the cite.sty package
+% \cite{} output to follow that of the IEEE. Loading the cite package will
+% result in citation numbers being automatically sorted and properly
+% "compressed/ranged". e.g., [1], [9], [2], [7], [5], [6] without using
+% cite.sty will become [1], [2], [5]--[7], [9] using cite.sty. cite.sty's
+% \cite will automatically add leading space, if needed. Use cite.sty's
+% noadjust option (cite.sty V3.8 and later) if you want to turn this off
+% such as if a citation ever needs to be enclosed in parenthesis.
+% cite.sty is already installed on most LaTeX systems. Be sure and use
+% version 5.0 (2009-03-20) and later if using hyperref.sty.
+% The latest version can be obtained at:
+% http://www.ctan.org/pkg/cite
+% The documentation is contained in the cite.sty file itself.
+
+
+
+
+
+
+% *** GRAPHICS RELATED PACKAGES ***
+%
+\ifCLASSINFOpdf
+  % \usepackage[pdftex]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../pdf/}{../jpeg/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+  % \DeclareGraphicsExtensions{.pdf,.jpeg,.png}
+\else
+  % or other class option (dvipsone, dvipdf, if not using dvips). graphicx
+  % will default to the driver specified in the system graphics.cfg if no
+  % driver is specified.
+  % \usepackage[dvips]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../eps/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+  % \DeclareGraphicsExtensions{.eps}
+\fi
+% graphicx was written by David Carlisle and Sebastian Rahtz. It is
+% required if you want graphics, photos, etc. graphicx.sty is already
+% installed on most LaTeX systems. The latest version and documentation
+% can be obtained at: 
+% http://www.ctan.org/pkg/graphicx
+% Another good source of documentation is "Using Imported Graphics in
+% LaTeX2e" by Keith Reckdahl which can be found at:
+% http://www.ctan.org/pkg/epslatex
+%
+% latex, and pdflatex in dvi mode, support graphics in encapsulated
+% postscript (.eps) format. pdflatex in pdf mode supports graphics
+% in .pdf, .jpeg, .png and .mps (metapost) formats. Users should ensure
+% that all non-photo figures use a vector format (.eps, .pdf, .mps) and
+% not a bitmapped formats (.jpeg, .png). The IEEE frowns on bitmapped formats
+% which can result in "jaggedy"/blurry rendering of lines and letters as
+% well as large increases in file sizes.
+%
+% You can find documentation about the pdfTeX application at:
+% http://www.tug.org/applications/pdftex
+
+
+
+
+
+% *** MATH PACKAGES ***
+%
+%\usepackage{amsmath}
+% A popular package from the American Mathematical Society that provides
+% many useful and powerful commands for dealing with mathematics.
+%
+% Note that the amsmath package sets \interdisplaylinepenalty to 10000
+% thus preventing page breaks from occurring within multiline equations. Use:
+%\interdisplaylinepenalty=2500
+% after loading amsmath to restore such page breaks as IEEEtran.cls normally
+% does. amsmath.sty is already installed on most LaTeX systems. The latest
+% version and documentation can be obtained at:
+% http://www.ctan.org/pkg/amsmath
+
+
+
+
+
+% *** SPECIALIZED LIST PACKAGES ***
+%
+%\usepackage{algorithmic}
+% algorithmic.sty was written by Peter Williams and Rogerio Brito.
+% This package provides an algorithmic environment fo describing algorithms.
+% You can use the algorithmic environment in-text or within a figure
+% environment to provide for a floating algorithm. Do NOT use the algorithm
+% floating environment provided by algorithm.sty (by the same authors) or
+% algorithm2e.sty (by Christophe Fiorio) as the IEEE does not use dedicated
+% algorithm float types and packages that provide these will not provide
+% correct IEEE style captions. The latest version and documentation of
+% algorithmic.sty can be obtained at:
+% http://www.ctan.org/pkg/algorithms
+% Also of interest may be the (relatively newer and more customizable)
+% algorithmicx.sty package by Szasz Janos:
+% http://www.ctan.org/pkg/algorithmicx
+
+
+
+
+% *** ALIGNMENT PACKAGES ***
+%
+%\usepackage{array}
+% Frank Mittelbach's and David Carlisle's array.sty patches and improves
+% the standard LaTeX2e array and tabular environments to provide better
+% appearance and additional user controls. As the default LaTeX2e table
+% generation code is lacking to the point of almost being broken with
+% respect to the quality of the end results, all users are strongly
+% advised to use an enhanced (at the very least that provided by array.sty)
+% set of table tools. array.sty is already installed on most systems. The
+% latest version and documentation can be obtained at:
+% http://www.ctan.org/pkg/array
+
+
+% IEEEtran contains the IEEEeqnarray family of commands that can be used to
+% generate multiline equations as well as matrices, tables, etc., of high
+% quality.
+
+
+
+
+% *** SUBFIGURE PACKAGES ***
+%\ifCLASSOPTIONcompsoc
+%  \usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+%\else
+%  \usepackage[caption=false,font=footnotesize]{subfig}
+%\fi
+% subfig.sty, written by Steven Douglas Cochran, is the modern replacement
+% for subfigure.sty, the latter of which is no longer maintained and is
+% incompatible with some LaTeX packages including fixltx2e. However,
+% subfig.sty requires and automatically loads Axel Sommerfeldt's caption.sty
+% which will override IEEEtran.cls' handling of captions and this will result
+% in non-IEEE style figure/table captions. To prevent this problem, be sure
+% and invoke subfig.sty's "caption=false" package option (available since
+% subfig.sty version 1.3, 2005/06/28) as this is will preserve IEEEtran.cls
+% handling of captions.
+% Note that the Computer Society format requires a larger sans serif font
+% than the serif footnote size font used in traditional IEEE formatting
+% and thus the need to invoke different subfig.sty package options depending
+% on whether compsoc mode has been enabled.
+%
+% The latest version and documentation of subfig.sty can be obtained at:
+% http://www.ctan.org/pkg/subfig
+
+
+
+
+% *** FLOAT PACKAGES ***
+%
+%\usepackage{fixltx2e}
+% fixltx2e, the successor to the earlier fix2col.sty, was written by
+% Frank Mittelbach and David Carlisle. This package corrects a few problems
+% in the LaTeX2e kernel, the most notable of which is that in current
+% LaTeX2e releases, the ordering of single and double column floats is not
+% guaranteed to be preserved. Thus, an unpatched LaTeX2e can allow a
+% single column figure to be placed prior to an earlier double column
+% figure.
+% Be aware that LaTeX2e kernels dated 2015 and later have fixltx2e.sty's
+% corrections already built into the system in which case a warning will
+% be issued if an attempt is made to load fixltx2e.sty as it is no longer
+% needed.
+% The latest version and documentation can be found at:
+% http://www.ctan.org/pkg/fixltx2e
+
+
+%\usepackage{stfloats}
+% stfloats.sty was written by Sigitas Tolusis. This package gives LaTeX2e
+% the ability to do double column floats at the bottom of the page as well
+% as the top. (e.g., "\begin{figure*}[!b]" is not normally possible in
+% LaTeX2e). It also provides a command:
+%\fnbelowfloat
+% to enable the placement of footnotes below bottom floats (the standard
+% LaTeX2e kernel puts them above bottom floats). This is an invasive package
+% which rewrites many portions of the LaTeX2e float routines. It may not work
+% with other packages that modify the LaTeX2e float routines. The latest
+% version and documentation can be obtained at:
+% http://www.ctan.org/pkg/stfloats
+% Do not use the stfloats baselinefloat ability as the IEEE does not allow
+% \baselineskip to stretch. Authors submitting work to the IEEE should note
+% that the IEEE rarely uses double column equations and that authors should try
+% to avoid such use. Do not be tempted to use the cuted.sty or midfloat.sty
+% packages (also by Sigitas Tolusis) as the IEEE does not format its papers in
+% such ways.
+% Do not attempt to use stfloats with fixltx2e as they are incompatible.
+% Instead, use Morten Hogholm'a dblfloatfix which combines the features
+% of both fixltx2e and stfloats:
+%
+% \usepackage{dblfloatfix}
+% The latest version can be found at:
+% http://www.ctan.org/pkg/dblfloatfix
+
+
+
+
+%\ifCLASSOPTIONcaptionsoff
+%  \usepackage[nomarkers]{endfloat}
+% \let\MYoriglatexcaption\caption
+% \renewcommand{\caption}[2][\relax]{\MYoriglatexcaption[#2]{#2}}
+%\fi
+% endfloat.sty was written by James Darrell McCauley, Jeff Goldberg and 
+% Axel Sommerfeldt. This package may be useful when used in conjunction with 
+% IEEEtran.cls'  captionsoff option. Some IEEE journals/societies require that
+% submissions have lists of figures/tables at the end of the paper and that
+% figures/tables without any captions are placed on a page by themselves at
+% the end of the document. If needed, the draftcls IEEEtran class option or
+% \CLASSINPUTbaselinestretch interface can be used to increase the line
+% spacing as well. Be sure and use the nomarkers option of endfloat to
+% prevent endfloat from "marking" where the figures would have been placed
+% in the text. The two hack lines of code above are a slight modification of
+% that suggested by in the endfloat docs (section 8.4.1) to ensure that
+% the full captions always appear in the list of figures/tables - even if
+% the user used the short optional argument of \caption[]{}.
+% IEEE papers do not typically make use of \caption[]'s optional argument,
+% so this should not be an issue. A similar trick can be used to disable
+% captions of packages such as subfig.sty that lack options to turn off
+% the subcaptions:
+% For subfig.sty:
+% \let\MYorigsubfloat\subfloat
+% \renewcommand{\subfloat}[2][\relax]{\MYorigsubfloat[]{#2}}
+% However, the above trick will not work if both optional arguments of
+% the \subfloat command are used. Furthermore, there needs to be a
+% description of each subfigure *somewhere* and endfloat does not add
+% subfigure captions to its list of figures. Thus, the best approach is to
+% avoid the use of subfigure captions (many IEEE journals avoid them anyway)
+% and instead reference/explain all the subfigures within the main caption.
+% The latest version of endfloat.sty and its documentation can obtained at:
+% http://www.ctan.org/pkg/endfloat
+%
+% The IEEEtran \ifCLASSOPTIONcaptionsoff conditional can also be used
+% later in the document, say, to conditionally put the References on a 
+% page by themselves.
+
+
+
+
+% *** PDF, URL AND HYPERLINK PACKAGES ***
+%
+%\usepackage{url}
+% url.sty was written by Donald Arseneau. It provides better support for
+% handling and breaking URLs. url.sty is already installed on most LaTeX
+% systems. The latest version and documentation can be obtained at:
+% http://www.ctan.org/pkg/url
+% Basically, \url{my_url_here}.
+
+
+
+
+% *** Do not adjust lengths that control margins, column widths, etc. ***
+% *** Do not use packages that alter fonts (such as pslatex).         ***
+% There should be no need to do such things with IEEEtran.cls V1.6 and later.
+% (Unless specifically asked to do so by the journal or conference you plan
+% to submit to, of course. )
+
+
+% correct bad hyphenation here
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+
+\begin{document}
+%
+% paper title
+% Titles are generally capitalized except for words such as a, an, and, as,
+% at, but, by, for, in, nor, of, on, or, the, to and up, which are usually
+% not capitalized unless they are the first or last word of the title.
+% Linebreaks \\ can be used within to get better formatting as desired.
+% Do not put math or special symbols in the title.
+\title{Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Edge Processors: A Systematic Survey }
+%
+%
+% author names and IEEE memberships
+% note positions of commas and nonbreaking spaces ( ~ ) LaTeX will not break
+% a structure at a ~ so this keeps an author's name from being broken across
+% two lines.
+% use \thanks{} to gain access to the first footnote area
+% a separate \thanks must be used for each paragraph as LaTeX2e's \thanks
+% was not built to handle multiple paragraphs
+%
+
+\author{Ayman~Hroub,~\IEEEmembership{Member,~IEEE,}
+        Mohammad~Ismael,~\IEEEmembership{Member,~IEEE}% <-this % stops a space
+        
+\thanks{M. Shell was with the Department
+of Electrical and Computer Engineering, Georgia Institute of Technology, Atlanta,
+GA, 30332 USA e-mail: (see http://www.michaelshell.org/contact.html).}% <-this % stops a space
+\thanks{J. Doe and J. Doe are with Anonymous University.}% <-this % stops a space
+\thanks{Manuscript received April 19, 2005; revised August 26, 2015.}}
+
+
+
+
+% The paper headers
+\markboth{Journal of \LaTeX\ Class Files,~Vol.~14, No.~8, August~2015}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Demo of IEEEtran.cls for IEEE Journals}
+
+
+
+
+
+% make the title area
+\maketitle
+
+% As a general rule, do not put math, special symbols or citations
+% in the abstract or keywords.
+\begin{abstract}
+The abstract goes here.
+\end{abstract}
+
+% Note that keywords are not normally used for peerreview papers.
+\begin{IEEEkeywords}
+IEEE, IEEEtran, journal, \LaTeX, paper, template.
+\end{IEEEkeywords}
+
+
+\IEEEpeerreviewmaketitle
+
+
+
+\section{Introduction}
+
+\IEEEPARstart{I}{ntroduction} paragraph
+
+% Paragraph 1: IoT growth and its security challenges. We need to mention the unique constraints of IoT devices (resource-constrained, long lifecycle, physical exposure).
+
+% Paragraph 2: The specific threat scope relevant to our survey: memory corruption, control-flow hijacking, and code/data confidentiality attacks on embedded devices.
+
+% Paragraph 3: Motivation. Why software-only defenses are insufficient and why hardware-assisted approaches (TEEs, memory tagging, CFI) are needed.
+
+% Paragraph 4 (Related Work / Gap): We talk about the best 2-3 Survays and explain what they do not cover, then we state the gap your survey fills.
+
+% Paragraph 5 (Contributions): Bullet list of contributions
+
+% Paragraph 6 (Organization)
+
+\section{Background}
+
+% Paragraph A. IoT Architecture and Attack Surface — Layers: perception, network, application. We need to explain where memory corruption and control-flow attacks occur.
+
+% Paragraph B. Confidentiality and Integrity Threats — Side-channel attacks, physical memory probing, firmware tampering.
+
+% Paragraph C. Memory Corruption Vulnerabilities in IoT — Buffer overflows, use-after-free, integer overflows. Cite studies on memory-related vulnerabilities in IoT gateways.
+
+% Paragraph D. Design Constraints — Power, cost, die area, real-time deadlines. These constraints explain why server-class solutions (e.g., Intel SGX) cannot be directly transplanted to IoT.
+
+
+%========================================================
+\section{Hardware Assisted Security Mechanisms Classification}
+% Figure + description of classification axes.
+
+%========================================================
+\section{Execution Isolation and Trusted Execution Environments}
+
+\subsection{Enclave Architectures for RISC-V}
+
+% Commented because there is no publicly accessible content RTL Code
+% \href{https://github.com/keystone-enclave/keystone}{Keystone} \cite{lee2020keystone} is an open-source framework for building customized Trusted Execution Environments (TEEs) on unmodified RISC-V processors. It leverages standard Physical Memory Protection (PMP) hardware primitives managed by a minimal Machine-mode Security Monitor to isolate enclaves from an untrusted operating system. Each enclave executes its own Supervisor-mode runtime and user application, enabling flexible virtual memory management and low Trusted Computing Base configurations. Keystone protects enclave confidentiality and integrity against malicious software, side-channel, and physical adversaries. It achieves near-native performance (\textless 1\% CPU overhead) and supports diverse workloads from embedded IoT devices to cloud machine learning. However, Keystone does not protect against speculative execution attacks, off-chip memory bus timing attacks, or host operating system denial-of-service.
+
+\href{https://github.com/ilebedev/sanctum}{Sanctum} \cite{costan2016sanctum} provides enclave-based software isolation by combining minimal hardware extensions with a trusted software security monitor. It uses hardware page table sanitization and page-coloring cache partitioning to enforce isolated execution environments. This approach prevents software side-channel attacks, including cache timing attacks and page-table address translation attacks by compromised operating systems. By eliminating expensive memory encryption and oblivious RAM hardware, Sanctum achieves strong isolation at minimal hardware area ($\sim 500$ gates per core) and low performance overhead (\textless 3\% for typical workloads) on open RISC-V processors. However, Sanctum does not protect against physical attacks, untrusted DRAM bus snooping, fault-injection Rowhammer bugs, denial-of-service by the OS, or side-channel leakage from shared DRAM/cache bandwidth bottlenecks.
+
+% Commented because there is no publicly accessible content
+% HECTOR-V \cite{nasahl2021hector} creates a secure TEE by embedding a dedicated RISC-V co-processor directly into a multi-core SoC. It tags interconnect bus requests with unique identifiers, enforcing device access permissions using hardware peripheral wrappers and a central Security Monitor. Additionally, the secure processor integrates hardware control-flow integrity and state-bound I/O access, replacing the TEE operating system with a hardware scheduler. This approach eliminates microarchitectural cache/transient side channels between application and secure processors while providing fast, secure peripheral sharing with negligible performance impact. However, HECTOR-V introduces area overhead, supports a fixed number of trustlets, relies on cooperative peripheral release, and cannot detect non-control data-oriented attacks.
+
+\href{https://github.com/IBM/ACE-RISCV}{ACE} \cite{ozga2025ace} is an open-source confidential computing framework for commodity RISC-V processors targeting edge and embedded systems. It executes a Rust-based TEE Security Manager (TSM) in Machine mode to statically partition memory via PMP/IOPMP and manage confidential Trusted Execution Virtual Machines (TVMs) through a narrow ABI. ACE protects TVM code, data, and execution state against software-level adversaries with root hypervisor access. It eliminates specialized hardware extensions and licensing fees while enabling formal verification. Evaluation on commercial hardware shows low CPU overhead, proving high-assurance virtualization practical for resource-constrained environments. However, ACE cannot protect against microarchitectural side-channels or physical bus attacks, and incurs high VirtIO bounce-buffer I/O overhead.
+
+\subsection{Fine-Grained and Tag-Isolated Enclaves}
+% SPEAR-V (ASHES 2023)
+% TIMBER-V (NDSS 2019)
+
+\subsection{Lightweight and Supervisor-Mode TEEs}
+% Penglai (FOSDEM 2021)
+
+
+
+% SERVAS (arXiv 2021)
+\href{https://github.com/isec-tugraz/servas}{SERVAS} \cite{steinegger2021servas} is a RISC-V enclave architecture built on the RISC-V Authenticryption Shield (RVAS). It uses authenticated memory encryption where a 192-bit cryptographic tweak combining CPU privilege modes, page permissions, address offsets, and software session IDs binds memory blocks to specific security domains. This hardware mechanism protects enclaves and DRAM against privileged software tampering and physical memory attacks without requiring trusted metadata stores like SGX’s Enclave Page Cache Map (EPCM). By eliminating Translation Lookaside Buffer (TLB) flushes, SERVAS reduces enclave context switching to 3.5x syscall latency and enables zero-cost cross-enclave memory sharing. However, SERVAS induces memory latency and cache tag overheads, relies on unoptimized MEEs, and does not prevent side-channel or transient-execution attacks.
+
+
+
+
+\subsection{Enclave Memory Models and Intra-Enclave Isolation}
+% Elasticlave (USENIX Security 2022)
+% Keystone-Vault (IEEE TC 2026)
+
+\subsection{Secure Update and State Continuity}
+% CURE (arXiv 2026)
+
+%========================================================
+\section{Memory Protection, Capabilities, and Tagging}
+
+\subsection{Physical Memory Protection and I/O Protection}
+
+\href{https://github.com/pulp-platform/axi-io-pmp}{Protego} \cite{wistoff2023protego} is an open-source I/O physical memory protection unit for RISC-V systems placed on the master side of the AXI interconnect. It intercepts memory requests from non-core bus masters, such as DMA engines, and validates read and write permissions against memory-mapped control registers using dual PMP checking units. Illegal requests are redirected to an error slave, preventing unauthorized memory access and denial-of-service attacks. Also, Protego delivers zero-cycle latency overhead and full throughput for valid transactions with a minimal area footprint of ($\sim 40$ kGE, making it highly effective for secure heterogeneous SoCs. However, Protego stalls on illegal accesses during Demux state switches, adds 1-cycle latency if using AXI Cuts, with power unexamined.
+
+
+% RISC-V IOPMP Specification and Reference Implementations (RISC-V Int'l, 2023–2024)
+% Memory Protection Table (MPT) for RISC-V (RISC-V Summit Europe 2025/2026)
+
+\subsection{Formal Verification of Memory Protection Units}
+% Formal Verification of RISC-V PMP (arXiv 2022)
+
+\subsection{Capability-Based Memory Safety}
+% CHERIoT-Ibex (Microsoft Research 2023)
+\href{https://github.com/microsoft/cheriot-ibex}{CHERIoT} \cite{amar2023cheriot} adapts the CHERI capability architecture for resource-constrained embedded systems by co-designing hardware extensions with a security-centric Real-Time Operating System (RTOS). It compresses 32-bit capabilities to enforce deterministic spatial memory safety and adds a hardware pipeline load filter alongside a background revoker engine for temporal safety. This protects against spatial violations, use-after-free exploits, and inter-compartment attacks across mutually distrusting software components. CHERIoT delivers complete memory safety and fine-grained software compartmentalization without requiring a Memory Management Unit (MMU), maintaining low area overhead $\sim 60$ kGE, low power, real-time determinism, and full C/C++ source-level compatibility. However, CHERIoT requires capability memory overhead (1 bit per word), dual bus accesses on 32-bit memory buses, and compiler back-end optimization fixes to eliminate address computation penalties
+
+
+
+% CHERIoT (Research publication 2023)
+% RV-CURE (arXiv 2023)
+
+\subsection{Integrity Trees and Memory Protection Engines}
+
+\href{https://github.com/uyiromo/OpenMPE}{OpenMPE} \cite{omori2022open} is an open-source hardware memory protection engine integrated into a RISC-V SoC with an NVMM simulator for edge devices. Operating transparently on the memory bus, it employs an SGX-style 8-ary integrity tree with AES-128 counter-mode encryption and Carter Wegman MAC (CWMAC) authentication. It protects off-chip DRAM and non-volatile memory against bus snooping and physical tampering by untrusted OS or physical attackers. Evaluated on an FPGA, OpenMPE successfully detects integrity violations while offering a reference platform for TEE system-wide optimization, despite incurring 2.55×–5.40× memory latency overheads. However, OpenMPE causes high memory latency (2.55×–5.40×), consumes substantial FPGA LUTs $\sim 99k$, lacks formal verification, and excludes Denial-of-Service and side-channel protection.
+
+
+
+%========================================================
+\section{Control-Flow Integrity and Return-Address Protection}
+
+% \subsection{Shadow Stack and Landing-Pad CFI}
+
+% \href{https://github.com/AlSaqr-platform/cva6/tree/pulp-v1-culsans}{CVA6-CFI} \cite{manoni2026cva6} implements the standard RISC-V Zicfilp and Zicfiss Control-Flow Integrity (CFI) ISA extensions on the 64-bit \href{https://github.com/openhwfoundation/cva6/tree/master}{CVA6 core} \cite{zaruba2019cost}. It integrates two hardware units: a Landing Pad Unit (LPU) in the commit stage to validate indirect jump targets, and a Shadow Stack Unit (SSU) to protect function return addresses on a secure stack. This approach prevents control-flow hijacking attacks, such as return-oriented programming (ROP), caused by memory corruption. CVA6-CFI provides robust hardware-enforced protection with minimal impact, adding only 1.0\% area overhead in 22nm technology and incurring a maximum performance slowdown of 15.6\%. However, CVA6-CFI incurs up to 15.6\% performance slowdown from shadow stack memory access, increases commit-stage propagation delay, and currently lacks power characterization.
+
+
+\subsection{Return-Address Integrity}
+% RetTag (EuroS&P 2022)
+
+\subsection{Buffer and Canary Protection}
+% Hardware Assisted Buffer Protection Mechanisms for Embedded RISC-V (IEEE TCAD 2020)
+% FIXER (ACM TECS 2020)
+
+\subsection{RTL-Level Taint and Security Verification}
+
+\href{https://github.com/comsec-group/cellift-meta}{CellIFT} \cite{solt2022cellift} is an open-source hardware dynamic information flow tracking (DIFT) framework operating at the Register Transfer Level (RTL) macrocell abstraction. It automatically instruments RTL designs using shadow cell logic to propagate bit-level taints during execution. CellIFT detects microarchitectural data leakage, transient execution vulnerabilities (Meltdown \cite{lipp2018meltdown} and Spectre-BCB \cite{kocher2020spectre}), and SoC architectural bugs. By leveraging cell logical properties like monotonicity and translatability, CellIFT achieves 21× to 61× faster simulation runtime than gate-level approaches with full precision and completeness across complex RISC-V cores. However, CellIFT uses imprecise approximations for signed shift offsets and multipliers, hence, it cannot detect hardcoded parameters or functional correctness bugs.
+
+\href{https://github.com/MATCHA-MIT/Compass}{Compass} \cite{yang2026compass} is an open-source framework for hardware RTL security verification. It applies Counterexample-Guided Abstraction Refinement (CEGAR) to hardware taint analysis, automatically navigating a multi-dimensional space of unit levels, bit granularities, and logic complexities. A backward tracing algorithm identifies imprecise taint logic to iteratively refine abstraction cuts. This protects processor designs against microarchitectural information flow leaks and speculative execution vulnerabilities. By tailoring taint schemes to specific security properties, Compass reduces gate overhead to 46\% and register overhead to 15\%, significantly improving formal model checking depth and simulation speed.
+However, Compass relies on formal model checker scalability, may generate redundant refinements, and does not automatically resolve correlation-based imprecision.
+
+% eSC-V is a GitHub project, not a paper — cite as artifact only if needed.
+
+%========================================================
+\section{Information-Flow Tracking and Data-Flow Integrity}
+
+\subsection{DIFT on In-Order Embedded Cores}
+
+\href{https://github.com/sld-columbia/riscv-dift}{D-RI5CY} \cite{palmiero2018design} is a hardware Dynamic Information Flow Tracking (DIFT) architecture implemented on the open-source 32-bit RISC-V RI5CY core within the PULPino platform for bare-metal IoT edge devices. D-RI5CY tracks malicious inputs by attaching 1-bit security tags to general-purpose registers, the program counter, and data memory bytes. Hardware tag propagation and checking logic operate in parallel across pipeline stages without adding instruction latency or CPU performance overhead. Software-programmable policies configured via machine-mode Control and Status Registers define rules for seven instruction classes, preventing untrusted data from being dereferenced as memory addresses or executed as code. Evaluated on a Xilinx ZedBoard FPGA, D-RI5CY successfully detects buffer overflow and format string memory corruption attacks with zero runtime penalty, less than 0.82\% LUT logic overhead, and a 12.5\% data memory overhead. However, a primary limitation is that bare-metal applications require manual code modifications with custom tagging instructions, as no OS module exists to automate tag initialization. Furthermore, 1-bit tags cannot distinguish multiple I/O channels, storage overhead reaches 12.5\%, rich operating systems like Linux are unsupported, and power or energy consumption is unmeasured.
+
+
+% DIFTV (2020)
+
+\subsection{DIFT on Out-of-Order and SoC-Level Cores}
+% Hardware-Software Co-Verification with DIFT on Rocket-Chip (JSA 2023)
+
+% RvDfi (IEEE TC 2022)
+
+% Raft (2023)
+\href{https://github.com/Compass-All/Raft}{Raft} \cite{wang2023raft} secures time-critical embedded RISC-V applications against memory corruption, control-flow hijacking, and sensitive data leakage by enforcing dynamic information flow tracking (DIFT). Instead of storing tags in main memory, Raft utilizes an off-core RoCC coprocessor that maintains shadow tags in local registers using a hybrid byte/variable granularity mechanism. Hardware enforcement is driven by a Trace Unit capturing instruction logs from the Rocket Core, a filter unit discarding non-DIFT instructions, and a control unit propagating tags and checking sink operations in a non-blocking pipeline. Security violations trigger coprocessor interrupts that terminate or stall execution. An LLVM compiler pass handles custom instruction insertion, while a modified Linux kernel manages interrupt handling and context switching. Raft achieves hardware enforcement with negligible performance overhead (\textless 0.1\%) and low power impact, making real-time edge security viable. However, Raft suffers from potential overtainting of heap variables due to coarse variable-level heap tagging without allocation size tracking, offering weak protection against heap vulnerabilities. It risks tag storage exhaustion on large programs or deeply recursive/nested calls. Additionally, Raft ignores implicit control-dependency flows, requires custom allocation instrumentation, and currently lacks multicore/multithreading coherency support.
+
+
+\subsection{Multi-Granularity and Instruction-Level IFT}
+% Secure Instruction and Data-Level IFT Model for RISC-V (arXiv 2023)
+
+%========================================================
+\section{Side-Channel and Speculative Execution Protections}
+
+\subsection{Speculative Cache Side-Channel Mitigations}
+% SpecLFB (USENIX Security 2024)
+
+% SpecTerminator (USENIX Security 2024)
+
+\subsection{Cache Conflict and Prefetching Defenses}
+% PCG (arXiv 2024)
+
+\subsection{Side-Channel-Resistant Enclaves}
+% Citadel (MIT 2023)
+
+\subsection{Memory Encryption against Side Channels}
+% ARCHER + AMES (Computers 2026)
+
+\subsection{Side-Channel Evaluation Frameworks and Edge AI SoCs}
+\href{https://github.com/hardware-fab/JARVIS}{JARVIS} \cite{zoni2025fpga} is an open-source hardware-software framework securing cryptographic execution and secret keys (e.g., AES, Camellia, Clefia, Seed) on IoT-class RISC-V SoCs against power side-channel analysis (SCA) attacks. To protect confidentiality, JARVIS deploys dedicated microarchitectural hardware mechanisms and software countermeasures. Hardware security is enforced via a dual-MMCM Dynamic Frequency Scaling (DFS) actuator driven by a True Random Number Generator (TRNG) that randomly switches CPU clock frequencies (5–800 MHz) without clock gating to distort power traces. At the software layer, FreeRTOS schedules concurrent "chaff" threads with dummy keys alongside algorithmic masking and code morphing. Furthermore, an ad-hoc debug infrastructure synchronizes netlist simulation switching activity with physical power traces, enabling fine-grained identification of microarchitectural leakage sources. However, JARVIS currently lacks support for multi-core CPUs, dedicated hardware cryptographic accelerators, and fault-injection attack defenses. Furthermore, experimental results demonstrate that code morphing fails against CPA, template, and CNN attacks, while software masking remains vulnerable to CNN attacks. Finally, post-place-and-route timing simulation incurs high execution time overhead when dumping VCD switching activity.
+
+% FPGA-Based Secure and Privacy-Aware RISC-V SoC with CNN Accelerator for Edge AI (VLSI Design 2026)
+
+%========================================================
+\section{Secure Boot, Root of Trust, and Cryptographic Acceleration}
+
+\subsection{Secure Boot and Remote Attestation}
+% SRACARE (arXiv)
+% Implementing a Secure Boot System on a 32-Bit RISC-V CPU on FPGA (IEEE 2025)
+
+\subsection{Hardware Root of Trust and Device Identity}
+% Hardware-Rooted Device Identity with PUFs and DICE (PoliTo 2024)
+
+\subsection{Cryptographic and Privacy-Preserving Accelerators}
+% RACE (ACM 2022)
+% Secure and Efficient Data Transmission in IoT: RISC-V Processor with AES-GCM and ECC Accelerator (2025)
+
+% Non-paper artifacts (cite as standards/tools if used):
+% OpenTitan, Fraunhofer IIS RISC-V Secure Element, WorldGuard, RfTPM
+
+%========================================================
+\section{Buffer and Memory Safety Mechanisms}
+
+\subsection{Cryptographic Memory Coloring}
+% CrypTag (arXiv 2020)
+
+\subsection{Dynamic In-Address-Space Isolation}
+% DASICS (arXiv 2023/2025)
+
+%========================================================
+\section{Comparative Analysis and Design Trade-offs}
+\subsection{PPA Trade-off Analysis}
+\subsection{Architectural Location and Complexity}
+\subsection{Software Stack Requirements}
+\subsection{Edge Suitability Assessment}
+\subsection{Open-Source and Reproducibility Assessment}
+
+%========================================================
+\section{Open Challenges and Future Directions}
+\subsection{Unified Hardware Security for Edge RISC-V}
+\subsection{Formal Verification and Security Assurance}
+\subsection{Side-Channel Resistance}
+\subsection{Standardization and Interoperability}
+\subsection{Evaluation Harmonization}
+
+%========================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Conclusion}
+The conclusion goes here.
+
+
+
+% if have a single appendix:
+%\appendix[Proof of the Zonklar Equations]
+% or
+%\appendix  % for no appendix heading
+% do not use \section anymore after \appendix, only \section*
+% is possibly needed
+
+% use appendices with more than one appendix
+% then use \section to start each appendix
+% you must declare a \section before using any
+% \subsection or using \label (\appendices by itself
+% starts a section numbered zero.)
+%
+
+
+\newpage
+
+\appendices
+\section{Proof of the First Zonklar Equation}
+Appendix one text goes here.
+
+% you can choose not to have a title for an appendix
+% if you want by leaving the argument blank
+\section{}
+Appendix two text goes here.
+
+
+% use section* for acknowledgment
+\section*{Acknowledgment}
+
+
+The authors would like to thank...
+
+
+% Can use something like this to put references on a page
+% by themselves when using endfloat and the captionsoff option.
+\ifCLASSOPTIONcaptionsoff
+  \newpage
+\fi
+
+
+
+% trigger a \newpage just before the given reference
+% number - used to balance the columns on the last page
+% adjust value as needed - may need to be readjusted if
+% the document is modified later
+%\IEEEtriggeratref{8}
+% The "triggered" command can be changed if desired:
+%\IEEEtriggercmd{\enlargethispage{-5in}}
+
+% references section
+
+% can use a bibliography generated by BibTeX as a .bbl file
+% BibTeX documentation can be easily obtained at:
+% http://mirror.ctan.org/biblio/bibtex/contrib/doc/
+% The IEEEtran BibTeX style support page is at:
+% http://www.michaelshell.org/tex/ieeetran/bibtex/
+%\bibliographystyle{IEEEtran}
+% argument is your BibTeX string definitions and bibliography database(s)
+%\bibliography{IEEEabrv,../bib/paper}
+%
+% <OR> manually copy in the resultant .bbl file
+% set second argument of \begin to the number of references
+% (used to reserve space for the reference number labels box)
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Images/Ayman.jpg}}]{Ayman Hroub}
+Biography text here.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Images/Mohammad Image.jpg}}]{Mohammad Ismael}
+Biography text here.
+\end{IEEEbiography}
+
+
+\end{document}
+
+

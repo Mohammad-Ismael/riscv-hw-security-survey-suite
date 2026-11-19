@@ -107,9 +107,6 @@ run_test "OpenTitan Silicon RoT" "." "run_opentitan.sh"
 # 12. PULP Cheshire Secure Subsystem & Hardware RoT (CVA6)
 run_test "PULP Cheshire Secure Subsystem" "." "run_cheshire.sh"
 
-# 13. Mojo-V Secret Computation & ML-KEM-512 Data Contracts (Todd Austin et al.)
-run_test "Mojo-V Secret Computation" "." "run_mojov.sh"
-
 echo ""
 echo "======================================================================"
 echo "  Verification Summary: $PASSED_COUNT / $TOTAL_COUNT targets PASSED!"

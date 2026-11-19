@@ -61,6 +61,18 @@ run_test "Servas!" "servas" "run_simulation.sh"
 # 6. SPEAR-V Hardware Enclave (Word-Level AuthEnc)
 run_test "SPEAR-V" "spearv" "run_simulation.sh"
 
+# 7. Raft Hardware DIFT RoCC Coprocessor
+run_test "Raft DIFT Coprocessor" "." "run_raft.sh"
+
+# 8. JARVIS DFS & Dynamic Side-Channel Countermeasures
+run_test "JARVIS Side-Channel Actuator" "." "run_jarvis.sh"
+
+# 9. Donky Domain Keys Memory Isolation (CVA6)
+run_test "Donky Domain Keys" "." "run_donky.sh"
+
+# 10. HDFI Hardware-assisted Data-Flow Isolation (Rocket)
+run_test "HDFI Tagged Memory" "." "run_hdfi.sh"
+
 echo ""
 echo "======================================================================"
 echo "  Verification Summary: $PASSED_COUNT / $TOTAL_COUNT targets PASSED!"

@@ -79,4 +79,17 @@ db.docs.updateOne(
 print("Overleaf docstore successfully updated!");
 '
 
+# Update Redis cache directly so live web editor immediately reflects changes
+python3 -c '
+import subprocess
+with open("/tmp/bare_lines.json", "rb") as f:
+    data = f.read()
+subprocess.run(["docker", "exec", "-i", "redis", "redis-cli", "-x", "set", "doclines:'$BARE_DOC_ID'"], input=data, check=True)
+
+with open("/tmp/bib_lines.json", "rb") as f:
+    data2 = f.read()
+subprocess.run(["docker", "exec", "-i", "redis", "redis-cli", "-x", "set", "doclines:'$REFS_DOC_ID'"], input=data2, check=True)
+'
+echo "Redis cache synced!"
+
 echo "Sync complete!"

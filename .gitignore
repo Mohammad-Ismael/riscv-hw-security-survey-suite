@@ -37,3 +37,4 @@ repositories/opentitan/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+repositories/mojov_repo/

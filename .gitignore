@@ -1,0 +1,33 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# EDA & Simulation build artifacts
+obj_dir/
+build/
+*.vcd
+*.fst
+trace_core_*.log
+*.csv
+yosys_synth.log
+
+# Cloned third-party hardware trees (auto-cloned by run_all_simulations.sh)
+repositories/protego-axi-iopmp/
+repositories/cheriot-ibex/
+repositories/d-ri5cy/
+repositories/cellift/
+repositories/servas/
+repositories/spearv/
+repositories/timber-v/
+
+# Temporary python/WSL files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

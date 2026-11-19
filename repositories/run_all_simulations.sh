@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Master Hardware Simulation & Verification Runner for Surveyed Open-Source Architectures
+# Survey: "Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Edge Processors"
+# Journal: IEEE Internet of Things Journal
+# Authors: Ayman Hroub and Mohammad Ismael
+# ==============================================================================
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+echo "======================================================================"
+echo "  IEEE IoT-J Survey: Open-Source Hardware Verification & Simulation   "
+echo "======================================================================"
+echo "Date: $(date)"
+echo "Host: $(uname -s) $(uname -m)"
+echo "Verilator: $(verilator --version 2>/dev/null || echo 'Not found')"
+echo "Yosys: $(yosys --version 2>/dev/null | head -n 1 || echo 'Not found')"
+echo "======================================================================"
+
+PASSED_COUNT=0
+TOTAL_COUNT=0
+
+run_test() {
+    local name="$1"
+    local dir="$2"
+    local script="$3"
+    
+    TOTAL_COUNT=$((TOTAL_COUNT + 1))
+    echo ""
+    echo ">>> Running test for [$name] in $dir..."
+    if [ -f "$dir/$script" ]; then
+        if bash "$dir/$script"; then
+            echo "[SUCCESS] $name passed verification!"
+            PASSED_COUNT=$((PASSED_COUNT + 1))
+        else
+            echo "[FAILED] $name simulation failed!"
+        fi
+    else
+        echo "[SKIPPED] $dir/$script not found."
+    fi
+}
+
+# 1. Protego AXI-IOPMP Hardware Permission Checking Engine (Verilator)
+run_test "Protego AXI-IOPMP" "protego-axi-iopmp" "run_simulation.sh"
+
+# 2. CHERIoT-Ibex 33-bit Capability Processor Pipeline (Verilator)
+run_test "CHERIoT-Ibex" "cheriot-ibex" "run_simulation.sh"
+
+# 3. D-RI5CY Pipeline Dynamic Information Flow Tracking (RTL & Yosys)
+run_test "D-RI5CY" "d-ri5cy" "run_simulation.sh"
+
+# 4. CellIFT Automated RTL Taint Analysis (Yosys Pass)
+run_test "CellIFT" "cellift" "run_simulation.sh"
+
+# 5. Servas! RISC-V Authenticryption Shield (CVA6 Patches)
+run_test "Servas!" "servas" "run_simulation.sh"
+
+# 6. SPEAR-V Hardware Enclave (Word-Level AuthEnc)
+run_test "SPEAR-V" "spearv" "run_simulation.sh"
+
+echo ""
+echo "======================================================================"
+echo "  Verification Summary: $PASSED_COUNT / $TOTAL_COUNT targets PASSED!"
+echo "======================================================================"

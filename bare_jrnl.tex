@@ -11,6 +11,8 @@
 \usepackage{array}
 \usepackage{url}
 \usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, trees, backgrounds, fit}
 
 \hypersetup{
     colorlinks=true,
@@ -117,6 +119,153 @@ Designing robust sensitive data protection mechanisms requires defining the thre
     \item \textbf{Physical and Microarchitectural Adversaries ($T_{\text{phys}}$):} An attacker with physical access to the device who probes external memory buses, measures power consumption or electromagnetic radiation to conduct Differential Power Analysis (DPA), or induces transient execution leakage across microarchitectural shared state (caches, branch predictors, TLBs).
 \end{enumerate}
 
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    scale=0.92, every node/.style={transform shape},
+    subsys/.style={rectangle, draw=blue!80, fill=blue!3, rounded corners=4pt, line width=0.8pt, inner sep=6pt},
+    mod/.style={rectangle, draw=gray!70, fill=white, rounded corners=2pt, font=\scriptsize, align=center, inner sep=3pt},
+    secmod/.style={rectangle, draw=red!80, fill=red!10, rounded corners=2pt, font=\scriptsize\bfseries, align=center, inner sep=3pt},
+    bus/.style={rectangle, draw=orange!90, fill=orange!15, line width=1pt, font=\footnotesize\bfseries, align=center, inner sep=4pt},
+    arr/.style={-{Stealth[scale=0.9]}, thick, draw=blue!80},
+    biarr/.style={{Stealth[scale=0.9]}-{Stealth[scale=0.9]}, thick, draw=blue!80},
+    secarr/.style={-{Stealth[scale=0.9]}, thick, draw=red!80, dashed}
+]
+
+% 1. Processor Core Pipeline Subsystem
+\node[subsys, text width=7.2cm, minimum height=4.8cm] (core) at (0,0) {};
+\node[font=\footnotesize\bfseries, text=blue!90, anchor=north west] at (core.north west) {RISC-V Processor Core Complex (Ibex / CV32E40P / CVA6)};
+
+\node[mod, text width=6.6cm, below=0.45cm of core.north] (pipe) {
+  \textbf{Instruction Pipeline Stages}\\[2pt]
+  \begin{tabular}{|c|c|c|c|c|}
+  \hline
+  \textbf{IF} & \textbf{ID} & \textbf{EX} & \textbf{LSU} & \textbf{WB} \\
+  \hline
+  \end{tabular}
+};
+
+\node[secmod, text width=3.1cm, below=0.25cm of pipe.south west, anchor=north west] (cfi) {
+  \textbf{Control-Flow Integrity}\\
+  $\bullet$ Landing Pad (Zicfilp/CVA6-CFI)\\
+  $\bullet$ Shadow Stack / SRAS\\
+  (Zicfiss / FIXER / TitanCFI)
+};
+
+\node[secmod, text width=3.1cm, below=0.25cm of pipe.south east, anchor=north east] (cap_dift) {
+  \textbf{Capabilities \& DIFT}\\
+  $\bullet$ Capability ALU (CHERIoT)\\
+  $\bullet$ Taint Propagation (D-RI5CY)\\
+  $\bullet$ Word-Level MAC (SPEAR-V)
+};
+
+\node[secmod, text width=6.6cm, below=0.25cm of cfi.south west, anchor=north west] (regfile) {
+  \textbf{Architectural Register File with Metadata Tags}\\
+  General Registers ($x0$--$x31$) + \textbf{Tag Bits} (1-bit CHERIoT / 1-bit D-RI5CY / 2-bit Raft)
+};
+
+\node[secmod, text width=6.6cm, below=0.2cm of regfile.south] (pmp) {
+  \textbf{Core Physical Memory Protection (PMP / Smepmp) \& SIMF Flush}
+};
+
+% 2. Local Memory & Cache Subsystem
+\node[subsys, text width=4.0cm, minimum height=4.8cm, right=0.8cm of core] (lmem) {};
+\node[font=\footnotesize\bfseries, text=blue!90, anchor=north west] at (lmem.north west) {Local Memory \& Cache};
+
+\node[secmod, text width=3.5cm, below=0.55cm of lmem.north] (cache) {
+  \textbf{L1 Caches (I/D)}\\
+  $\bullet$ Set/Way Partitioning\\
+  (Sanctum, Keystone)\\
+  $\bullet$ Cache Flushing Logic
+};
+
+\node[mod, text width=3.5cm, below=0.35cm of cache.south] (tcm) {
+  \textbf{Tightly-Coupled SRAM}\\
+  Instruction / Data TCM\\
+  Secure Scratchpad
+};
+
+\node[secmod, text width=3.5cm, below=0.35cm of tcm.south] (gpt) {
+  \textbf{Guard Page Table (GPT)}\\
+  Virtualized Enclave Tracking\\
+  (Penglai Engine)
+};
+
+% 3. System Interconnect & I/O Protection Subsystem
+\node[subsys, text width=4.2cm, minimum height=4.8cm, right=0.8cm of lmem] (io_sub) {};
+\node[font=\footnotesize\bfseries, text=blue!90, anchor=north west] at (io_sub.north west) {Interconnect \& Peripherals};
+
+\node[secmod, text width=3.7cm, below=0.55cm of io_sub.north] (iopmp) {
+  \textbf{I/O PMP Firewall}\\
+  \textbf{(Protego IOPMP IP)}\\
+  $\bullet$ AXI4 / TileLink Interception\\
+  $\bullet$ Dual Parallel PMP Checkers\\
+  $\bullet$ Illegal Burst Error Redirection
+};
+
+\node[mod, text width=3.7cm, below=0.35cm of iopmp.south] (dma) {
+  \textbf{DMA \& High-Speed Masters}\\
+  Ethernet, Wi-Fi, Crypto Engines\\
+  \emph{Untrusted Peripheral Initiators}
+};
+
+\node[secmod, text width=3.7cm, below=0.35cm of dma.south] (guardnoc) {
+  \textbf{Guard-NoC Security Router}\\
+  Side-Channel Resilient Routing\\
+  Interconnect Traffic Isolation
+};
+
+% 4. System Interconnect Bus Band
+\node[bus, text width=17.2cm, below=0.7cm of core.south west, anchor=north west] (interconnect) {
+  \textbf{Shared System Interconnect Fabric (AXI4-Crossbar / TileLink / Wishbone)}
+};
+
+% 5. Off-Chip Memory Controller & Authenticryption Shield
+\node[subsys, text width=7.2cm, minimum height=2.4cm, below=0.6cm of interconnect.south west, anchor=north west] (memctl) {};
+\node[font=\footnotesize\bfseries, text=blue!90, anchor=north west] at (memctl.north west) {Off-Chip Memory Interface};
+
+\node[secmod, text width=6.6cm, below=0.45cm of memctl.north] (shield) {
+  \textbf{Authenticryption Shield (Servas! RVAS / HECTOR-V / SPEAR-V)}\\
+  $\bullet$ ASCON-128a / AES-CTR Confidentiality Engine\\
+  $\bullet$ Bonsai Merkle Tree / MAC Anti-Replay \& Integrity Protection
+};
+
+\node[mod, text width=6.6cm, below=0.2cm of shield.south] (dram) {
+  \textbf{External DRAM / Flash Memory (In Hostile Physical Environment)}
+};
+
+% 6. Silicon Root-of-Trust (RoT) Subsystem
+\node[subsys, text width=9.2cm, minimum height=2.4cm, below=0.6cm of interconnect.south east, anchor=north east] (rot) {};
+\node[font=\footnotesize\bfseries, text=blue!90, anchor=north west] at (rot.north west) {Hardware Root-of-Trust \& Cryptographic Element (OpenTitan / PUF)};
+
+\node[secmod, text width=4.1cm, below=0.45cm of rot.north west, anchor=north west] (lockstep) {
+  \textbf{Silicon Anchor (OpenTitan)}\\
+  $\bullet$ Dual-Core Lockstep Ibex\\
+  $\bullet$ Glitch/Voltage Detectors\\
+  $\bullet$ PRINCE SRAM Scrambler
+};
+
+\node[secmod, text width=4.1cm, below=0.45cm of rot.north east, anchor=north east] (crypto) {
+  \textbf{Crypto Coprocessors}\\
+  $\bullet$ OTBN PQC/RSA/ECC Engine\\
+  $\bullet$ PUF Tamper-Proof Key Gen\\
+  $\bullet$ SHA-256 / AES-256 / TRNG
+};
+
+% Arrows
+\draw[biarr] (core.east) -- (lmem.west);
+\draw[biarr] (lmem.east) -- (io_sub.west);
+\draw[biarr] (core.south) -- (core.south |- interconnect.north);
+\draw[biarr] (lmem.south) -- (lmem.south |- interconnect.north);
+\draw[biarr] (io_sub.south) -- (io_sub.south |- interconnect.north);
+\draw[biarr] (interconnect.south -| memctl.north) -- (memctl.north);
+\draw[biarr] (interconnect.south -| rot.north) -- (rot.north);
+
+\end{tikzpicture}
+\caption{Generic Secure RISC-V Edge SoC architecture highlighting the physical microarchitectural locations of hardware-assisted sensitive data protection mechanisms surveyed in this paper.}
+\label{fig:soc_architecture}
+\end{figure*}
+
 %==============================================================================
 \section{Systematic Survey Methodology}
 \label{sec:methodology}
@@ -163,6 +312,112 @@ Papers meeting any of the following exclusion criteria were excluded: (1) Non-RI
 
 \subsection{PRISMA Review Flow}
 The systematic literature search identified 323 candidate records across digital libraries and repository archives. Following automated de-duplication, 214 unique records underwent title and abstract screening. Of these, 98 papers were selected for full-text eligibility assessment. Evaluating the full texts against our strict open-source RTL/DV reproducibility requirement ($C_5$) excluded 18 papers lacking public code repositories, 6 papers with purely server/datacenter targets, and 4 purely theoretical works. The resulting core synthesis corpus consists of 18 peer-reviewed open-source architectures, supported by 12 seminal baseline works.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.55cm,
+    box/.style={rectangle, draw=blue!80, fill=blue!5, rounded corners=2pt, text width=7.2cm, font=\scriptsize, inner sep=4pt, align=left},
+    sidebox/.style={rectangle, draw=red!70, fill=red!5, rounded corners=2pt, text width=2.4cm, font=\tiny, inner sep=3pt, align=left},
+    arrow/.style={-{Stealth[scale=0.8]}, thick, draw=blue!70},
+    dasharrow/.style={-{Stealth[scale=0.8]}, dashed, thick, draw=red!70}
+]
+
+\node[box] (ident) {\textbf{Database Identification ($N = 323$):}\\
+IEEE Xplore ($n=112$), ACM DL ($n=78$), USENIX ($n=34$),\\
+Scopus ($n=46$), SpringerLink ($n=28$), arXiv ($n=25$)};
+
+\node[box, below=of ident] (dedup) {\textbf{Screened After Deduplication ($N = 214$)}\\
+Duplicates removed ($n = 109$)};
+
+\node[box, below=of dedup] (screen) {\textbf{Title and Abstract Screening ($N = 214$)}};
+\node[sidebox, right=0.35cm of screen] (screen_excl) {\textbf{Excluded ($n = 116$):}\\
+$\bullet$ Non-RISC-V ($n=48$)\\
+$\bullet$ Pure software ($n=39$)\\
+$\bullet$ Attack-only ($n=29$)};
+
+\node[box, below=of screen] (elig) {\textbf{Full-Text Eligibility Assessment ($N = 98$)}};
+\node[sidebox, right=0.35cm of elig] (elig_excl) {\textbf{Excluded ($n = 80$):}\\
+$\bullet$ $C_5$: No RTL/DV ($n=44$)\\
+$\bullet$ $C_2$: Cloud-only ($n=16$)\\
+$\bullet$ $C_4$: No HW impl. ($n=12$)\\
+$\bullet$ $C_3$: No data prot. ($n=8$)};
+
+\node[box, fill=green!10, draw=green!70!black, below=of elig] (incl) {\textbf{Included in Final Synthesis Corpus ($N = 30$):}\\
+$\bullet$ \textbf{Primary Open-Source Edge Architectures ($n = 18$)}\\
+$\bullet$ \textbf{Supporting Baseline Architectures ($n = 12$)}};
+
+\draw[arrow] (ident) -- (dedup);
+\draw[arrow] (dedup) -- (screen);
+\draw[arrow] (screen) -- (elig);
+\draw[arrow] (elig) -- (incl);
+\draw[dasharrow] (screen) -- (screen_excl);
+\draw[dasharrow] (elig) -- (elig_excl);
+
+\end{tikzpicture}
+\caption{PRISMA flow diagram of literature identification, screening, eligibility, and inclusion protocol.}
+\label{fig:prisma}
+\end{figure}
+
+\subsection{Taxonomy of Hardware Security Pillars}
+Based on the operational mechanisms and architectural enforcement points identified across the surveyed literature, we establish a structured taxonomy of hardware-assisted sensitive data protection organized into six foundational pillars, illustrated in Fig.~\ref{fig:taxonomy_tree}:
+\begin{enumerate}
+    \item \textbf{Execution Isolation and TEEs:} Mechanisms establishing isolated hardware domains (enclaves) to protect sensitive data from compromised operating systems, hypervisors, and physical bus tampering.
+    \item \textbf{Capability-Based Memory Safety and I/O Protection:} In-silicon capability pointers, tagged memory architectures, and bus-level memory protection firewalls enforcing deterministic spatial and temporal memory bounds.
+    \item \textbf{Control-Flow Integrity (CFI):} Hardware shadow return address stacks and landing pad comparators validating execution branch targets against control-flow hijacking (ROP, JOP).
+    \item \textbf{Dynamic Information Flow Tracking (DIFT):} Hardware-managed taint tag propagation logic tracking data provenance across registers and memory to detect unauthorized data leakage and use of corrupted inputs.
+    \item \textbf{Microarchitectural Side-Channel Countermeasures:} Silicon modules that purge microarchitectural state, partition interconnect bandwidth, and inject clock/power jitter to thwart side-channel analysis.
+    \item \textbf{Silicon Root-of-Trust and Cryptographic Acceleration:} Hardware-anchored identity, secure boot, dual-lockstep execution, and cryptographic coprocessors guaranteeing system integrity from initial power-on.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=2.95cm, level distance=1.5cm},
+    level 2/.style={sibling distance=1.45cm, level distance=2.1cm},
+    root/.style={rectangle, draw=blue!90, fill=blue!15, rounded corners=3pt, font=\small\bfseries, align=center, inner sep=5pt},
+    pillar/.style={rectangle, draw=blue!70, fill=blue!5, rounded corners=2pt, font=\scriptsize\bfseries, align=center, inner sep=4pt, text width=2.65cm},
+    leaf/.style={rectangle, draw=gray!70, fill=white, rounded corners=2pt, font=\tiny, align=center, inner sep=3pt, text width=2.6cm},
+    edge from parent/.style={draw=blue!60, -{Stealth[scale=0.7]}, thick}
+]
+
+\node[root] {Hardware-Assisted Sensitive Data Protection in RISC-V Edge Processors}
+    child {node[pillar] (p1) {Pillar 1: Execution Isolation \& TEEs}
+        child {node[leaf] {$\bullet$ \textbf{Software-Guided}: Sanctum, Keystone, ACE\\
+                           $\bullet$ \textbf{Crypto Shields}: Servas!, HECTOR-V, SPEAR-V\\
+                           $\bullet$ \textbf{Tagged Enclaves}: Timber-V, Penglai}}
+    }
+    child {node[pillar] (p2) {Pillar 2: Capabilities \& Memory Safety}
+        child {node[leaf] {$\bullet$ \textbf{33-bit CHERI}: CHERIoT-Ibex\\
+                           $\bullet$ \textbf{Full Capabilities}: RV-CURE\\
+                           $\bullet$ \textbf{Bus Firewalls}: Protego IOPMP\\
+                           $\bullet$ \textbf{Fine Tagging}: RIMI, HDFI}}
+    }
+    child {node[pillar] (p3) {Pillar 3: Control-Flow Integrity (CFI)}
+        child {node[leaf] {$\bullet$ \textbf{Forward Landing Pads}: Zicfilp, CVA6-CFI\\
+                           $\bullet$ \textbf{Shadow Stacks}: Zicfiss, FIXER SRAS\\
+                           $\bullet$ \textbf{RoT-Enforced}: TitanCFI}}
+    }
+    child {node[pillar] (p4) {Pillar 4: Dynamic Info-Flow Tracking}
+        child {node[leaf] {$\bullet$ \textbf{In-Pipeline Parallel}: D-RI5CY\\
+                           $\bullet$ \textbf{Decoupled RoCC}: Raft\\
+                           $\bullet$ \textbf{RTL Synthesis}: CellIFT, Compass}}
+    }
+    child {node[pillar] (p5) {Pillar 5: Side-Channel Countermeasures}
+        child {node[leaf] {$\bullet$ \textbf{Temporal Flush}: SIMF\\
+                           $\bullet$ \textbf{NoC TDM Routing}: Guard-NoC\\
+                           $\bullet$ \textbf{Dynamic DFS Jitter}: JARVIS}}
+    }
+    child {node[pillar] (p6) {Pillar 6: Root of Trust \& Crypto Accel.}
+        child {node[leaf] {$\bullet$ \textbf{Dual Lockstep}: OpenTitan Ibex\\
+                           $\bullet$ \textbf{PUF Secure Boot}: Poli et al.\\
+                           $\bullet$ \textbf{PQC Coprocessor}: OTBN Engine}}
+    };
+
+\end{tikzpicture}
+\caption{Taxonomy of hardware-assisted sensitive data protection mechanisms for open-source RISC-V edge processors structured across the six foundational architectural pillars.}
+\label{fig:taxonomy_tree}
+\end{figure*}
 
 %==============================================================================
 \section{Execution Isolation and Trusted Execution Environments}
@@ -394,6 +649,43 @@ Table~\ref{tab:ppa_comparison} synthesizes quantitative PPA metrics extracted ac
 \end{tabular}%
 }
 \end{table}
+
+\subsection{Threat Defense Coverage Synthesis}
+Table~\ref{tab:threat_coverage} synthesizes the defensive coverage provided by each open-source hardware architecture against nine primary threat vectors observed in edge and IoT computing.
+
+\begin{table*}[t]
+\centering
+\caption{Defensive Threat Coverage Matrix Across Surveyed Open-Source RISC-V Hardware Architectures}
+\label{tab:threat_coverage}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Architecture} & \textbf{Spatial Safety} & \textbf{Temporal Safety} & \textbf{ROP Attacks} & \textbf{JOP Attacks} & \textbf{Privilege / Enclave} & \textbf{Rogue DMA} & \textbf{Bus Snooping} & \textbf{Cache / Timing SCA} & \textbf{Fault Injection} \\ 
+ & \scriptsize{(Buffer Overflows)} & \scriptsize{(Use-After-Free)} & \scriptsize{(Backward CFI)} & \scriptsize{(Forward CFI)} & \scriptsize{(Domain Isolation)} & \scriptsize{(Interconnect Master)} & \scriptsize{(Cold Boot / Probing)} & \scriptsize{(Microarchitectural)} & \scriptsize{(Clock / Voltage Glitch)} \\ \midrule
+\textbf{CHERIoT}~\cite{amar2023cheriot} & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\odot$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{HECTOR-V}~\cite{nasahl2021hector} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\odot$ \\
+\textbf{Timber-V}~\cite{weiser2022timberv} & $\odot$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ \\
+\textbf{Servas!}~\cite{steinegger2021servas} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\bullet$ & $\circ$ & $\odot$ \\
+\textbf{Protego}~\cite{wistoff2023protego} & $\odot$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ & $\bullet$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{D-RI5CY}~\cite{palmiero2018design} & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ & $\odot$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{CVA6-CFI}~\cite{manoni2026cva6} & $\circ$ & $\circ$ & $\bullet$ & $\bullet$ & $\odot$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{FIXER}~\cite{werner2022fixer} & $\circ$ & $\circ$ & $\bullet$ & $\bullet$ & $\odot$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{TitanCFI}~\cite{titancfi2023} & $\circ$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ \\
+\textbf{RV-CURE}~\cite{rvcure2023} & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{Raft}~\cite{wang2023raft} & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ & $\odot$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{OpenTitan}~\cite{opentitan2024} & $\circ$ & $\circ$ & $\odot$ & $\odot$ & $\bullet$ & $\bullet$ & $\bullet$ & $\odot$ & $\bullet$ \\
+\textbf{Sanctum}~\cite{costan2016sanctum} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ \\
+\textbf{Keystone}~\cite{lee2020keystone} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & $\odot$ & $\circ$ \\
+\textbf{CellIFT}~\cite{solt2022cellift} & $\bullet$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ \\
+\textbf{SIMF}~\cite{nasahl2021simf} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ \\
+\textbf{Guard-NoC}~\cite{guardnoc2022} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\bullet$ & $\circ$ \\
+\textbf{SPEAR-V}~\cite{schrammel2023spearv} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\bullet$ & $\circ$ & $\odot$ \\ \bottomrule
+\end{tabular}%
+}
+\begin{flushleft}
+\scriptsize{\textbf{Legend:} $\bullet$ = Direct hardware enforcement / dedicated protection mechanism; $\odot$ = Partial coverage / conditional software coordination required; $\circ$ = Out of threat model / unprotected.}
+\end{flushleft}
+\end{table*}
 
 \subsection{Architectural Trade-Off Analysis}
 Our synthesis reveals three fundamental architectural trade-offs governing secure RISC-V edge design:

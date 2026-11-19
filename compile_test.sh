@@ -11,3 +11,4 @@ pdflatex -interaction=nonstopmode bare_jrnl.tex >> compile.log 2>&1 || true
 pdflatex -interaction=nonstopmode bare_jrnl.tex >> compile.log 2>&1 || true
 grep "Output written" compile.log || tail -n 25 compile.log
 '
+docker cp sharelatex:/tmp/survey_compile/bare_jrnl.pdf /mnt/c/Users/mismael/Desktop/IEEE-Internet-of-Things-Journal---SEREPA-Survey/bare_jrnl.pdf

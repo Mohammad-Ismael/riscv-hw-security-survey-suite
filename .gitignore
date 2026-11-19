@@ -26,6 +26,10 @@ repositories/cellift/
 repositories/servas/
 repositories/spearv/
 repositories/timber-v/
+repositories/Donky/
+repositories/hdfi/
+repositories/Raft/
+repositories/JARVIS/
 
 # Temporary python/WSL files
 __pycache__/

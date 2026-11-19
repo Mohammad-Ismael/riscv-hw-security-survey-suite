@@ -133,7 +133,7 @@ Designing robust sensitive data protection mechanisms requires defining the thre
 ]
 
 % 1. Processor Core Pipeline Subsystem
-\node[subsys, text width=7.2cm, minimum height=4.8cm] (core) at (0,0) {};
+\node[subsys, text width=7.2cm, minimum height=5.4cm] (core) at (0,0) {};
 \node[font=\footnotesize\bfseries, text=blue!90, anchor=north west] at (core.north west) {RISC-V Processor Core Complex (Ibex / CV32E40P / CVA6)};
 
 \node[mod, text width=6.6cm, below=0.45cm of core.north] (pipe) {
@@ -145,31 +145,31 @@ Designing robust sensitive data protection mechanisms requires defining the thre
   \end{tabular}
 };
 
-\node[secmod, text width=3.1cm, below=0.25cm of pipe.south west, anchor=north west] (cfi) {
+\node[secmod, text width=3.15cm, minimum height=1.55cm, below=0.25cm of pipe.south west, anchor=north west] (cfi) {
   \textbf{Control-Flow Integrity}\\
-  $\bullet$ Landing Pad (Zicfilp/CVA6-CFI)\\
+  $\bullet$ Landing Pad (Zicfilp)\\
   $\bullet$ Shadow Stack / SRAS\\
   (Zicfiss / FIXER / TitanCFI)
 };
 
-\node[secmod, text width=3.1cm, below=0.25cm of pipe.south east, anchor=north east] (cap_dift) {
+\node[secmod, text width=3.15cm, minimum height=1.55cm, below=0.25cm of pipe.south east, anchor=north east] (cap_dift) {
   \textbf{Capabilities \& DIFT}\\
   $\bullet$ Capability ALU (CHERIoT)\\
-  $\bullet$ Taint Propagation (D-RI5CY)\\
+  $\bullet$ Taint Tracking (D-RI5CY)\\
   $\bullet$ Word-Level MAC (SPEAR-V)
 };
 
-\node[secmod, text width=6.6cm, below=0.25cm of cfi.south west, anchor=north west] (regfile) {
+\node[secmod, text width=6.6cm, below=0.25cm of cfi.south -| core.center, anchor=north] (regfile) {
   \textbf{Architectural Register File with Metadata Tags}\\
   General Registers ($x0$--$x31$) + \textbf{Tag Bits} (1-bit CHERIoT / 1-bit D-RI5CY / 2-bit Raft)
 };
 
 \node[secmod, text width=6.6cm, below=0.2cm of regfile.south] (pmp) {
-  \textbf{Core Physical Memory Protection (PMP / Smepmp) \& SIMF Flush}
+  \textbf{Core Physical Memory Protection (PMP / Smepmp Hardware Checkers)}
 };
 
 % 2. Local Memory & Cache Subsystem
-\node[subsys, text width=4.0cm, minimum height=4.8cm, right=0.8cm of core] (lmem) {};
+\node[subsys, text width=4.0cm, minimum height=5.4cm, right=0.8cm of core] (lmem) {};
 \node[font=\footnotesize\bfseries, text=blue!90, anchor=north west] at (lmem.north west) {Local Memory \& Cache};
 
 \node[secmod, text width=3.5cm, below=0.55cm of lmem.north] (cache) {
@@ -192,7 +192,7 @@ Designing robust sensitive data protection mechanisms requires defining the thre
 };
 
 % 3. System Interconnect & I/O Protection Subsystem
-\node[subsys, text width=4.2cm, minimum height=4.8cm, right=0.8cm of lmem] (io_sub) {};
+\node[subsys, text width=4.2cm, minimum height=5.4cm, right=0.8cm of lmem] (io_sub) {};
 \node[font=\footnotesize\bfseries, text=blue!90, anchor=north west] at (io_sub.north west) {Interconnect \& Peripherals};
 
 \node[secmod, text width=3.7cm, below=0.55cm of io_sub.north] (iopmp) {
@@ -315,48 +315,48 @@ The systematic literature search identified 323 candidate records across digital
 
 \begin{figure}[t]
 \centering
-\resizebox{\columnwidth}{!}{%
 \begin{tikzpicture}[
-    node distance=0.5cm,
-    box/.style={rectangle, draw=blue!80, fill=blue!5, rounded corners=2pt, text width=5.0cm, font=\scriptsize, inner sep=4pt, align=left},
-    sidebox/.style={rectangle, draw=red!70, fill=red!5, rounded corners=2pt, text width=2.5cm, font=\tiny, inner sep=3pt, align=left},
+    node distance=0.42cm,
+    box/.style={rectangle, draw=blue!80, fill=blue!5, rounded corners=2pt, text width=4.2cm, font=\scriptsize, inner sep=3.5pt, align=left},
+    widebox/.style={rectangle, draw=blue!80, fill=blue!5, rounded corners=2pt, text width=6.85cm, font=\scriptsize, inner sep=3.5pt, align=left},
+    sidebox/.style={rectangle, draw=red!70, fill=red!5, rounded corners=2pt, text width=2.4cm, font=\tiny, inner sep=3pt, align=left},
     arrow/.style={-{Stealth[scale=0.8]}, thick, draw=blue!70},
     dasharrow/.style={-{Stealth[scale=0.8]}, dashed, thick, draw=red!70}
 ]
 
-\node[box] (ident) {\textbf{Database Identification ($N = 323$):}\\
+\node[widebox] (ident) {\textbf{Database Identification ($N = 323$):}\\
 IEEE Xplore ($n=112$), ACM DL ($n=78$), USENIX ($n=34$),\\
 Scopus ($n=46$), SpringerLink ($n=28$), arXiv ($n=25$)};
 
-\node[box, below=of ident] (dedup) {\textbf{Screened After Deduplication ($N = 214$)}\\
-Duplicates removed ($n = 109$)};
+\node[widebox, below=of ident] (dedup) {\textbf{Screened After Deduplication ($N = 214$):} Duplicates removed ($n = 109$)};
 
-\node[box, below=of dedup] (screen) {\textbf{Title and Abstract Screening ($N = 214$)}};
+\node[box, below=of dedup.south west, anchor=north west] (screen) {\textbf{Title \& Abstract Screening}\\
+($N = 214$)};
 \node[sidebox, right=0.25cm of screen] (screen_excl) {\textbf{Excluded ($n = 116$):}\\
 $\bullet$ Non-RISC-V ($n=48$)\\
 $\bullet$ Pure software ($n=39$)\\
 $\bullet$ Attack-only ($n=29$)};
 
-\node[box, below=of screen] (elig) {\textbf{Full-Text Eligibility Assessment ($N = 98$)}};
+\node[box, below=of screen] (elig) {\textbf{Full-Text Eligibility}\\
+Assessment ($N = 98$)};
 \node[sidebox, right=0.25cm of elig] (elig_excl) {\textbf{Excluded ($n = 80$):}\\
 $\bullet$ $C_5$: No RTL/DV ($n=44$)\\
 $\bullet$ $C_2$: Cloud-only ($n=16$)\\
 $\bullet$ $C_4$: No HW impl. ($n=12$)\\
 $\bullet$ $C_3$: No data prot. ($n=8$)};
 
-\node[box, fill=green!10, draw=green!70!black, below=of elig] (incl) {\textbf{Included in Final Synthesis Corpus ($N = 30$):}\\
+\node[widebox, fill=green!10, draw=green!70!black, below=of elig.south west, anchor=north west] (incl) {\textbf{Included in Final Synthesis Corpus ($N = 30$):}\\
 $\bullet$ \textbf{Primary Open-Source Edge Architectures ($n = 18$)}\\
 $\bullet$ \textbf{Supporting Baseline Architectures ($n = 12$)}};
 
 \draw[arrow] (ident) -- (dedup);
-\draw[arrow] (dedup) -- (screen);
+\draw[arrow] (dedup.south -| screen.north) -- (screen.north);
 \draw[arrow] (screen) -- (elig);
-\draw[arrow] (elig) -- (incl);
+\draw[arrow] (elig.south) -- (elig.south |- incl.north);
 \draw[dasharrow] (screen) -- (screen_excl);
 \draw[dasharrow] (elig) -- (elig_excl);
 
-\end{tikzpicture}%
-}
+\end{tikzpicture}
 \caption{PRISMA flow diagram of literature identification, screening, eligibility, and inclusion protocol.}
 \label{fig:prisma}
 \end{figure}

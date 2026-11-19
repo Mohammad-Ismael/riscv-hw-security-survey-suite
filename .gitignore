@@ -30,6 +30,8 @@ repositories/Donky/
 repositories/hdfi/
 repositories/Raft/
 repositories/JARVIS/
+repositories/cheshire/
+repositories/opentitan/
 
 # Temporary python/WSL files
 __pycache__/

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-PROJECT_ID="6b029c827355dda39a7f869c"
+PROJECT_ID="6b029e33c8697d7a63c0ecfa"
 
 # Copy files to container
 docker cp /mnt/c/Users/mismael/Desktop/IEEE-Internet-of-Things-Journal---SEREPA-Survey/bare_jrnl.tex sharelatex:/tmp/bare_jrnl.tex

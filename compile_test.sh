@@ -1,6 +1,7 @@
 #!/bin/bash
 set -e
-docker exec -i sharelatex mkdir -p /tmp/survey_compile
+docker exec -i sharelatex mkdir -p /tmp/survey_compile/Images
+docker cp /mnt/c/Users/mismael/Desktop/IEEE-Internet-of-Things-Journal---SEREPA-Survey/Images/ sharelatex:/tmp/survey_compile/
 docker cp /mnt/c/Users/mismael/Desktop/IEEE-Internet-of-Things-Journal---SEREPA-Survey/bare_jrnl.tex sharelatex:/tmp/survey_compile/
 docker cp /mnt/c/Users/mismael/Desktop/IEEE-Internet-of-Things-Journal---SEREPA-Survey/references.bib sharelatex:/tmp/survey_compile/
 docker exec -i sharelatex bash -c 'export PATH=/usr/local/texlive/2026/bin/x86_64-linux:$PATH

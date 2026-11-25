@@ -14,6 +14,9 @@
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, trees, backgrounds, fit}
 
+
+\usepackage{dblfloatfix}
+
 \hypersetup{
     colorlinks=true,
     linkcolor=blue,
@@ -39,7 +42,7 @@
 \maketitle
 
 \begin{abstract}
-The rapid growth of edge computing and Internet of Things (IoT) devices in safety-critical, industrial, medical, and cyber-physical domains has significantly expanded the attack surface for sensitive data. Unlike centralized servers protected within physically secure data centers, edge processors operate in untrusted, hostile physical environments, exposing confidential assets, such as, cryptographic root keys, proprietary machine learning model weights, biometric telemetry, and execution control pointers, to both remote software exploits and local hardware/physical tampering. While pure software defenses impose prohibitive performance penalties and collapse upon operating system or hypervisor compromise, hardware-assisted security mechanisms offload protection to specialized processor pipelines, memory controllers, and bus filters. The open and extensible RISC-V Instruction Set Architecture (ISA) has emerged as the premier foundation for modern edge silicon, enabling custom hardware security extensions. This paper presents a systematic survey of hardware-assisted sensitive data protection mechanisms specifically designed and implemented for open-source RISC-V edge processors. Across eleven technical evaluation dimensions (spanning protection assets, microarchitectural location, threat boundaries, enforcement granularity, ISA extensions, toolchain dependencies, and experimental Power, Performance, and Area (PPA) trade-offs), we synthesize the state-of-the-art across six fundamental architectural pillars spanning 32 representative architectures (20 primary open-source architectures and 12 supporting baselines): (1) Execution Isolation and Trusted Execution Environments (TEEs), (2) Capability-Based Memory Safety and Physical Memory Protection, (3) Control-Flow and Return-Address Integrity (CFI), (4) Dynamic Information-Flow Tracking (DIFT) and Data-Flow Integrity, (5) Microarchitectural Side-Channel and Speculative Execution Countermeasures, and (6) Hardware Root-of-Trust and Cryptographic Acceleration. Furthermore, we develop and release an end-to-end open-source hardware verification suite analytically benchmarking and verifying the architectural behavior of 12 accessible hardware designs using automated Verilator co-simulation, Yosys logic synthesis, and RTL structural inspection testbenches. To guarantee full scientific reproducibility, all companion simulation harnesses, Verilator testbenches, and automated replication scripts are publicly accessible at \href{https://github.com/Mohammad-Ismael/IEEE-Internet-of-Things-Journal---SEREPA-Survey}{REPO}. Finally, we provide an extensive quantitative trade-off analysis of silicon area, operating frequency, runtime latency, and memory storage overheads, and identify vital open research challenges for next-generation secure edge silicon.
+The rapid growth of edge computing and Internet of Things (IoT) devices in safety-critical, industrial, medical, and cyber-physical domains has significantly expanded the attack surface for sensitive data. Unlike centralized servers protected within physically secure data centers, edge processors operate in untrusted, hostile physical environments, exposing confidential assets, such as, cryptographic root keys, proprietary machine learning model weights, biometric telemetry, and execution control pointers, to both remote software exploits and local hardware/physical tampering. While pure software defenses impose prohibitive performance penalties and collapse upon operating system or hypervisor compromise, hardware-assisted security mechanisms offload protection to specialized processor pipelines, memory controllers, and bus filters. The open and extensible RISC-V Instruction Set Architecture (ISA) has emerged as the premier foundation for modern edge silicon, enabling custom hardware security extensions. This paper presents a systematic survey of hardware-assisted sensitive data protection mechanisms specifically designed and implemented for open-source RISC-V edge processors. Across eleven technical evaluation dimensions (spanning protection assets, microarchitectural location, threat boundaries, enforcement granularity, ISA extensions, toolchain dependencies, and experimental Power, Performance, and Area (PPA) trade-offs), we synthesize the state-of-the-art across six fundamental architectural pillars spanning 32 representative architectures (20 primary open-source architectures and 12 supporting baselines): (1) Execution Isolation and Trusted Execution Environments (TEEs), (2) Capability-Based Memory Safety and Physical Memory Protection (PMP), (3) Control-Flow and Return-Address Integrity (CFI), (4) Dynamic Information-Flow Tracking (DIFT) and Data-Flow Integrity, (5) Microarchitectural Side-Channel and Speculative Execution Countermeasures, and (6) Hardware Root-of-Trust and Cryptographic Acceleration. Furthermore, we develop and release an end-to-end open-source hardware verification suite analytically benchmarking and verifying the architectural behavior of 12 accessible hardware designs using automated Verilator co-simulation, Yosys logic synthesis, and RTL structural inspection testbenches. To guarantee full scientific reproducibility, all companion simulation harnesses, Verilator testbenches, and automated replication scripts are publicly accessible at \href{https://github.com/Mohammad-Ismael/IEEE-Internet-of-Things-Journal---SEREPA-Survey}{REPO}. Finally, we provide an extensive quantitative trade-off analysis of silicon area, operating frequency, runtime latency, and memory storage overheads, and identify vital open research challenges for next-generation secure edge silicon.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -65,7 +68,7 @@ Existing literature surveys in the domain of hardware security either focus broa
 
 \subsection{Related Surveys and Demarcation}
 \label{sec:related_surveys}
-Several recent surveys and systematizations of knowledge have examined distinct facets of hardware security and processor architectures, summarized in Table~\ref{tab:related_surveys}. Lu~\cite{bacon2020riscv} provided a foundational overview of RISC-V hardware and architectural security across six domains, but explicitly deferred comprehensive enclave analysis and lacked empirical RTL simulation or multi-dimensional quantitative PPA benchmarking. Schneider et al.~\cite{sadighi2022tee} systematized over thirty academic and commercial Trusted Execution Environments across multiple ISAs (including open RISC-V designs), but their scope is restricted exclusively to enclave-based execution isolation without addressing complementary non-enclave defenses such as hardware DIFT, control-flow landing pads, or capability-based memory safety outside enclaves. In the edge computing domain, Alwarafy et al.~\cite{edge_security_survey2022} surveyed security and privacy challenges in edge-computing-assisted IoT; however, their taxonomy operates at the network, communication protocol, and distributed middleware layers, without evaluating processor microarchitectures, pipeline hooks, or hardware-assisted silicon primitives. Finally, Akter et al.~\cite{akter2023survey} comprehensively surveyed integrated circuit hardware security attacks and silicon primitives (e.g., PUFs, TRNGs, and hardware Trojan mitigations), but focused on device fabrication and physical tampering rather than processor core pipelines, custom ISA extensions, or open-source RTL implementations. In contrast, our survey distinguishes itself through four foundational contributions: (1) exclusive focus on hardware-assisted sensitive data protection mechanisms for open-source RISC-V edge silicon, (2) a structured six-pillar architectural taxonomy mapping microarchitectural hooks from the core pipeline to the interconnect, (3) comprehensive quantitative synthesis across silicon area, latency, and threat coverage dimensions, and (4) an open-source companion verification suite empirically benchmarking twelve accessible hardware implementations using Verilator co-simulation, Yosys logic synthesis, and automated RTL structural inspectors.
+Several recent surveys and systematizations of knowledge have examined distinct facets of hardware security and processor architectures, summarized in Table~\ref{tab:related_surveys}. Lu~\cite{bacon2020riscv} provided a foundational overview of RISC-V hardware and architectural security across six domains, but explicitly deferred comprehensive enclave analysis and lacked empirical RTL simulation or multi-dimensional quantitative PPA benchmarking. Schneider et al.~\cite{sadighi2022tee} systematized over thirty academic and commercial TEEs across multiple ISAs (including open RISC-V designs), but their scope is restricted exclusively to enclave-based execution isolation without addressing complementary non-enclave defenses such as hardware DIFT, control-flow landing pads, or capability-based memory safety outside enclaves. In the edge computing domain, Alwarafy et al.~\cite{edge_security_survey2022} surveyed security and privacy challenges in edge-computing-assisted IoT; however, their classifications operates at the network, communication protocol, and distributed middleware layers, without evaluating processor microarchitectures, pipeline hooks, or hardware-assisted silicon primitives. Finally, Akter et al.~\cite{akter2023survey} comprehensively surveyed integrated circuit hardware security attacks and silicon primitives (e.g., PUFs, TRNGs, and hardware Trojan mitigations), but focused on device fabrication and physical tampering rather than processor core pipelines, custom ISA extensions, or open-source RTL implementations. In contrast, our survey distinguishes itself through four foundational contributions: (1) exclusive focus on hardware-assisted sensitive data protection mechanisms for open-source RISC-V edge silicon, (2) a structured six-pillar architectural classifications mapping microarchitectural hooks from the core pipeline to the interconnect, (3) comprehensive quantitative synthesis across silicon area, latency, and threat coverage dimensions, and (4) an open-source companion verification suite empirically benchmarking twelve accessible hardware implementations using Verilator co-simulation, Yosys logic synthesis, and automated RTL structural inspectors.
 
 \begin{table*}[t]
 \centering
@@ -87,7 +90,7 @@ Akter et al.~\cite{akter2023survey} (2023) & IC Supply Chain \& Silicon Primitiv
 \subsection{Key Contributions}
 The primary contributions of this survey are summarized as follows:
 \begin{itemize}
-    \item \textbf{Comprehensive Architectural Classification:} We establish a structured six-pillar taxonomy analyzing hardware-assisted sensitive data protection mechanisms across 32 representative open-source RISC-V architectures, mapping their microarchitectural locations from the processor pipeline to the off-chip memory boundary (Fig.~\ref{fig:soc_architecture}).
+    \item \textbf{Comprehensive Architectural Classification:} We establish a structured six-pillar classifications analyzing hardware-assisted sensitive data protection mechanisms across 32 representative open-source RISC-V architectures, mapping their microarchitectural locations from the processor pipeline to the off-chip memory boundary.
     \item \textbf{Comprehensive 11-Dimensional Extraction Framework:} We extract and analyze each candidate architecture across eleven distinct dimensions: protection target, threat model, architectural location, enforcement mechanism, granularity, security properties, hardware modifications, software/toolchain changes, OS/compiler roles, PPA overheads, and open-source reproducibility.
     \item \textbf{In-Depth Architectural Pillar Classifications:} We provide exhaustive microarchitectural analyses across six foundational pillars: (1) Execution Isolation and Enclaves (e.g., Sanctum, Keystone, HECTOR-V, Servas!, Timber-V, SPEAR-V, ACE, Cheshire), (2) Capability-Based Memory Safety and I/O Protection (e.g., CHERIoT, RV-CURE, Protego, Donky, HDFI, CHERI-Flute), (3) Control-Flow and Return-Address Integrity (e.g., CVA6-CFI, FIXER, TitanCFI), (4) Hardware Information-Flow Tracking (e.g., D-RI5CY, Raft, CellIFT), (5) Side-Channel and Speculative Execution Protections (e.g., SIMF, Guard-NoC, JARVIS), and (6) Silicon Root-of-Trust and Cryptographic Acceleration (e.g., OpenTitan, Caliptra, PUF Secure Boot).
     \item \textbf{Comprehensive Quantitative PPA Trade-Off Synthesis:} We synthesize empirical FPGA and ASIC synthesis results into multi-dimensional comparative tables, charting gate counts, LUT utilization, clock frequency degradation, and memory/tag overheads, offering clear design guidelines for resource-constrained edge SoCs.
@@ -96,7 +99,7 @@ The primary contributions of this survey are summarized as follows:
 \end{itemize}
 
 \subsection{Paper Organization}
-The remainder of this survey is structured as follows: Section~\ref{sec:background} establishes the background on edge computing constraints, the RISC-V privileged architecture, and the adversary threat model. Section~\ref{sec:taxonomy} presents our architectural taxonomy across the six pillars and analyzes the pipeline dataflow mechanics and microarchitectural security interception points across RISC-V edge processors. Section~\ref{sec:isolation} investigates Execution Isolation and TEE architectures. Section~\ref{sec:memory_protection} analyzes Capability-Based Memory Safety, Physical Memory Protection, and Memory Tagging. Section~\ref{sec:cfi} examines Control-Flow Integrity and Return-Address protection. Section~\ref{sec:ift} evaluates Dynamic Information-Flow Tracking and Data-Flow Integrity. Section~\ref{sec:side_channel} discusses microarchitectural side-channel and speculative execution countermeasures. Section~\ref{sec:root_of_trust} reviews Silicon Root-of-Trust, secure boot, and cryptographic accelerators. Section~\ref{sec:comparative_analysis} presents the master comparative tables and quantitative PPA trade-off synthesis. Section~\ref{sec:replication_study} presents our empirical hardware simulation replication study and discrepancy analysis. Section~\ref{sec:open_challenges} outlines open challenges and future research directions. Finally, Section~\ref{sec:conclusion} concludes the paper.
+The remainder of this survey is structured as follows: Section~\ref{sec:background} establishes the background on edge computing constraints, the RISC-V privileged architecture, and the adversary threat model. Section~\ref{sec:taxonomy} presents our architectural classifications across the six pillars and analyzes the pipeline dataflow mechanics and microarchitectural security interception points across RISC-V edge processors. Section~\ref{sec:isolation} investigates Execution Isolation and TEE architectures. Section~\ref{sec:memory_protection} analyzes Capability-Based Memory Safety, PMP, and Memory Tagging. Section~\ref{sec:cfi} examines Control-Flow Integrity and Return-Address protection. Section~\ref{sec:ift} evaluates Dynamic Information-Flow Tracking and Data-Flow Integrity. Section~\ref{sec:side_channel} discusses microarchitectural side-channel and speculative execution countermeasures. Section~\ref{sec:root_of_trust} reviews Silicon Root-of-Trust, secure boot, and cryptographic accelerators. Section~\ref{sec:comparative_analysis} presents the master comparative tables and quantitative PPA trade-off synthesis. Section~\ref{sec:replication_study} presents our empirical hardware simulation replication study and discrepancy analysis. Section~\ref{sec:open_challenges} outlines open challenges and future research directions. Finally, Section~\ref{sec:conclusion} concludes the paper.
 
 %==============================================================================
 \section{Background and Threat Landscape}
@@ -111,6 +114,7 @@ Edge and IoT computing devices represent a highly constrained subclass of comput
     \item \textbf{Real-Time Determinism:} Edge processors in cyber-physical systems (e.g., robotic control, automotive braking, industrial programmable logic controllers) must guarantee strict interrupt latency and deterministic instruction execution deadlines. Security mechanisms that introduce unpredictable pipeline stalls or non-deterministic cache flushes violate real-time safety guarantees.
     \item \textbf{Absence of Virtual Memory (MMUs):} Low-power edge processors rarely incorporate multi-level MMUs due to silicon area, static leakage, and power overheads. Consequently, applications and operating systems share a single physical address space, removing the virtual memory paging boundaries that traditional desktop and server operating systems rely upon for process isolation.
 \end{itemize}
+
 
 \subsection{RISC-V Privileged Architecture and Security Primitives}
 The RISC-V Privileged Architecture Specification~\cite{riscv_priv_spec} provides a layered foundation for system isolation by defining up to four operating privilege levels, denoted by execution privilege:
@@ -146,17 +150,17 @@ To defend against these multi-tier threat vectors, hardware-assisted security me
 \end{figure*}
 
 %==============================================================================
-\section{Architectural Taxonomy and Protection Mechanics}
+\section{Architectural Classifications and Protection Mechanics}
 \label{sec:taxonomy}
 %==============================================================================
 
-To systematically evaluate how open-source RISC-V edge processors defend sensitive data against software exploits, physical tampering, and microarchitectural side channels, this section establishes our architectural taxonomy and analyzes the hardware dataflow mechanics through which protection mechanisms intercept execution across the core pipeline and SoC interconnect.
+To systematically evaluate how open-source RISC-V edge processors defend sensitive data against software exploits, physical tampering, and microarchitectural side channels, this section establishes our architectural classifications and analyzes the hardware dataflow mechanics through which protection mechanisms intercept execution across the core pipeline and SoC interconnect.
 
-\subsection{Taxonomy of Hardware Security Pillars}
+\subsection{Classifications of Hardware Security Pillars}
 \label{sec:pillars_taxonomy}
 Hardware-assisted sensitive data protection mechanisms operate at distinct abstraction layers and microarchitectural locations. Based on their operational enforcement principles, we organize modern open-source RISC-V security architectures into six foundational pillars, illustrated in Fig.~\ref{fig:taxonomy_tree}:
 \begin{enumerate}
-    \item \textbf{Pillar 1: Execution Isolation and TEEs:} Hardware engines establishing isolated execution contexts (enclaves) that shield confidential application state from untrusted operating systems, hypervisors, and physical bus tampering. As evaluated in Section~\ref{sec:isolation}, these range from cryptographic memory shields (Servas!, SPEAR-V) and tagged memory caches (Timber-V) to virtualized guard page engines (Penglai) and hardware intra-enclave domain controllers (Keystone-Vault).
+    \item \textbf{Pillar 1: Execution Isolation and TEEs:} Hardware engines establishing isolated execution contexts (enclaves) that shield confidential application state from untrusted OS, hypervisors, and physical bus tampering. As evaluated in Section~\ref{sec:isolation}, these range from cryptographic memory shields (Servas!, SPEAR-V) and tagged memory caches (Timber-V) to virtualized guard page engines (Penglai) and hardware intra-enclave domain controllers (Keystone-Vault).
     \item \textbf{Pillar 2: Capability-Based Memory Safety and I/O Protection:} In-silicon capability pointers, tagged memory architectures, and bus-level firewalls that enforce fine-grained spatial and temporal memory bounds. As detailed in Section~\ref{sec:memory_protection}, these include 33-bit compressed capability pipelines (CHERIoT-Ibex), 64-bit temporal capability architectures (RV-CURE), word-level memory tagging (HDFI, Donky), and autonomous I/O memory protection units (Protego AXI-IOPMP).
     \item \textbf{Pillar 3: Control-Flow Integrity (CFI):} Microarchitectural logic validating execution branch targets against control-flow hijacking attacks (ROP, JOP). As analyzed in Section~\ref{sec:cfi}, mechanisms include forward-edge landing pad validators (standardized Zicfilp, CVA6-CFI) and backward-edge hardware shadow return stacks (Zicfiss, FIXER SRAS, TitanCFI).
     \item \textbf{Pillar 4: Dynamic Information Flow Tracking (DIFT):} Hardware-managed taint tag propagation logic tracking data provenance across registers, ALUs, and memory buses to detect unauthorized secret disclosure or use of untrusted inputs. Section~\ref{sec:ift} analyzes in-pipeline parallel tracking (D-RI5CY), decoupled RoCC coprocessors (Raft), and automated RTL macrocell taint synthesis (CellIFT, Compass).
@@ -164,54 +168,63 @@ Hardware-assisted sensitive data protection mechanisms operate at distinct abstr
     \item \textbf{Pillar 6: Hardware Root of Trust and Cryptographic Acceleration:} Immutable silicon anchors that guarantee system integrity from reset. Section~\ref{sec:root_of_trust} evaluates dual-core lockstep checking (OpenTitan Ibex), PUF-anchored secure boot (Poli et al., Tran et al.), and post-quantum cryptographic coprocessors (OTBN, lattice accelerators).
 \end{enumerate}
 
+% \begin{figure*}[t]
+% \centering
+% \begin{tikzpicture}[
+%     level 1/.style={sibling distance=2.95cm, level distance=1.5cm},
+%     level 2/.style={sibling distance=1.45cm, level distance=2.1cm},
+%     root/.style={rectangle, draw=blue!90, fill=blue!15, rounded corners=3pt, font=\small\bfseries, align=center, inner sep=5pt},
+%     pillar/.style={rectangle, draw=blue!70, fill=blue!5, rounded corners=2pt, font=\scriptsize\bfseries, align=center, inner sep=4pt, text width=2.65cm},
+%     leaf/.style={rectangle, draw=gray!70, fill=white, rounded corners=2pt, font=\tiny, align=center, inner sep=3pt, text width=2.6cm},
+%     edge from parent/.style={draw=blue!60, -{Stealth[scale=0.7]}, thick}
+% ]
+
+% \node[root] {Hardware-Assisted Sensitive Data Protection in RISC-V Edge Processors}
+%     child {node[pillar] (p1) {Pillar 1: Execution Isolation \& TEEs}
+%         child {node[leaf] {$\bullet$ \textbf{Software-Guided}: Sanctum, Keystone, ACE\\
+%                            $\bullet$ \textbf{Crypto Shields}: Servas!, HECTOR-V, SPEAR-V\\
+%                            $\bullet$ \textbf{Tagged Enclaves}: Timber-V, Penglai, Keystone-Vault}}
+%     }
+%     child {node[pillar] (p2) {Pillar 2: Capabilities \& Memory Safety}
+%         child {node[leaf] {$\bullet$ \textbf{33-bit CHERI}: CHERIoT-Ibex\\
+%                            $\bullet$ \textbf{Full Capabilities}: RV-CURE\\
+%                            $\bullet$ \textbf{Bus Firewalls}: Protego IOPMP\\
+%                            $\bullet$ \textbf{Fine Tagging}: Donky, HDFI}}
+%     }
+%     child {node[pillar] (p3) {Pillar 3: Control-Flow Integrity (CFI)}
+%         child {node[leaf] {$\bullet$ \textbf{Forward Landing Pads}: Zicfilp, CVA6-CFI\\
+%                            $\bullet$ \textbf{Shadow Stacks}: Zicfiss, FIXER SRAS\\
+%                            $\bullet$ \textbf{RoT-Enforced}: TitanCFI}}
+%     }
+%     child {node[pillar] (p4) {Pillar 4: Dynamic Info-Flow Tracking}
+%         child {node[leaf] {$\bullet$ \textbf{In-Pipeline Parallel}: D-RI5CY\\
+%                            $\bullet$ \textbf{Decoupled RoCC}: Raft\\
+%                            $\bullet$ \textbf{RTL Synthesis}: CellIFT, Compass}}
+%     }
+%     child {node[pillar] (p5) {Pillar 5: Side-Channel Countermeasures}
+%         child {node[leaf] {$\bullet$ \textbf{Temporal Flush}: SIMF\\
+%                            $\bullet$ \textbf{NoC TDM Routing}: Guard-NoC\\
+%                            $\bullet$ \textbf{Dynamic DFS Jitter}: JARVIS}}
+%     }
+%     child {node[pillar] (p6) {Pillar 6: Root of Trust \& Crypto Accel.}
+%         child {node[leaf] {$\bullet$ \textbf{Dual Lockstep}: OpenTitan Ibex\\
+%                            $\bullet$ \textbf{PUF Secure Boot}: Poli et al.\\
+%                            $\bullet$ \textbf{PQC Coprocessor}: OTBN Engine}}
+%     };
+
+% \end{tikzpicture}
+% \caption{Classifications of hardware-assisted sensitive data protection mechanisms for open-source RISC-V edge processors structured across the six foundational architectural pillars.}
+% \label{fig:taxonomy_tree}
+% \end{figure*}
+
+
 \begin{figure*}[t]
-\centering
-\begin{tikzpicture}[
-    level 1/.style={sibling distance=2.95cm, level distance=1.5cm},
-    level 2/.style={sibling distance=1.45cm, level distance=2.1cm},
-    root/.style={rectangle, draw=blue!90, fill=blue!15, rounded corners=3pt, font=\small\bfseries, align=center, inner sep=5pt},
-    pillar/.style={rectangle, draw=blue!70, fill=blue!5, rounded corners=2pt, font=\scriptsize\bfseries, align=center, inner sep=4pt, text width=2.65cm},
-    leaf/.style={rectangle, draw=gray!70, fill=white, rounded corners=2pt, font=\tiny, align=center, inner sep=3pt, text width=2.6cm},
-    edge from parent/.style={draw=blue!60, -{Stealth[scale=0.7]}, thick}
-]
-
-\node[root] {Hardware-Assisted Sensitive Data Protection in RISC-V Edge Processors}
-    child {node[pillar] (p1) {Pillar 1: Execution Isolation \& TEEs}
-        child {node[leaf] {$\bullet$ \textbf{Software-Guided}: Sanctum, Keystone, ACE\\
-                           $\bullet$ \textbf{Crypto Shields}: Servas!, HECTOR-V, SPEAR-V\\
-                           $\bullet$ \textbf{Tagged Enclaves}: Timber-V, Penglai, Keystone-Vault}}
-    }
-    child {node[pillar] (p2) {Pillar 2: Capabilities \& Memory Safety}
-        child {node[leaf] {$\bullet$ \textbf{33-bit CHERI}: CHERIoT-Ibex\\
-                           $\bullet$ \textbf{Full Capabilities}: RV-CURE\\
-                           $\bullet$ \textbf{Bus Firewalls}: Protego IOPMP\\
-                           $\bullet$ \textbf{Fine Tagging}: Donky, HDFI}}
-    }
-    child {node[pillar] (p3) {Pillar 3: Control-Flow Integrity (CFI)}
-        child {node[leaf] {$\bullet$ \textbf{Forward Landing Pads}: Zicfilp, CVA6-CFI\\
-                           $\bullet$ \textbf{Shadow Stacks}: Zicfiss, FIXER SRAS\\
-                           $\bullet$ \textbf{RoT-Enforced}: TitanCFI}}
-    }
-    child {node[pillar] (p4) {Pillar 4: Dynamic Info-Flow Tracking}
-        child {node[leaf] {$\bullet$ \textbf{In-Pipeline Parallel}: D-RI5CY\\
-                           $\bullet$ \textbf{Decoupled RoCC}: Raft\\
-                           $\bullet$ \textbf{RTL Synthesis}: CellIFT, Compass}}
-    }
-    child {node[pillar] (p5) {Pillar 5: Side-Channel Countermeasures}
-        child {node[leaf] {$\bullet$ \textbf{Temporal Flush}: SIMF\\
-                           $\bullet$ \textbf{NoC TDM Routing}: Guard-NoC\\
-                           $\bullet$ \textbf{Dynamic DFS Jitter}: JARVIS}}
-    }
-    child {node[pillar] (p6) {Pillar 6: Root of Trust \& Crypto Accel.}
-        child {node[leaf] {$\bullet$ \textbf{Dual Lockstep}: OpenTitan Ibex\\
-                           $\bullet$ \textbf{PUF Secure Boot}: Poli et al.\\
-                           $\bullet$ \textbf{PQC Coprocessor}: OTBN Engine}}
-    };
-
-\end{tikzpicture}
-\caption{Taxonomy of hardware-assisted sensitive data protection mechanisms for open-source RISC-V edge processors structured across the six foundational architectural pillars.}
-\label{fig:taxonomy_tree}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Hardware-Assisted-Sensitive-Data-Classifications.png}
+    \caption{Classifications of hardware-assisted sensitive data protection mechanisms for open-source RISC-V edge processors structured across the six foundational architectural pillars.}
+    \label{fig:taxonomy_tree}
 \end{figure*}
+
 
 \subsection{Pipeline Dataflow and Security Interception Points}
 \label{sec:interception_points}
@@ -225,124 +238,129 @@ To understand how hardware protection mechanisms operate during program executio
     \item \textbf{Interconnect and Memory Controller Protection:} Autonomous Direct Memory Access (DMA) masters and high-speed peripherals can issue memory transactions without traversing the core LSU. Hardware I/O firewalls, specifically the Protego AXI-IOPMP unit~\cite{wistoff2023protego}, intercept transactions directly on the system crossbar, validating burst addresses against programmed security rules. Beyond the on-chip fabric, Authenticryption Shields (e.g., Servas! RVAS~\cite{steinegger2021servas}, SPEAR-V, Omori et al.~\cite{omori2022open}) encrypt cache-line evictions via AES-CTR or ASCON-128a and verify Bonsai Merkle Tree (BMT) hashes to defeat physical bus snooping and memory tampering.
 \end{enumerate}
 
+% \begin{figure*}[t]
+% \centering
+% \begin{tikzpicture}[
+%     scale=0.88, every node/.style={transform shape},
+%     stage/.style={rectangle, draw=blue!80, fill=blue!4, rounded corners=3pt, line width=0.8pt, inner sep=6pt},
+%     mod/.style={rectangle, draw=gray!70, fill=white, rounded corners=2pt, font=\scriptsize, align=center, inner sep=3pt},
+%     secmod/.style={rectangle, draw=red!80, fill=red!10, rounded corners=2pt, font=\scriptsize\bfseries, align=center, inner sep=3pt},
+%     bus/.style={rectangle, draw=orange!90, fill=orange!12, line width=0.9pt, font=\footnotesize\bfseries, align=center, inner sep=4pt},
+%     arr/.style={-{Stealth[scale=0.85]}, thick, draw=blue!80},
+%     biarr/.style={{Stealth[scale=0.85]}-{Stealth[scale=0.85]}, thick, draw=blue!80},
+%     secarr/.style={-{Stealth[scale=0.85]}, thick, draw=red!80, dashed}
+% ]
+
+% % Pipeline Stage Boxes
+% \node[stage, text width=3.3cm, minimum height=6.2cm] (if_stg) at (0,0) {};
+% \node[font=\footnotesize\bfseries, text=blue!90, anchor=north] at (if_stg.north) {1. Instruction Fetch (IF)};
+
+% \node[stage, text width=3.3cm, minimum height=6.2cm, right=0.45cm of if_stg] (id_stg) {};
+% \node[font=\footnotesize\bfseries, text=blue!90, anchor=north] at (id_stg.north) {2. Instruction Decode (ID)};
+
+% \node[stage, text width=3.3cm, minimum height=6.2cm, right=0.45cm of id_stg] (ex_stg) {};
+% \node[font=\footnotesize\bfseries, text=blue!90, anchor=north] at (ex_stg.north) {3. Execute (EX)};
+
+% \node[stage, text width=3.3cm, minimum height=6.2cm, right=0.45cm of ex_stg] (mem_stg) {};
+% \node[font=\footnotesize\bfseries, text=blue!90, anchor=north] at (mem_stg.north) {4. Load-Store (LSU/MEM)};
+
+% \node[stage, text width=3.3cm, minimum height=6.2cm, right=0.45cm of mem_stg] (wb_stg) {};
+% \node[font=\footnotesize\bfseries, text=blue!90, anchor=north] at (wb_stg.north) {5. Writeback (WB)};
+
+% % IF components
+% \node[mod, text width=2.9cm, below=0.5cm of if_stg.north] (pc) {Program Counter (PC)\\\& Branch Predictor};
+% \node[mod, text width=2.9cm, below=0.35cm of pc] (icache) {L1 Instruction Cache\\/ Fetch Buffer};
+% \node[secmod, text width=2.9cm, below=0.35cm of icache] (cfi_lp) {Forward-Edge CFI\\\textbf{Landing Pad Checker}\\(Zicfilp / CVA6-CFI)\\Validates \texttt{JALR} Target};
+
+% % ID components
+% \node[mod, text width=2.9cm, below=0.5cm of id_stg.north] (dec) {Instruction Decoder\\(Privilege Level Logic)};
+% \node[secmod, text width=2.9cm, below=0.35cm of dec] (regfile) {\textbf{Tagged Register File}\\General Regs ($--$)\\+ \textbf{Capability / Taint Tags}\\(1-bit CHERIoT / D-RI5CY)};
+% \node[secmod, text width=2.9cm, below=0.35cm of regfile] (cap_dec) {\textbf{Capability Permission}\\Bounds \& Seal Decoder\\Detects Tag Tampering};
+
+% % EX components
+% \node[mod, text width=2.9cm, below=0.5cm of ex_stg.north] (alu) {Integer ALU / Mult / Div\\Execution Functional Units};
+% \node[secmod, text width=2.9cm, below=0.35cm of alu] (cap_alu) {\textbf{Capability ALU}\\Address Derivation\\Spatial Bounds Checking\\(CHERIoT / RV-CURE)};
+% \node[secmod, text width=2.9cm, below=0.25cm of cap_alu] (dift_alu) {\textbf{Parallel DIFT ALU}\\Taint Propagation Logic\\(D-RI5CY / CellIFT)};
+% \node[secmod, text width=2.9cm, below=0.25cm of dift_alu] (sras) {Backward-Edge CFI\\\textbf{Shadow Return Stack}\\(Zicfiss / FIXER / TitanCFI)};
+
+% % MEM components
+% \node[mod, text width=2.9cm, below=0.5cm of mem_stg.north] (dcache) {L1 Data Cache\\Load-Store Address Gen};
+% \node[secmod, text width=2.9cm, below=0.35cm of dcache] (pmp_unit) {\textbf{Core PMP / Smepmp}\\Physical Range Checkers\\M/S/U Permission Control};
+% \node[secmod, text width=2.9cm, below=0.25cm of pmp_unit] (tag_unit) {\textbf{Memory Tag Checker}\\Timber-V Tag Cache /\\SPEAR-V Word-MAC /\\Keystone-Vault MDC};
+
+% % WB components
+% \node[mod, text width=2.9cm, below=0.5cm of wb_stg.north] (wb_mux) {Result Multiplexer\\Retire / Commit Logic};
+% \node[secmod, text width=2.9cm, below=0.55cm of wb_mux] (tag_wb) {\textbf{Tag Writeback Logic}\\Commits Data + Tags\\Simultaneously to Regs};
+% \node[secmod, text width=2.9cm, below=0.55cm of tag_wb] (trap_gen) {\textbf{Security Trap Gen}\\Precise Exception Raise\\Squashes Illegal Insts};
+
+% % Interconnect & Off-Chip Strip below
+% \node[bus, text width=18.4cm, below=0.55cm of if_stg.south -| ex_stg.center, anchor=north] (interconnect) {
+%   \textbf{Shared System Interconnect (AXI4-Crossbar / TileLink Fabric)}\\
+%   \textbf{Protego AXI-IOPMP}: Intercepts DMA Requests from Untrusted Peripherals $\bullet$ \textbf{Guard-NoC}: TDM Traffic Firewalls
+% };
+
+% \node[secmod, text width=8.8cm, below=0.35cm of interconnect.south west, anchor=north west] (shield) {
+%   \textbf{Authenticryption Shield (Servas! RVAS / SPEAR-V / Omori et al.)}\\
+%   ASCON-128a / AES-CTR Encryption Engine $\bullet$ Bonsai Merkle Tree Replay Protection
+% };
+
+% \node[secmod, text width=8.8cm, below=0.35cm of interconnect.south east, anchor=north east] (rot_block) {
+%   \textbf{Hardware Silicon Root-of-Trust (OpenTitan / PUF)}\\
+%   Dual-Core Lockstep Ibex $\bullet$ PRINCE SRAM Scrambler $\bullet$ Tamper-Proof Key Provisioning
+% };
+
+% % Connecting Arrows between stages
+% \draw[arr] (pc) -- (icache);
+% \draw[arr] (icache.east) -- (dec.west);
+% \draw[arr] (dec.east) -- (alu.west);
+% \draw[arr] (alu.east) -- (dcache.west);
+% \draw[arr] (dcache.east) -- (wb_mux.west);
+
+% \draw[secarr] (cfi_lp) -- (pc);
+% \draw[secarr] (cap_dec) -- (cap_alu);
+% \draw[secarr] (regfile.east) -- (dift_alu.west);
+% \draw[secarr] (sras.east) -- (pmp_unit.west);
+% \draw[secarr] (dcache.south) -- (interconnect.north -| dcache.south);
+% \draw[secarr] (interconnect.south -| shield.north) -- (shield.north);
+% \draw[secarr] (interconnect.south -| rot_block.north) -- (rot_block.north);
+
+% \end{tikzpicture}
+% \caption{Instruction pipeline and microarchitectural security interception points across a secure open-source RISC-V edge processor, showing stage-by-stage hardware hooks for CFI, Capabilities, DIFT, PMP, and Off-Chip Authenticryption.}
+% \label{fig:pipeline_interception}
+% \end{figure*}
+
 \begin{figure*}[t]
-\centering
-\begin{tikzpicture}[
-    scale=0.88, every node/.style={transform shape},
-    stage/.style={rectangle, draw=blue!80, fill=blue!4, rounded corners=3pt, line width=0.8pt, inner sep=6pt},
-    mod/.style={rectangle, draw=gray!70, fill=white, rounded corners=2pt, font=\scriptsize, align=center, inner sep=3pt},
-    secmod/.style={rectangle, draw=red!80, fill=red!10, rounded corners=2pt, font=\scriptsize\bfseries, align=center, inner sep=3pt},
-    bus/.style={rectangle, draw=orange!90, fill=orange!12, line width=0.9pt, font=\footnotesize\bfseries, align=center, inner sep=4pt},
-    arr/.style={-{Stealth[scale=0.85]}, thick, draw=blue!80},
-    biarr/.style={{Stealth[scale=0.85]}-{Stealth[scale=0.85]}, thick, draw=blue!80},
-    secarr/.style={-{Stealth[scale=0.85]}, thick, draw=red!80, dashed}
-]
-
-% Pipeline Stage Boxes
-\node[stage, text width=3.3cm, minimum height=6.2cm] (if_stg) at (0,0) {};
-\node[font=\footnotesize\bfseries, text=blue!90, anchor=north] at (if_stg.north) {1. Instruction Fetch (IF)};
-
-\node[stage, text width=3.3cm, minimum height=6.2cm, right=0.45cm of if_stg] (id_stg) {};
-\node[font=\footnotesize\bfseries, text=blue!90, anchor=north] at (id_stg.north) {2. Instruction Decode (ID)};
-
-\node[stage, text width=3.3cm, minimum height=6.2cm, right=0.45cm of id_stg] (ex_stg) {};
-\node[font=\footnotesize\bfseries, text=blue!90, anchor=north] at (ex_stg.north) {3. Execute (EX)};
-
-\node[stage, text width=3.3cm, minimum height=6.2cm, right=0.45cm of ex_stg] (mem_stg) {};
-\node[font=\footnotesize\bfseries, text=blue!90, anchor=north] at (mem_stg.north) {4. Load-Store (LSU/MEM)};
-
-\node[stage, text width=3.3cm, minimum height=6.2cm, right=0.45cm of mem_stg] (wb_stg) {};
-\node[font=\footnotesize\bfseries, text=blue!90, anchor=north] at (wb_stg.north) {5. Writeback (WB)};
-
-% IF components
-\node[mod, text width=2.9cm, below=0.5cm of if_stg.north] (pc) {Program Counter (PC)\\\& Branch Predictor};
-\node[mod, text width=2.9cm, below=0.35cm of pc] (icache) {L1 Instruction Cache\\/ Fetch Buffer};
-\node[secmod, text width=2.9cm, below=0.35cm of icache] (cfi_lp) {Forward-Edge CFI\\\textbf{Landing Pad Checker}\\(Zicfilp / CVA6-CFI)\\Validates \texttt{JALR} Target};
-
-% ID components
-\node[mod, text width=2.9cm, below=0.5cm of id_stg.north] (dec) {Instruction Decoder\\(Privilege Level Logic)};
-\node[secmod, text width=2.9cm, below=0.35cm of dec] (regfile) {\textbf{Tagged Register File}\\General Regs ($--$)\\+ \textbf{Capability / Taint Tags}\\(1-bit CHERIoT / D-RI5CY)};
-\node[secmod, text width=2.9cm, below=0.35cm of regfile] (cap_dec) {\textbf{Capability Permission}\\Bounds \& Seal Decoder\\Detects Tag Tampering};
-
-% EX components
-\node[mod, text width=2.9cm, below=0.5cm of ex_stg.north] (alu) {Integer ALU / Mult / Div\\Execution Functional Units};
-\node[secmod, text width=2.9cm, below=0.35cm of alu] (cap_alu) {\textbf{Capability ALU}\\Address Derivation\\Spatial Bounds Checking\\(CHERIoT / RV-CURE)};
-\node[secmod, text width=2.9cm, below=0.25cm of cap_alu] (dift_alu) {\textbf{Parallel DIFT ALU}\\Taint Propagation Logic\\(D-RI5CY / CellIFT)};
-\node[secmod, text width=2.9cm, below=0.25cm of dift_alu] (sras) {Backward-Edge CFI\\\textbf{Shadow Return Stack}\\(Zicfiss / FIXER / TitanCFI)};
-
-% MEM components
-\node[mod, text width=2.9cm, below=0.5cm of mem_stg.north] (dcache) {L1 Data Cache\\Load-Store Address Gen};
-\node[secmod, text width=2.9cm, below=0.35cm of dcache] (pmp_unit) {\textbf{Core PMP / Smepmp}\\Physical Range Checkers\\M/S/U Permission Control};
-\node[secmod, text width=2.9cm, below=0.25cm of pmp_unit] (tag_unit) {\textbf{Memory Tag Checker}\\Timber-V Tag Cache /\\SPEAR-V Word-MAC /\\Keystone-Vault MDC};
-
-% WB components
-\node[mod, text width=2.9cm, below=0.5cm of wb_stg.north] (wb_mux) {Result Multiplexer\\Retire / Commit Logic};
-\node[secmod, text width=2.9cm, below=0.55cm of wb_mux] (tag_wb) {\textbf{Tag Writeback Logic}\\Commits Data + Tags\\Simultaneously to Regs};
-\node[secmod, text width=2.9cm, below=0.55cm of tag_wb] (trap_gen) {\textbf{Security Trap Gen}\\Precise Exception Raise\\Squashes Illegal Insts};
-
-% Interconnect & Off-Chip Strip below
-\node[bus, text width=18.4cm, below=0.55cm of if_stg.south -| ex_stg.center, anchor=north] (interconnect) {
-  \textbf{Shared System Interconnect (AXI4-Crossbar / TileLink Fabric)}\\
-  \textbf{Protego AXI-IOPMP}: Intercepts DMA Requests from Untrusted Peripherals $\bullet$ \textbf{Guard-NoC}: TDM Traffic Firewalls
-};
-
-\node[secmod, text width=8.8cm, below=0.35cm of interconnect.south west, anchor=north west] (shield) {
-  \textbf{Authenticryption Shield (Servas! RVAS / SPEAR-V / Omori et al.)}\\
-  ASCON-128a / AES-CTR Encryption Engine $\bullet$ Bonsai Merkle Tree Replay Protection
-};
-
-\node[secmod, text width=8.8cm, below=0.35cm of interconnect.south east, anchor=north east] (rot_block) {
-  \textbf{Hardware Silicon Root-of-Trust (OpenTitan / PUF)}\\
-  Dual-Core Lockstep Ibex $\bullet$ PRINCE SRAM Scrambler $\bullet$ Tamper-Proof Key Provisioning
-};
-
-% Connecting Arrows between stages
-\draw[arr] (pc) -- (icache);
-\draw[arr] (icache.east) -- (dec.west);
-\draw[arr] (dec.east) -- (alu.west);
-\draw[arr] (alu.east) -- (dcache.west);
-\draw[arr] (dcache.east) -- (wb_mux.west);
-
-\draw[secarr] (cfi_lp) -- (pc);
-\draw[secarr] (cap_dec) -- (cap_alu);
-\draw[secarr] (regfile.east) -- (dift_alu.west);
-\draw[secarr] (sras.east) -- (pmp_unit.west);
-\draw[secarr] (dcache.south) -- (interconnect.north -| dcache.south);
-\draw[secarr] (interconnect.south -| shield.north) -- (shield.north);
-\draw[secarr] (interconnect.south -| rot_block.north) -- (rot_block.north);
-
-\end{tikzpicture}
-\caption{Instruction pipeline and microarchitectural security interception points across a secure open-source RISC-V edge processor, showing stage-by-stage hardware hooks for CFI, Capabilities, DIFT, PMP, and Off-Chip Authenticryption.}
-\label{fig:pipeline_interception}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Pipeline Archeticture.png}
+    \caption{Instruction pipeline and microarchitectural security interception points across a secure open-source RISC-V edge processor, showing stage-by-stage hardware hooks for CFI, Capabilities, DIFT, PMP, and Off-Chip Authenticryption.}
+    \label{fig:pipeline_interception}
 \end{figure*}
 
 \section{Execution Isolation and Trusted Execution Environments}
 \label{sec:isolation}
 %==============================================================================
 
-Trusted Execution Environments (TEEs) and hardware-enforced enclaves represent the primary architectural defense against privileged software adversaries ($T_{\text{priv}}$). By establishing isolated execution contexts within a single physical processor, TEEs guarantee that code and data residing within an enclave remain inaccessible to compromised operating systems, rogue device drivers, or co-located untrusted applications.
+TEEs and hardware-enforced enclaves represent the primary architectural defense against privileged software adversaries. By establishing isolated execution contexts within a single physical processor, TEEs guarantee that code and data residing within an enclave remain inaccessible to compromised operating systems, untrusted device drivers, or co-located untrusted applications.
 
 \subsection{Enclave Frameworks and Hardware Isolation Engines}
-
-\noindent\textbf{Demarcation of Software-Guided vs. Hardware-Modified Enclaves:}
-In evaluating execution isolation on RISC-V, a vital architectural distinction exists between \emph{software-guided TEE frameworks} and \emph{hardware-modified enclave architectures}. Frameworks such as Keystone~\cite{lee2020keystone} and ACE~\cite{ozga2025ace} utilize unmodified, commodity RISC-V PMP and hypervisor hardware primitives managed by a minimal Machine-mode security monitor. Similarly, Sanctum~\cite{costan2016sanctum} established an influential general-purpose baseline for server-class cores. While these frameworks demonstrate the versatility of standard RISC-V primitives and are cited as foundational architectural reference models, they propose no custom hardware RTL modifications or ISA extensions, thus falling outside the category of novel hardware-assisted security silicon. While conceptual coprocessor prototypes such as HECTOR-V~\cite{nasahl2021hector} demonstrated physical core separation, open-source architectures such as Servas!~\cite{steinegger2021servas}, Timber-V~\cite{weiser2022timberv}, SPEAR-V~\cite{schrammel2023spearv}, and Keystone-Vault~\cite{yan2026keystonevault} implement concrete, synthesizable RTL hardware units---such as authenticryption shields, hardware tag caches, and on-chip memory domain controllers---directly modifying the processor pipeline and memory subsystem.
+In evaluating execution isolation on RISC-V, a vital architectural distinction exists between \emph{software-guided TEE frameworks} and \emph{hardware-modified enclave architectures}. Frameworks such as Keystone~\cite{lee2020keystone} and ACE~\cite{ozga2025ace} utilize unmodified, commodity RISC-V PMP and hypervisor hardware primitives managed by a minimal M-mode security monitor. Similarly, Sanctum~\cite{costan2016sanctum} established an influential general-purpose baseline for server-class cores. While these frameworks demonstrate the versatility of standard RISC-V primitives and are cited as foundational architectural reference models, they propose no custom hardware RTL modifications or ISA extensions, thus falling outside the category of novel hardware-assisted security silicon. While conceptual coprocessor prototypes such as HECTOR-V~\cite{nasahl2021hector} demonstrated physical core separation, open-source architectures such as Servas!~\cite{steinegger2021servas}, Timber-V~\cite{weiser2022timberv}, SPEAR-V~\cite{schrammel2023spearv}, and Keystone-Vault~\cite{yan2026keystonevault} implement concrete, synthesizable RTL hardware units, such as, authenticryption shields, hardware tag caches, and on-chip memory domain controllers, which directly modify the processor pipeline and memory subsystem.
 
 \subsubsection{Sanctum}
-Sanctum~\cite{costan2016sanctum} pioneered minimal hardware extensions for strong software isolation on the open-source 64-bit Rocket Chip core. Sanctum eliminates trust in the operating system by combining a lightweight Machine-mode security monitor with two hardware mechanisms: (1) hardware page table sanitization and (2) page-coloring-based cache partitioning. Sanctum modifies the core's Translation Lookaside Buffer (TLB) to track security domain tags and prevents OS-driven page table side-channel attacks by enforcing private, per-enclave page tables inspected exclusively by the hardware monitor. To protect against cache-timing side-channel attacks, Sanctum dynamically assigns distinct, non-overlapping cache sets to enclaves and the OS. Because Sanctum avoids expensive inline memory encryption and oblivious RAM (ORAM) hardware, its hardware footprint is exceptionally lightweight (adding fewer than 500 equivalent logic gates to the core pipeline), with performance overheads remaining below 3\% for typical workloads. However, Sanctum lacks physical memory encryption, leaving off-chip DRAM buses vulnerable to physical bus-probing attacks.
+Sanctum~\cite{costan2016sanctum} introduced minimal hardware extensions for strong software isolation on the open-source 64-bit Rocket Chip core. Sanctum eliminates trust in the operating system by combining a lightweight M-mode security monitor with two hardware mechanisms: (1) hardware page table sanitization and (2) page-coloring-based cache partitioning. Sanctum modifies the core's Translation Lookaside Buffer (TLB) to track security domain tags and prevents OS-driven page table side-channel attacks by enforcing private, per-enclave page tables inspected exclusively by the hardware monitor. To protect against cache-timing side-channel attacks, Sanctum dynamically assigns distinct, non-overlapping cache sets to enclaves and the OS. Because Sanctum avoids expensive inline memory encryption and oblivious RAM (ORAM) hardware, its hardware footprint is exceptionally lightweight (adding fewer than 500 equivalent logic gates to the core pipeline), with performance overheads remaining below 3\% for typical workloads. However, Sanctum lacks physical memory encryption, leaving off-chip DRAM buses vulnerable to physical bus-probing attacks.
 
 \subsubsection{Keystone and Hardware-Assisted Intra-Enclave Isolation}
-Keystone~\cite{lee2020keystone} established the first fully modular, open-source framework for building customized TEEs on standard RISC-V processors. Unlike rigid architectures that dictate monolithic enclave memory models, Keystone decouples memory isolation mechanisms from the underlying silicon by leveraging standard Physical Memory Protection (PMP) primitives programmed via a minimal Machine-mode Security Monitor (SM). However, because standard PMP registers are physically limited (typically 16 or 64 entries) and enforce a monolithic address space per enclave, large applications suffer from bloated Trusted Computing Bases (TCBs) where any untrusted third-party library can compromise the entire enclave.
+Keystone~\cite{lee2020keystone} established the first fully modular, open-source framework for building customized TEEs on standard RISC-V processors. Unlike rigid architectures that dictate monolithic enclave memory models, Keystone decouples memory isolation mechanisms from the underlying silicon by leveraging standard PMP primitives programmed via a minimal Machine-mode Security Monitor (SM). However, because standard PMP registers are physically limited (typically 16 or 64 entries) and enforce a monolithic address space per enclave, large applications suffer from bloated Trusted Computing Bases (TCBs) where any untrusted third-party library can compromise the entire enclave.
 
 To overcome these structural limitations, \textbf{Keystone-Vault}~\cite{yan2026keystonevault} introduces hardware-assisted fine-grained intra-enclave isolation. By integrating an on-chip Memory Domain Controller (MDC) and hardware domain tags into the RISC-V processor core, Keystone-Vault partitions each enclave into isolated sub-regions called \emph{Vaults}. Crucially, Keystone-Vault implements a lightweight vault-switching mechanism executing entirely in user mode without requiring expensive Machine-mode security monitor context switches or PMP reconfigurations. Evaluated across complex workloads, Keystone-Vault confines vulnerabilities within untrusted libraries while incurring only 3\% to 7\% additional runtime overhead. In parallel, Omori and Kimura~\cite{omori2022open} addressed Keystone's vulnerability to physical bus probing by developing an open-source hardware memory protection engine. Synthesized on FPGA and integrated into Keystone, their architecture combines low-latency AES-XTS memory encryption with Bonsai Merkle Tree (BMT) integrity checking, safeguarding enclave memory from cold-boot and physical probing attacks with under 4\% performance degradation.
 
 \subsubsection{HECTOR-V}
-Recognizing that microarchitectural resource sharing within a single core introduces persistent covert timing channels, HECTOR-V~\cite{nasahl2021hector} proposes a heterogeneous dual-core processor architecture for secure edge execution. HECTOR-V pairs an untrusted, high-performance host core with an isolated, secure RISC-V microcontroller core (based on the lowRISC Ibex pipeline) embedded on the same SoC. The secure core executes sensitive cryptographic routines and enclave tasks in complete microarchitectural isolation. To protect communication across the shared SoC interconnect, HECTOR-V introduces hardware bus wrappers on all peripheral interfaces that tag interconnect transactions with master security identifiers. Furthermore, HECTOR-V integrates an on-chip hardware scheduler and authenticryption engine, replacing the software TEE operating system with silicon logic. This physical core separation eliminates cache and pipeline side channels between host and secure domains, providing robust peripheral sharing with $<2\%$ performance impact on host execution, at the cost of a 15\% to 20\% increase in total SoC silicon area.
+HECTOR-V~\cite{nasahl2021hector} proposes a heterogeneous dual-core processor architecture for secure edge execution. It pairs an untrusted, high-performance host core with an isolated, secure RISC-V microcontroller core (based on the lowRISC Ibex pipeline) embedded on the same SoC. The secure core executes sensitive cryptographic routines and enclave tasks in complete microarchitectural isolation. To protect communication across the shared SoC interconnect, HECTOR-V introduces hardware bus wrappers on all peripheral interfaces that tag interconnect transactions with master security identifiers. Furthermore, HECTOR-V integrates an on-chip hardware scheduler and authenticryption engine, replacing the software TEE operating system with silicon logic. This physical core separation eliminates cache and pipeline side channels between host and secure domains, providing robust peripheral sharing with $<2\%$ performance impact on host execution, at the cost of a 15\% to 20\% increase in total SoC silicon area.
 
 \subsubsection{Servas!}
 Servas!~\cite{steinegger2021servas} introduces the RISC-V Authenticryption Shield (RVAS), a hardware memory encryption and authentication engine specifically designed for fine-grained enclave execution on edge processors. Rather than relying on rigid hardware tables (such as Intel SGX's Enclave Page Cache Map, EPCM), Servas! integrates an inline cryptographic engine between the L1/L2 cache interface and the external memory bus. Servas! computes an authenticated encryption tweak from a 192-bit tuple comprising the CPU privilege level, memory address, page permissions, and a software session ID. When an enclave writes a 64-byte cache block to DRAM, RVAS authenticrypts the data using ASCON or AES-GCM; upon reload, RVAS verifies the tag against the computed tweak. This mechanism guarantees both confidentiality and ciphertext integrity against physical bus snooping and memory tampering. Crucially, Servas! enables zero-copy shared memory communication across enclaves simply by sharing cryptographic session keys, reducing context-switch penalties to 3.5$\times$ syscall latency without requiring TLB flushes. However, the cryptographic engine adds memory access latency on cache misses and requires additional silicon budget for tag storage buffers.
 
 \subsubsection{Timber-V}
-Timber-V~\cite{weiser2022timberv} tackles the problem of fine-grained, low-overhead memory isolation on resource-constrained RISC-V processors. Standard PMP requires contiguous physical memory allocations, leading to severe external fragmentation when isolating hundreds of small memory objects. Timber-V solves this by introducing \emph{Tag-Isolated Memory}. The core pipeline is augmented with a dedicated hardware Tag Cache and an inline Tag Checker. Memory is tagged at the granularity of individual cache lines (64 bytes). When the processor core issues a load or store instruction, the Tag Checker compares the memory tag against the executing domain's security ID. If the tags do not match, the transaction is squashed before reaching the pipeline writeback stage. By offloading tag verification to a dedicated hardware cache, Timber-V supports arbitrarily fragmented and dynamically allocated enclave memory with only 1.5\% core area overhead and 2.8\% runtime overhead on the OpenHW CVA6 core.
+Timber-V~\cite{weiser2022timberv} tackles the problem of fine-grained, low-overhead memory isolation on resource-constrained RISC-V processors. Standard PMP requires contiguous physical memory allocations, leading to severe external fragmentation when isolating hundreds of small memory objects. Timber-V solves this by introducing \emph{Tag-Isolated Memory}. The core pipeline is augmented with a dedicated hardware Tag Cache and an inline Tag Checker. Memory is tagged at the granularity of individual cache lines (64 bytes). When the processor core issues a load or store instruction, the Tag checker compares the memory tag against the executing domain's security ID. If the tags do not match, the transaction is squashed before reaching the pipeline writeback stage. By offloading tag verification to a dedicated hardware cache, Timber-V supports arbitrarily fragmented and dynamically allocated enclave memory with only 1.5\% core area overhead and 2.8\% runtime overhead on the OpenHW CVA6 core.
 
 \subsubsection{SPEAR-V}
 SPEAR-V~\cite{schrammel2023spearv} optimizes enclave architectures for deeply embedded microcontrollers lacking cache hierarchies. Implemented on the lowRISC Ibex core, SPEAR-V integrates a lightweight authenticated memory encryption block directly into the core's Load-Store Unit (LSU). SPEAR-V protects sensitive variables and stack frames against physical cold-boot attacks and malicious memory-mapped I/O reads by computing lightweight message authentication codes (MACs) on 32-bit words. By operating directly at the word level, SPEAR-V eliminates cache-line alignment penalties, achieving strong physical protection on FPGA prototypes with a modest 12\% area overhead.

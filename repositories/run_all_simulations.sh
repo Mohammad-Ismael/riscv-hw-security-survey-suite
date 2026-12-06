@@ -110,6 +110,9 @@ run_test "PULP Cheshire Secure Subsystem" "." "run_cheshire.sh"
 # 13. FTR-SE PUF-Anchored Hardware Security Engine (Ariane/CVA6)
 run_test "FTR-SE Security Engine" "." "run_ftr_se.sh"
 
+# 14. Caliptra Hardware Root-of-Trust (CHIPS Alliance)
+run_test "Caliptra RoT Subsystem" "." "run_caliptra.sh"
+
 echo ""
 echo "======================================================================"
 echo "  Verification Summary: $PASSED_COUNT / $TOTAL_COUNT targets PASSED!"

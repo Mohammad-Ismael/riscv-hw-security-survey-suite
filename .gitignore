@@ -33,7 +33,9 @@ repositories/JARVIS/
 repositories/cheshire/
 repositories/opentitan/
 repositories/ftr-se/
+repositories/caliptra-rtl/
 yosys_ftrse.log
+yosys_caliptra.log
 
 # Temporary python/WSL files
 __pycache__/

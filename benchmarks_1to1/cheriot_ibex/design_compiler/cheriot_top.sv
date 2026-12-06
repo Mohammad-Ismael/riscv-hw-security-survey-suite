@@ -1,0 +1,70 @@
+// Clean synthesis wrapper for CHERIoT-Ibex (Paper Table 2 full configuration:
+// RV32E=1 + capabilities (CHERIoTEn=1) + load filter (CheriPPLBC=1) + background revoker (CheriTBRE=1))
+module cheriot_top import ibex_pkg::*; import cheri_pkg::*; (
+  input  logic                         clk_i,
+  input  logic                         rst_ni,
+  input  logic                         test_en_i,
+  input  prim_ram_1p_pkg::ram_1p_cfg_t ram_cfg_i,
+  input  logic                         cheri_pmode_i,
+  input  logic                         cheri_tsafe_en_i,
+  input  logic [31:0]                  hart_id_i,
+  input  logic [31:0]                  boot_addr_i,
+  output logic                         instr_req_o,
+  input  logic                         instr_gnt_i,
+  input  logic                         instr_rvalid_i,
+  output logic [31:0]                  instr_addr_o,
+  input  logic [31:0]                  instr_rdata_i,
+  input  logic [6:0]                   instr_rdata_intg_i,
+  input  logic                         instr_err_i,
+  output logic                         data_req_o,
+  output logic                         data_is_cap_o,
+  input  logic                         data_gnt_i,
+  input  logic                         data_rvalid_i,
+  output logic                         data_we_o,
+  output logic [3:0]                   data_be_o,
+  output logic [31:0]                  data_addr_o,
+  output logic [32:0]                  data_wdata_o,
+  output logic [6:0]                   data_wdata_intg_o,
+  input  logic [32:0]                  data_rdata_i,
+  input  logic [6:0]                   data_rdata_intg_i,
+  input  logic                         data_err_i,
+  output logic                         tsmap_cs_o,
+  output logic [15:0]                  tsmap_addr_o,
+  input  logic [31:0]                  tsmap_rdata_i,
+  input  logic [127:0]                 mmreg_corein_i,
+  output logic [63:0]                  mmreg_coreout_o,
+  output logic                         cheri_fatal_err_o,
+  input  logic                         irq_software_i,
+  input  logic                         irq_timer_i,
+  input  logic                         irq_external_i,
+  input  logic [14:0]                  irq_fast_i,
+  input  logic                         irq_nm_i,
+  input  logic                         scramble_key_valid_i,
+  input  logic [SCRAMBLE_KEY_W-1:0]    scramble_key_i,
+  input  logic [SCRAMBLE_NONCE_W-1:0]  scramble_nonce_i,
+  output logic                         scramble_req_o,
+  input  logic                         debug_req_i,
+  output crash_dump_t                  crash_dump_o,
+  output logic                         double_fault_seen_o,
+  input  fetch_enable_t                fetch_enable_i,
+  output logic                         alert_minor_o,
+  output logic                         alert_major_internal_o,
+  output logic                         alert_major_bus_o,
+  output logic                         core_sleep_o,
+  input  logic                         scan_rst_ni
+);
+
+  ibex_top #(
+    .RV32E(1'b1),
+    .RV32M(RV32MFast),
+    .RV32B(RV32BNone),
+    .WritebackStage(1'b1),
+    .CHERIoTEn(1'b1),
+    .DataWidth(33),
+    .CheriPPLBC(1'b1),
+    .CheriTBRE(1'b1)
+  ) u_cheriot_ibex (
+    .*
+  );
+
+endmodule

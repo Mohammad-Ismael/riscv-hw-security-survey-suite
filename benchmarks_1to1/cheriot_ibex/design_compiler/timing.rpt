@@ -1,0 +1,439 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : cheriot_top
+Version: O-2018.06-SP5-3
+Date   : Sun Dec  6 19:22:26 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/cur_load_addr8_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/tbre_sch_q_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  cheriot_top        16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/cur_load_addr8_reg[0]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00 #     0.00 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/cur_load_addr8_reg[0]/Q (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.58       0.58 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U68/X (SAEDRVT14_ND2_CDC_2)
+                                                          0.26       0.84 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U143/X (SAEDRVT14_NR2_MM_1)
+                                                          0.23       1.06 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U48/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.21       1.28 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U142/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       1.51 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U141/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       1.73 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U140/X (SAEDRVT14_OR2_1)
+                                                          0.11       1.84 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U91/X (SAEDRVT14_NR2_MM_1)
+                                                          0.18       2.01 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U46/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       2.23 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U139/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       2.47 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U45/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       2.69 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U87/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       2.93 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U44/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       3.14 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U138/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       3.38 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U43/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       3.60 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U137/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       3.84 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U42/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       4.05 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U86/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       4.29 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U51/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       4.51 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U250/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.21       4.71 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U85/X (SAEDRVT14_OAI22_0P5)
+                                                          0.15       4.86 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U84/X (SAEDRVT14_OAI22_0P5)
+                                                          0.12       4.99 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U340/X (SAEDRVT14_AOI21_0P5)
+                                                          0.08       5.07 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U32/X (SAEDRVT14_OAI21_0P5)
+                                                          0.07       5.14 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U21/X (SAEDRVT14_NR2_1)
+                                                          0.12       5.26 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U346/X (SAEDRVT14_OAI21_0P5)
+                                                          0.14       5.40 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U31/X (SAEDRVT14_OAI21_0P5)
+                                                          0.10       5.50 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U13/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.11       5.61 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U158/X (SAEDRVT14_OA31_1)
+                                                          0.06       5.67 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U199/X (SAEDRVT14_OAI21_0P5)
+                                                          0.06       5.73 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/tbre_sch_q_reg[1]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00       5.73 f
+  data arrival time                                                  5.73
+
+  clock clk (rise edge)                                   3.33       3.33
+  clock network delay (ideal)                             0.00       3.33
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/tbre_sch_q_reg[1]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00       3.33 r
+  library setup time                                     -0.03       3.30
+  data required time                                                 3.30
+  --------------------------------------------------------------------------
+  data required time                                                 3.30
+  data arrival time                                                 -5.73
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.43
+
+
+  Startpoint: u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/cur_load_addr8_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/tbre_sch_q_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  cheriot_top        16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/cur_load_addr8_reg[0]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00 #     0.00 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/cur_load_addr8_reg[0]/Q (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.58       0.58 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U68/X (SAEDRVT14_ND2_CDC_2)
+                                                          0.26       0.84 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U143/X (SAEDRVT14_NR2_MM_1)
+                                                          0.23       1.06 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U48/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.21       1.28 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U142/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       1.51 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U141/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       1.73 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U140/X (SAEDRVT14_OR2_1)
+                                                          0.11       1.84 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U91/X (SAEDRVT14_NR2_MM_1)
+                                                          0.18       2.01 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U46/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       2.23 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U139/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       2.47 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U45/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       2.69 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U87/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       2.93 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U44/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       3.14 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U138/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       3.38 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U43/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       3.60 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U137/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       3.84 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U42/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       4.05 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U86/X (SAEDRVT14_NR2_MM_1)
+                                                          0.24       4.29 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U51/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.22       4.51 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U250/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.21       4.71 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U85/X (SAEDRVT14_OAI22_0P5)
+                                                          0.15       4.86 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U84/X (SAEDRVT14_OAI22_0P5)
+                                                          0.12       4.99 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U340/X (SAEDRVT14_AOI21_0P5)
+                                                          0.08       5.07 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U32/X (SAEDRVT14_OAI21_0P5)
+                                                          0.07       5.14 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U21/X (SAEDRVT14_NR2_1)
+                                                          0.12       5.26 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U346/X (SAEDRVT14_OAI21_0P5)
+                                                          0.14       5.40 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U31/X (SAEDRVT14_OAI21_0P5)
+                                                          0.10       5.50 f
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U13/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.11       5.61 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/U911/X (SAEDRVT14_AO21_1)
+                                                          0.05       5.66 r
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/tbre_sch_q_reg[0]/D (SAEDRVT14_FDPRBQ_V2_0P5)
+                                                          0.00       5.66 r
+  data arrival time                                                  5.66
+
+  clock clk (rise edge)                                   3.33       3.33
+  clock network delay (ideal)                             0.00       3.33
+  u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/tbre_sch_q_reg[0]/CK (SAEDRVT14_FDPRBQ_V2_0P5)
+                                                          0.00       3.33 r
+  library setup time                                     -0.02       3.31
+  data required time                                                 3.31
+  --------------------------------------------------------------------------
+  data required time                                                 3.31
+  data arrival time                                                 -5.66
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.35
+
+
+  Startpoint: u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/valid_q_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_cheriot_ibex/u_ibex_core/if_stage_i/instr_rdata_id_o_reg[28]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  cheriot_top        16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/valid_q_reg[0]/CK (SAEDRVT14_FDPRBQ_V2LP_2)
+                                                          0.00 #     0.00 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/valid_q_reg[0]/Q (SAEDRVT14_FDPRBQ_V2LP_2)
+                                                          0.27       0.27 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U224/X (SAEDRVT14_INV_S_0P5)
+                                                          0.48       0.75 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U34/X (SAEDRVT14_OR2_MM_4)
+                                                          0.82       1.57 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U277/X (SAEDRVT14_OAI22_0P5)
+                                                          0.30       1.88 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U278/X (SAEDRVT14_AOI21_0P5)
+                                                          0.14       2.02 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U121/X (SAEDRVT14_OAI21_0P5)
+                                                          1.04       3.06 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/out_rdata_o[11] (ibex_fetch_fifo_00000002_1)
+                                                          0.00       3.06 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/rdata_o[11] (ibex_prefetch_buffer_1)
+                                                          0.00       3.06 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/instr_i[11] (ibex_compressed_decoder_1)
+                                                          0.00       3.06 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U77/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.52       3.58 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U75/X (SAEDRVT14_NR2_1)
+                                                          0.27       3.85 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U79/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.15       4.00 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U20/X (SAEDRVT14_NR2_MM_1)
+                                                          0.19       4.20 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U132/X (SAEDRVT14_AOI21_0P5)
+                                                          0.10       4.29 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U131/X (SAEDRVT14_OAI21_0P5)
+                                                          0.64       4.94 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U138/X (SAEDRVT14_AOI21_0P5)
+                                                          0.22       5.15 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U346/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.10       5.25 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U347/X (SAEDRVT14_AOI21_0P5)
+                                                          0.08       5.33 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U74/X (SAEDRVT14_OAI21_0P5)
+                                                          0.11       5.44 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/instr_o[28] (ibex_compressed_decoder_1)
+                                                          0.00       5.44 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/U73/X (SAEDRVT14_ND2_0P5)
+                                                          0.10       5.55 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/U470/X (SAEDRVT14_AO21B_0P5)
+                                                          0.10       5.65 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/instr_rdata_id_o_reg[28]/D (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00       5.65 f
+  data arrival time                                                  5.65
+
+  clock clk (rise edge)                                   3.33       3.33
+  clock network delay (ideal)                             0.00       3.33
+  u_cheriot_ibex/u_ibex_core/if_stage_i/instr_rdata_id_o_reg[28]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00       3.33 r
+  library setup time                                     -0.03       3.30
+  data required time                                                 3.30
+  --------------------------------------------------------------------------
+  data required time                                                 3.30
+  data arrival time                                                 -5.65
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.35
+
+
+  Startpoint: u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/valid_q_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_cheriot_ibex/u_ibex_core/if_stage_i/instr_rdata_alu_id_o_reg[28]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  cheriot_top        16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/valid_q_reg[0]/CK (SAEDRVT14_FDPRBQ_V2LP_2)
+                                                          0.00 #     0.00 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/valid_q_reg[0]/Q (SAEDRVT14_FDPRBQ_V2LP_2)
+                                                          0.27       0.27 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U224/X (SAEDRVT14_INV_S_0P5)
+                                                          0.48       0.75 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U34/X (SAEDRVT14_OR2_MM_4)
+                                                          0.82       1.57 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U277/X (SAEDRVT14_OAI22_0P5)
+                                                          0.30       1.88 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U278/X (SAEDRVT14_AOI21_0P5)
+                                                          0.14       2.02 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U121/X (SAEDRVT14_OAI21_0P5)
+                                                          1.04       3.06 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/out_rdata_o[11] (ibex_fetch_fifo_00000002_1)
+                                                          0.00       3.06 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/rdata_o[11] (ibex_prefetch_buffer_1)
+                                                          0.00       3.06 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/instr_i[11] (ibex_compressed_decoder_1)
+                                                          0.00       3.06 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U77/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.52       3.58 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U75/X (SAEDRVT14_NR2_1)
+                                                          0.27       3.85 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U79/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.15       4.00 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U20/X (SAEDRVT14_NR2_MM_1)
+                                                          0.19       4.20 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U132/X (SAEDRVT14_AOI21_0P5)
+                                                          0.10       4.29 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U131/X (SAEDRVT14_OAI21_0P5)
+                                                          0.64       4.94 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U138/X (SAEDRVT14_AOI21_0P5)
+                                                          0.22       5.15 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U346/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.10       5.25 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U347/X (SAEDRVT14_AOI21_0P5)
+                                                          0.08       5.33 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U74/X (SAEDRVT14_OAI21_0P5)
+                                                          0.11       5.44 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/instr_o[28] (ibex_compressed_decoder_1)
+                                                          0.00       5.44 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/U73/X (SAEDRVT14_ND2_0P5)
+                                                          0.10       5.55 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/U453/X (SAEDRVT14_AO21B_0P5)
+                                                          0.10       5.65 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/instr_rdata_alu_id_o_reg[28]/D (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00       5.65 f
+  data arrival time                                                  5.65
+
+  clock clk (rise edge)                                   3.33       3.33
+  clock network delay (ideal)                             0.00       3.33
+  u_cheriot_ibex/u_ibex_core/if_stage_i/instr_rdata_alu_id_o_reg[28]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00       3.33 r
+  library setup time                                     -0.03       3.30
+  data required time                                                 3.30
+  --------------------------------------------------------------------------
+  data required time                                                 3.30
+  data arrival time                                                 -5.65
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.35
+
+
+  Startpoint: u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/valid_q_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_cheriot_ibex/u_ibex_core/if_stage_i/instr_rdata_id_o_reg[21]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  cheriot_top        16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/valid_q_reg[0]/CK (SAEDRVT14_FDPRBQ_V2LP_2)
+                                                          0.00 #     0.00 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/valid_q_reg[0]/Q (SAEDRVT14_FDPRBQ_V2LP_2)
+                                                          0.27       0.27 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U224/X (SAEDRVT14_INV_S_0P5)
+                                                          0.48       0.75 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U34/X (SAEDRVT14_OR2_MM_4)
+                                                          0.82       1.57 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U160/X (SAEDRVT14_OAI22_0P5)
+                                                          0.30       1.88 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U260/X (SAEDRVT14_AOI21_0P5)
+                                                          0.15       2.02 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/U23/X (SAEDRVT14_OAI21_3)
+                                                          0.61       2.63 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i/out_rdata_o[13] (ibex_fetch_fifo_00000002_1)
+                                                          0.00       2.63 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/rdata_o[13] (ibex_prefetch_buffer_1)
+                                                          0.00       2.63 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/instr_i[13] (ibex_compressed_decoder_1)
+                                                          0.00       2.63 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U52/X (SAEDRVT14_NR2_MM_1)
+                                                          0.46       3.09 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U49/X (SAEDRVT14_INV_S_0P5)
+                                                          0.39       3.47 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U5/X (SAEDRVT14_NR2_MM_1)
+                                                          0.37       3.84 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U178/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.55       4.39 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U4/X (SAEDRVT14_NR2_1P5)
+                                                          0.30       4.69 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U72/X (SAEDRVT14_AOI21_0P5)
+                                                          0.25       4.94 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U39/X (SAEDRVT14_AN3_0P75)
+                                                          0.09       5.03 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U37/X (SAEDRVT14_OAI21_0P5)
+                                                          0.08       5.11 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U35/X (SAEDRVT14_NR2_MM_1)
+                                                          0.12       5.23 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U148/X (SAEDRVT14_AOI21_0P5)
+                                                          0.09       5.32 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U370/X (SAEDRVT14_AOI21_0P5)
+                                                          0.10       5.42 f
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/U136/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.09       5.51 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i/instr_o[21] (ibex_compressed_decoder_1)
+                                                          0.00       5.51 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/U210/X (SAEDRVT14_MUX2_MM_0P5)
+                                                          0.08       5.59 r
+  u_cheriot_ibex/u_ibex_core/if_stage_i/instr_rdata_id_o_reg[21]/D (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00       5.59 r
+  data arrival time                                                  5.59
+
+  clock clk (rise edge)                                   3.33       3.33
+  clock network delay (ideal)                             0.00       3.33
+  u_cheriot_ibex/u_ibex_core/if_stage_i/instr_rdata_id_o_reg[21]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00       3.33 r
+  library setup time                                     -0.03       3.30
+  data required time                                                 3.30
+  --------------------------------------------------------------------------
+  data required time                                                 3.30
+  data arrival time                                                 -5.59
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.28
+
+
+1

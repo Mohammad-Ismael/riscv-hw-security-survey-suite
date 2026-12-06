@@ -1,0 +1,31 @@
+ 
+****************************************
+Report : reference
+Design : cheriot_top
+Version: O-2018.06-SP5-3
+Date   : Sun Dec  6 19:22:27 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+SAEDRVT14_INV_S_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.177600       1      0.177600  
+SAEDRVT14_TIE0_V1_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       1      0.488400  
+ibex_top_1_0_2_1_1_33_1_1     14144.818890       1  14144.818890  h, n
+-----------------------------------------------------------------------------
+Total 3 references                                  14145.484890
+1

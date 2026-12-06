@@ -26,7 +26,7 @@ Each architecture folder (`benchmarks_1to1/<arch>/`) contains:
 
 | Done | # | Architecture | Baseline Compared Against | Verilator | VCS | Yosys | DC / FC (14nm) | Key Findings / 1-to-1 Summary |
 | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| [ ] | 1 | **Protego** | Unprotected AXI4 crossbar | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
+| [x] | 1 | **Protego** | Unprotected AXI4 crossbar | [x] | [x] | N/A | [x] | Verilator `pmp` 6/6 PASS; VCS 0-cycle feed-through `BRESP=00` & blocked `RRESP=10` (`SLVERR`); Yosys 0.52 fails on `cf_math_pkg.sv` `TOK_AUTOMATIC`; DC SAED14 RVT (700 ps): **62.04 kGE** (`19,283.45 um^2`), WNS `-0.11 ns`, `13.87 mW` (vs. paper ~38 kGE GF 22FDX). See [`protego/result.md`](protego/result.md) |
 | [ ] | 2 | **CHERIoT-Ibex** | Unmodified Ibex (RV32E) | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
 | [ ] | 3 | **Donky** | Unmodified Ariane/CVA6 (RV64) | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
 | [ ] | 4 | **Timber-V** | Unmodified Spike / baseline run | [ ] | N/A | N/A | N/A | *Spike ISA simulator model (C++), non-RTL* |

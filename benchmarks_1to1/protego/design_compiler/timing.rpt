@@ -1,0 +1,667 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : protego_top
+Version: O-2018.06-SP5-3
+Date   : Sun Dec  6 18:03:51 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: slv_aw_burst_i[1]
+              (input port clocked by clk)
+  Endpoint: slv_w_ready_o
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  protego_top        35000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.21       0.21 f
+  slv_aw_burst_i[1] (in)                                  0.00       0.21 f
+  i_axi_io_pmp/slv_req_i[aw][burst][1] (axi_io_pmp_00000040_00000040_00000004_00000001_56_54_16_16_10_4)
+                                                          0.00       0.21 f
+  i_axi_io_pmp/U511/X (SAEDRVT14_INV_S_20)                0.00       0.21 r
+  i_axi_io_pmp/U510/X (SAEDRVT14_NR2_MM_16)               0.01       0.22 f
+  i_axi_io_pmp/U508/X (SAEDRVT14_INV_S_20)                0.01       0.23 r
+  i_axi_io_pmp/U439/X (SAEDRVT14_INV_S_20)                0.01       0.24 f
+  i_axi_io_pmp/U516/X (SAEDRVT14_INV_S_20)                0.01       0.25 r
+  i_axi_io_pmp/U476/X (SAEDRVT14_BUF_20)                  0.02       0.27 r
+  i_axi_io_pmp/U187/X (SAEDRVT14_INV_S_16)                0.01       0.27 f
+  i_axi_io_pmp/U196/X (SAEDRVT14_NR2_MM_16)               0.01       0.28 r
+  i_axi_io_pmp/i_write_pmp/addr_i[50] (pmp_00000038_00000036_00000010_0000000a_0)
+                                                          0.00       0.28 r
+  i_axi_io_pmp/i_write_pmp/U385/X (SAEDRVT14_INV_S_20)
+                                                          0.01       0.29 f
+  i_axi_io_pmp/i_write_pmp/U260/X (SAEDRVT14_INV_S_20)
+                                                          0.01       0.30 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/addr_i[50] (pmp_entry_00000038_00000036_0000000a_13)
+                                                          0.00       0.30 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/U95/X (SAEDRVT14_EN2_3)
+                                                          0.04       0.34 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/U150/X (SAEDRVT14_NR2_MM_8)
+                                                          0.01       0.35 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/U169/X (SAEDRVT14_AN4_8)
+                                                          0.02       0.38 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/U415/X (SAEDRVT14_ND2_MM_10)
+                                                          0.01       0.38 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/U407/X (SAEDRVT14_NR2_MM_12)
+                                                          0.01       0.39 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/U445/X (SAEDRVT14_INV_S_10)
+                                                          0.01       0.40 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/U444/X (SAEDRVT14_NR2_MM_10)
+                                                          0.01       0.40 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/U156/X (SAEDRVT14_ND2_16)
+                                                          0.01       0.41 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/U155/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.42 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/U185/X (SAEDRVT14_NR2_MM_12)
+                                                          0.01       0.42 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/U434/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.43 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/match_o (pmp_entry_00000038_00000036_0000000a_13)
+                                                          0.00       0.43 r
+  i_axi_io_pmp/i_write_pmp/U152/X (SAEDRVT14_BUF_20)      0.02       0.45 r
+  i_axi_io_pmp/i_write_pmp/U324/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.46 f
+  i_axi_io_pmp/i_write_pmp/U235/X (SAEDRVT14_INV_S_20)
+                                                          0.01       0.46 r
+  i_axi_io_pmp/i_write_pmp/U234/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.48 f
+  i_axi_io_pmp/i_write_pmp/U187/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.49 r
+  i_axi_io_pmp/i_write_pmp/U186/X (SAEDRVT14_ND2_16)      0.01       0.49 f
+  i_axi_io_pmp/i_write_pmp/U270/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.50 r
+  i_axi_io_pmp/i_write_pmp/U202/X (SAEDRVT14_ND2_16)      0.01       0.51 f
+  i_axi_io_pmp/i_write_pmp/allow_o (pmp_00000038_00000036_00000010_0000000a_0)
+                                                          0.00       0.51 f
+  i_axi_io_pmp/U557/X (SAEDRVT14_ND2_MM_16)               0.01       0.51 r
+  i_axi_io_pmp/U568/X (SAEDRVT14_INV_S_20)                0.01       0.52 f
+  i_axi_io_pmp/i_axi_demux/slv_aw_select_i[0] (axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0)
+                                                          0.00       0.52 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/data_i[aw_select][0] (spill_register_1)
+                                                          0.00       0.52 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/spill_register_flushable_i/data_i[aw_select][0] (spill_register_flushable_1)
+                                                          0.00       0.52 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/spill_register_flushable_i/data_o[aw_select][0] (spill_register_flushable_1)
+                                                          0.00       0.52 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/data_o[aw_select][0] (spill_register_1)
+                                                          0.00       0.52 f
+  i_axi_io_pmp/i_axi_demux/U67/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.53 r
+  i_axi_io_pmp/i_axi_demux/mst_reqs_o[0][aw_valid] (axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0)
+                                                          0.00       0.53 r
+  i_axi_io_pmp/i_axi_err_slv/slv_req_i[aw_valid] (axi_err_slv_00000004_2_00000040_ca11ab1ebadcab1e_1_1)
+                                                          0.00       0.53 r
+  i_axi_io_pmp/i_axi_err_slv/genblk1.i_atop_filter/slv_req_i[aw_valid] (axi_atop_filter_00000004_00000001)
+                                                          0.00       0.53 r
+  i_axi_io_pmp/i_axi_err_slv/genblk1.i_atop_filter/U10/X (SAEDRVT14_ND2_MM_16)
+                                                          0.01       0.54 f
+  i_axi_io_pmp/i_axi_err_slv/genblk1.i_atop_filter/U11/X (SAEDRVT14_INV_S_16)
+                                                          0.01       0.54 r
+  i_axi_io_pmp/i_axi_err_slv/genblk1.i_atop_filter/mst_req_o[aw_valid] (axi_atop_filter_00000004_00000001)
+                                                          0.00       0.54 r
+  i_axi_io_pmp/i_axi_err_slv/U14/X (SAEDRVT14_ND2_MM_16)
+                                                          0.01       0.55 f
+  i_axi_io_pmp/i_axi_err_slv/i_w_fifo/push_i_BAR (fifo_v3_1_00000001)
+                                                          0.00       0.55 f
+  i_axi_io_pmp/i_axi_err_slv/i_w_fifo/U8/X (SAEDRVT14_INV_S_20)
+                                                          0.01       0.56 r
+  i_axi_io_pmp/i_axi_err_slv/i_w_fifo/U11/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.56 f
+  i_axi_io_pmp/i_axi_err_slv/i_w_fifo/empty_o (fifo_v3_1_00000001)
+                                                          0.00       0.56 f
+  i_axi_io_pmp/i_axi_err_slv/U16/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.57 r
+  i_axi_io_pmp/i_axi_err_slv/genblk1.i_atop_filter/mst_resp_i[w_ready] (axi_atop_filter_00000004_00000001)
+                                                          0.00       0.57 r
+  i_axi_io_pmp/i_axi_err_slv/genblk1.i_atop_filter/U22/X (SAEDRVT14_ND2_MM_16)
+                                                          0.01       0.58 f
+  i_axi_io_pmp/i_axi_err_slv/genblk1.i_atop_filter/U28/X (SAEDRVT14_INV_S_20)
+                                                          0.01       0.59 r
+  i_axi_io_pmp/i_axi_err_slv/genblk1.i_atop_filter/slv_resp_o[w_ready] (axi_atop_filter_00000004_00000001)
+                                                          0.00       0.59 r
+  i_axi_io_pmp/i_axi_err_slv/slv_resp_o[w_ready] (axi_err_slv_00000004_2_00000040_ca11ab1ebadcab1e_1_1)
+                                                          0.00       0.59 r
+  i_axi_io_pmp/i_axi_demux/mst_resps_i[0][w_ready] (axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0)
+                                                          0.00       0.59 r
+  i_axi_io_pmp/i_axi_demux/U64/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.59 f
+  i_axi_io_pmp/i_axi_demux/U63/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.60 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_w_spill_reg/ready_i (spill_register_1_1)
+                                                          0.00       0.60 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_w_spill_reg/spill_register_flushable_i/ready_i (spill_register_flushable_1_1)
+                                                          0.00       0.60 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_w_spill_reg/spill_register_flushable_i/ready_o (spill_register_flushable_1_1)
+                                                          0.00       0.60 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_w_spill_reg/ready_o (spill_register_1_1)
+                                                          0.00       0.60 r
+  i_axi_io_pmp/i_axi_demux/slv_resp_o[w_ready] (axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0)
+                                                          0.00       0.60 r
+  i_axi_io_pmp/slv_rsp_o[w_ready] (axi_io_pmp_00000040_00000040_00000004_00000001_56_54_16_16_10_4)
+                                                          0.00       0.60 r
+  slv_w_ready_o (out)                                     0.00       0.60 r
+  data arrival time                                                  0.60
+
+  clock clk (rise edge)                                   0.70       0.70
+  clock network delay (ideal)                             0.00       0.70
+  output external delay                                  -0.21       0.49
+  data required time                                                 0.49
+  --------------------------------------------------------------------------
+  data required time                                                 0.49
+  data arrival time                                                 -0.60
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.11
+
+
+  Startpoint: i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_15/q_reg[21]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: slv_ar_ready_o
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  protego_top        35000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_15/q_reg[21]/CK (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.00 #     0.00 r
+  i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_15/q_reg[21]/Q (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.05       0.05 r
+  i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_15/q[21] (prim_subreg_54_RW_00000000000000_0)
+                                                          0.00       0.05 r
+  i_axi_io_pmp/i_io_pmp_reg_top/reg2hw[pmp_addr][15][q][21] (io_pmp_reg_top_250242)
+                                                          0.00       0.05 r
+  i_axi_io_pmp/U347/X (SAEDRVT14_BUF_4)                   0.03       0.09 r
+  i_axi_io_pmp/i_read_pmp/conf_addr_i[15][21] (pmp_00000038_00000036_00000010_0000000a_1)
+                                                          0.00       0.09 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/conf_addr_i[21] (pmp_entry_00000038_00000036_0000000a_16)
+                                                          0.00       0.09 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U211/X (SAEDRVT14_INV_4)
+                                                          0.03       0.12 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/in_i[21] (lzc_00000038_0_16)
+                                                          0.00       0.12 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U44/X (SAEDRVT14_OR2_1)
+                                                          0.03       0.15 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U109/X (SAEDRVT14_NR2_MM_3)
+                                                          0.02       0.17 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U171/X (SAEDRVT14_ND3_8)
+                                                          0.02       0.19 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U17/X (SAEDRVT14_INV_4)
+                                                          0.01       0.20 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U106/X (SAEDRVT14_AN2_4)
+                                                          0.02       0.22 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U39/X (SAEDRVT14_AN2_MM_20)
+                                                          0.02       0.24 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U157/X (SAEDRVT14_ND2_8)
+                                                          0.01       0.25 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U46/X (SAEDRVT14_INV_S_10)
+                                                          0.02       0.27 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U166/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.28 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U164/X (SAEDRVT14_ND3_8)
+                                                          0.03       0.31 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/cnt_o[0] (lzc_00000038_0_16)
+                                                          0.00       0.31 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U89/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.32 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U344/X (SAEDRVT14_INV_S_16)
+                                                          0.01       0.33 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U58/X (SAEDRVT14_ND2_4)
+                                                          0.03       0.37 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U342/X (SAEDRVT14_ND2_16)
+                                                          0.03       0.40 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U29/X (SAEDRVT14_OAI21_2)
+                                                          0.03       0.43 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U149/X (SAEDRVT14_ND2_MM_2)
+                                                          0.02       0.44 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U16/X (SAEDRVT14_AOI21_4)
+                                                          0.02       0.46 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U88/X (SAEDRVT14_ND2_8)
+                                                          0.01       0.48 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U79/X (SAEDRVT14_NR2_MM_12)
+                                                          0.01       0.48 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U420/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.49 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U436/X (SAEDRVT14_OR3_4)
+                                                          0.02       0.51 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U375/X (SAEDRVT14_NR2_MM_8)
+                                                          0.01       0.52 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/match_o (pmp_entry_00000038_00000036_0000000a_16)
+                                                          0.00       0.52 f
+  i_axi_io_pmp/i_read_pmp/U192/X (SAEDRVT14_ND2_8)        0.01       0.53 r
+  i_axi_io_pmp/i_read_pmp/U190/X (SAEDRVT14_AOI21_8)      0.01       0.54 f
+  i_axi_io_pmp/i_read_pmp/U51/X (SAEDRVT14_NR2_MM_10)     0.01       0.55 r
+  i_axi_io_pmp/i_read_pmp/U230/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.56 f
+  i_axi_io_pmp/i_read_pmp/allow_o (pmp_00000038_00000036_00000010_0000000a_1)
+                                                          0.00       0.56 f
+  i_axi_io_pmp/U674/X (SAEDRVT14_AN2_MM_20)               0.02       0.58 f
+  i_axi_io_pmp/i_axi_demux/slv_ar_select_i[0] (axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0)
+                                                          0.00       0.58 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/data_i[ar_select][0] (spill_register_1_3)
+                                                          0.00       0.58 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/spill_register_flushable_i/data_i[ar_select][0] (spill_register_flushable_1_3)
+                                                          0.00       0.58 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/spill_register_flushable_i/data_o[ar_select][0] (spill_register_flushable_1_3)
+                                                          0.00       0.58 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/data_o[ar_select][0] (spill_register_1_3)
+                                                          0.00       0.58 f
+  i_axi_io_pmp/i_axi_demux/U61/X (SAEDRVT14_ND2_MM_16)
+                                                          0.01       0.59 r
+  i_axi_io_pmp/i_axi_demux/U62/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.60 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/ready_i (spill_register_1_3)
+                                                          0.00       0.60 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/spill_register_flushable_i/ready_i (spill_register_flushable_1_3)
+                                                          0.00       0.60 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/spill_register_flushable_i/ready_o (spill_register_flushable_1_3)
+                                                          0.00       0.60 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/ready_o (spill_register_1_3)
+                                                          0.00       0.60 f
+  i_axi_io_pmp/i_axi_demux/slv_resp_o[ar_ready] (axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0)
+                                                          0.00       0.60 f
+  i_axi_io_pmp/slv_rsp_o[ar_ready] (axi_io_pmp_00000040_00000040_00000004_00000001_56_54_16_16_10_4)
+                                                          0.00       0.60 f
+  slv_ar_ready_o (out)                                    0.00       0.60 f
+  data arrival time                                                  0.60
+
+  clock clk (rise edge)                                   0.70       0.70
+  clock network delay (ideal)                             0.00       0.70
+  output external delay                                  -0.21       0.49
+  data required time                                                 0.49
+  --------------------------------------------------------------------------
+  data required time                                                 0.49
+  data arrival time                                                 -0.60
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.11
+
+
+  Startpoint: slv_ar_len_i[1]
+              (input port clocked by clk)
+  Endpoint: mst_ar_valid_o
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  protego_top        35000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.21       0.21 f
+  slv_ar_len_i[1] (in)                                    0.00       0.21 f
+  i_axi_io_pmp/slv_req_i[ar][len][1] (axi_io_pmp_00000040_00000040_00000004_00000001_56_54_16_16_10_4)
+                                                          0.00       0.21 f
+  i_axi_io_pmp/U566/X (SAEDRVT14_EO2_3)                   0.03       0.24 r
+  i_axi_io_pmp/U561/X (SAEDRVT14_ND2_MM_10)               0.01       0.25 f
+  i_axi_io_pmp/U169/X (SAEDRVT14_EN3_3)                   0.05       0.30 r
+  i_axi_io_pmp/U408/X (SAEDRVT14_INV_12)                  0.01       0.31 f
+  i_axi_io_pmp/U200/X (SAEDRVT14_AN2_MM_20)               0.02       0.33 f
+  i_axi_io_pmp/U199/X (SAEDRVT14_ND2_MM_16)               0.01       0.34 r
+  i_axi_io_pmp/U92/X (SAEDRVT14_ND2_MM_10)                0.01       0.35 f
+  i_axi_io_pmp/U576/X (SAEDRVT14_NR2_MM_16)               0.01       0.36 r
+  i_axi_io_pmp/U574/X (SAEDRVT14_AOI21_V1_8)              0.01       0.37 f
+  i_axi_io_pmp/U421/X (SAEDRVT14_OAI21_V1_8)              0.01       0.39 r
+  i_axi_io_pmp/i_read_pmp/addr_i[6] (pmp_00000038_00000036_00000010_0000000a_1)
+                                                          0.00       0.39 r
+  i_axi_io_pmp/i_read_pmp/U300/CKOUTB (SAEDRVT14_CLKSPLT_8)
+                                                          0.03       0.42 f
+  i_axi_io_pmp/i_read_pmp/U71/X (SAEDRVT14_INV_S_20)      0.01       0.43 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[11].i_pmp_entry/addr_i[6] (pmp_entry_00000038_00000036_0000000a_20)
+                                                          0.00       0.43 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[11].i_pmp_entry/U63/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.44 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[11].i_pmp_entry/U81/X (SAEDRVT14_INV_S_10)
+                                                          0.00       0.44 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[11].i_pmp_entry/U64/X (SAEDRVT14_AN2_MM_12)
+                                                          0.01       0.45 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[11].i_pmp_entry/U65/X (SAEDRVT14_ND2_16)
+                                                          0.01       0.46 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[11].i_pmp_entry/U74/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.47 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[11].i_pmp_entry/U62/X (SAEDRVT14_ND2_MM_10)
+                                                          0.01       0.48 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[11].i_pmp_entry/U329/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.49 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[11].i_pmp_entry/match_o (pmp_entry_00000038_00000036_0000000a_20)
+                                                          0.00       0.49 r
+  i_axi_io_pmp/i_read_pmp/U215/X (SAEDRVT14_AN2_8)        0.02       0.51 r
+  i_axi_io_pmp/i_read_pmp/U208/X (SAEDRVT14_OR2_MM_12)
+                                                          0.01       0.52 r
+  i_axi_io_pmp/i_read_pmp/U209/X (SAEDRVT14_AOI21_8)      0.01       0.53 f
+  i_axi_io_pmp/i_read_pmp/U217/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.54 r
+  i_axi_io_pmp/i_read_pmp/U51/X (SAEDRVT14_NR2_MM_10)     0.01       0.55 f
+  i_axi_io_pmp/i_read_pmp/U230/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.56 r
+  i_axi_io_pmp/i_read_pmp/allow_o (pmp_00000038_00000036_00000010_0000000a_1)
+                                                          0.00       0.56 r
+  i_axi_io_pmp/U674/X (SAEDRVT14_AN2_MM_20)               0.02       0.58 r
+  i_axi_io_pmp/i_axi_demux/slv_ar_select_i[0] (axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0)
+                                                          0.00       0.58 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/data_i[ar_select][0] (spill_register_1_3)
+                                                          0.00       0.58 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/spill_register_flushable_i/data_i[ar_select][0] (spill_register_flushable_1_3)
+                                                          0.00       0.58 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/spill_register_flushable_i/data_o[ar_select][0] (spill_register_flushable_1_3)
+                                                          0.00       0.58 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/data_o[ar_select][0] (spill_register_1_3)
+                                                          0.00       0.58 r
+  i_axi_io_pmp/i_axi_demux/U4/X (SAEDRVT14_AN2_4)         0.01       0.60 r
+  i_axi_io_pmp/i_axi_demux/mst_reqs_o[1][ar_valid] (axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0)
+                                                          0.00       0.60 r
+  i_axi_io_pmp/mst_req_o[ar_valid] (axi_io_pmp_00000040_00000040_00000004_00000001_56_54_16_16_10_4)
+                                                          0.00       0.60 r
+  mst_ar_valid_o (out)                                    0.00       0.60 r
+  data arrival time                                                  0.60
+
+  clock clk (rise edge)                                   0.70       0.70
+  clock network delay (ideal)                             0.00       0.70
+  output external delay                                  -0.21       0.49
+  data required time                                                 0.49
+  --------------------------------------------------------------------------
+  data required time                                                 0.49
+  data arrival time                                                 -0.60
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.11
+
+
+  Startpoint: i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_4/q_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: slv_aw_ready_o
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  protego_top        35000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_4/q_reg[4]/CK (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.00 #     0.00 r
+  i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_4/q_reg[4]/Q (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.04       0.04 r
+  i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_4/U8/X (SAEDRVT14_INV_S_10)
+                                                          0.01       0.05 f
+  i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_4/U11/X (SAEDRVT14_INV_S_20)
+                                                          0.05       0.10 r
+  i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_4/q[4] (prim_subreg_8_RW_00_11)
+                                                          0.00       0.10 r
+  i_axi_io_pmp/i_io_pmp_reg_top/reg2hw[pmp_cfg][4][q][4] (io_pmp_reg_top_250242)
+                                                          0.00       0.10 r
+  i_axi_io_pmp/i_write_pmp/conf_i[4][addr_mode][1] (pmp_00000038_00000036_00000010_0000000a_0)
+                                                          0.00       0.10 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/conf_addr_mode_i[1] (pmp_entry_00000038_00000036_0000000a_11)
+                                                          0.00       0.10 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U581/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.02       0.12 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/in_i[0] (lzc_00000038_0_11)
+                                                          0.00       0.12 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/U65/X (SAEDRVT14_BUF_8)
+                                                          0.02       0.14 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/U59/X (SAEDRVT14_OR2_MM_8)
+                                                          0.02       0.16 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/U52/X (SAEDRVT14_NR2_MM_10)
+                                                          0.01       0.17 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/U44/X (SAEDRVT14_ND2_MM_10)
+                                                          0.01       0.18 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/U172/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.19 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/U170/X (SAEDRVT14_INV_S_20)
+                                                          0.01       0.20 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/U9/X (SAEDRVT14_BUF_3)
+                                                          0.02       0.22 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/U129/X (SAEDRVT14_INV_4)
+                                                          0.01       0.23 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/U220/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.25 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/U222/X (SAEDRVT14_OR2_MM_12)
+                                                          0.02       0.27 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc/cnt_o[3] (lzc_00000038_0_11)
+                                                          0.00       0.27 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U465/X (SAEDRVT14_ND2_8)
+                                                          0.01       0.28 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U364/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.28 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U450/X (SAEDRVT14_INV_S_20)
+                                                          0.01       0.29 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U459/X (SAEDRVT14_ND2_MM_10)
+                                                          0.02       0.31 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U386/X (SAEDRVT14_ND2_MM_16)
+                                                          0.02       0.33 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U443/X (SAEDRVT14_ND2_8)
+                                                          0.02       0.35 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U426/X (SAEDRVT14_OR3_4)
+                                                          0.02       0.37 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U216/X (SAEDRVT14_ND2_6)
+                                                          0.01       0.38 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U285/X (SAEDRVT14_NR2_MM_8)
+                                                          0.01       0.39 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U425/X (SAEDRVT14_ND3B_4)
+                                                          0.02       0.40 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U134/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.42 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U122/X (SAEDRVT14_ND2_16)
+                                                          0.01       0.43 r
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/U526/X (SAEDRVT14_ND2_MM_16)
+                                                          0.01       0.44 f
+  i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/match_o (pmp_entry_00000038_00000036_0000000a_11)
+                                                          0.00       0.44 f
+  i_axi_io_pmp/i_write_pmp/U287/X (SAEDRVT14_INV_S_16)
+                                                          0.01       0.45 r
+  i_axi_io_pmp/i_write_pmp/U128/X (SAEDRVT14_AN2_MM_12)
+                                                          0.02       0.46 r
+  i_axi_io_pmp/i_write_pmp/U94/X (SAEDRVT14_ND2_16)       0.01       0.47 f
+  i_axi_io_pmp/i_write_pmp/U3/X (SAEDRVT14_NR2_MM_8)      0.01       0.48 r
+  i_axi_io_pmp/i_write_pmp/U248/X (SAEDRVT14_AN3_8)       0.02       0.50 r
+  i_axi_io_pmp/i_write_pmp/U138/X (SAEDRVT14_ND2_16)      0.01       0.50 f
+  i_axi_io_pmp/i_write_pmp/U202/X (SAEDRVT14_ND2_16)      0.01       0.51 r
+  i_axi_io_pmp/i_write_pmp/allow_o (pmp_00000038_00000036_00000010_0000000a_0)
+                                                          0.00       0.51 r
+  i_axi_io_pmp/U557/X (SAEDRVT14_ND2_MM_16)               0.01       0.52 f
+  i_axi_io_pmp/U568/X (SAEDRVT14_INV_S_20)                0.01       0.52 r
+  i_axi_io_pmp/i_axi_demux/slv_aw_select_i[0] (axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0)
+                                                          0.00       0.52 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/data_i[aw_select][0] (spill_register_1)
+                                                          0.00       0.52 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/spill_register_flushable_i/data_i[aw_select][0] (spill_register_flushable_1)
+                                                          0.00       0.52 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/spill_register_flushable_i/data_o[aw_select][0] (spill_register_flushable_1)
+                                                          0.00       0.52 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/data_o[aw_select][0] (spill_register_1)
+                                                          0.00       0.52 r
+  i_axi_io_pmp/i_axi_demux/U21/X (SAEDRVT14_BUF_12)       0.02       0.54 r
+  i_axi_io_pmp/i_axi_demux/U7/X (SAEDRVT14_OR2_1)         0.04       0.58 r
+  i_axi_io_pmp/i_axi_demux/U72/X (SAEDRVT14_ND2_8)        0.01       0.59 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/ready_i (spill_register_1)
+                                                          0.00       0.59 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/spill_register_flushable_i/ready_i (spill_register_flushable_1)
+                                                          0.00       0.59 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/spill_register_flushable_i/ready_o (spill_register_flushable_1)
+                                                          0.00       0.59 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/ready_o (spill_register_1)
+                                                          0.00       0.59 f
+  i_axi_io_pmp/i_axi_demux/slv_resp_o[aw_ready] (axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0)
+                                                          0.00       0.59 f
+  i_axi_io_pmp/slv_rsp_o[aw_ready] (axi_io_pmp_00000040_00000040_00000004_00000001_56_54_16_16_10_4)
+                                                          0.00       0.59 f
+  slv_aw_ready_o (out)                                    0.00       0.59 f
+  data arrival time                                                  0.59
+
+  clock clk (rise edge)                                   0.70       0.70
+  clock network delay (ideal)                             0.00       0.70
+  output external delay                                  -0.21       0.49
+  data required time                                                 0.49
+  --------------------------------------------------------------------------
+  data required time                                                 0.49
+  data arrival time                                                 -0.59
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.10
+
+
+  Startpoint: i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_15/q_reg[21]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[10].i_in_flight_cnt/counter_q_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  protego_top        35000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_15/q_reg[21]/CK (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.00 #     0.00 r
+  i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_15/q_reg[21]/Q (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.05       0.05 r
+  i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_15/q[21] (prim_subreg_54_RW_00000000000000_0)
+                                                          0.00       0.05 r
+  i_axi_io_pmp/i_io_pmp_reg_top/reg2hw[pmp_addr][15][q][21] (io_pmp_reg_top_250242)
+                                                          0.00       0.05 r
+  i_axi_io_pmp/U347/X (SAEDRVT14_BUF_4)                   0.03       0.09 r
+  i_axi_io_pmp/i_read_pmp/conf_addr_i[15][21] (pmp_00000038_00000036_00000010_0000000a_1)
+                                                          0.00       0.09 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/conf_addr_i[21] (pmp_entry_00000038_00000036_0000000a_16)
+                                                          0.00       0.09 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U211/X (SAEDRVT14_INV_4)
+                                                          0.03       0.12 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/in_i[21] (lzc_00000038_0_16)
+                                                          0.00       0.12 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U44/X (SAEDRVT14_OR2_1)
+                                                          0.03       0.15 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U109/X (SAEDRVT14_NR2_MM_3)
+                                                          0.02       0.17 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U171/X (SAEDRVT14_ND3_8)
+                                                          0.02       0.19 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U17/X (SAEDRVT14_INV_4)
+                                                          0.01       0.20 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U106/X (SAEDRVT14_AN2_4)
+                                                          0.02       0.22 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U39/X (SAEDRVT14_AN2_MM_20)
+                                                          0.02       0.24 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U157/X (SAEDRVT14_ND2_8)
+                                                          0.01       0.25 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U46/X (SAEDRVT14_INV_S_10)
+                                                          0.02       0.27 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U166/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.28 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/U164/X (SAEDRVT14_ND3_8)
+                                                          0.03       0.31 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc/cnt_o[0] (lzc_00000038_0_16)
+                                                          0.00       0.31 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U89/X (SAEDRVT14_NR2_MM_16)
+                                                          0.01       0.32 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U344/X (SAEDRVT14_INV_S_16)
+                                                          0.01       0.33 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U58/X (SAEDRVT14_ND2_4)
+                                                          0.03       0.37 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U342/X (SAEDRVT14_ND2_16)
+                                                          0.03       0.40 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U29/X (SAEDRVT14_OAI21_2)
+                                                          0.03       0.43 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U149/X (SAEDRVT14_ND2_MM_2)
+                                                          0.02       0.44 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U16/X (SAEDRVT14_AOI21_4)
+                                                          0.02       0.46 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U88/X (SAEDRVT14_ND2_8)
+                                                          0.01       0.48 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U79/X (SAEDRVT14_NR2_MM_12)
+                                                          0.01       0.48 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U420/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.49 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U436/X (SAEDRVT14_OR3_4)
+                                                          0.02       0.51 r
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/U375/X (SAEDRVT14_NR2_MM_8)
+                                                          0.01       0.52 f
+  i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/match_o (pmp_entry_00000038_00000036_0000000a_16)
+                                                          0.00       0.52 f
+  i_axi_io_pmp/i_read_pmp/U192/X (SAEDRVT14_ND2_8)        0.01       0.53 r
+  i_axi_io_pmp/i_read_pmp/U190/X (SAEDRVT14_AOI21_8)      0.01       0.54 f
+  i_axi_io_pmp/i_read_pmp/U51/X (SAEDRVT14_NR2_MM_10)     0.01       0.55 r
+  i_axi_io_pmp/i_read_pmp/U230/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.56 f
+  i_axi_io_pmp/i_read_pmp/allow_o (pmp_00000038_00000036_00000010_0000000a_1)
+                                                          0.00       0.56 f
+  i_axi_io_pmp/U674/X (SAEDRVT14_AN2_MM_20)               0.02       0.58 f
+  i_axi_io_pmp/i_axi_demux/slv_ar_select_i[0] (axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0)
+                                                          0.00       0.58 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/data_i[ar_select][0] (spill_register_1_3)
+                                                          0.00       0.58 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/spill_register_flushable_i/data_i[ar_select][0] (spill_register_flushable_1_3)
+                                                          0.00       0.58 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/spill_register_flushable_i/data_o[ar_select][0] (spill_register_flushable_1_3)
+                                                          0.00       0.58 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/data_o[ar_select][0] (spill_register_1_3)
+                                                          0.00       0.58 f
+  i_axi_io_pmp/i_axi_demux/U61/X (SAEDRVT14_ND2_MM_16)
+                                                          0.01       0.59 r
+  i_axi_io_pmp/i_axi_demux/U62/X (SAEDRVT14_OAI21_V1_8)
+                                                          0.01       0.60 f
+  i_axi_io_pmp/i_axi_demux/U22/X (SAEDRVT14_BUF_12)       0.03       0.63 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/push_i (axi_demux_id_counters_00000004_00000002_0)
+                                                          0.00       0.63 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/U80/X (SAEDRVT14_ND2_MM_16)
+                                                          0.02       0.65 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/U183/X (SAEDRVT14_NR2_MM_8)
+                                                          0.02       0.67 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/U127/X (SAEDRVT14_NR2_MM_8)
+                                                          0.03       0.69 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[10].i_in_flight_cnt/down_i (delta_counter_00000002_0_5)
+                                                          0.00       0.69 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[10].i_in_flight_cnt/U6/X (SAEDRVT14_AOI21_1P5)
+                                                          0.03       0.72 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[10].i_in_flight_cnt/U7/X (SAEDRVT14_ND2_1)
+                                                          0.02       0.75 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[10].i_in_flight_cnt/U9/X (SAEDRVT14_NR2_MM_4)
+                                                          0.01       0.76 f
+  i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[10].i_in_flight_cnt/U4/X (SAEDRVT14_EN2_3)
+                                                          0.03       0.79 r
+  i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[10].i_in_flight_cnt/counter_q_reg[2]/D (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00       0.79 r
+  data arrival time                                                  0.79
+
+  clock clk (rise edge)                                   0.70       0.70
+  clock network delay (ideal)                             0.00       0.70
+  i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[10].i_in_flight_cnt/counter_q_reg[2]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00       0.70 r
+  library setup time                                     -0.01       0.69
+  data required time                                                 0.69
+  --------------------------------------------------------------------------
+  data required time                                                 0.69
+  data arrival time                                                 -0.79
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.10
+
+
+1

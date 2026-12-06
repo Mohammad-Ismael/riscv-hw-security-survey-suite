@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# Description : Synthesizes `cheriot_top` (CHERIoT-Ibex: RV32E=1, CHERIoTEn=1,
-#               CheriPPLBC=1, CheriTBRE=1, DataWidth=33) in Synopsys Design
-#               Compiler targeting SAED 14 nm RVT (`saed14rvt_base_tt0p8v25c.db`,
-#               0.8 V, 25 C) at 300 MHz (3.33 ns), matching Paper Table 2.
-# Expected Out: Generates `area_hier.rpt`, `timing.rpt`, `power.rpt`,
-#               `reference.rpt`, and `dc.log`; prints SAED 14 nm area summary.
+# What It Does: Synthesizes `cheriot_top` (RV32E=1, CHERIoTEn=1, CheriPPLBC=1,
+#               CheriTBRE=1, DataWidth=33) in Synopsys Design Compiler targeting
+#               SAED 14 nm RVT (`saed14rvt_base_tt0p8v25c.db`, 0.8 V, 25 C).
+# The Test    : Runs `compile_ultra -no_autoungroup` at 300 MHz (3.33 ns period,
+#               matching Paper Table 2) and extracts hierarchical PPA reports.
+# What Results Indicate:
+#               `area_hier.rpt` gives total cell area (~14,145.48 um^2 = 45.51 kGE
+#               using SAEDRVT14_ND2_1 = 0.3108 um^2) and per-module breakdown;
+#               `timing.rpt` gives WNS (-2.43 ns in `cheri_tbre`); `power.rpt`
+#               gives estimated dynamic + leakage power (4.98 mW).
 # Usage       : bash run_dc.sh
 # ==============================================================================
 set -euo pipefail

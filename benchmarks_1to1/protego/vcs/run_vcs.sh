@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# Description : Compiles and simulates the full `axi_io_pmp` design in Synopsys
+# What It Does: Compiles and simulates the full `axi_io_pmp` design in Synopsys
 #               VCS using `tb_protego.sv` under Table I parameters (64-bit AXI4,
 #               ID=4, USER=1, MaxTxns=4, NR_ENTRIES=16).
-# Expected Out: Prints `[VCS Test 1] Authorized AW: mst_req.aw_valid=1` (0-cycle
-#               feed-through, `BRESP=00`) and `[VCS Test 2] Unauthorized AR:
-#               mst_req.ar_valid=0` (blocked, `RRESP=10 SLVERR`), saved to
-#               `vcs_sim.log`.
+# The Test    : Programs PMP entry 0 via register bus (`0x00`/`0x80`), then:
+#               (1) Issues an authorized AXI4 write to `0x80FFD000` (match-all).
+#               (2) Locks `0x80FFE000` (4 KiB, RWX=000) and issues an
+#                   unauthorized AXI4 read.
+# What Results Indicate:
+#               - `mst_req.aw_valid=1` & `BRESP=00 (OKAY)`: authorized writes
+#                 pass through in 0 extra cycles.
+#               - `mst_req.ar_valid=0` & `RRESP=10 (SLVERR)`: unauthorized reads
+#                 are blocked from memory and terminated at `i_axi_err_slv`.
 # Usage       : bash run_vcs.sh
 # ==============================================================================
 set -euo pipefail

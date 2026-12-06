@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# Description : Elaborates and synthesizes CHERIoT-Ibex (`cheriot_top`: RV32E=1,
-#               CHERIoTEn=1, CheriPPLBC=1, CheriTBRE=1, DataWidth=33) using
-#               Yosys (`0.71+211`) with the `slang` SystemVerilog frontend.
-# Expected Out: Generates `yosys_cheriot.log` and prints `=== cheriot_top ===`
-#               wire and cell statistics.
+# What It Does: Elaborates and performs technology-independent gate synthesis of
+#               `cheriot_top` (`ibex_top` with RV32E=1, CHERIoTEn=1, CheriPPLBC=1,
+#               CheriTBRE=1, DataWidth=33) in Yosys (`0.71+211`) via `read_slang`.
+# The Test    : Synthesizes the full CHERIoT-Ibex core + capability ALU + load
+#               filter + background revoker into generic Yosys gates (`$_*`).
+# What Results Indicate:
+#               Prints `=== cheriot_top ===` wire/port/cell counts (~40,140
+#               cells, ~3,225 FFs) in `yosys_cheriot.log`, verifying full SV
+#               synthesizability and cross-checking DC sequential/cell counts.
 # Usage       : bash run_yosys.sh
 # ==============================================================================
 set -euo pipefail

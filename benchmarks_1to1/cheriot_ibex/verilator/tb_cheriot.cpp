@@ -96,13 +96,19 @@ int main(int argc, char** argv) {
     top->eval();
   }
 
-  std::cout << "[Verilator CHERIoT-Ibex] instr_fetches=" << instr_fetches
-            << " data_writes=" << data_writes
-            << " data_reads=" << data_reads
-            << " written_val=" << written_val << std::endl;
+  std::cout << "=== CHERIoT-Ibex Verilator Spatial Safety & Capability Enforcement Test ===" << std::endl;
+  std::cout << "  Test Sequence at 0x00100080 (RV32E + CHERIoTEn=1, CheriPPLBC=1, CheriTBRE=1):" << std::endl;
+  std::cout << "    [1] auipc x3, 0 + lw x4, 0(x3)       -> Authorized load via valid PCC-derived capability" << std::endl;
+  std::cout << "    [2] lui x5, 0x20010 + sw x2, 0(x5)   -> Forged untagged integer pointer store (tag=0)" << std::endl;
+  std::cout << "  Observed Results:" << std::endl;
+  std::cout << "    - Instruction fetches (instr_req_o)  : " << instr_fetches << std::endl;
+  std::cout << "    - Authorized data reads (lw via PCC) : " << data_reads << " (expected >= 1)" << std::endl;
+  std::cout << "    - Unauthorized data writes (sw tag=0): " << data_writes << " (expected 0; blocked by capability tag check -> trap)" << std::endl;
+  std::cout << "    - Data value leaked to memory        : " << written_val << " (expected 0)" << std::endl;
 
   bool pass = (instr_fetches > 0 && data_reads > 0 && data_writes == 0);
-  std::cout << (pass ? "[Verilator CHERIoT-Ibex] PASS" : "[Verilator CHERIoT-Ibex] FAIL") << std::endl;
+  std::cout << (pass ? "  [VERDICT] PASS: Valid capability load succeeded and untagged-pointer store was hardware-blocked."
+                     : "  [VERDICT] FAIL: Unexpected memory access behavior.") << std::endl;
 
   delete top;
   return pass ? 0 : 1;

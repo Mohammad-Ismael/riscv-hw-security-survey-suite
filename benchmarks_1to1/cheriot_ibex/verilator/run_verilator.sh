@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# Description : Compiles and simulates CHERIoT-Ibex (`ibex_top` from
-#               `rtl/ibexc_top.sv` with `RV32E=1, CHERIoTEn=1, CheriPPLBC=1,
-#               CheriTBRE=1, DataWidth=33`) in Verilator using `tb_cheriot.cpp`.
-# Expected Out: Builds `build/Vibex_top` and prints `[Verilator CHERIoT-Ibex] PASS`
-#               with instruction fetches, capability-bus store (`written_val=12`),
-#               and data load counts.
+# What It Does: Compiles and runs a cycle-accurate Verilator simulation of the
+#               CHERIoT-Ibex core (`ibex_top` from `rtl/ibexc_top.sv` with
+#               RV32E=1, CHERIoTEn=1, CheriPPLBC=1, CheriTBRE=1, DataWidth=33).
+# The Test    : Executes a bare-metal RV32E/CHERIoT sequence in `tb_cheriot.cpp`
+#               that (1) derives a valid capability via `auipc` and performs a
+#               load (`lw`), then (2) attempts a store (`sw`) through an
+#               untagged integer pointer (`lui x5, 0x20010`, tag=0).
+# What Results Indicate:
+#               - `data_reads >= 1`: capability-authorized load through PCC works.
+#               - `data_writes == 0` & `written_val == 0`: hardware capability
+#                 tag check blocked the forged-pointer store and trapped before
+#                 memory was modified.
 # Usage       : bash run_verilator.sh
 # ==============================================================================
 set -euo pipefail

@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# Description : Compiles and simulates CHERIoT-Ibex (`ibex_top` from
-#               `rtl/ibexc_top.sv` with `RV32E=1, CHERIoTEn=1, CheriPPLBC=1,
-#               CheriTBRE=1, DataWidth=33`) in Synopsys VCS using `tb_cheriot.sv`.
-# Expected Out: Compiles `simv`, executes RV32E/CHERIoT store+load test, and
-#               prints `[VCS CHERIoT-Ibex] PASS` (`written_val=12`) to `vcs_sim.log`.
+# What It Does: Compiles and simulates CHERIoT-Ibex (`ibex_top` from
+#               `rtl/ibexc_top.sv` with RV32E=1, CHERIoTEn=1, CheriPPLBC=1,
+#               CheriTBRE=1, DataWidth=33) in Synopsys VCS using `tb_cheriot.sv`.
+# The Test    : Runs the 2-part spatial-safety test at 0x00100080:
+#               (1) `auipc + lw` using a valid PCC-derived capability, and
+#               (2) `lui + sw` using an untagged integer pointer (tag=0).
+# What Results Indicate:
+#               - `data_reads >= 1` confirms normal capability load execution.
+#               - `data_writes == 0` confirms the hardware tag check trapped the
+#                 untagged-pointer store, preventing any memory write.
+#               Output is saved to `vcs_sim.log`.
 # Usage       : bash run_vcs.sh
 # ==============================================================================
 set -euo pipefail

@@ -1,0 +1,403 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : ibex_top
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 02:14:01 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: u_ibex_core.if_stage_i.instr_rdata_id_o_reg[21]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: data_req_o (output port clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  ibex_top           35000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ibex_core.if_stage_i.instr_rdata_id_o_reg[21]/CK (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.00 #     0.00 r
+  u_ibex_core.if_stage_i.instr_rdata_id_o_reg[21]/Q (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.07       0.07 r
+  U40428/X (SAEDRVT14_INV_S_3)                            0.02       0.10 f
+  U43270/X (SAEDRVT14_ND2_8)                              0.02       0.12 r
+  U40391/X (SAEDRVT14_INV_4)                              0.02       0.14 f
+  U62458/X (SAEDRVT14_ND2_16)                             0.02       0.16 r
+  U40134/X (SAEDRVT14_BUF_6)                              0.06       0.22 r
+  U44674/X (SAEDRVT14_OR2_0P75)                           0.04       0.26 r
+  U40084/X (SAEDRVT14_ND2_CDC_1)                          0.03       0.29 f
+  U74214/X (SAEDRVT14_ND3B_2)                             0.03       0.32 f
+  U74218/X (SAEDRVT14_OAI21_1)                            0.03       0.35 r
+  U60484/X (SAEDRVT14_AN3_4)                              0.03       0.37 r
+  U63350/X (SAEDRVT14_AN2_4)                              0.02       0.39 r
+  U60283/X (SAEDRVT14_ND2_5)                              0.02       0.41 f
+  U53052/X (SAEDRVT14_NR2_MM_4)                           0.02       0.43 r
+  U52945/X (SAEDRVT14_NR2_MM_4)                           0.01       0.44 f
+  U41354/X (SAEDRVT14_ND2_CDC_2)                          0.02       0.46 r
+  U42812/X (SAEDRVT14_NR2_MM_3)                           0.02       0.48 f
+  U74408/X (SAEDRVT14_OAI21_2)                            0.02       0.50 r
+  U64250/S (SAEDRVT14_ADDF_V2_2)                          0.19       0.69 r
+  U41458/X (SAEDRVT14_BUF_3)                              0.21       0.90 r
+  U63556/X (SAEDRVT14_INV_6)                              0.11       1.01 f
+  U48363/X (SAEDRVT14_ND2_CDC_1)                          0.05       1.06 r
+  U38803/X (SAEDRVT14_OAI21_0P5)                          0.05       1.11 f
+  U38761/X (SAEDRVT14_AOI21_1P5)                          0.03       1.14 r
+  U38706/X (SAEDRVT14_OAI21_1)                            0.04       1.18 f
+  U44029/X (SAEDRVT14_AOI21_V1_4)                         0.02       1.20 r
+  U40610/X (SAEDRVT14_OAI21_0P5)                          0.04       1.24 f
+  U44004/X (SAEDRVT14_AOI21_4)                            0.02       1.26 r
+  U40618/X (SAEDRVT14_OAI21_0P5)                          0.04       1.30 f
+  U38166/X (SAEDRVT14_AOI21_3)                            0.03       1.33 r
+  U57259/X (SAEDRVT14_OAI21_V1_4)                         0.02       1.35 f
+  U37922/X (SAEDRVT14_AOI21_4)                            0.02       1.37 r
+  U57058/X (SAEDRVT14_OAI21_V1_4)                         0.02       1.39 f
+  U50987/X (SAEDRVT14_AOI21_V1_6)                         0.02       1.41 r
+  U56944/X (SAEDRVT14_OAI21_V1_4)                         0.02       1.43 f
+  U37198/X (SAEDRVT14_AOI21_V1_4)                         0.02       1.45 r
+  U56761/X (SAEDRVT14_OAI21_V1_4)                         0.02       1.47 f
+  U56702/X (SAEDRVT14_AOI21_V1_4)                         0.02       1.49 r
+  U56375/X (SAEDRVT14_OR2_MM_4)                           0.02       1.51 r
+  U56323/X (SAEDRVT14_OAI21_V1_4)                         0.01       1.52 f
+  U56304/X (SAEDRVT14_NR2_MM_6)                           0.01       1.54 r
+  U63132/X (SAEDRVT14_OAI21_V1_8)                         0.01       1.55 f
+  U56198/X (SAEDRVT14_AOI21_V1_8)                         0.01       1.56 r
+  U56140/X (SAEDRVT14_OAI21_V1_4)                         0.02       1.58 f
+  U63399/X (SAEDRVT14_AO211_4)                            0.04       1.62 f
+  U55898/X (SAEDRVT14_ND2_5)                              0.01       1.63 r
+  U50218/X (SAEDRVT14_AOI21_V1_6)                         0.01       1.64 f
+  U63134/X (SAEDRVT14_OR2_4)                              0.03       1.67 f
+  U55638/X (SAEDRVT14_NR2_MM_10)                          0.02       1.69 r
+  U63108/X (SAEDRVT14_AN4_8)                              0.03       1.72 r
+  U34596/X (SAEDRVT14_ND2_8)                              0.01       1.73 f
+  U55278/X (SAEDRVT14_NR2_MM_10)                          0.02       1.75 r
+  U55260/X (SAEDRVT14_AOI21_V1_8)                         0.02       1.77 f
+  U63290/X (SAEDRVT14_OR2_4)                              0.02       1.79 f
+  U63289/X (SAEDRVT14_OAI21_V1_8)                         0.01       1.80 r
+  data_req_o (out)                                        0.00       1.80 r
+  data arrival time                                                  1.80
+
+  clock clk_i (rise edge)                                 2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  output external delay                                  -0.20       1.80
+  data required time                                                 1.80
+  --------------------------------------------------------------------------
+  data required time                                                 1.80
+  data arrival time                                                 -1.80
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.instr_addr_q_reg[15]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: u_ibex_core.if_stage_i.instr_fetch_err_o_reg
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  ibex_top           35000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.instr_addr_q_reg[15]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00 #     0.00 r
+  u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.instr_addr_q_reg[15]/Q (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.10       0.10 r
+  U64028/X (SAEDRVT14_INV_S_20)                           0.20       0.30 f
+  U39477/X (SAEDRVT14_INV_S_2)                            0.18       0.48 r
+  U71886/CO (SAEDRVT14_ADDH_4)                            0.04       0.52 r
+  U41962/CO (SAEDRVT14_ADDH_1)                            0.03       0.55 r
+  U80070/CO (SAEDRVT14_ADDH_4)                            0.02       0.57 r
+  U64207/CO (SAEDRVT14_ADDH_4)                            0.02       0.59 r
+  U80098/CO (SAEDRVT14_ADDH_1)                            0.03       0.61 r
+  U52596/CO (SAEDRVT14_ADDH_1)                            0.03       0.64 r
+  U80066/CO (SAEDRVT14_ADDH_1)                            0.03       0.67 r
+  U80062/CO (SAEDRVT14_ADDH_2)                            0.03       0.70 r
+  U71937/CO (SAEDRVT14_ADDH_4)                            0.02       0.71 r
+  U80064/CO (SAEDRVT14_ADDH_4)                            0.02       0.73 r
+  U72008/S (SAEDRVT14_ADDH_4)                             0.05       0.78 r
+  U72007/X (SAEDRVT14_BUF_3)                              0.48       1.26 r
+  U58536/X (SAEDRVT14_OAI22_2)                            0.12       1.38 f
+  U80616/X (SAEDRVT14_AOI21_0P5)                          0.07       1.45 r
+  U52065/X (SAEDRVT14_AN2_MM_1)                           0.04       1.49 r
+  U44076/X (SAEDRVT14_AN2_MM_1)                           0.03       1.51 r
+  U48230/X (SAEDRVT14_OA21_1)                             0.03       1.54 r
+  U48200/X (SAEDRVT14_AN2_2)                              0.02       1.57 r
+  U57624/X (SAEDRVT14_AN3_2)                              0.02       1.59 r
+  U64040/X (SAEDRVT14_OA21_4)                             0.02       1.61 r
+  U57498/X (SAEDRVT14_AN2_MM_2)                           0.02       1.63 r
+  U48055/X (SAEDRVT14_AN2_2)                              0.02       1.65 r
+  U64039/X (SAEDRVT14_AN2_2)                              0.02       1.67 r
+  U47958/X (SAEDRVT14_AN2_2)                              0.02       1.69 r
+  U45578/X (SAEDRVT14_AOI21_V1_4)                         0.03       1.72 f
+  U35180/X (SAEDRVT14_INV_S_1)                            0.03       1.75 r
+  U50731/X (SAEDRVT14_AN2_MM_3)                           0.03       1.78 r
+  U50624/X (SAEDRVT14_NR2_MM_4)                           0.01       1.79 f
+  U50573/X (SAEDRVT14_NR2_MM_4)                           0.01       1.80 r
+  U56348/X (SAEDRVT14_OAI21_V1_4)                         0.02       1.82 f
+  U47579/X (SAEDRVT14_AOI21_V1_4)                         0.02       1.83 r
+  U50455/X (SAEDRVT14_NR2_MM_4)                           0.01       1.85 f
+  U56199/X (SAEDRVT14_OAI21_V1_4)                         0.02       1.86 r
+  U42360/X (SAEDRVT14_AOI21_V1_4)                         0.02       1.88 f
+  U45151/X (SAEDRVT14_OAI21_V1_4)                         0.02       1.90 r
+  U47394/X (SAEDRVT14_AOI21_V1_6)                         0.02       1.92 f
+  U50278/X (SAEDRVT14_NR2_MM_8)                           0.02       1.94 r
+  U50263/X (SAEDRVT14_INV_3)                              0.01       1.95 f
+  U44931/X (SAEDRVT14_NR2_MM_4)                           0.01       1.96 r
+  U49967/X (SAEDRVT14_NR2_MM_4)                           0.01       1.97 f
+  U44914/X (SAEDRVT14_ND2_MM_2)                           0.01       1.98 r
+  u_ibex_core.if_stage_i.instr_fetch_err_o_reg/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00       1.98 r
+  data arrival time                                                  1.98
+
+  clock clk_i (rise edge)                                 2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  u_ibex_core.if_stage_i.instr_fetch_err_o_reg/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00       2.00 r
+  library setup time                                     -0.02       1.98
+  data required time                                                 1.98
+  --------------------------------------------------------------------------
+  data required time                                                 1.98
+  data arrival time                                                 -1.98
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: gen_lockstep.u_ibex_lockstep.u_shadow_core.if_stage_i.instr_rdata_alu_id_o_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: data_req_shadow_o
+            (output port clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  ibex_top           35000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  gen_lockstep.u_ibex_lockstep.u_shadow_core.if_stage_i.instr_rdata_alu_id_o_reg[3]/CK (SAEDRVT14_FDPRBQ_V2LP_2)
+                                                          0.00 #     0.00 r
+  gen_lockstep.u_ibex_lockstep.u_shadow_core.if_stage_i.instr_rdata_alu_id_o_reg[3]/Q (SAEDRVT14_FDPRBQ_V2LP_2)
+                                                          0.06       0.06 r
+  U40407/X (SAEDRVT14_NR2_MM_3)                           0.03       0.09 f
+  U46906/X (SAEDRVT14_AN2_MM_12)                          0.02       0.11 f
+  U49711/X (SAEDRVT14_ND2_4)                              0.02       0.13 r
+  U54387/X (SAEDRVT14_OR2_4)                              0.03       0.16 r
+  U46819/X (SAEDRVT14_INV_S_2)                            0.02       0.18 f
+  U71822/X (SAEDRVT14_OAI21_2)                            0.03       0.20 r
+  U61722/X (SAEDRVT14_AOI21_6)                            0.03       0.23 f
+  U44462/X (SAEDRVT14_ND2_5)                              0.03       0.26 r
+  U42967/X (SAEDRVT14_INV_12)                             0.02       0.28 f
+  U42940/X (SAEDRVT14_INV_S_16)                           0.04       0.32 r
+  U60403/X (SAEDRVT14_NR2_MM_1)                           0.04       0.35 f
+  U44367/X (SAEDRVT14_AOI21_1P5)                          0.03       0.39 r
+  U75058/X (SAEDRVT14_OAI21_V1_4)                         0.06       0.45 f
+  U41391/X (SAEDRVT14_INV_S_0P5)                          0.25       0.70 r
+  U59843/X (SAEDRVT14_OAI22_1)                            0.09       0.79 f
+  U75253/CO (SAEDRVT14_ADDF_V2_2)                         0.06       0.85 f
+  U75287/CO (SAEDRVT14_ADDF_V2_2)                         0.02       0.87 f
+  U75256/CO (SAEDRVT14_ADDF_V2_2)                         0.02       0.89 f
+  U75266/CO (SAEDRVT14_ADDF_V2_2)                         0.02       0.92 f
+  U75270/CO (SAEDRVT14_ADDF_V2_2)                         0.02       0.94 f
+  U75271/CO (SAEDRVT14_ADDF_V2_2)                         0.02       0.96 f
+  U75272/CO (SAEDRVT14_ADDF_V2_2)                         0.02       0.99 f
+  U75263/CO (SAEDRVT14_ADDF_V2_2)                         0.04       1.02 f
+  U63217/X (SAEDRVT14_AOI21_8)                            0.02       1.05 r
+  U63215/X (SAEDRVT14_OAI21_V1_8)                         0.01       1.06 f
+  U75268/CO (SAEDRVT14_ADDF_V2_2)                         0.02       1.08 f
+  U75283/CO (SAEDRVT14_ADDF_V2_2)                         0.02       1.10 f
+  U75267/S (SAEDRVT14_ADDF_V2_2)                          0.04       1.15 r
+  U71515/CKOUT (SAEDRVT14_CLKSPLT_1)                      0.09       1.24 r
+  U71653/X (SAEDRVT14_BUF_4)                              0.15       1.39 r
+  U36569/X (SAEDRVT14_ND2_CDC_1)                          0.07       1.46 f
+  U43788/X (SAEDRVT14_OR2_1)                              0.03       1.49 f
+  U36041/X (SAEDRVT14_OAI21_0P5)                          0.04       1.52 r
+  U42457/X (SAEDRVT14_AOI21_1P5)                          0.04       1.56 f
+  U63535/X (SAEDRVT14_OA21_4)                             0.02       1.58 f
+  U56195/X (SAEDRVT14_OAI21_V1_4)                         0.01       1.60 r
+  U35278/X (SAEDRVT14_NR2_1P5)                            0.02       1.62 f
+  U45129/X (SAEDRVT14_OR2_2)                              0.03       1.65 f
+  U63103/X (SAEDRVT14_ND2_6)                              0.02       1.67 r
+  U55968/X (SAEDRVT14_INV_S_8)                            0.01       1.68 f
+  U63267/X (SAEDRVT14_AN3_8)                              0.02       1.70 f
+  U63257/X (SAEDRVT14_ND2_16)                             0.01       1.71 r
+  U55562/X (SAEDRVT14_NR2_MM_12)                          0.01       1.72 f
+  U34690/X (SAEDRVT14_ND2_MM_12)                          0.01       1.72 r
+  U63324/X (SAEDRVT14_INV_6)                              0.01       1.73 f
+  U63323/X (SAEDRVT14_ND2_6)                              0.01       1.74 r
+  U63252/X (SAEDRVT14_ND3_8)                              0.02       1.76 f
+  U63251/X (SAEDRVT14_NR2_MM_12)                          0.01       1.77 r
+  U63249/X (SAEDRVT14_NR2_MM_16)                          0.01       1.77 f
+  U40490/X (SAEDRVT14_NR2_MM_16)                          0.01       1.78 r
+  U40489/X (SAEDRVT14_NR2_MM_12)                          0.01       1.79 f
+  U63271/X (SAEDRVT14_OAI21_V1_8)                         0.01       1.80 r
+  data_req_shadow_o (out)                                 0.00       1.80 r
+  data arrival time                                                  1.80
+
+  clock clk_i (rise edge)                                 2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  output external delay                                  -0.20       1.80
+  data required time                                                 1.80
+  --------------------------------------------------------------------------
+  data required time                                                 1.80
+  data arrival time                                                 -1.80
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: gen_lockstep.u_ibex_lockstep.u_shadow_core.cs_registers_i.g_pmp_registers.g_pmp_csrs[9].u_pmp_cfg_csr.rdata_q_reg[3]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: gen_lockstep.u_ibex_lockstep.u_shadow_core.if_stage_i.instr_fetch_err_o_reg
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  ibex_top           35000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  gen_lockstep.u_ibex_lockstep.u_shadow_core.cs_registers_i.g_pmp_registers.g_pmp_csrs[9].u_pmp_cfg_csr.rdata_q_reg[3]/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00 #     0.00 r
+  gen_lockstep.u_ibex_lockstep.u_shadow_core.cs_registers_i.g_pmp_registers.g_pmp_csrs[9].u_pmp_cfg_csr.rdata_q_reg[3]/Q (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.11       0.11 r
+  U38987/X (SAEDRVT14_AN2B_MM_6)                          0.10       0.21 r
+  U69529/X (SAEDRVT14_BUF_S_2)                            0.30       0.52 r
+  U38827/X (SAEDRVT14_OAI21_2)                            0.22       0.74 f
+  U67459/X (SAEDRVT14_ND2_CDC_1)                          0.14       0.89 r
+  U49616/X (SAEDRVT14_OAI22_0P75)                         0.07       0.96 f
+  U38634/X (SAEDRVT14_NR2_MM_1)                           0.06       1.02 r
+  U64391/X (SAEDRVT14_OA21_1)                             0.04       1.05 r
+  U46465/X (SAEDRVT14_OAI21_1)                            0.03       1.08 f
+  U40558/X (SAEDRVT14_AOI21_1)                            0.05       1.13 r
+  U78468/X (SAEDRVT14_OAI21_1)                            0.06       1.19 f
+  U40553/X (SAEDRVT14_NR2_1P5)                            0.04       1.23 r
+  U78469/X (SAEDRVT14_OAI21_1)                            0.04       1.28 f
+  U78470/X (SAEDRVT14_AOI21_1P5)                          0.04       1.32 r
+  U40552/X (SAEDRVT14_OAI21_2)                            0.05       1.37 f
+  U71857/X (SAEDRVT14_AOI21_3)                            0.04       1.40 r
+  U78471/X (SAEDRVT14_OAI21_V1_4)                         0.03       1.43 f
+  U40554/X (SAEDRVT14_NR2_MM_3)                           0.02       1.45 r
+  U78472/X (SAEDRVT14_OAI21_1)                            0.04       1.49 f
+  U40550/X (SAEDRVT14_AOI21_3)                            0.04       1.53 r
+  U59169/X (SAEDRVT14_OAI21_V1_4)                         0.02       1.55 f
+  U40557/X (SAEDRVT14_AOI21_1)                            0.04       1.60 r
+  U78473/X (SAEDRVT14_OA21_1)                             0.05       1.64 r
+  U35523/X (SAEDRVT14_ND2_1)                              0.02       1.67 f
+  U58197/X (SAEDRVT14_NR2_MM_3)                           0.02       1.68 r
+  U78474/X (SAEDRVT14_AN4_1)                              0.04       1.72 r
+  U45758/X (SAEDRVT14_AOI21_3)                            0.03       1.76 f
+  U79194/X (SAEDRVT14_NR2_1P5)                            0.05       1.80 r
+  U43842/X (SAEDRVT14_INV_S_2)                            0.02       1.82 f
+  U71776/X (SAEDRVT14_AO21_4)                             0.02       1.85 f
+  U47680/X (SAEDRVT14_AOI21_V1_4)                         0.01       1.86 r
+  U56507/X (SAEDRVT14_OAI21_V1_4)                         0.02       1.88 f
+  U64224/X (SAEDRVT14_MUX2_MM_4)                          0.02       1.90 f
+  U45285/X (SAEDRVT14_NR2_MM_4)                           0.01       1.91 r
+  U63183/X (SAEDRVT14_OAI21_V1_8)                         0.01       1.93 f
+  U43633/X (SAEDRVT14_ND2_5)                              0.02       1.94 r
+  U43607/X (SAEDRVT14_AOI21_V1_6)                         0.02       1.96 f
+  U55246/X (SAEDRVT14_OAI21_V1_4)                         0.02       1.98 r
+  gen_lockstep.u_ibex_lockstep.u_shadow_core.if_stage_i.instr_fetch_err_o_reg/D (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00       1.98 r
+  data arrival time                                                  1.98
+
+  clock clk_i (rise edge)                                 2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  gen_lockstep.u_ibex_lockstep.u_shadow_core.if_stage_i.instr_fetch_err_o_reg/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00       2.00 r
+  library setup time                                     -0.02       1.98
+  data required time                                                 1.98
+  --------------------------------------------------------------------------
+  data required time                                                 1.98
+  data arrival time                                                 -1.98
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: u_ibex_core.if_stage_i.instr_rdata_id_o_reg[29]
+              (rising edge-triggered flip-flop clocked by clk_i)
+  Endpoint: u_ibex_core.cs_registers_i.g_pmp_registers.g_pmp_csrs[5].u_pmp_cfg_csr.rdata_q_reg[1]
+            (rising edge-triggered flip-flop clocked by clk_i)
+  Path Group: clk_i
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  ibex_top           35000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_i (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ibex_core.if_stage_i.instr_rdata_id_o_reg[29]/CK (SAEDRVT14_FDPRBQ_V2_2)
+                                                          0.00 #     0.00 r
+  u_ibex_core.if_stage_i.instr_rdata_id_o_reg[29]/Q (SAEDRVT14_FDPRBQ_V2_2)
+                                                          0.10       0.10 r
+  U39671/X (SAEDRVT14_ND2_CDC_2)                          0.07       0.17 f
+  U44803/X (SAEDRVT14_OR3_1)                              0.05       0.22 f
+  U39484/X (SAEDRVT14_NR2_MM_3)                           0.05       0.27 r
+  U74792/X (SAEDRVT14_AN2B_MM_4)                          0.05       0.31 r
+  U54439/X (SAEDRVT14_INV_S_2)                            0.03       0.35 f
+  U41180/X (SAEDRVT14_AN2B_MM_1)                          0.05       0.40 r
+  U36167/X (SAEDRVT14_BUF_10)                             0.13       0.52 r
+  U41304/X (SAEDRVT14_INV_S_2)                            0.22       0.74 f
+  U53435/X (SAEDRVT14_OAI22_0P75)                         0.10       0.84 r
+  U86829/X (SAEDRVT14_AOI21_0P5)                          0.06       0.90 f
+  U86830/X (SAEDRVT14_AO21B_0P5)                          0.05       0.95 r
+  U86832/X (SAEDRVT14_OR4_1)                              0.04       0.99 r
+  U86833/X (SAEDRVT14_NR2_MM_1)                           0.03       1.02 f
+  U86834/X (SAEDRVT14_OAI21_0P5)                          0.04       1.05 r
+  U86835/X (SAEDRVT14_OR2_1)                              0.04       1.09 r
+  U48809/X (SAEDRVT14_NR2_MM_1)                           0.02       1.11 f
+  U59567/X (SAEDRVT14_AN2B_MM_4)                          0.03       1.14 f
+  U46069/X (SAEDRVT14_NR2_MM_1)                           0.04       1.18 r
+  U64103/X (SAEDRVT14_OAI21_V1_8)                         0.32       1.51 f
+  U52440/X (SAEDRVT14_INV_6)                              0.19       1.69 r
+  U48490/X (SAEDRVT14_OAI21_2)                            0.05       1.75 f
+  U45905/X (SAEDRVT14_OR2_MM_3)                           0.04       1.79 f
+  U45886/X (SAEDRVT14_INV_S_1)                            0.03       1.82 r
+  U50127/X (SAEDRVT14_OR2_1)                              0.04       1.86 r
+  U50075/X (SAEDRVT14_OR2_2)                              0.03       1.90 r
+  U55368/X (SAEDRVT14_INV_4)                              0.03       1.93 f
+  U50041/X (SAEDRVT14_MUX2_MM_0P5)                        0.05       1.98 r
+  u_ibex_core.cs_registers_i.g_pmp_registers.g_pmp_csrs[5].u_pmp_cfg_csr.rdata_q_reg[1]/D (SAEDRVT14_FDPRBQ_V2_0P5)
+                                                          0.00       1.98 r
+  data arrival time                                                  1.98
+
+  clock clk_i (rise edge)                                 2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  u_ibex_core.cs_registers_i.g_pmp_registers.g_pmp_csrs[5].u_pmp_cfg_csr.rdata_q_reg[1]/CK (SAEDRVT14_FDPRBQ_V2_0P5)
+                                                          0.00       2.00 r
+  library setup time                                     -0.02       1.98
+  data required time                                                 1.98
+  --------------------------------------------------------------------------
+  data required time                                                 1.98
+  data arrival time                                                 -1.98
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

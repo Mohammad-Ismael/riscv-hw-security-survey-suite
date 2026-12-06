@@ -1,0 +1,534 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : riscv_core
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 01:19:43 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: data_rdata_i_tag[2]
+              (input port clocked by clk)
+  Endpoint: instr_addr_o[0]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    6.00       6.00 r
+  data_rdata_i_tag[2] (in)                                0.00       6.00 r
+  load_store_unit_i/data_rdata_i_tag[2] (riscv_load_store_unit)
+                                                          0.00       6.00 r
+  load_store_unit_i/U165/X (SAEDRVT14_AOI21_0P5)          0.04       6.04 f
+  load_store_unit_i/U167/X (SAEDRVT14_OAI22_0P5)          0.14       6.18 r
+  load_store_unit_i/U168/X (SAEDRVT14_AOI21_0P5)          0.13       6.31 f
+  load_store_unit_i/U169/X (SAEDRVT14_ND2_CDC_1)          0.07       6.38 r
+  load_store_unit_i/U5/X (SAEDRVT14_OAI22_0P5)            0.11       6.49 f
+  load_store_unit_i/U176/X (SAEDRVT14_OAI21_0P5)          0.15       6.64 r
+  load_store_unit_i/U4/X (SAEDRVT14_INV_S_0P5)            0.10       6.74 f
+  load_store_unit_i/U3/X (SAEDRVT14_OAI22_1)              0.16       6.90 r
+  load_store_unit_i/data_rdata_ex_o_tag (riscv_load_store_unit)
+                                                          0.00       6.90 r
+  id_stage_i/regfile_wdata_wb_i_tag (riscv_id_stage_N_HWLP2)
+                                                          0.00       6.90 r
+  id_stage_i/load_i_propagation/regfile_wdata_wb_i_tag (riscv_load_propagation)
+                                                          0.00       6.90 r
+  id_stage_i/load_i_propagation/U7/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.14       7.04 f
+  id_stage_i/load_i_propagation/U8/X (SAEDRVT14_OA21_1)
+                                                          0.06       7.10 f
+  id_stage_i/load_i_propagation/U4/X (SAEDRVT14_OAI22_0P5)
+                                                          0.09       7.19 r
+  id_stage_i/load_i_propagation/U3/X (SAEDRVT14_AN2_MM_2)
+                                                          0.68       7.87 r
+  id_stage_i/load_i_propagation/regfile_dest_tag (riscv_load_propagation)
+                                                          0.00       7.87 r
+  id_stage_i/load_i_check/regfile_dest_tag (riscv_load_check)
+                                                          0.00       7.87 r
+  id_stage_i/load_i_check/U2/X (SAEDRVT14_AO22_0P75)      0.12       7.99 r
+  id_stage_i/load_i_check/U3/X (SAEDRVT14_AO32_U_0P5)     0.07       8.06 r
+  id_stage_i/load_i_check/exception_o (riscv_load_check)
+                                                          0.00       8.06 r
+  id_stage_i/U296/X (SAEDRVT14_OR3_0P5)                   0.07       8.13 r
+  id_stage_i/U297/X (SAEDRVT14_AO21_1)                    0.07       8.20 r
+  id_stage_i/controller_i/illegal_insn_i (riscv_controller)
+                                                          0.00       8.20 r
+  id_stage_i/controller_i/U144/X (SAEDRVT14_OR4_1)        0.14       8.34 r
+  id_stage_i/controller_i/deassert_we_o (riscv_controller)
+                                                          0.00       8.34 r
+  id_stage_i/decoder_i/deassert_we_i (riscv_decoder)      0.00       8.34 r
+  id_stage_i/decoder_i/U80/X (SAEDRVT14_OR4_1)            0.09       8.43 r
+  id_stage_i/decoder_i/U81/X (SAEDRVT14_NR2_1)            0.17       8.60 f
+  id_stage_i/decoder_i/eret_insn_o (riscv_decoder)        0.00       8.60 f
+  id_stage_i/controller_i/eret_insn_i (riscv_controller)
+                                                          0.00       8.60 f
+  id_stage_i/controller_i/U39/X (SAEDRVT14_ND2_CDC_1)     0.31       8.90 r
+  id_stage_i/controller_i/U40/X (SAEDRVT14_INV_S_0P5)     0.20       9.10 f
+  id_stage_i/controller_i/U55/X (SAEDRVT14_NR2_1)         0.17       9.28 r
+  id_stage_i/controller_i/U57/X (SAEDRVT14_OAI22_0P5)     0.15       9.42 f
+  id_stage_i/controller_i/U5/X (SAEDRVT14_OR3_1)          0.10       9.52 f
+  id_stage_i/controller_i/pc_set_o (riscv_controller)     0.00       9.52 f
+  id_stage_i/pc_set_o (riscv_id_stage_N_HWLP2)            0.00       9.52 f
+  if_stage_i/pc_set_i (riscv_if_stage_N_HWLP2_RDATA_WIDTH32)
+                                                          0.00       9.52 f
+  if_stage_i/U9/X (SAEDRVT14_INV_0P75)                    0.11       9.63 r
+  if_stage_i/U5/X (SAEDRVT14_OAI21_0P5)                   0.52      10.15 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/branch_i (riscv_prefetch_buffer)
+                                                          0.00      10.15 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/U26/X (SAEDRVT14_INV_S_1)
+                                                          0.56      10.71 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U164/X (SAEDRVT14_INV_S_1)
+                                                          0.70      11.41 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/U4/X (SAEDRVT14_OAI22_1)
+                                                          0.89      12.30 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U5/X (SAEDRVT14_BUF_1)
+                                                          0.67      12.97 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U328/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.18      13.15 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/U329/X (SAEDRVT14_AO21B_0P5)
+                                                          0.11      13.25 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/instr_addr_o[0] (riscv_prefetch_buffer)
+                                                          0.00      13.25 r
+  if_stage_i/instr_addr_o[0] (riscv_if_stage_N_HWLP2_RDATA_WIDTH32)
+                                                          0.00      13.25 r
+  instr_addr_o[0] (out)                                   0.00      13.25 r
+  data arrival time                                                 13.25
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  output external delay                                  -6.00      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.25
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.75
+
+
+  Startpoint: data_rdata_i_tag[2]
+              (input port clocked by clk)
+  Endpoint: instr_addr_o[7]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    6.00       6.00 r
+  data_rdata_i_tag[2] (in)                                0.00       6.00 r
+  load_store_unit_i/data_rdata_i_tag[2] (riscv_load_store_unit)
+                                                          0.00       6.00 r
+  load_store_unit_i/U165/X (SAEDRVT14_AOI21_0P5)          0.04       6.04 f
+  load_store_unit_i/U167/X (SAEDRVT14_OAI22_0P5)          0.14       6.18 r
+  load_store_unit_i/U168/X (SAEDRVT14_AOI21_0P5)          0.13       6.31 f
+  load_store_unit_i/U169/X (SAEDRVT14_ND2_CDC_1)          0.07       6.38 r
+  load_store_unit_i/U5/X (SAEDRVT14_OAI22_0P5)            0.11       6.49 f
+  load_store_unit_i/U176/X (SAEDRVT14_OAI21_0P5)          0.15       6.64 r
+  load_store_unit_i/U4/X (SAEDRVT14_INV_S_0P5)            0.10       6.74 f
+  load_store_unit_i/U3/X (SAEDRVT14_OAI22_1)              0.16       6.90 r
+  load_store_unit_i/data_rdata_ex_o_tag (riscv_load_store_unit)
+                                                          0.00       6.90 r
+  id_stage_i/regfile_wdata_wb_i_tag (riscv_id_stage_N_HWLP2)
+                                                          0.00       6.90 r
+  id_stage_i/load_i_propagation/regfile_wdata_wb_i_tag (riscv_load_propagation)
+                                                          0.00       6.90 r
+  id_stage_i/load_i_propagation/U7/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.14       7.04 f
+  id_stage_i/load_i_propagation/U8/X (SAEDRVT14_OA21_1)
+                                                          0.06       7.10 f
+  id_stage_i/load_i_propagation/U4/X (SAEDRVT14_OAI22_0P5)
+                                                          0.09       7.19 r
+  id_stage_i/load_i_propagation/U3/X (SAEDRVT14_AN2_MM_2)
+                                                          0.68       7.87 r
+  id_stage_i/load_i_propagation/regfile_dest_tag (riscv_load_propagation)
+                                                          0.00       7.87 r
+  id_stage_i/load_i_check/regfile_dest_tag (riscv_load_check)
+                                                          0.00       7.87 r
+  id_stage_i/load_i_check/U2/X (SAEDRVT14_AO22_0P75)      0.12       7.99 r
+  id_stage_i/load_i_check/U3/X (SAEDRVT14_AO32_U_0P5)     0.07       8.06 r
+  id_stage_i/load_i_check/exception_o (riscv_load_check)
+                                                          0.00       8.06 r
+  id_stage_i/U296/X (SAEDRVT14_OR3_0P5)                   0.07       8.13 r
+  id_stage_i/U297/X (SAEDRVT14_AO21_1)                    0.07       8.20 r
+  id_stage_i/controller_i/illegal_insn_i (riscv_controller)
+                                                          0.00       8.20 r
+  id_stage_i/controller_i/U144/X (SAEDRVT14_OR4_1)        0.14       8.34 r
+  id_stage_i/controller_i/deassert_we_o (riscv_controller)
+                                                          0.00       8.34 r
+  id_stage_i/decoder_i/deassert_we_i (riscv_decoder)      0.00       8.34 r
+  id_stage_i/decoder_i/U80/X (SAEDRVT14_OR4_1)            0.09       8.43 r
+  id_stage_i/decoder_i/U81/X (SAEDRVT14_NR2_1)            0.17       8.60 f
+  id_stage_i/decoder_i/eret_insn_o (riscv_decoder)        0.00       8.60 f
+  id_stage_i/controller_i/eret_insn_i (riscv_controller)
+                                                          0.00       8.60 f
+  id_stage_i/controller_i/U39/X (SAEDRVT14_ND2_CDC_1)     0.31       8.90 r
+  id_stage_i/controller_i/U40/X (SAEDRVT14_INV_S_0P5)     0.20       9.10 f
+  id_stage_i/controller_i/U55/X (SAEDRVT14_NR2_1)         0.17       9.28 r
+  id_stage_i/controller_i/U57/X (SAEDRVT14_OAI22_0P5)     0.15       9.42 f
+  id_stage_i/controller_i/U5/X (SAEDRVT14_OR3_1)          0.10       9.52 f
+  id_stage_i/controller_i/pc_set_o (riscv_controller)     0.00       9.52 f
+  id_stage_i/pc_set_o (riscv_id_stage_N_HWLP2)            0.00       9.52 f
+  if_stage_i/pc_set_i (riscv_if_stage_N_HWLP2_RDATA_WIDTH32)
+                                                          0.00       9.52 f
+  if_stage_i/U9/X (SAEDRVT14_INV_0P75)                    0.11       9.63 r
+  if_stage_i/U5/X (SAEDRVT14_OAI21_0P5)                   0.52      10.15 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/branch_i (riscv_prefetch_buffer)
+                                                          0.00      10.15 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/U26/X (SAEDRVT14_INV_S_1)
+                                                          0.56      10.71 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U164/X (SAEDRVT14_INV_S_1)
+                                                          0.70      11.41 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/U4/X (SAEDRVT14_OAI22_1)
+                                                          0.89      12.30 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U5/X (SAEDRVT14_BUF_1)
+                                                          0.67      12.97 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U265/X (SAEDRVT14_AO21B_0P5)
+                                                          0.18      13.14 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/instr_addr_o[7] (riscv_prefetch_buffer)
+                                                          0.00      13.14 r
+  if_stage_i/instr_addr_o[7] (riscv_if_stage_N_HWLP2_RDATA_WIDTH32)
+                                                          0.00      13.14 r
+  instr_addr_o[7] (out)                                   0.00      13.14 r
+  data arrival time                                                 13.14
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  output external delay                                  -6.00      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.14
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.86
+
+
+  Startpoint: data_rdata_i_tag[2]
+              (input port clocked by clk)
+  Endpoint: instr_addr_o[5]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    6.00       6.00 r
+  data_rdata_i_tag[2] (in)                                0.00       6.00 r
+  load_store_unit_i/data_rdata_i_tag[2] (riscv_load_store_unit)
+                                                          0.00       6.00 r
+  load_store_unit_i/U165/X (SAEDRVT14_AOI21_0P5)          0.04       6.04 f
+  load_store_unit_i/U167/X (SAEDRVT14_OAI22_0P5)          0.14       6.18 r
+  load_store_unit_i/U168/X (SAEDRVT14_AOI21_0P5)          0.13       6.31 f
+  load_store_unit_i/U169/X (SAEDRVT14_ND2_CDC_1)          0.07       6.38 r
+  load_store_unit_i/U5/X (SAEDRVT14_OAI22_0P5)            0.11       6.49 f
+  load_store_unit_i/U176/X (SAEDRVT14_OAI21_0P5)          0.15       6.64 r
+  load_store_unit_i/U4/X (SAEDRVT14_INV_S_0P5)            0.10       6.74 f
+  load_store_unit_i/U3/X (SAEDRVT14_OAI22_1)              0.16       6.90 r
+  load_store_unit_i/data_rdata_ex_o_tag (riscv_load_store_unit)
+                                                          0.00       6.90 r
+  id_stage_i/regfile_wdata_wb_i_tag (riscv_id_stage_N_HWLP2)
+                                                          0.00       6.90 r
+  id_stage_i/load_i_propagation/regfile_wdata_wb_i_tag (riscv_load_propagation)
+                                                          0.00       6.90 r
+  id_stage_i/load_i_propagation/U7/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.14       7.04 f
+  id_stage_i/load_i_propagation/U8/X (SAEDRVT14_OA21_1)
+                                                          0.06       7.10 f
+  id_stage_i/load_i_propagation/U4/X (SAEDRVT14_OAI22_0P5)
+                                                          0.09       7.19 r
+  id_stage_i/load_i_propagation/U3/X (SAEDRVT14_AN2_MM_2)
+                                                          0.68       7.87 r
+  id_stage_i/load_i_propagation/regfile_dest_tag (riscv_load_propagation)
+                                                          0.00       7.87 r
+  id_stage_i/load_i_check/regfile_dest_tag (riscv_load_check)
+                                                          0.00       7.87 r
+  id_stage_i/load_i_check/U2/X (SAEDRVT14_AO22_0P75)      0.12       7.99 r
+  id_stage_i/load_i_check/U3/X (SAEDRVT14_AO32_U_0P5)     0.07       8.06 r
+  id_stage_i/load_i_check/exception_o (riscv_load_check)
+                                                          0.00       8.06 r
+  id_stage_i/U296/X (SAEDRVT14_OR3_0P5)                   0.07       8.13 r
+  id_stage_i/U297/X (SAEDRVT14_AO21_1)                    0.07       8.20 r
+  id_stage_i/controller_i/illegal_insn_i (riscv_controller)
+                                                          0.00       8.20 r
+  id_stage_i/controller_i/U144/X (SAEDRVT14_OR4_1)        0.14       8.34 r
+  id_stage_i/controller_i/deassert_we_o (riscv_controller)
+                                                          0.00       8.34 r
+  id_stage_i/decoder_i/deassert_we_i (riscv_decoder)      0.00       8.34 r
+  id_stage_i/decoder_i/U80/X (SAEDRVT14_OR4_1)            0.09       8.43 r
+  id_stage_i/decoder_i/U81/X (SAEDRVT14_NR2_1)            0.17       8.60 f
+  id_stage_i/decoder_i/eret_insn_o (riscv_decoder)        0.00       8.60 f
+  id_stage_i/controller_i/eret_insn_i (riscv_controller)
+                                                          0.00       8.60 f
+  id_stage_i/controller_i/U39/X (SAEDRVT14_ND2_CDC_1)     0.31       8.90 r
+  id_stage_i/controller_i/U40/X (SAEDRVT14_INV_S_0P5)     0.20       9.10 f
+  id_stage_i/controller_i/U55/X (SAEDRVT14_NR2_1)         0.17       9.28 r
+  id_stage_i/controller_i/U57/X (SAEDRVT14_OAI22_0P5)     0.15       9.42 f
+  id_stage_i/controller_i/U5/X (SAEDRVT14_OR3_1)          0.10       9.52 f
+  id_stage_i/controller_i/pc_set_o (riscv_controller)     0.00       9.52 f
+  id_stage_i/pc_set_o (riscv_id_stage_N_HWLP2)            0.00       9.52 f
+  if_stage_i/pc_set_i (riscv_if_stage_N_HWLP2_RDATA_WIDTH32)
+                                                          0.00       9.52 f
+  if_stage_i/U9/X (SAEDRVT14_INV_0P75)                    0.11       9.63 r
+  if_stage_i/U5/X (SAEDRVT14_OAI21_0P5)                   0.52      10.15 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/branch_i (riscv_prefetch_buffer)
+                                                          0.00      10.15 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/U26/X (SAEDRVT14_INV_S_1)
+                                                          0.56      10.71 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U164/X (SAEDRVT14_INV_S_1)
+                                                          0.70      11.41 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/U4/X (SAEDRVT14_OAI22_1)
+                                                          0.89      12.30 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U5/X (SAEDRVT14_BUF_1)
+                                                          0.67      12.97 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U217/X (SAEDRVT14_AO21B_0P5)
+                                                          0.18      13.14 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/instr_addr_o[5] (riscv_prefetch_buffer)
+                                                          0.00      13.14 r
+  if_stage_i/instr_addr_o[5] (riscv_if_stage_N_HWLP2_RDATA_WIDTH32)
+                                                          0.00      13.14 r
+  instr_addr_o[5] (out)                                   0.00      13.14 r
+  data arrival time                                                 13.14
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  output external delay                                  -6.00      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.14
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.86
+
+
+  Startpoint: data_rdata_i_tag[2]
+              (input port clocked by clk)
+  Endpoint: instr_addr_o[3]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    6.00       6.00 r
+  data_rdata_i_tag[2] (in)                                0.00       6.00 r
+  load_store_unit_i/data_rdata_i_tag[2] (riscv_load_store_unit)
+                                                          0.00       6.00 r
+  load_store_unit_i/U165/X (SAEDRVT14_AOI21_0P5)          0.04       6.04 f
+  load_store_unit_i/U167/X (SAEDRVT14_OAI22_0P5)          0.14       6.18 r
+  load_store_unit_i/U168/X (SAEDRVT14_AOI21_0P5)          0.13       6.31 f
+  load_store_unit_i/U169/X (SAEDRVT14_ND2_CDC_1)          0.07       6.38 r
+  load_store_unit_i/U5/X (SAEDRVT14_OAI22_0P5)            0.11       6.49 f
+  load_store_unit_i/U176/X (SAEDRVT14_OAI21_0P5)          0.15       6.64 r
+  load_store_unit_i/U4/X (SAEDRVT14_INV_S_0P5)            0.10       6.74 f
+  load_store_unit_i/U3/X (SAEDRVT14_OAI22_1)              0.16       6.90 r
+  load_store_unit_i/data_rdata_ex_o_tag (riscv_load_store_unit)
+                                                          0.00       6.90 r
+  id_stage_i/regfile_wdata_wb_i_tag (riscv_id_stage_N_HWLP2)
+                                                          0.00       6.90 r
+  id_stage_i/load_i_propagation/regfile_wdata_wb_i_tag (riscv_load_propagation)
+                                                          0.00       6.90 r
+  id_stage_i/load_i_propagation/U7/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.14       7.04 f
+  id_stage_i/load_i_propagation/U8/X (SAEDRVT14_OA21_1)
+                                                          0.06       7.10 f
+  id_stage_i/load_i_propagation/U4/X (SAEDRVT14_OAI22_0P5)
+                                                          0.09       7.19 r
+  id_stage_i/load_i_propagation/U3/X (SAEDRVT14_AN2_MM_2)
+                                                          0.68       7.87 r
+  id_stage_i/load_i_propagation/regfile_dest_tag (riscv_load_propagation)
+                                                          0.00       7.87 r
+  id_stage_i/load_i_check/regfile_dest_tag (riscv_load_check)
+                                                          0.00       7.87 r
+  id_stage_i/load_i_check/U2/X (SAEDRVT14_AO22_0P75)      0.12       7.99 r
+  id_stage_i/load_i_check/U3/X (SAEDRVT14_AO32_U_0P5)     0.07       8.06 r
+  id_stage_i/load_i_check/exception_o (riscv_load_check)
+                                                          0.00       8.06 r
+  id_stage_i/U296/X (SAEDRVT14_OR3_0P5)                   0.07       8.13 r
+  id_stage_i/U297/X (SAEDRVT14_AO21_1)                    0.07       8.20 r
+  id_stage_i/controller_i/illegal_insn_i (riscv_controller)
+                                                          0.00       8.20 r
+  id_stage_i/controller_i/U144/X (SAEDRVT14_OR4_1)        0.14       8.34 r
+  id_stage_i/controller_i/deassert_we_o (riscv_controller)
+                                                          0.00       8.34 r
+  id_stage_i/decoder_i/deassert_we_i (riscv_decoder)      0.00       8.34 r
+  id_stage_i/decoder_i/U80/X (SAEDRVT14_OR4_1)            0.09       8.43 r
+  id_stage_i/decoder_i/U81/X (SAEDRVT14_NR2_1)            0.17       8.60 f
+  id_stage_i/decoder_i/eret_insn_o (riscv_decoder)        0.00       8.60 f
+  id_stage_i/controller_i/eret_insn_i (riscv_controller)
+                                                          0.00       8.60 f
+  id_stage_i/controller_i/U39/X (SAEDRVT14_ND2_CDC_1)     0.31       8.90 r
+  id_stage_i/controller_i/U40/X (SAEDRVT14_INV_S_0P5)     0.20       9.10 f
+  id_stage_i/controller_i/U55/X (SAEDRVT14_NR2_1)         0.17       9.28 r
+  id_stage_i/controller_i/U57/X (SAEDRVT14_OAI22_0P5)     0.15       9.42 f
+  id_stage_i/controller_i/U5/X (SAEDRVT14_OR3_1)          0.10       9.52 f
+  id_stage_i/controller_i/pc_set_o (riscv_controller)     0.00       9.52 f
+  id_stage_i/pc_set_o (riscv_id_stage_N_HWLP2)            0.00       9.52 f
+  if_stage_i/pc_set_i (riscv_if_stage_N_HWLP2_RDATA_WIDTH32)
+                                                          0.00       9.52 f
+  if_stage_i/U9/X (SAEDRVT14_INV_0P75)                    0.11       9.63 r
+  if_stage_i/U5/X (SAEDRVT14_OAI21_0P5)                   0.52      10.15 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/branch_i (riscv_prefetch_buffer)
+                                                          0.00      10.15 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/U26/X (SAEDRVT14_INV_S_1)
+                                                          0.56      10.71 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U164/X (SAEDRVT14_INV_S_1)
+                                                          0.70      11.41 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/U4/X (SAEDRVT14_OAI22_1)
+                                                          0.89      12.30 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U5/X (SAEDRVT14_BUF_1)
+                                                          0.67      12.97 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U273/X (SAEDRVT14_AO21B_0P5)
+                                                          0.18      13.14 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/instr_addr_o[3] (riscv_prefetch_buffer)
+                                                          0.00      13.14 r
+  if_stage_i/instr_addr_o[3] (riscv_if_stage_N_HWLP2_RDATA_WIDTH32)
+                                                          0.00      13.14 r
+  instr_addr_o[3] (out)                                   0.00      13.14 r
+  data arrival time                                                 13.14
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  output external delay                                  -6.00      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.14
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.86
+
+
+  Startpoint: data_rdata_i_tag[2]
+              (input port clocked by clk)
+  Endpoint: instr_addr_o[2]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  riscv_core         16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    6.00       6.00 r
+  data_rdata_i_tag[2] (in)                                0.00       6.00 r
+  load_store_unit_i/data_rdata_i_tag[2] (riscv_load_store_unit)
+                                                          0.00       6.00 r
+  load_store_unit_i/U165/X (SAEDRVT14_AOI21_0P5)          0.04       6.04 f
+  load_store_unit_i/U167/X (SAEDRVT14_OAI22_0P5)          0.14       6.18 r
+  load_store_unit_i/U168/X (SAEDRVT14_AOI21_0P5)          0.13       6.31 f
+  load_store_unit_i/U169/X (SAEDRVT14_ND2_CDC_1)          0.07       6.38 r
+  load_store_unit_i/U5/X (SAEDRVT14_OAI22_0P5)            0.11       6.49 f
+  load_store_unit_i/U176/X (SAEDRVT14_OAI21_0P5)          0.15       6.64 r
+  load_store_unit_i/U4/X (SAEDRVT14_INV_S_0P5)            0.10       6.74 f
+  load_store_unit_i/U3/X (SAEDRVT14_OAI22_1)              0.16       6.90 r
+  load_store_unit_i/data_rdata_ex_o_tag (riscv_load_store_unit)
+                                                          0.00       6.90 r
+  id_stage_i/regfile_wdata_wb_i_tag (riscv_id_stage_N_HWLP2)
+                                                          0.00       6.90 r
+  id_stage_i/load_i_propagation/regfile_wdata_wb_i_tag (riscv_load_propagation)
+                                                          0.00       6.90 r
+  id_stage_i/load_i_propagation/U7/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.14       7.04 f
+  id_stage_i/load_i_propagation/U8/X (SAEDRVT14_OA21_1)
+                                                          0.06       7.10 f
+  id_stage_i/load_i_propagation/U4/X (SAEDRVT14_OAI22_0P5)
+                                                          0.09       7.19 r
+  id_stage_i/load_i_propagation/U3/X (SAEDRVT14_AN2_MM_2)
+                                                          0.68       7.87 r
+  id_stage_i/load_i_propagation/regfile_dest_tag (riscv_load_propagation)
+                                                          0.00       7.87 r
+  id_stage_i/load_i_check/regfile_dest_tag (riscv_load_check)
+                                                          0.00       7.87 r
+  id_stage_i/load_i_check/U2/X (SAEDRVT14_AO22_0P75)      0.12       7.99 r
+  id_stage_i/load_i_check/U3/X (SAEDRVT14_AO32_U_0P5)     0.07       8.06 r
+  id_stage_i/load_i_check/exception_o (riscv_load_check)
+                                                          0.00       8.06 r
+  id_stage_i/U296/X (SAEDRVT14_OR3_0P5)                   0.07       8.13 r
+  id_stage_i/U297/X (SAEDRVT14_AO21_1)                    0.07       8.20 r
+  id_stage_i/controller_i/illegal_insn_i (riscv_controller)
+                                                          0.00       8.20 r
+  id_stage_i/controller_i/U144/X (SAEDRVT14_OR4_1)        0.14       8.34 r
+  id_stage_i/controller_i/deassert_we_o (riscv_controller)
+                                                          0.00       8.34 r
+  id_stage_i/decoder_i/deassert_we_i (riscv_decoder)      0.00       8.34 r
+  id_stage_i/decoder_i/U80/X (SAEDRVT14_OR4_1)            0.09       8.43 r
+  id_stage_i/decoder_i/U81/X (SAEDRVT14_NR2_1)            0.17       8.60 f
+  id_stage_i/decoder_i/eret_insn_o (riscv_decoder)        0.00       8.60 f
+  id_stage_i/controller_i/eret_insn_i (riscv_controller)
+                                                          0.00       8.60 f
+  id_stage_i/controller_i/U39/X (SAEDRVT14_ND2_CDC_1)     0.31       8.90 r
+  id_stage_i/controller_i/U40/X (SAEDRVT14_INV_S_0P5)     0.20       9.10 f
+  id_stage_i/controller_i/U55/X (SAEDRVT14_NR2_1)         0.17       9.28 r
+  id_stage_i/controller_i/U57/X (SAEDRVT14_OAI22_0P5)     0.15       9.42 f
+  id_stage_i/controller_i/U5/X (SAEDRVT14_OR3_1)          0.10       9.52 f
+  id_stage_i/controller_i/pc_set_o (riscv_controller)     0.00       9.52 f
+  id_stage_i/pc_set_o (riscv_id_stage_N_HWLP2)            0.00       9.52 f
+  if_stage_i/pc_set_i (riscv_if_stage_N_HWLP2_RDATA_WIDTH32)
+                                                          0.00       9.52 f
+  if_stage_i/U9/X (SAEDRVT14_INV_0P75)                    0.11       9.63 r
+  if_stage_i/U5/X (SAEDRVT14_OAI21_0P5)                   0.52      10.15 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/branch_i (riscv_prefetch_buffer)
+                                                          0.00      10.15 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/U26/X (SAEDRVT14_INV_S_1)
+                                                          0.56      10.71 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U164/X (SAEDRVT14_INV_S_1)
+                                                          0.70      11.41 f
+  if_stage_i/prefetch_32.prefetch_buffer_i/U4/X (SAEDRVT14_OAI22_1)
+                                                          0.89      12.30 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U5/X (SAEDRVT14_BUF_1)
+                                                          0.67      12.97 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/U260/X (SAEDRVT14_AO21B_0P5)
+                                                          0.18      13.14 r
+  if_stage_i/prefetch_32.prefetch_buffer_i/instr_addr_o[2] (riscv_prefetch_buffer)
+                                                          0.00      13.14 r
+  if_stage_i/instr_addr_o[2] (riscv_if_stage_N_HWLP2_RDATA_WIDTH32)
+                                                          0.00      13.14 r
+  instr_addr_o[2] (out)                                   0.00      13.14 r
+  data arrival time                                                 13.14
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  output external delay                                  -6.00      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.14
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.86
+
+
+1

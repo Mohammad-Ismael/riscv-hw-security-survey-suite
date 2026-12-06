@@ -1,0 +1,413 @@
+ 
+****************************************
+Report : area
+Design : protego_top
+Version: O-2018.06-SP5-3
+Date   : Sun Dec  6 18:03:49 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'protego_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+Number of ports:                        25029
+Number of nets:                         49087
+Number of cells:                        31913
+Number of combinational cells:          30543
+Number of sequential cells:              1183
+Number of macros/black boxes:               0
+Number of buf/inv:                       7736
+Number of references:                       3
+
+Combinational area:              17907.230302
+Buf/Inv area:                     3429.988765
+Noncombinational area:            1376.222389
+Macro/Black Box area:                0.000000
+Net Interconnect area:           16924.058534
+
+Total cell area:                 19283.452691
+Total area:                      36207.511225
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------------------------------------------------------------
+protego_top                       19283.4527    100.0      0.8880     0.0000  0.0000  protego_top
+i_axi_io_pmp                      19282.5647    100.0    465.4008     0.0000  0.0000  axi_io_pmp_00000040_00000040_00000004_00000001_56_54_16_16_10_4
+i_axi_io_pmp/i_axi_demux            677.6772      3.5     37.3848     2.6640  0.0000  axi_demux_00000004_2_00000004_00000004_0_0_0_0_0_0
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter
+                                    285.4032      1.5    113.6196    17.0496  0.0000  axi_demux_id_counters_00000004_00000002_0
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[0].i_in_flight_cnt
+                                     10.6560      0.1      7.4592     3.1968  0.0000  delta_counter_00000002_0_15
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[10].i_in_flight_cnt
+                                      9.9456      0.1      6.7488     3.1968  0.0000  delta_counter_00000002_0_5
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[11].i_in_flight_cnt
+                                     10.5228      0.1      6.7932     3.7296  0.0000  delta_counter_00000002_0_4
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[12].i_in_flight_cnt
+                                      9.2796      0.0      6.0828     3.1968  0.0000  delta_counter_00000002_0_3
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[13].i_in_flight_cnt
+                                      9.5016      0.0      6.3048     3.1968  0.0000  delta_counter_00000002_0_2
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[14].i_in_flight_cnt
+                                      9.8124      0.1      6.6156     3.1968  0.0000  delta_counter_00000002_0_1
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[15].i_in_flight_cnt
+                                      8.4804      0.0      5.2836     3.1968  0.0000  delta_counter_00000002_0_0
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[1].i_in_flight_cnt
+                                      9.5460      0.0      6.3492     3.1968  0.0000  delta_counter_00000002_0_14
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[2].i_in_flight_cnt
+                                      8.8356      0.0      5.6388     3.1968  0.0000  delta_counter_00000002_0_13
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[3].i_in_flight_cnt
+                                      9.1464      0.0      5.9496     3.1968  0.0000  delta_counter_00000002_0_12
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[4].i_in_flight_cnt
+                                      9.5460      0.0      6.3492     3.1968  0.0000  delta_counter_00000002_0_11
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[5].i_in_flight_cnt
+                                      9.7680      0.1      6.5712     3.1968  0.0000  delta_counter_00000002_0_10
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[6].i_in_flight_cnt
+                                     10.9224      0.1      7.7256     3.1968  0.0000  delta_counter_00000002_0_9
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[7].i_in_flight_cnt
+                                      9.9012      0.1      6.7044     3.1968  0.0000  delta_counter_00000002_0_8
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[8].i_in_flight_cnt
+                                      8.7912      0.0      5.5944     3.1968  0.0000  delta_counter_00000002_0_7
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_ar_id_counter.i_ar_id_counter/gen_counters[9].i_in_flight_cnt
+                                     10.0788      0.1      6.3492     3.7296  0.0000  delta_counter_00000002_0_6
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter
+                                    264.2244      1.4    126.0072    17.0496  0.0000  axi_demux_id_counters_00000004_00000002_1
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[0].i_in_flight_cnt
+                                      7.2372      0.0      4.0404     3.1968  0.0000  delta_counter_00000002_0_31
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[10].i_in_flight_cnt
+                                      8.3916      0.0      4.6620     3.7296  0.0000  delta_counter_00000002_0_21
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[11].i_in_flight_cnt
+                                      7.9476      0.0      4.7508     3.1968  0.0000  delta_counter_00000002_0_20
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[12].i_in_flight_cnt
+                                      7.9476      0.0      4.7508     3.1968  0.0000  delta_counter_00000002_0_19
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[13].i_in_flight_cnt
+                                      7.1928      0.0      3.9960     3.1968  0.0000  delta_counter_00000002_0_18
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[14].i_in_flight_cnt
+                                      7.9476      0.0      4.7508     3.1968  0.0000  delta_counter_00000002_0_17
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[15].i_in_flight_cnt
+                                      7.9476      0.0      4.7508     3.1968  0.0000  delta_counter_00000002_0_16
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[1].i_in_flight_cnt
+                                      7.1928      0.0      3.9960     3.1968  0.0000  delta_counter_00000002_0_30
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[2].i_in_flight_cnt
+                                      7.1928      0.0      3.9960     3.1968  0.0000  delta_counter_00000002_0_29
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[3].i_in_flight_cnt
+                                      7.1928      0.0      3.9960     3.1968  0.0000  delta_counter_00000002_0_28
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[4].i_in_flight_cnt
+                                      7.2372      0.0      4.0404     3.1968  0.0000  delta_counter_00000002_0_27
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[5].i_in_flight_cnt
+                                      7.6812      0.0      4.4844     3.1968  0.0000  delta_counter_00000002_0_26
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[6].i_in_flight_cnt
+                                      7.4592      0.0      4.2624     3.1968  0.0000  delta_counter_00000002_0_25
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[7].i_in_flight_cnt
+                                      7.1928      0.0      3.9960     3.1968  0.0000  delta_counter_00000002_0_24
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[8].i_in_flight_cnt
+                                      7.4592      0.0      4.2624     3.1968  0.0000  delta_counter_00000002_0_23
+i_axi_io_pmp/i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/gen_counters[9].i_in_flight_cnt
+                                      7.9476      0.0      4.7508     3.1968  0.0000  delta_counter_00000002_0_22
+i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg
+                                      0.4884      0.0      0.4884     0.0000  0.0000  spill_register_1_3
+i_axi_io_pmp/i_axi_demux/gen_demux.i_ar_spill_reg/spill_register_flushable_i
+                                      0.0000      0.0      0.0000     0.0000  0.0000  spill_register_flushable_1_3
+i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg
+                                      0.4884      0.0      0.4884     0.0000  0.0000  spill_register_1
+i_axi_io_pmp/i_axi_demux/gen_demux.i_aw_spill_reg/spill_register_flushable_i
+                                      0.0000      0.0      0.0000     0.0000  0.0000  spill_register_flushable_1
+i_axi_io_pmp/i_axi_demux/gen_demux.i_b_mux
+                                     14.5188      0.1     10.2564     4.2624  0.0000  rr_arb_tree_00000002_1_1
+i_axi_io_pmp/i_axi_demux/gen_demux.i_b_spill_reg
+                                      0.4884      0.0      0.4884     0.0000  0.0000  spill_register_1_2
+i_axi_io_pmp/i_axi_demux/gen_demux.i_b_spill_reg/spill_register_flushable_i
+                                      0.0000      0.0      0.0000     0.0000  0.0000  spill_register_flushable_1_2
+i_axi_io_pmp/i_axi_demux/gen_demux.i_r_mux
+                                     39.7380      0.2     35.4756     4.2624  0.0000  rr_arb_tree_00000002_1_1_1
+i_axi_io_pmp/i_axi_demux/gen_demux.i_r_spill_reg
+                                      0.4884      0.0      0.4884     0.0000  0.0000  spill_register_1_4
+i_axi_io_pmp/i_axi_demux/gen_demux.i_r_spill_reg/spill_register_flushable_i
+                                      0.0000      0.0      0.0000     0.0000  0.0000  spill_register_flushable_1_4
+i_axi_io_pmp/i_axi_demux/gen_demux.i_w_fifo
+                                     31.3020      0.2     19.0476    12.2544  0.0000  fifo_v3_0_00000004
+i_axi_io_pmp/i_axi_demux/gen_demux.i_w_spill_reg
+                                      0.4884      0.0      0.4884     0.0000  0.0000  spill_register_1_1
+i_axi_io_pmp/i_axi_demux/gen_demux.i_w_spill_reg/spill_register_flushable_i
+                                      0.0000      0.0      0.0000     0.0000  0.0000  spill_register_flushable_1_1
+i_axi_io_pmp/i_axi_err_slv          125.1192      0.6      9.9900     1.0656  0.0000  axi_err_slv_00000004_2_00000040_ca11ab1ebadcab1e_1_1
+i_axi_io_pmp/i_axi_err_slv/genblk1.i_atop_filter
+                                     17.8488      0.1     14.6520     3.1968  0.0000  axi_atop_filter_00000004_00000001
+i_axi_io_pmp/i_axi_err_slv/i_b_fifo
+                                     34.4544      0.2     17.3604    17.0940  0.0000  fifo_v3_0_00000002
+i_axi_io_pmp/i_axi_err_slv/i_r_counter
+                                     24.3312      0.1      0.8880     0.0000  0.0000  counter_WIDTH8
+i_axi_io_pmp/i_axi_err_slv/i_r_counter/i_counter
+                                     23.4432      0.1     14.9184     8.5248  0.0000  delta_counter_00000008_0
+i_axi_io_pmp/i_axi_err_slv/i_r_fifo
+                                     24.0648      0.1     10.2120    13.8528  0.0000  fifo_v3_0_00000001
+i_axi_io_pmp/i_axi_err_slv/i_w_fifo
+                                     13.3644      0.1      5.3724     7.9920  0.0000  fifo_v3_1_00000001
+i_axi_io_pmp/i_io_pmp_reg_top      2695.0800     14.0    502.5192     0.0000  0.0000  io_pmp_reg_top_250242
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_0
+                                    118.6368      0.6     34.7208    63.9360  0.0000  prim_subreg_54_RW_00000000000000_15
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_0/wr_en_data_arb
+                                     19.9800      0.1     19.9800     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_15
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_1
+                                    128.0496      0.7     44.7552    63.8028  0.0000  prim_subreg_54_RW_00000000000000_14
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_1/wr_en_data_arb
+                                     19.4916      0.1     19.4916     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_14
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_10
+                                    113.7084      0.6     30.4140    63.8916  0.0000  prim_subreg_54_RW_00000000000000_5
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_10/wr_en_data_arb
+                                     19.4028      0.1     19.4028     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_5
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_11
+                                    114.3300      0.6     30.9912    63.9360  0.0000  prim_subreg_54_RW_00000000000000_4
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_11/wr_en_data_arb
+                                     19.4028      0.1     19.4028     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_4
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_12
+                                    113.7084      0.6     31.0356    63.8472  0.0000  prim_subreg_54_RW_00000000000000_3
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_12/wr_en_data_arb
+                                     18.8256      0.1     18.8256     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_3
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_13
+                                    112.6872      0.6     29.0820    63.9360  0.0000  prim_subreg_54_RW_00000000000000_2
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_13/wr_en_data_arb
+                                     19.6692      0.1     19.6692     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_2
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_14
+                                    117.4824      0.6     34.5432    64.3356  0.0000  prim_subreg_54_RW_00000000000000_1
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_14/wr_en_data_arb
+                                     18.6036      0.1     18.6036     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_1
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_15
+                                    119.5692      0.6     35.2536    63.8472  0.0000  prim_subreg_54_RW_00000000000000_0
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_15/wr_en_data_arb
+                                     20.4684      0.1     20.4684     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_0
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_2
+                                    115.1736      0.6     31.9236    63.9360  0.0000  prim_subreg_54_RW_00000000000000_13
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_2/wr_en_data_arb
+                                     19.3140      0.1     19.3140     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_13
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_3
+                                    121.2120      0.6     37.2960    64.5132  0.0000  prim_subreg_54_RW_00000000000000_12
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_3/wr_en_data_arb
+                                     19.4028      0.1     19.4028     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_12
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_4
+                                    118.3260      0.6     35.5644    63.4920  0.0000  prim_subreg_54_RW_00000000000000_11
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_4/wr_en_data_arb
+                                     19.2696      0.1     19.2696     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_11
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_5
+                                    114.9960      0.6     32.9892    63.8472  0.0000  prim_subreg_54_RW_00000000000000_10
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_5/wr_en_data_arb
+                                     18.1596      0.1     18.1596     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_10
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_6
+                                    116.1060      0.6     32.0568    63.6696  0.0000  prim_subreg_54_RW_00000000000000_9
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_6/wr_en_data_arb
+                                     20.3796      0.1     20.3796     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_9
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_7
+                                    115.1736      0.6     32.1900    63.7584  0.0000  prim_subreg_54_RW_00000000000000_8
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_7/wr_en_data_arb
+                                     19.2252      0.1     19.2252     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_8
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_8
+                                    116.8164      0.6     33.3888    63.8472  0.0000  prim_subreg_54_RW_00000000000000_7
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_8/wr_en_data_arb
+                                     19.5804      0.1     19.5804     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_7
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_9
+                                    116.9052      0.6     34.4544    63.5808  0.0000  prim_subreg_54_RW_00000000000000_6
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_addr_9/wr_en_data_arb
+                                     18.8700      0.1     18.8700     0.0000  0.0000  prim_subreg_arb_DW54_SWACCESSRW_6
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_0
+                                     19.4028      0.1      8.1252     8.7912  0.0000  prim_subreg_8_RW_00_15
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_0/wr_en_data_arb
+                                      2.4864      0.0      2.4864     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_15
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_1
+                                     18.9144      0.1      6.2160     8.7912  0.0000  prim_subreg_8_RW_00_14
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_1/wr_en_data_arb
+                                      3.9072      0.0      3.9072     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_14
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_2
+                                     17.1384      0.1      5.8608     8.7912  0.0000  prim_subreg_8_RW_00_13
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_2/wr_en_data_arb
+                                      2.4864      0.0      2.4864     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_13
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_3
+                                     20.6016      0.1      7.9032     8.7912  0.0000  prim_subreg_8_RW_00_12
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_3/wr_en_data_arb
+                                      3.9072      0.0      3.9072     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_12
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_4
+                                     21.1788      0.1      8.4804     8.7912  0.0000  prim_subreg_8_RW_00_11
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_4/wr_en_data_arb
+                                      3.9072      0.0      3.9072     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_11
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_5
+                                     17.6268      0.1      4.9284     8.7912  0.0000  prim_subreg_8_RW_00_10
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_5/wr_en_data_arb
+                                      3.9072      0.0      3.9072     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_10
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_6
+                                     18.9588      0.1      6.2604     8.7912  0.0000  prim_subreg_8_RW_00_9
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_6/wr_en_data_arb
+                                      3.9072      0.0      3.9072     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_9
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_7
+                                     17.4492      0.1      6.0384     8.9244  0.0000  prim_subreg_8_RW_00_8
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_0_pmp_cfg_7/wr_en_data_arb
+                                      2.4864      0.0      2.4864     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_8
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_10
+                                     19.3140      0.1      7.6812     8.7912  0.0000  prim_subreg_8_RW_00_5
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_10/wr_en_data_arb
+                                      2.8416      0.0      2.8416     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_5
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_11
+                                     20.5128      0.1      8.9244     8.7912  0.0000  prim_subreg_8_RW_00_4
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_11/wr_en_data_arb
+                                      2.7972      0.0      2.7972     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_4
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_12
+                                     20.9124      0.1      9.2796     8.7912  0.0000  prim_subreg_8_RW_00_3
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_12/wr_en_data_arb
+                                      2.8416      0.0      2.8416     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_3
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_13
+                                     21.4008      0.1      7.0596     8.7912  0.0000  prim_subreg_8_RW_00_2
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_13/wr_en_data_arb
+                                      5.5500      0.0      5.5500     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_2
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_14
+                                     22.7328      0.1      8.3472     8.8356  0.0000  prim_subreg_8_RW_00_1
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_14/wr_en_data_arb
+                                      5.5500      0.0      5.5500     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_1
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_15
+                                     20.2020      0.1      5.7276     8.9244  0.0000  prim_subreg_8_RW_00_0
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_15/wr_en_data_arb
+                                      5.5500      0.0      5.5500     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_0
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_8
+                                     21.3120      0.1      7.0596     8.7024  0.0000  prim_subreg_8_RW_00_7
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_8/wr_en_data_arb
+                                      5.5500      0.0      5.5500     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_7
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_9
+                                     22.0224      0.1      7.6812     8.7912  0.0000  prim_subreg_8_RW_00_6
+i_axi_io_pmp/i_io_pmp_reg_top/u_pmp_cfg_1_pmp_cfg_9/wr_en_data_arb
+                                      5.5500      0.0      5.5500     0.0000  0.0000  prim_subreg_arb_DW8_SWACCESSRW_6
+i_axi_io_pmp/i_read_pmp            6430.8960     33.3    273.5040     0.0000  0.0000  pmp_00000038_00000036_00000010_0000000a_1
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[0].i_pmp_entry
+                                    408.8796      2.1    297.9240     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_31
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[0].i_pmp_entry/i_lzc
+                                    110.9556      0.6    110.9556     0.0000  0.0000  lzc_00000038_0_31
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[10].i_pmp_entry
+                                    408.0804      2.1    293.2620     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_21
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[10].i_pmp_entry/i_lzc
+                                    114.8184      0.6    114.8184     0.0000  0.0000  lzc_00000038_0_21
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[11].i_pmp_entry
+                                    394.5384      2.0    285.3588     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_20
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[11].i_pmp_entry/i_lzc
+                                    109.1796      0.6    109.1796     0.0000  0.0000  lzc_00000038_0_20
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[12].i_pmp_entry
+                                    377.1336      2.0    268.6644     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_19
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[12].i_pmp_entry/i_lzc
+                                    108.4692      0.6    108.4692     0.0000  0.0000  lzc_00000038_0_19
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[13].i_pmp_entry
+                                    360.7500      1.9    255.7440     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_18
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[13].i_pmp_entry/i_lzc
+                                    105.0060      0.5    105.0060     0.0000  0.0000  lzc_00000038_0_18
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[14].i_pmp_entry
+                                    382.5948      2.0    277.8552     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_17
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[14].i_pmp_entry/i_lzc
+                                    104.7396      0.5    104.7396     0.0000  0.0000  lzc_00000038_0_17
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry
+                                    362.5704      1.9    260.4948     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_16
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc
+                                    102.0756      0.5    102.0756     0.0000  0.0000  lzc_00000038_0_16
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[1].i_pmp_entry
+                                    389.2104      2.0    284.6928     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_30
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[1].i_pmp_entry/i_lzc
+                                    104.5176      0.5    104.5176     0.0000  0.0000  lzc_00000038_0_30
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[2].i_pmp_entry
+                                    398.9340      2.1    282.7836     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_29
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[2].i_pmp_entry/i_lzc
+                                    116.1504      0.6    116.1504     0.0000  0.0000  lzc_00000038_0_29
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[3].i_pmp_entry
+                                    409.4568      2.1    291.6636     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_28
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[3].i_pmp_entry/i_lzc
+                                    117.7932      0.6    117.7932     0.0000  0.0000  lzc_00000038_0_28
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[4].i_pmp_entry
+                                    363.9024      1.9    256.4100     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_27
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc
+                                    107.4924      0.6    107.4924     0.0000  0.0000  lzc_00000038_0_27
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[5].i_pmp_entry
+                                    414.0300      2.1    298.3680     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_26
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[5].i_pmp_entry/i_lzc
+                                    115.6620      0.6    115.6620     0.0000  0.0000  lzc_00000038_0_26
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[6].i_pmp_entry
+                                    376.7340      2.0    273.8148     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_25
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[6].i_pmp_entry/i_lzc
+                                    102.9192      0.5    102.9192     0.0000  0.0000  lzc_00000038_0_25
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[7].i_pmp_entry
+                                    371.3616      1.9    260.0064     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_24
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[7].i_pmp_entry/i_lzc
+                                    111.3552      0.6    111.3552     0.0000  0.0000  lzc_00000038_0_24
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[8].i_pmp_entry
+                                    384.5928      2.0    272.1276     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_23
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[8].i_pmp_entry/i_lzc
+                                    112.4652      0.6    112.4652     0.0000  0.0000  lzc_00000038_0_23
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[9].i_pmp_entry
+                                    354.6228      1.8    257.1204     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_22
+i_axi_io_pmp/i_read_pmp/gen_pmp.genblk1[9].i_pmp_entry/i_lzc
+                                     97.5024      0.5     97.5024     0.0000  0.0000  lzc_00000038_0_22
+i_axi_io_pmp/i_write_pmp           8888.3916     46.1    423.8424     0.0000  0.0000  pmp_00000038_00000036_00000010_0000000a_0
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[0].i_pmp_entry
+                                    589.6764      3.1    440.9808     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_15
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[0].i_pmp_entry/i_lzc
+                                    148.6956      0.8    148.6956     0.0000  0.0000  lzc_00000038_0_15
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[10].i_pmp_entry
+                                    500.2104      2.6    375.2688     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_5
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[10].i_pmp_entry/i_lzc
+                                    124.9416      0.6    124.9416     0.0000  0.0000  lzc_00000038_0_5
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[11].i_pmp_entry
+                                    521.0784      2.7    390.4536     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_4
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[11].i_pmp_entry/i_lzc
+                                    130.6248      0.7    130.6248     0.0000  0.0000  lzc_00000038_0_4
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[12].i_pmp_entry
+                                    492.1740      2.6    359.3292     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_3
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[12].i_pmp_entry/i_lzc
+                                    132.8448      0.7    132.8448     0.0000  0.0000  lzc_00000038_0_3
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[13].i_pmp_entry
+                                    519.2580      2.7    389.3880     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_2
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[13].i_pmp_entry/i_lzc
+                                    129.8700      0.7    129.8700     0.0000  0.0000  lzc_00000038_0_2
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[14].i_pmp_entry
+                                    471.4392      2.4    353.4240     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_1
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[14].i_pmp_entry/i_lzc
+                                    118.0152      0.6    118.0152     0.0000  0.0000  lzc_00000038_0_1
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[15].i_pmp_entry
+                                    466.5108      2.4    342.7236     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_0
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[15].i_pmp_entry/i_lzc
+                                    123.7872      0.6    123.7872     0.0000  0.0000  lzc_00000038_0_0
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[1].i_pmp_entry
+                                    575.8236      3.0    421.3560     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_14
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[1].i_pmp_entry/i_lzc
+                                    154.4676      0.8    154.4676     0.0000  0.0000  lzc_00000038_0_14
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry
+                                    577.9992      3.0    431.7456     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_13
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[2].i_pmp_entry/i_lzc
+                                    146.2536      0.8    146.2536     0.0000  0.0000  lzc_00000038_0_13
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[3].i_pmp_entry
+                                    597.9348      3.1    435.5196     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_12
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[3].i_pmp_entry/i_lzc
+                                    162.4152      0.8    162.4152     0.0000  0.0000  lzc_00000038_0_12
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry
+                                    582.9720      3.0    432.1008     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_11
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[4].i_pmp_entry/i_lzc
+                                    150.8712      0.8    150.8712     0.0000  0.0000  lzc_00000038_0_11
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[5].i_pmp_entry
+                                    499.8996      2.6    382.5504     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_10
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[5].i_pmp_entry/i_lzc
+                                    117.3492      0.6    117.3492     0.0000  0.0000  lzc_00000038_0_10
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[6].i_pmp_entry
+                                    515.2176      2.7    374.8248     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_9
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[6].i_pmp_entry/i_lzc
+                                    140.3928      0.7    140.3928     0.0000  0.0000  lzc_00000038_0_9
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[7].i_pmp_entry
+                                    546.2532      2.8    416.6940     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_8
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[7].i_pmp_entry/i_lzc
+                                    129.5592      0.7    129.5592     0.0000  0.0000  lzc_00000038_0_8
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[8].i_pmp_entry
+                                    519.2136      2.7    393.5616     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_7
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[8].i_pmp_entry/i_lzc
+                                    125.6520      0.7    125.6520     0.0000  0.0000  lzc_00000038_0_7
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[9].i_pmp_entry
+                                    488.8884      2.5    359.1960     0.0000  0.0000  pmp_entry_00000038_00000036_0000000a_6
+i_axi_io_pmp/i_write_pmp/gen_pmp.genblk1[9].i_pmp_entry/i_lzc
+                                    129.6924      0.7    129.6924     0.0000  0.0000  lzc_00000038_0_6
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------------------------------------------------------------
+Total                                                  17907.2303  1376.2224  0.0000
+
+1

@@ -12,6 +12,13 @@
 # EDA & Simulation build artifacts
 obj_dir/
 build/
+simv
+simv.daidir/
+csrc/
+work/
+ucli.key
+*.svf
+command.log
 *.vcd
 *.fst
 trace_core_*.log

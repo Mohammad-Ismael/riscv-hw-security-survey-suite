@@ -37,7 +37,7 @@ To execute all hardware verification tests across all cloned architectures in se
 cd repositories
 bash run_all_simulations.sh
 ```
-**Current Status**: **`12 / 12 targets PASSED`**.
+**Current Status**: **`13 / 13 targets PASSED`**.
 
 ---
 
@@ -57,6 +57,7 @@ bash run_all_simulations.sh
 | 10 | **HDFI** | Berkeley Rocket (RV64) | `bash run_hdfi.sh` | Hardware Inspector | Validates 1-bit word-level memory tagging logic in Rocket Chip LSU and memory bus, confirming parallel tag verification with $<2\%$ runtime penalty. |
 | 11 | **OpenTitan** | Dual-Ibex (RV32) | `bash run_opentitan.sh` | RTL Inspector | Validates dual-core lockstep Ibex comparator, PRINCE 64-bit real-time SRAM scrambler, and OTBN PQC coprocessor, confirming hardware RoT silicon security boundary. |
 | 12 | **PULP Cheshire**| OpenHW CVA6 (RV64) | `bash run_cheshire.sh` | RTL Inspector | Validates CVA6 64-bit SoC wrapper, secure boot ROM, and AXI4 PMP address slicing filters, confirming modular lightweight peripheral isolation ($<5\%$ SoC area). |
+| 13 | **FTR-SE** | Ariane / CVA6 (RV64) | `bash run_ftr_se.sh` | **Verilator 5.032** + **Yosys 0.52** | Synthesizes `PUF_Top` (9,075 generic cells in Yosys) and executes Verilator C++ co-simulation of the PUF/ECC key-reconstruction controller alongside POCA FSM, TRNG, and SHA/RSA/DH RTL. |
 
 ---
 

@@ -32,6 +32,8 @@ repositories/Raft/
 repositories/JARVIS/
 repositories/cheshire/
 repositories/opentitan/
+repositories/ftr-se/
+yosys_ftrse.log
 
 # Temporary python/WSL files
 __pycache__/

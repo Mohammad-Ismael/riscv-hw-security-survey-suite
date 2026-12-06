@@ -107,6 +107,9 @@ run_test "OpenTitan Silicon RoT" "." "run_opentitan.sh"
 # 12. PULP Cheshire Secure Subsystem & Hardware RoT (CVA6)
 run_test "PULP Cheshire Secure Subsystem" "." "run_cheshire.sh"
 
+# 13. FTR-SE PUF-Anchored Hardware Security Engine (Ariane/CVA6)
+run_test "FTR-SE Security Engine" "." "run_ftr_se.sh"
+
 echo ""
 echo "======================================================================"
 echo "  Verification Summary: $PASSED_COUNT / $TOTAL_COUNT targets PASSED!"

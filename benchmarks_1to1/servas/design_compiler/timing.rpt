@@ -1,0 +1,1287 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : servas_top
+Version: O-2018.06-SP5-3
+Date   : Sun Dec  6 23:57:10 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][13]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  servas_top         140000                saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00 #     0.00 r
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg/Q (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.64       0.64 f
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_o (issue_read_operands_00000002)
+                                                          0.00       0.64 f
+  u_ariane/issue_stage_i/alu_valid_o (issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2)
+                                                          0.00       0.64 f
+  u_ariane/ex_stage_i/alu_valid_i (ex_stage_16)           0.00       0.64 f
+  u_ariane/ex_stage_i/U28/X (SAEDRVT14_BUF_6)             0.47       1.11 f
+  u_ariane/ex_stage_i/U172/X (SAEDRVT14_NR2_MM_1)         0.92       2.03 r
+  u_ariane/ex_stage_i/U22/X (SAEDRVT14_BUF_3)             0.77       2.80 r
+  u_ariane/ex_stage_i/U17/X (SAEDRVT14_BUF_6)             0.68       3.48 r
+  u_ariane/ex_stage_i/U195/X (SAEDRVT14_NR2_1)            0.26       3.74 f
+  u_ariane/ex_stage_i/alu_i/fu_data_i[operator][5] (alu)
+                                                          0.00       3.74 f
+  u_ariane/ex_stage_i/alu_i/U367/X (SAEDRVT14_OR3_0P5)
+                                                          0.08       3.81 f
+  u_ariane/ex_stage_i/alu_i/U99/X (SAEDRVT14_NR2_1)       0.09       3.90 r
+  u_ariane/ex_stage_i/alu_i/U370/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.17       4.07 f
+  u_ariane/ex_stage_i/alu_i/U34/X (SAEDRVT14_OAI22_0P5)
+                                                          0.34       4.41 r
+  u_ariane/ex_stage_i/alu_i/U35/X (SAEDRVT14_INV_S_2)     0.74       5.15 f
+  u_ariane/ex_stage_i/alu_i/U37/X (SAEDRVT14_INV_3)       1.10       6.25 r
+  u_ariane/ex_stage_i/alu_i/U373/X (SAEDRVT14_OAI22_0P5)
+                                                          0.22       6.47 f
+  u_ariane/ex_stage_i/alu_i/U537/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.07       6.54 f
+  u_ariane/ex_stage_i/alu_i/U538/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.58 f
+  u_ariane/ex_stage_i/alu_i/U539/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.62 f
+  u_ariane/ex_stage_i/alu_i/U540/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.66 f
+  u_ariane/ex_stage_i/alu_i/U533/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.69 f
+  u_ariane/ex_stage_i/alu_i/U532/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.73 f
+  u_ariane/ex_stage_i/alu_i/U534/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.77 f
+  u_ariane/ex_stage_i/alu_i/U535/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.81 f
+  u_ariane/ex_stage_i/alu_i/U527/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.85 f
+  u_ariane/ex_stage_i/alu_i/U528/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.89 f
+  u_ariane/ex_stage_i/alu_i/U529/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.93 f
+  u_ariane/ex_stage_i/alu_i/U530/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.96 f
+  u_ariane/ex_stage_i/alu_i/U523/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.00 f
+  u_ariane/ex_stage_i/alu_i/U522/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.04 f
+  u_ariane/ex_stage_i/alu_i/U524/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.08 f
+  u_ariane/ex_stage_i/alu_i/U525/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.12 f
+  u_ariane/ex_stage_i/alu_i/U517/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.16 f
+  u_ariane/ex_stage_i/alu_i/U518/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.20 f
+  u_ariane/ex_stage_i/alu_i/U519/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.23 f
+  u_ariane/ex_stage_i/alu_i/U520/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.27 f
+  u_ariane/ex_stage_i/alu_i/U512/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.31 f
+  u_ariane/ex_stage_i/alu_i/U513/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.35 f
+  u_ariane/ex_stage_i/alu_i/U514/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.39 f
+  u_ariane/ex_stage_i/alu_i/U515/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.43 f
+  u_ariane/ex_stage_i/alu_i/U509/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.47 f
+  u_ariane/ex_stage_i/alu_i/U507/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.51 f
+  u_ariane/ex_stage_i/alu_i/U508/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.54 f
+  u_ariane/ex_stage_i/alu_i/U510/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.58 f
+  u_ariane/ex_stage_i/alu_i/U505/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.62 f
+  u_ariane/ex_stage_i/alu_i/U503/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.66 f
+  u_ariane/ex_stage_i/alu_i/U504/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.70 f
+  u_ariane/ex_stage_i/alu_i/U502/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.74 f
+  u_ariane/ex_stage_i/alu_i/U496/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.78 f
+  u_ariane/ex_stage_i/alu_i/U497/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.81 f
+  u_ariane/ex_stage_i/alu_i/U498/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.85 f
+  u_ariane/ex_stage_i/alu_i/U499/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.89 f
+  u_ariane/ex_stage_i/alu_i/U492/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.93 f
+  u_ariane/ex_stage_i/alu_i/U491/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.97 f
+  u_ariane/ex_stage_i/alu_i/U493/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.01 f
+  u_ariane/ex_stage_i/alu_i/U494/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.05 f
+  u_ariane/ex_stage_i/alu_i/U486/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.09 f
+  u_ariane/ex_stage_i/alu_i/U487/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.12 f
+  u_ariane/ex_stage_i/alu_i/U488/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.16 f
+  u_ariane/ex_stage_i/alu_i/U489/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.20 f
+  u_ariane/ex_stage_i/alu_i/U482/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.24 f
+  u_ariane/ex_stage_i/alu_i/U481/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.28 f
+  u_ariane/ex_stage_i/alu_i/U483/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.32 f
+  u_ariane/ex_stage_i/alu_i/U484/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.36 f
+  u_ariane/ex_stage_i/alu_i/U479/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.39 f
+  u_ariane/ex_stage_i/alu_i/U476/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.43 f
+  u_ariane/ex_stage_i/alu_i/U477/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.47 f
+  u_ariane/ex_stage_i/alu_i/U478/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.51 f
+  u_ariane/ex_stage_i/alu_i/U473/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.55 f
+  u_ariane/ex_stage_i/alu_i/U471/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.59 f
+  u_ariane/ex_stage_i/alu_i/U472/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.63 f
+  u_ariane/ex_stage_i/alu_i/U474/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.67 f
+  u_ariane/ex_stage_i/alu_i/U466/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.70 f
+  u_ariane/ex_stage_i/alu_i/U467/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.74 f
+  u_ariane/ex_stage_i/alu_i/U468/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.78 f
+  u_ariane/ex_stage_i/alu_i/U469/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.82 f
+  u_ariane/ex_stage_i/alu_i/U460/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.86 f
+  u_ariane/ex_stage_i/alu_i/U457/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.90 f
+  u_ariane/ex_stage_i/alu_i/U462/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.93 f
+  u_ariane/ex_stage_i/alu_i/U463/X (SAEDRVT14_EO2_0P5)
+                                                          0.04       8.98 r
+  u_ariane/ex_stage_i/alu_i/U464/X (SAEDRVT14_EO2_0P5)
+                                                          0.06       9.04 r
+  u_ariane/ex_stage_i/alu_i/U465/X (SAEDRVT14_OR4_1)      0.04       9.08 r
+  u_ariane/ex_stage_i/alu_i/U131/X (SAEDRVT14_OR4_1)      0.02       9.10 r
+  u_ariane/ex_stage_i/alu_i/U543/X (SAEDRVT14_OR4_1)      0.03       9.13 r
+  u_ariane/ex_stage_i/alu_i/U544/X (SAEDRVT14_OAI21_0P5)
+                                                          0.03       9.16 f
+  u_ariane/ex_stage_i/alu_i/U545/X (SAEDRVT14_AOI21_0P5)
+                                                          0.05       9.21 r
+  u_ariane/ex_stage_i/alu_i/U546/X (SAEDRVT14_AOI21_0P5)
+                                                          0.04       9.25 f
+  u_ariane/ex_stage_i/alu_i/U49/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.48       9.73 r
+  u_ariane/ex_stage_i/alu_i/alu_branch_res_o (alu)        0.00       9.73 r
+  u_ariane/ex_stage_i/branch_unit_i/branch_comp_res_i (branch_unit)
+                                                          0.00       9.73 r
+  u_ariane/ex_stage_i/branch_unit_i/U3/X (SAEDRVT14_DEL_R2V1_1)
+                                                          0.75      10.48 r
+  u_ariane/ex_stage_i/branch_unit_i/U4/X (SAEDRVT14_INV_S_1P5)
+                                                          1.01      11.49 f
+  u_ariane/ex_stage_i/branch_unit_i/U47/X (SAEDRVT14_AOI21_0P5)
+                                                          0.22      11.70 r
+  u_ariane/ex_stage_i/branch_unit_i/U48/X (SAEDRVT14_OAI21_0P5)
+                                                          0.07      11.78 f
+  u_ariane/ex_stage_i/branch_unit_i/U49/X (SAEDRVT14_NR2_1)
+                                                          0.11      11.88 r
+  u_ariane/ex_stage_i/branch_unit_i/U311/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.14      12.02 r
+  u_ariane/ex_stage_i/branch_unit_i/resolved_branch_o[is_mispredict] (branch_unit)
+                                                          0.00      12.02 r
+  u_ariane/ex_stage_i/resolved_branch_o[is_mispredict] (ex_stage_16)
+                                                          0.00      12.02 r
+  u_ariane/controller_i/resolved_branch_i[is_mispredict] (controller)
+                                                          0.00      12.02 r
+  u_ariane/controller_i/U4/X (SAEDRVT14_OR2_0P75)         0.72      12.74 r
+  u_ariane/controller_i/flush_unissued_instr_o (controller)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/flush_unissued_instr_i (issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/i_scoreboard/flush_unissued_instr_i (scoreboard_00000008_00000004_00000002)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/i_scoreboard/U222/X (SAEDRVT14_NR2_1)
+                                                          0.37      13.11 f
+  u_ariane/issue_stage_i/i_scoreboard/U1380/X (SAEDRVT14_INV_S_0P5)
+                                                          0.20      13.31 r
+  u_ariane/issue_stage_i/i_scoreboard/U577/X (SAEDRVT14_AN2B_MM_1)
+                                                          0.06      13.37 f
+  u_ariane/issue_stage_i/i_scoreboard/U578/X (SAEDRVT14_INV_S_0P5)
+                                                          0.10      13.48 r
+  u_ariane/issue_stage_i/i_scoreboard/U215/X (SAEDRVT14_NR2_1)
+                                                          0.12      13.59 f
+  u_ariane/issue_stage_i/i_scoreboard/U200/X (SAEDRVT14_ND2_1)
+                                                          0.62      14.21 r
+  u_ariane/issue_stage_i/i_scoreboard/U195/X (SAEDRVT14_BUF_6)
+                                                          0.59      14.81 r
+  u_ariane/issue_stage_i/i_scoreboard/U77/X (SAEDRVT14_BUF_1P5)
+                                                          0.82      15.63 r
+  u_ariane/issue_stage_i/i_scoreboard/U625/X (SAEDRVT14_INV_S_0P5)
+                                                          0.78      16.41 f
+  u_ariane/issue_stage_i/i_scoreboard/U1952/X (SAEDRVT14_ND2_MM_1)
+                                                          0.91      17.32 r
+  u_ariane/issue_stage_i/i_scoreboard/U170/X (SAEDRVT14_BUF_6)
+                                                          0.55      17.87 r
+  u_ariane/issue_stage_i/i_scoreboard/U10686/X (SAEDRVT14_OAI22_0P5)
+                                                          0.19      18.06 f
+  u_ariane/issue_stage_i/i_scoreboard/U10687/X (SAEDRVT14_AO21_1)
+                                                          0.04      18.10 f
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][13]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      18.11 f
+  data arrival time                                                 18.11
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][13]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.01      19.99
+  data required time                                                19.99
+  --------------------------------------------------------------------------
+  data required time                                                19.99
+  data arrival time                                                -18.11
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.88
+
+
+  Startpoint: u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][22]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  servas_top         140000                saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00 #     0.00 r
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg/Q (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.64       0.64 f
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_o (issue_read_operands_00000002)
+                                                          0.00       0.64 f
+  u_ariane/issue_stage_i/alu_valid_o (issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2)
+                                                          0.00       0.64 f
+  u_ariane/ex_stage_i/alu_valid_i (ex_stage_16)           0.00       0.64 f
+  u_ariane/ex_stage_i/U28/X (SAEDRVT14_BUF_6)             0.47       1.11 f
+  u_ariane/ex_stage_i/U172/X (SAEDRVT14_NR2_MM_1)         0.92       2.03 r
+  u_ariane/ex_stage_i/U22/X (SAEDRVT14_BUF_3)             0.77       2.80 r
+  u_ariane/ex_stage_i/U17/X (SAEDRVT14_BUF_6)             0.68       3.48 r
+  u_ariane/ex_stage_i/U195/X (SAEDRVT14_NR2_1)            0.26       3.74 f
+  u_ariane/ex_stage_i/alu_i/fu_data_i[operator][5] (alu)
+                                                          0.00       3.74 f
+  u_ariane/ex_stage_i/alu_i/U367/X (SAEDRVT14_OR3_0P5)
+                                                          0.08       3.81 f
+  u_ariane/ex_stage_i/alu_i/U99/X (SAEDRVT14_NR2_1)       0.09       3.90 r
+  u_ariane/ex_stage_i/alu_i/U370/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.17       4.07 f
+  u_ariane/ex_stage_i/alu_i/U34/X (SAEDRVT14_OAI22_0P5)
+                                                          0.34       4.41 r
+  u_ariane/ex_stage_i/alu_i/U35/X (SAEDRVT14_INV_S_2)     0.74       5.15 f
+  u_ariane/ex_stage_i/alu_i/U37/X (SAEDRVT14_INV_3)       1.10       6.25 r
+  u_ariane/ex_stage_i/alu_i/U373/X (SAEDRVT14_OAI22_0P5)
+                                                          0.22       6.47 f
+  u_ariane/ex_stage_i/alu_i/U537/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.07       6.54 f
+  u_ariane/ex_stage_i/alu_i/U538/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.58 f
+  u_ariane/ex_stage_i/alu_i/U539/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.62 f
+  u_ariane/ex_stage_i/alu_i/U540/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.66 f
+  u_ariane/ex_stage_i/alu_i/U533/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.69 f
+  u_ariane/ex_stage_i/alu_i/U532/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.73 f
+  u_ariane/ex_stage_i/alu_i/U534/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.77 f
+  u_ariane/ex_stage_i/alu_i/U535/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.81 f
+  u_ariane/ex_stage_i/alu_i/U527/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.85 f
+  u_ariane/ex_stage_i/alu_i/U528/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.89 f
+  u_ariane/ex_stage_i/alu_i/U529/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.93 f
+  u_ariane/ex_stage_i/alu_i/U530/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.96 f
+  u_ariane/ex_stage_i/alu_i/U523/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.00 f
+  u_ariane/ex_stage_i/alu_i/U522/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.04 f
+  u_ariane/ex_stage_i/alu_i/U524/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.08 f
+  u_ariane/ex_stage_i/alu_i/U525/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.12 f
+  u_ariane/ex_stage_i/alu_i/U517/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.16 f
+  u_ariane/ex_stage_i/alu_i/U518/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.20 f
+  u_ariane/ex_stage_i/alu_i/U519/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.23 f
+  u_ariane/ex_stage_i/alu_i/U520/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.27 f
+  u_ariane/ex_stage_i/alu_i/U512/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.31 f
+  u_ariane/ex_stage_i/alu_i/U513/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.35 f
+  u_ariane/ex_stage_i/alu_i/U514/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.39 f
+  u_ariane/ex_stage_i/alu_i/U515/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.43 f
+  u_ariane/ex_stage_i/alu_i/U509/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.47 f
+  u_ariane/ex_stage_i/alu_i/U507/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.51 f
+  u_ariane/ex_stage_i/alu_i/U508/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.54 f
+  u_ariane/ex_stage_i/alu_i/U510/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.58 f
+  u_ariane/ex_stage_i/alu_i/U505/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.62 f
+  u_ariane/ex_stage_i/alu_i/U503/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.66 f
+  u_ariane/ex_stage_i/alu_i/U504/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.70 f
+  u_ariane/ex_stage_i/alu_i/U502/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.74 f
+  u_ariane/ex_stage_i/alu_i/U496/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.78 f
+  u_ariane/ex_stage_i/alu_i/U497/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.81 f
+  u_ariane/ex_stage_i/alu_i/U498/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.85 f
+  u_ariane/ex_stage_i/alu_i/U499/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.89 f
+  u_ariane/ex_stage_i/alu_i/U492/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.93 f
+  u_ariane/ex_stage_i/alu_i/U491/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.97 f
+  u_ariane/ex_stage_i/alu_i/U493/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.01 f
+  u_ariane/ex_stage_i/alu_i/U494/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.05 f
+  u_ariane/ex_stage_i/alu_i/U486/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.09 f
+  u_ariane/ex_stage_i/alu_i/U487/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.12 f
+  u_ariane/ex_stage_i/alu_i/U488/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.16 f
+  u_ariane/ex_stage_i/alu_i/U489/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.20 f
+  u_ariane/ex_stage_i/alu_i/U482/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.24 f
+  u_ariane/ex_stage_i/alu_i/U481/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.28 f
+  u_ariane/ex_stage_i/alu_i/U483/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.32 f
+  u_ariane/ex_stage_i/alu_i/U484/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.36 f
+  u_ariane/ex_stage_i/alu_i/U479/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.39 f
+  u_ariane/ex_stage_i/alu_i/U476/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.43 f
+  u_ariane/ex_stage_i/alu_i/U477/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.47 f
+  u_ariane/ex_stage_i/alu_i/U478/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.51 f
+  u_ariane/ex_stage_i/alu_i/U473/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.55 f
+  u_ariane/ex_stage_i/alu_i/U471/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.59 f
+  u_ariane/ex_stage_i/alu_i/U472/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.63 f
+  u_ariane/ex_stage_i/alu_i/U474/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.67 f
+  u_ariane/ex_stage_i/alu_i/U466/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.70 f
+  u_ariane/ex_stage_i/alu_i/U467/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.74 f
+  u_ariane/ex_stage_i/alu_i/U468/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.78 f
+  u_ariane/ex_stage_i/alu_i/U469/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.82 f
+  u_ariane/ex_stage_i/alu_i/U460/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.86 f
+  u_ariane/ex_stage_i/alu_i/U457/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.90 f
+  u_ariane/ex_stage_i/alu_i/U462/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.93 f
+  u_ariane/ex_stage_i/alu_i/U463/X (SAEDRVT14_EO2_0P5)
+                                                          0.04       8.98 r
+  u_ariane/ex_stage_i/alu_i/U464/X (SAEDRVT14_EO2_0P5)
+                                                          0.06       9.04 r
+  u_ariane/ex_stage_i/alu_i/U465/X (SAEDRVT14_OR4_1)      0.04       9.08 r
+  u_ariane/ex_stage_i/alu_i/U131/X (SAEDRVT14_OR4_1)      0.02       9.10 r
+  u_ariane/ex_stage_i/alu_i/U543/X (SAEDRVT14_OR4_1)      0.03       9.13 r
+  u_ariane/ex_stage_i/alu_i/U544/X (SAEDRVT14_OAI21_0P5)
+                                                          0.03       9.16 f
+  u_ariane/ex_stage_i/alu_i/U545/X (SAEDRVT14_AOI21_0P5)
+                                                          0.05       9.21 r
+  u_ariane/ex_stage_i/alu_i/U546/X (SAEDRVT14_AOI21_0P5)
+                                                          0.04       9.25 f
+  u_ariane/ex_stage_i/alu_i/U49/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.48       9.73 r
+  u_ariane/ex_stage_i/alu_i/alu_branch_res_o (alu)        0.00       9.73 r
+  u_ariane/ex_stage_i/branch_unit_i/branch_comp_res_i (branch_unit)
+                                                          0.00       9.73 r
+  u_ariane/ex_stage_i/branch_unit_i/U3/X (SAEDRVT14_DEL_R2V1_1)
+                                                          0.75      10.48 r
+  u_ariane/ex_stage_i/branch_unit_i/U4/X (SAEDRVT14_INV_S_1P5)
+                                                          1.01      11.49 f
+  u_ariane/ex_stage_i/branch_unit_i/U47/X (SAEDRVT14_AOI21_0P5)
+                                                          0.22      11.70 r
+  u_ariane/ex_stage_i/branch_unit_i/U48/X (SAEDRVT14_OAI21_0P5)
+                                                          0.07      11.78 f
+  u_ariane/ex_stage_i/branch_unit_i/U49/X (SAEDRVT14_NR2_1)
+                                                          0.11      11.88 r
+  u_ariane/ex_stage_i/branch_unit_i/U311/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.14      12.02 r
+  u_ariane/ex_stage_i/branch_unit_i/resolved_branch_o[is_mispredict] (branch_unit)
+                                                          0.00      12.02 r
+  u_ariane/ex_stage_i/resolved_branch_o[is_mispredict] (ex_stage_16)
+                                                          0.00      12.02 r
+  u_ariane/controller_i/resolved_branch_i[is_mispredict] (controller)
+                                                          0.00      12.02 r
+  u_ariane/controller_i/U4/X (SAEDRVT14_OR2_0P75)         0.72      12.74 r
+  u_ariane/controller_i/flush_unissued_instr_o (controller)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/flush_unissued_instr_i (issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/i_scoreboard/flush_unissued_instr_i (scoreboard_00000008_00000004_00000002)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/i_scoreboard/U222/X (SAEDRVT14_NR2_1)
+                                                          0.37      13.11 f
+  u_ariane/issue_stage_i/i_scoreboard/U1380/X (SAEDRVT14_INV_S_0P5)
+                                                          0.20      13.31 r
+  u_ariane/issue_stage_i/i_scoreboard/U577/X (SAEDRVT14_AN2B_MM_1)
+                                                          0.06      13.37 f
+  u_ariane/issue_stage_i/i_scoreboard/U578/X (SAEDRVT14_INV_S_0P5)
+                                                          0.10      13.48 r
+  u_ariane/issue_stage_i/i_scoreboard/U215/X (SAEDRVT14_NR2_1)
+                                                          0.12      13.59 f
+  u_ariane/issue_stage_i/i_scoreboard/U200/X (SAEDRVT14_ND2_1)
+                                                          0.62      14.21 r
+  u_ariane/issue_stage_i/i_scoreboard/U195/X (SAEDRVT14_BUF_6)
+                                                          0.59      14.81 r
+  u_ariane/issue_stage_i/i_scoreboard/U77/X (SAEDRVT14_BUF_1P5)
+                                                          0.82      15.63 r
+  u_ariane/issue_stage_i/i_scoreboard/U625/X (SAEDRVT14_INV_S_0P5)
+                                                          0.78      16.41 f
+  u_ariane/issue_stage_i/i_scoreboard/U1952/X (SAEDRVT14_ND2_MM_1)
+                                                          0.91      17.32 r
+  u_ariane/issue_stage_i/i_scoreboard/U170/X (SAEDRVT14_BUF_6)
+                                                          0.55      17.87 r
+  u_ariane/issue_stage_i/i_scoreboard/U10703/X (SAEDRVT14_OAI22_0P5)
+                                                          0.19      18.06 f
+  u_ariane/issue_stage_i/i_scoreboard/U10704/X (SAEDRVT14_AO21_1)
+                                                          0.04      18.10 f
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][22]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      18.11 f
+  data arrival time                                                 18.11
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][22]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.01      19.99
+  data required time                                                19.99
+  --------------------------------------------------------------------------
+  data required time                                                19.99
+  data arrival time                                                -18.11
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.88
+
+
+  Startpoint: u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][23]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  servas_top         140000                saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00 #     0.00 r
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg/Q (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.64       0.64 f
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_o (issue_read_operands_00000002)
+                                                          0.00       0.64 f
+  u_ariane/issue_stage_i/alu_valid_o (issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2)
+                                                          0.00       0.64 f
+  u_ariane/ex_stage_i/alu_valid_i (ex_stage_16)           0.00       0.64 f
+  u_ariane/ex_stage_i/U28/X (SAEDRVT14_BUF_6)             0.47       1.11 f
+  u_ariane/ex_stage_i/U172/X (SAEDRVT14_NR2_MM_1)         0.92       2.03 r
+  u_ariane/ex_stage_i/U22/X (SAEDRVT14_BUF_3)             0.77       2.80 r
+  u_ariane/ex_stage_i/U17/X (SAEDRVT14_BUF_6)             0.68       3.48 r
+  u_ariane/ex_stage_i/U195/X (SAEDRVT14_NR2_1)            0.26       3.74 f
+  u_ariane/ex_stage_i/alu_i/fu_data_i[operator][5] (alu)
+                                                          0.00       3.74 f
+  u_ariane/ex_stage_i/alu_i/U367/X (SAEDRVT14_OR3_0P5)
+                                                          0.08       3.81 f
+  u_ariane/ex_stage_i/alu_i/U99/X (SAEDRVT14_NR2_1)       0.09       3.90 r
+  u_ariane/ex_stage_i/alu_i/U370/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.17       4.07 f
+  u_ariane/ex_stage_i/alu_i/U34/X (SAEDRVT14_OAI22_0P5)
+                                                          0.34       4.41 r
+  u_ariane/ex_stage_i/alu_i/U35/X (SAEDRVT14_INV_S_2)     0.74       5.15 f
+  u_ariane/ex_stage_i/alu_i/U37/X (SAEDRVT14_INV_3)       1.10       6.25 r
+  u_ariane/ex_stage_i/alu_i/U373/X (SAEDRVT14_OAI22_0P5)
+                                                          0.22       6.47 f
+  u_ariane/ex_stage_i/alu_i/U537/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.07       6.54 f
+  u_ariane/ex_stage_i/alu_i/U538/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.58 f
+  u_ariane/ex_stage_i/alu_i/U539/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.62 f
+  u_ariane/ex_stage_i/alu_i/U540/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.66 f
+  u_ariane/ex_stage_i/alu_i/U533/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.69 f
+  u_ariane/ex_stage_i/alu_i/U532/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.73 f
+  u_ariane/ex_stage_i/alu_i/U534/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.77 f
+  u_ariane/ex_stage_i/alu_i/U535/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.81 f
+  u_ariane/ex_stage_i/alu_i/U527/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.85 f
+  u_ariane/ex_stage_i/alu_i/U528/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.89 f
+  u_ariane/ex_stage_i/alu_i/U529/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.93 f
+  u_ariane/ex_stage_i/alu_i/U530/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.96 f
+  u_ariane/ex_stage_i/alu_i/U523/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.00 f
+  u_ariane/ex_stage_i/alu_i/U522/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.04 f
+  u_ariane/ex_stage_i/alu_i/U524/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.08 f
+  u_ariane/ex_stage_i/alu_i/U525/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.12 f
+  u_ariane/ex_stage_i/alu_i/U517/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.16 f
+  u_ariane/ex_stage_i/alu_i/U518/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.20 f
+  u_ariane/ex_stage_i/alu_i/U519/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.23 f
+  u_ariane/ex_stage_i/alu_i/U520/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.27 f
+  u_ariane/ex_stage_i/alu_i/U512/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.31 f
+  u_ariane/ex_stage_i/alu_i/U513/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.35 f
+  u_ariane/ex_stage_i/alu_i/U514/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.39 f
+  u_ariane/ex_stage_i/alu_i/U515/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.43 f
+  u_ariane/ex_stage_i/alu_i/U509/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.47 f
+  u_ariane/ex_stage_i/alu_i/U507/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.51 f
+  u_ariane/ex_stage_i/alu_i/U508/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.54 f
+  u_ariane/ex_stage_i/alu_i/U510/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.58 f
+  u_ariane/ex_stage_i/alu_i/U505/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.62 f
+  u_ariane/ex_stage_i/alu_i/U503/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.66 f
+  u_ariane/ex_stage_i/alu_i/U504/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.70 f
+  u_ariane/ex_stage_i/alu_i/U502/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.74 f
+  u_ariane/ex_stage_i/alu_i/U496/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.78 f
+  u_ariane/ex_stage_i/alu_i/U497/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.81 f
+  u_ariane/ex_stage_i/alu_i/U498/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.85 f
+  u_ariane/ex_stage_i/alu_i/U499/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.89 f
+  u_ariane/ex_stage_i/alu_i/U492/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.93 f
+  u_ariane/ex_stage_i/alu_i/U491/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.97 f
+  u_ariane/ex_stage_i/alu_i/U493/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.01 f
+  u_ariane/ex_stage_i/alu_i/U494/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.05 f
+  u_ariane/ex_stage_i/alu_i/U486/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.09 f
+  u_ariane/ex_stage_i/alu_i/U487/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.12 f
+  u_ariane/ex_stage_i/alu_i/U488/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.16 f
+  u_ariane/ex_stage_i/alu_i/U489/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.20 f
+  u_ariane/ex_stage_i/alu_i/U482/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.24 f
+  u_ariane/ex_stage_i/alu_i/U481/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.28 f
+  u_ariane/ex_stage_i/alu_i/U483/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.32 f
+  u_ariane/ex_stage_i/alu_i/U484/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.36 f
+  u_ariane/ex_stage_i/alu_i/U479/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.39 f
+  u_ariane/ex_stage_i/alu_i/U476/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.43 f
+  u_ariane/ex_stage_i/alu_i/U477/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.47 f
+  u_ariane/ex_stage_i/alu_i/U478/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.51 f
+  u_ariane/ex_stage_i/alu_i/U473/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.55 f
+  u_ariane/ex_stage_i/alu_i/U471/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.59 f
+  u_ariane/ex_stage_i/alu_i/U472/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.63 f
+  u_ariane/ex_stage_i/alu_i/U474/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.67 f
+  u_ariane/ex_stage_i/alu_i/U466/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.70 f
+  u_ariane/ex_stage_i/alu_i/U467/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.74 f
+  u_ariane/ex_stage_i/alu_i/U468/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.78 f
+  u_ariane/ex_stage_i/alu_i/U469/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.82 f
+  u_ariane/ex_stage_i/alu_i/U460/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.86 f
+  u_ariane/ex_stage_i/alu_i/U457/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.90 f
+  u_ariane/ex_stage_i/alu_i/U462/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.93 f
+  u_ariane/ex_stage_i/alu_i/U463/X (SAEDRVT14_EO2_0P5)
+                                                          0.04       8.98 r
+  u_ariane/ex_stage_i/alu_i/U464/X (SAEDRVT14_EO2_0P5)
+                                                          0.06       9.04 r
+  u_ariane/ex_stage_i/alu_i/U465/X (SAEDRVT14_OR4_1)      0.04       9.08 r
+  u_ariane/ex_stage_i/alu_i/U131/X (SAEDRVT14_OR4_1)      0.02       9.10 r
+  u_ariane/ex_stage_i/alu_i/U543/X (SAEDRVT14_OR4_1)      0.03       9.13 r
+  u_ariane/ex_stage_i/alu_i/U544/X (SAEDRVT14_OAI21_0P5)
+                                                          0.03       9.16 f
+  u_ariane/ex_stage_i/alu_i/U545/X (SAEDRVT14_AOI21_0P5)
+                                                          0.05       9.21 r
+  u_ariane/ex_stage_i/alu_i/U546/X (SAEDRVT14_AOI21_0P5)
+                                                          0.04       9.25 f
+  u_ariane/ex_stage_i/alu_i/U49/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.48       9.73 r
+  u_ariane/ex_stage_i/alu_i/alu_branch_res_o (alu)        0.00       9.73 r
+  u_ariane/ex_stage_i/branch_unit_i/branch_comp_res_i (branch_unit)
+                                                          0.00       9.73 r
+  u_ariane/ex_stage_i/branch_unit_i/U3/X (SAEDRVT14_DEL_R2V1_1)
+                                                          0.75      10.48 r
+  u_ariane/ex_stage_i/branch_unit_i/U4/X (SAEDRVT14_INV_S_1P5)
+                                                          1.01      11.49 f
+  u_ariane/ex_stage_i/branch_unit_i/U47/X (SAEDRVT14_AOI21_0P5)
+                                                          0.22      11.70 r
+  u_ariane/ex_stage_i/branch_unit_i/U48/X (SAEDRVT14_OAI21_0P5)
+                                                          0.07      11.78 f
+  u_ariane/ex_stage_i/branch_unit_i/U49/X (SAEDRVT14_NR2_1)
+                                                          0.11      11.88 r
+  u_ariane/ex_stage_i/branch_unit_i/U311/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.14      12.02 r
+  u_ariane/ex_stage_i/branch_unit_i/resolved_branch_o[is_mispredict] (branch_unit)
+                                                          0.00      12.02 r
+  u_ariane/ex_stage_i/resolved_branch_o[is_mispredict] (ex_stage_16)
+                                                          0.00      12.02 r
+  u_ariane/controller_i/resolved_branch_i[is_mispredict] (controller)
+                                                          0.00      12.02 r
+  u_ariane/controller_i/U4/X (SAEDRVT14_OR2_0P75)         0.72      12.74 r
+  u_ariane/controller_i/flush_unissued_instr_o (controller)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/flush_unissued_instr_i (issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/i_scoreboard/flush_unissued_instr_i (scoreboard_00000008_00000004_00000002)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/i_scoreboard/U222/X (SAEDRVT14_NR2_1)
+                                                          0.37      13.11 f
+  u_ariane/issue_stage_i/i_scoreboard/U1380/X (SAEDRVT14_INV_S_0P5)
+                                                          0.20      13.31 r
+  u_ariane/issue_stage_i/i_scoreboard/U577/X (SAEDRVT14_AN2B_MM_1)
+                                                          0.06      13.37 f
+  u_ariane/issue_stage_i/i_scoreboard/U578/X (SAEDRVT14_INV_S_0P5)
+                                                          0.10      13.48 r
+  u_ariane/issue_stage_i/i_scoreboard/U215/X (SAEDRVT14_NR2_1)
+                                                          0.12      13.59 f
+  u_ariane/issue_stage_i/i_scoreboard/U200/X (SAEDRVT14_ND2_1)
+                                                          0.62      14.21 r
+  u_ariane/issue_stage_i/i_scoreboard/U195/X (SAEDRVT14_BUF_6)
+                                                          0.59      14.81 r
+  u_ariane/issue_stage_i/i_scoreboard/U77/X (SAEDRVT14_BUF_1P5)
+                                                          0.82      15.63 r
+  u_ariane/issue_stage_i/i_scoreboard/U625/X (SAEDRVT14_INV_S_0P5)
+                                                          0.78      16.41 f
+  u_ariane/issue_stage_i/i_scoreboard/U1952/X (SAEDRVT14_ND2_MM_1)
+                                                          0.91      17.32 r
+  u_ariane/issue_stage_i/i_scoreboard/U170/X (SAEDRVT14_BUF_6)
+                                                          0.55      17.87 r
+  u_ariane/issue_stage_i/i_scoreboard/U10705/X (SAEDRVT14_OAI22_0P5)
+                                                          0.19      18.06 f
+  u_ariane/issue_stage_i/i_scoreboard/U10706/X (SAEDRVT14_AO21_1)
+                                                          0.04      18.10 f
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][23]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      18.11 f
+  data arrival time                                                 18.11
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][23]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.01      19.99
+  data required time                                                19.99
+  --------------------------------------------------------------------------
+  data required time                                                19.99
+  data arrival time                                                -18.11
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.88
+
+
+  Startpoint: u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][24]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  servas_top         140000                saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00 #     0.00 r
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg/Q (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.64       0.64 f
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_o (issue_read_operands_00000002)
+                                                          0.00       0.64 f
+  u_ariane/issue_stage_i/alu_valid_o (issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2)
+                                                          0.00       0.64 f
+  u_ariane/ex_stage_i/alu_valid_i (ex_stage_16)           0.00       0.64 f
+  u_ariane/ex_stage_i/U28/X (SAEDRVT14_BUF_6)             0.47       1.11 f
+  u_ariane/ex_stage_i/U172/X (SAEDRVT14_NR2_MM_1)         0.92       2.03 r
+  u_ariane/ex_stage_i/U22/X (SAEDRVT14_BUF_3)             0.77       2.80 r
+  u_ariane/ex_stage_i/U17/X (SAEDRVT14_BUF_6)             0.68       3.48 r
+  u_ariane/ex_stage_i/U195/X (SAEDRVT14_NR2_1)            0.26       3.74 f
+  u_ariane/ex_stage_i/alu_i/fu_data_i[operator][5] (alu)
+                                                          0.00       3.74 f
+  u_ariane/ex_stage_i/alu_i/U367/X (SAEDRVT14_OR3_0P5)
+                                                          0.08       3.81 f
+  u_ariane/ex_stage_i/alu_i/U99/X (SAEDRVT14_NR2_1)       0.09       3.90 r
+  u_ariane/ex_stage_i/alu_i/U370/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.17       4.07 f
+  u_ariane/ex_stage_i/alu_i/U34/X (SAEDRVT14_OAI22_0P5)
+                                                          0.34       4.41 r
+  u_ariane/ex_stage_i/alu_i/U35/X (SAEDRVT14_INV_S_2)     0.74       5.15 f
+  u_ariane/ex_stage_i/alu_i/U37/X (SAEDRVT14_INV_3)       1.10       6.25 r
+  u_ariane/ex_stage_i/alu_i/U373/X (SAEDRVT14_OAI22_0P5)
+                                                          0.22       6.47 f
+  u_ariane/ex_stage_i/alu_i/U537/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.07       6.54 f
+  u_ariane/ex_stage_i/alu_i/U538/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.58 f
+  u_ariane/ex_stage_i/alu_i/U539/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.62 f
+  u_ariane/ex_stage_i/alu_i/U540/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.66 f
+  u_ariane/ex_stage_i/alu_i/U533/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.69 f
+  u_ariane/ex_stage_i/alu_i/U532/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.73 f
+  u_ariane/ex_stage_i/alu_i/U534/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.77 f
+  u_ariane/ex_stage_i/alu_i/U535/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.81 f
+  u_ariane/ex_stage_i/alu_i/U527/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.85 f
+  u_ariane/ex_stage_i/alu_i/U528/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.89 f
+  u_ariane/ex_stage_i/alu_i/U529/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.93 f
+  u_ariane/ex_stage_i/alu_i/U530/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.96 f
+  u_ariane/ex_stage_i/alu_i/U523/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.00 f
+  u_ariane/ex_stage_i/alu_i/U522/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.04 f
+  u_ariane/ex_stage_i/alu_i/U524/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.08 f
+  u_ariane/ex_stage_i/alu_i/U525/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.12 f
+  u_ariane/ex_stage_i/alu_i/U517/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.16 f
+  u_ariane/ex_stage_i/alu_i/U518/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.20 f
+  u_ariane/ex_stage_i/alu_i/U519/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.23 f
+  u_ariane/ex_stage_i/alu_i/U520/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.27 f
+  u_ariane/ex_stage_i/alu_i/U512/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.31 f
+  u_ariane/ex_stage_i/alu_i/U513/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.35 f
+  u_ariane/ex_stage_i/alu_i/U514/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.39 f
+  u_ariane/ex_stage_i/alu_i/U515/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.43 f
+  u_ariane/ex_stage_i/alu_i/U509/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.47 f
+  u_ariane/ex_stage_i/alu_i/U507/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.51 f
+  u_ariane/ex_stage_i/alu_i/U508/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.54 f
+  u_ariane/ex_stage_i/alu_i/U510/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.58 f
+  u_ariane/ex_stage_i/alu_i/U505/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.62 f
+  u_ariane/ex_stage_i/alu_i/U503/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.66 f
+  u_ariane/ex_stage_i/alu_i/U504/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.70 f
+  u_ariane/ex_stage_i/alu_i/U502/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.74 f
+  u_ariane/ex_stage_i/alu_i/U496/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.78 f
+  u_ariane/ex_stage_i/alu_i/U497/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.81 f
+  u_ariane/ex_stage_i/alu_i/U498/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.85 f
+  u_ariane/ex_stage_i/alu_i/U499/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.89 f
+  u_ariane/ex_stage_i/alu_i/U492/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.93 f
+  u_ariane/ex_stage_i/alu_i/U491/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.97 f
+  u_ariane/ex_stage_i/alu_i/U493/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.01 f
+  u_ariane/ex_stage_i/alu_i/U494/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.05 f
+  u_ariane/ex_stage_i/alu_i/U486/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.09 f
+  u_ariane/ex_stage_i/alu_i/U487/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.12 f
+  u_ariane/ex_stage_i/alu_i/U488/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.16 f
+  u_ariane/ex_stage_i/alu_i/U489/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.20 f
+  u_ariane/ex_stage_i/alu_i/U482/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.24 f
+  u_ariane/ex_stage_i/alu_i/U481/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.28 f
+  u_ariane/ex_stage_i/alu_i/U483/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.32 f
+  u_ariane/ex_stage_i/alu_i/U484/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.36 f
+  u_ariane/ex_stage_i/alu_i/U479/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.39 f
+  u_ariane/ex_stage_i/alu_i/U476/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.43 f
+  u_ariane/ex_stage_i/alu_i/U477/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.47 f
+  u_ariane/ex_stage_i/alu_i/U478/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.51 f
+  u_ariane/ex_stage_i/alu_i/U473/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.55 f
+  u_ariane/ex_stage_i/alu_i/U471/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.59 f
+  u_ariane/ex_stage_i/alu_i/U472/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.63 f
+  u_ariane/ex_stage_i/alu_i/U474/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.67 f
+  u_ariane/ex_stage_i/alu_i/U466/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.70 f
+  u_ariane/ex_stage_i/alu_i/U467/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.74 f
+  u_ariane/ex_stage_i/alu_i/U468/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.78 f
+  u_ariane/ex_stage_i/alu_i/U469/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.82 f
+  u_ariane/ex_stage_i/alu_i/U460/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.86 f
+  u_ariane/ex_stage_i/alu_i/U457/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.90 f
+  u_ariane/ex_stage_i/alu_i/U462/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.93 f
+  u_ariane/ex_stage_i/alu_i/U463/X (SAEDRVT14_EO2_0P5)
+                                                          0.04       8.98 r
+  u_ariane/ex_stage_i/alu_i/U464/X (SAEDRVT14_EO2_0P5)
+                                                          0.06       9.04 r
+  u_ariane/ex_stage_i/alu_i/U465/X (SAEDRVT14_OR4_1)      0.04       9.08 r
+  u_ariane/ex_stage_i/alu_i/U131/X (SAEDRVT14_OR4_1)      0.02       9.10 r
+  u_ariane/ex_stage_i/alu_i/U543/X (SAEDRVT14_OR4_1)      0.03       9.13 r
+  u_ariane/ex_stage_i/alu_i/U544/X (SAEDRVT14_OAI21_0P5)
+                                                          0.03       9.16 f
+  u_ariane/ex_stage_i/alu_i/U545/X (SAEDRVT14_AOI21_0P5)
+                                                          0.05       9.21 r
+  u_ariane/ex_stage_i/alu_i/U546/X (SAEDRVT14_AOI21_0P5)
+                                                          0.04       9.25 f
+  u_ariane/ex_stage_i/alu_i/U49/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.48       9.73 r
+  u_ariane/ex_stage_i/alu_i/alu_branch_res_o (alu)        0.00       9.73 r
+  u_ariane/ex_stage_i/branch_unit_i/branch_comp_res_i (branch_unit)
+                                                          0.00       9.73 r
+  u_ariane/ex_stage_i/branch_unit_i/U3/X (SAEDRVT14_DEL_R2V1_1)
+                                                          0.75      10.48 r
+  u_ariane/ex_stage_i/branch_unit_i/U4/X (SAEDRVT14_INV_S_1P5)
+                                                          1.01      11.49 f
+  u_ariane/ex_stage_i/branch_unit_i/U47/X (SAEDRVT14_AOI21_0P5)
+                                                          0.22      11.70 r
+  u_ariane/ex_stage_i/branch_unit_i/U48/X (SAEDRVT14_OAI21_0P5)
+                                                          0.07      11.78 f
+  u_ariane/ex_stage_i/branch_unit_i/U49/X (SAEDRVT14_NR2_1)
+                                                          0.11      11.88 r
+  u_ariane/ex_stage_i/branch_unit_i/U311/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.14      12.02 r
+  u_ariane/ex_stage_i/branch_unit_i/resolved_branch_o[is_mispredict] (branch_unit)
+                                                          0.00      12.02 r
+  u_ariane/ex_stage_i/resolved_branch_o[is_mispredict] (ex_stage_16)
+                                                          0.00      12.02 r
+  u_ariane/controller_i/resolved_branch_i[is_mispredict] (controller)
+                                                          0.00      12.02 r
+  u_ariane/controller_i/U4/X (SAEDRVT14_OR2_0P75)         0.72      12.74 r
+  u_ariane/controller_i/flush_unissued_instr_o (controller)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/flush_unissued_instr_i (issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/i_scoreboard/flush_unissued_instr_i (scoreboard_00000008_00000004_00000002)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/i_scoreboard/U222/X (SAEDRVT14_NR2_1)
+                                                          0.37      13.11 f
+  u_ariane/issue_stage_i/i_scoreboard/U1380/X (SAEDRVT14_INV_S_0P5)
+                                                          0.20      13.31 r
+  u_ariane/issue_stage_i/i_scoreboard/U577/X (SAEDRVT14_AN2B_MM_1)
+                                                          0.06      13.37 f
+  u_ariane/issue_stage_i/i_scoreboard/U578/X (SAEDRVT14_INV_S_0P5)
+                                                          0.10      13.48 r
+  u_ariane/issue_stage_i/i_scoreboard/U215/X (SAEDRVT14_NR2_1)
+                                                          0.12      13.59 f
+  u_ariane/issue_stage_i/i_scoreboard/U200/X (SAEDRVT14_ND2_1)
+                                                          0.62      14.21 r
+  u_ariane/issue_stage_i/i_scoreboard/U195/X (SAEDRVT14_BUF_6)
+                                                          0.59      14.81 r
+  u_ariane/issue_stage_i/i_scoreboard/U77/X (SAEDRVT14_BUF_1P5)
+                                                          0.82      15.63 r
+  u_ariane/issue_stage_i/i_scoreboard/U625/X (SAEDRVT14_INV_S_0P5)
+                                                          0.78      16.41 f
+  u_ariane/issue_stage_i/i_scoreboard/U1952/X (SAEDRVT14_ND2_MM_1)
+                                                          0.91      17.32 r
+  u_ariane/issue_stage_i/i_scoreboard/U170/X (SAEDRVT14_BUF_6)
+                                                          0.55      17.87 r
+  u_ariane/issue_stage_i/i_scoreboard/U10707/X (SAEDRVT14_OAI22_0P5)
+                                                          0.19      18.06 f
+  u_ariane/issue_stage_i/i_scoreboard/U10708/X (SAEDRVT14_AO21_1)
+                                                          0.04      18.10 f
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][24]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      18.11 f
+  data arrival time                                                 18.11
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][24]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.01      19.99
+  data required time                                                19.99
+  --------------------------------------------------------------------------
+  data required time                                                19.99
+  data arrival time                                                -18.11
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.88
+
+
+  Startpoint: u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][27]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  servas_top         140000                saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00 #     0.00 r
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_q_reg/Q (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.64       0.64 f
+  u_ariane/issue_stage_i/i_issue_read_operands/alu_valid_o (issue_read_operands_00000002)
+                                                          0.00       0.64 f
+  u_ariane/issue_stage_i/alu_valid_o (issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2)
+                                                          0.00       0.64 f
+  u_ariane/ex_stage_i/alu_valid_i (ex_stage_16)           0.00       0.64 f
+  u_ariane/ex_stage_i/U28/X (SAEDRVT14_BUF_6)             0.47       1.11 f
+  u_ariane/ex_stage_i/U172/X (SAEDRVT14_NR2_MM_1)         0.92       2.03 r
+  u_ariane/ex_stage_i/U22/X (SAEDRVT14_BUF_3)             0.77       2.80 r
+  u_ariane/ex_stage_i/U17/X (SAEDRVT14_BUF_6)             0.68       3.48 r
+  u_ariane/ex_stage_i/U195/X (SAEDRVT14_NR2_1)            0.26       3.74 f
+  u_ariane/ex_stage_i/alu_i/fu_data_i[operator][5] (alu)
+                                                          0.00       3.74 f
+  u_ariane/ex_stage_i/alu_i/U367/X (SAEDRVT14_OR3_0P5)
+                                                          0.08       3.81 f
+  u_ariane/ex_stage_i/alu_i/U99/X (SAEDRVT14_NR2_1)       0.09       3.90 r
+  u_ariane/ex_stage_i/alu_i/U370/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.17       4.07 f
+  u_ariane/ex_stage_i/alu_i/U34/X (SAEDRVT14_OAI22_0P5)
+                                                          0.34       4.41 r
+  u_ariane/ex_stage_i/alu_i/U35/X (SAEDRVT14_INV_S_2)     0.74       5.15 f
+  u_ariane/ex_stage_i/alu_i/U37/X (SAEDRVT14_INV_3)       1.10       6.25 r
+  u_ariane/ex_stage_i/alu_i/U373/X (SAEDRVT14_OAI22_0P5)
+                                                          0.22       6.47 f
+  u_ariane/ex_stage_i/alu_i/U537/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.07       6.54 f
+  u_ariane/ex_stage_i/alu_i/U538/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.58 f
+  u_ariane/ex_stage_i/alu_i/U539/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.62 f
+  u_ariane/ex_stage_i/alu_i/U540/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.66 f
+  u_ariane/ex_stage_i/alu_i/U533/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.69 f
+  u_ariane/ex_stage_i/alu_i/U532/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.73 f
+  u_ariane/ex_stage_i/alu_i/U534/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.77 f
+  u_ariane/ex_stage_i/alu_i/U535/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.81 f
+  u_ariane/ex_stage_i/alu_i/U527/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.85 f
+  u_ariane/ex_stage_i/alu_i/U528/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.89 f
+  u_ariane/ex_stage_i/alu_i/U529/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.93 f
+  u_ariane/ex_stage_i/alu_i/U530/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.96 f
+  u_ariane/ex_stage_i/alu_i/U523/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.00 f
+  u_ariane/ex_stage_i/alu_i/U522/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.04 f
+  u_ariane/ex_stage_i/alu_i/U524/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.08 f
+  u_ariane/ex_stage_i/alu_i/U525/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.12 f
+  u_ariane/ex_stage_i/alu_i/U517/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.16 f
+  u_ariane/ex_stage_i/alu_i/U518/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.20 f
+  u_ariane/ex_stage_i/alu_i/U519/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.23 f
+  u_ariane/ex_stage_i/alu_i/U520/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.27 f
+  u_ariane/ex_stage_i/alu_i/U512/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.31 f
+  u_ariane/ex_stage_i/alu_i/U513/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.35 f
+  u_ariane/ex_stage_i/alu_i/U514/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.39 f
+  u_ariane/ex_stage_i/alu_i/U515/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.43 f
+  u_ariane/ex_stage_i/alu_i/U509/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.47 f
+  u_ariane/ex_stage_i/alu_i/U507/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.51 f
+  u_ariane/ex_stage_i/alu_i/U508/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.54 f
+  u_ariane/ex_stage_i/alu_i/U510/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.58 f
+  u_ariane/ex_stage_i/alu_i/U505/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.62 f
+  u_ariane/ex_stage_i/alu_i/U503/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.66 f
+  u_ariane/ex_stage_i/alu_i/U504/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.70 f
+  u_ariane/ex_stage_i/alu_i/U502/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.74 f
+  u_ariane/ex_stage_i/alu_i/U496/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.78 f
+  u_ariane/ex_stage_i/alu_i/U497/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.81 f
+  u_ariane/ex_stage_i/alu_i/U498/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.85 f
+  u_ariane/ex_stage_i/alu_i/U499/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.89 f
+  u_ariane/ex_stage_i/alu_i/U492/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.93 f
+  u_ariane/ex_stage_i/alu_i/U491/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.97 f
+  u_ariane/ex_stage_i/alu_i/U493/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.01 f
+  u_ariane/ex_stage_i/alu_i/U494/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.05 f
+  u_ariane/ex_stage_i/alu_i/U486/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.09 f
+  u_ariane/ex_stage_i/alu_i/U487/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.12 f
+  u_ariane/ex_stage_i/alu_i/U488/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.16 f
+  u_ariane/ex_stage_i/alu_i/U489/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.20 f
+  u_ariane/ex_stage_i/alu_i/U482/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.24 f
+  u_ariane/ex_stage_i/alu_i/U481/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.28 f
+  u_ariane/ex_stage_i/alu_i/U483/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.32 f
+  u_ariane/ex_stage_i/alu_i/U484/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.36 f
+  u_ariane/ex_stage_i/alu_i/U479/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.39 f
+  u_ariane/ex_stage_i/alu_i/U476/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.43 f
+  u_ariane/ex_stage_i/alu_i/U477/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.47 f
+  u_ariane/ex_stage_i/alu_i/U478/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.51 f
+  u_ariane/ex_stage_i/alu_i/U473/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.55 f
+  u_ariane/ex_stage_i/alu_i/U471/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.59 f
+  u_ariane/ex_stage_i/alu_i/U472/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.63 f
+  u_ariane/ex_stage_i/alu_i/U474/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.67 f
+  u_ariane/ex_stage_i/alu_i/U466/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.70 f
+  u_ariane/ex_stage_i/alu_i/U467/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.74 f
+  u_ariane/ex_stage_i/alu_i/U468/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.78 f
+  u_ariane/ex_stage_i/alu_i/U469/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.82 f
+  u_ariane/ex_stage_i/alu_i/U460/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.86 f
+  u_ariane/ex_stage_i/alu_i/U457/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.90 f
+  u_ariane/ex_stage_i/alu_i/U462/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       8.93 f
+  u_ariane/ex_stage_i/alu_i/U463/X (SAEDRVT14_EO2_0P5)
+                                                          0.04       8.98 r
+  u_ariane/ex_stage_i/alu_i/U464/X (SAEDRVT14_EO2_0P5)
+                                                          0.06       9.04 r
+  u_ariane/ex_stage_i/alu_i/U465/X (SAEDRVT14_OR4_1)      0.04       9.08 r
+  u_ariane/ex_stage_i/alu_i/U131/X (SAEDRVT14_OR4_1)      0.02       9.10 r
+  u_ariane/ex_stage_i/alu_i/U543/X (SAEDRVT14_OR4_1)      0.03       9.13 r
+  u_ariane/ex_stage_i/alu_i/U544/X (SAEDRVT14_OAI21_0P5)
+                                                          0.03       9.16 f
+  u_ariane/ex_stage_i/alu_i/U545/X (SAEDRVT14_AOI21_0P5)
+                                                          0.05       9.21 r
+  u_ariane/ex_stage_i/alu_i/U546/X (SAEDRVT14_AOI21_0P5)
+                                                          0.04       9.25 f
+  u_ariane/ex_stage_i/alu_i/U49/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.48       9.73 r
+  u_ariane/ex_stage_i/alu_i/alu_branch_res_o (alu)        0.00       9.73 r
+  u_ariane/ex_stage_i/branch_unit_i/branch_comp_res_i (branch_unit)
+                                                          0.00       9.73 r
+  u_ariane/ex_stage_i/branch_unit_i/U3/X (SAEDRVT14_DEL_R2V1_1)
+                                                          0.75      10.48 r
+  u_ariane/ex_stage_i/branch_unit_i/U4/X (SAEDRVT14_INV_S_1P5)
+                                                          1.01      11.49 f
+  u_ariane/ex_stage_i/branch_unit_i/U47/X (SAEDRVT14_AOI21_0P5)
+                                                          0.22      11.70 r
+  u_ariane/ex_stage_i/branch_unit_i/U48/X (SAEDRVT14_OAI21_0P5)
+                                                          0.07      11.78 f
+  u_ariane/ex_stage_i/branch_unit_i/U49/X (SAEDRVT14_NR2_1)
+                                                          0.11      11.88 r
+  u_ariane/ex_stage_i/branch_unit_i/U311/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.14      12.02 r
+  u_ariane/ex_stage_i/branch_unit_i/resolved_branch_o[is_mispredict] (branch_unit)
+                                                          0.00      12.02 r
+  u_ariane/ex_stage_i/resolved_branch_o[is_mispredict] (ex_stage_16)
+                                                          0.00      12.02 r
+  u_ariane/controller_i/resolved_branch_i[is_mispredict] (controller)
+                                                          0.00      12.02 r
+  u_ariane/controller_i/U4/X (SAEDRVT14_OR2_0P75)         0.72      12.74 r
+  u_ariane/controller_i/flush_unissued_instr_o (controller)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/flush_unissued_instr_i (issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/i_scoreboard/flush_unissued_instr_i (scoreboard_00000008_00000004_00000002)
+                                                          0.00      12.74 r
+  u_ariane/issue_stage_i/i_scoreboard/U222/X (SAEDRVT14_NR2_1)
+                                                          0.37      13.11 f
+  u_ariane/issue_stage_i/i_scoreboard/U1380/X (SAEDRVT14_INV_S_0P5)
+                                                          0.20      13.31 r
+  u_ariane/issue_stage_i/i_scoreboard/U577/X (SAEDRVT14_AN2B_MM_1)
+                                                          0.06      13.37 f
+  u_ariane/issue_stage_i/i_scoreboard/U578/X (SAEDRVT14_INV_S_0P5)
+                                                          0.10      13.48 r
+  u_ariane/issue_stage_i/i_scoreboard/U215/X (SAEDRVT14_NR2_1)
+                                                          0.12      13.59 f
+  u_ariane/issue_stage_i/i_scoreboard/U200/X (SAEDRVT14_ND2_1)
+                                                          0.62      14.21 r
+  u_ariane/issue_stage_i/i_scoreboard/U195/X (SAEDRVT14_BUF_6)
+                                                          0.59      14.81 r
+  u_ariane/issue_stage_i/i_scoreboard/U77/X (SAEDRVT14_BUF_1P5)
+                                                          0.82      15.63 r
+  u_ariane/issue_stage_i/i_scoreboard/U625/X (SAEDRVT14_INV_S_0P5)
+                                                          0.78      16.41 f
+  u_ariane/issue_stage_i/i_scoreboard/U1952/X (SAEDRVT14_ND2_MM_1)
+                                                          0.91      17.32 r
+  u_ariane/issue_stage_i/i_scoreboard/U170/X (SAEDRVT14_BUF_6)
+                                                          0.55      17.87 r
+  u_ariane/issue_stage_i/i_scoreboard/U10713/X (SAEDRVT14_OAI22_0P5)
+                                                          0.19      18.06 f
+  u_ariane/issue_stage_i/i_scoreboard/U10714/X (SAEDRVT14_AO21_1)
+                                                          0.04      18.10 f
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][27]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      18.11 f
+  data arrival time                                                 18.11
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][27]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.01      19.99
+  data required time                                                19.99
+  --------------------------------------------------------------------------
+  data required time                                                19.99
+  data arrival time                                                -18.11
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.88
+
+
+1

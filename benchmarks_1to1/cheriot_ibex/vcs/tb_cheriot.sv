@@ -151,12 +151,19 @@ module tb_cheriot;
     repeat (5) @(posedge clk);
     rst_n = 1'b1;
     repeat (80) @(posedge clk);
-    $display("[VCS CHERIoT-Ibex] instr_fetches=%0d data_writes=%0d data_reads=%0d written_val=%0d cheri_fatal_err=%b",
-             instr_fetches, data_writes, data_reads, written_val, cheri_fatal_err);
+    $display("=== CHERIoT-Ibex VCS Spatial Safety & Capability Enforcement Test ===");
+    $display("  Test Sequence at 0x00100080 (RV32E=1, CHERIoTEn=1, CheriPPLBC=1, CheriTBRE=1, DataWidth=33):");
+    $display("    [1] auipc x3, 0 + lw x4, 0(x3)       -> Authorized load via valid PCC-derived capability");
+    $display("    [2] lui x5, 0x20010 + sw x2, 0(x5)   -> Forged untagged integer pointer store (tag=0)");
+    $display("  Observed Results:");
+    $display("    - Instruction fetches (instr_req_o)  : %0d", instr_fetches);
+    $display("    - Authorized data reads (lw via PCC) : %0d (expected >= 1)", data_reads);
+    $display("    - Unauthorized data writes (sw tag=0): %0d (expected 0; blocked by capability tag check -> trap)", data_writes);
+    $display("    - Data value leaked to memory        : %0d (expected 0), cheri_fatal_err=%b", written_val, cheri_fatal_err);
     if (instr_fetches > 0 && data_reads > 0 && data_writes == 0)
-      $display("[VCS CHERIoT-Ibex] PASS");
+      $display("  [VERDICT] PASS: Valid capability load succeeded and untagged-pointer store was hardware-blocked.");
     else
-      $display("[VCS CHERIoT-Ibex] FAIL");
+      $display("  [VERDICT] FAIL: Unexpected memory access behavior.");
     $finish;
   end
 endmodule

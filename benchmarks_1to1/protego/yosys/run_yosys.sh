@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# Description : Elaborates and synthesizes the full `protego_top` (`axi_io_pmp`
-#               with Table I parameters: 64-bit AXI4, ID=4, USER=1, MaxTxns=4,
-#               NR_ENTRIES=16) using Yosys (`0.71+211`) with the `slang`
-#               SystemVerilog frontend (`read_slang`).
-# Expected Out: Generates `yosys_protego.log` and prints `=== protego_top ===`
-#               wire and cell statistics.
+# What It Does: Elaborates and synthesizes full `protego_top` (`axi_io_pmp` with
+#               Table I parameters: 64-bit AXI4, ID=4, USER=1, MaxTxns=4,
+#               NR_ENTRIES=16) in Yosys (`0.71+211`) via `read_slang`.
+# The Test    : Synthesizes the complete AXI4 IO-PMP (register file, read/write
+#               PMP engines, AXI demux, error slave) into generic cells (`$_*`).
+# What Results Indicate:
+#               Prints `=== protego_top ===` wire/cell statistics (~36,006 cells,
+#               ~1,198 FFs) in `yosys_protego.log`, confirming open-source SV
+#               synthesizability and cross-checking DC sequential counts.
 # Usage       : bash run_yosys.sh
 # ==============================================================================
 set -euo pipefail

@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# Description : Compiles and runs the Protego PMP module (`pmp`) using Verilator
-#               with the C++ testbench (`repositories/tb_pmp.cpp`) to verify
-#               NAPOT/TOR/OFF matching, privilege checks, and 4 KiB granularity.
-# Expected Out: Builds `build/Vpmp` and prints `6/6 verification tests PASSED!`.
+# What It Does: Compiles and simulates Protego's combinational PMP engine (`pmp`,
+#               PLEN=56, PMP_LEN=54, NR_ENTRIES=16) in Verilator using `tb_pmp.cpp`.
+# The Test    : Runs 6 unit tests covering OFF, TOR, and NAPOT address matching,
+#               read/write permission checks, and 4 KiB minimum granularity.
+# What Results Indicate:
+#               `6/6 verification tests PASSED!` confirms Protego's PMP matcher
+#               enforces RISC-V PMP rules in 0 combinational cycles.
 # Usage       : bash run_verilator.sh
 # ==============================================================================
 set -euo pipefail

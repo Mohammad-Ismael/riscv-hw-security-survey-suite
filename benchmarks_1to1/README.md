@@ -3,11 +3,22 @@
 **Environment:** `BZU_Account` (`synopsys.stbzu.edu`) — Synopsys VCS `T-2022.06-SP2`, Design Compiler `O-2018.06-SP5-3`, Fusion Compiler `V-2023.12`, Verilator `v5.008` / `v5.032`, Yosys `0.52` (local WSL), SAED 14nm (`saed14slvt_ff0p7v25c.db`).
 
 Each architecture folder (`benchmarks_1to1/<arch>/`) contains:
-- `verilator/` — cycle-accurate simulation script & testbench
-- `vcs/` — Synopsys VCS simulation script & testbench
-- `yosys/` — Yosys gate-level synthesis script
-- `design_compiler/` (or `fusion_compiler/`) — Synopsys ASIC synthesis script (SAED 14nm)
-- `result.md` — full scripts, measured PPA & simulation outputs, and 1-to-1 comparison against the unmodified baseline and published paper claims.
+- `verilator/` — executable `.sh` script (`run_verilator.sh`) + testbench
+- `vcs/` — executable `.sh` script (`run_vcs.sh`) + testbench
+- `yosys/` — executable `.sh` script (`run_yosys.sh`) for gate-level synthesis
+- `design_compiler/` (or `fusion_compiler/`) — executable `.sh` script (`run_dc.sh` / `run_fc.sh`) + TCL script targeting SAED 14nm
+- `result.md` — authors' published setup & numbers, our 1-to-1 simulation/synthesis results, discrepancy comments, and exact scripts.
+
+---
+
+## General Rules (Definition of Done for Every Paper)
+
+1. **Read the Primary Paper:** Extract the authors' exact baseline, configuration, security claims, and published PPA values (area, $F_{\max}$, latency/cycles, power, memory).
+2. **Run Independent Simulation & Synthesis via `.sh` Scripts:**
+   - **Simulation:** Run both `verilator/run_verilator.sh` and `vcs/run_vcs.sh` (verifying functional & security behavior, cycle counts, and traps).
+   - **Synthesis:** Run both `yosys/run_yosys.sh` (open-source generic cells) and `design_compiler/run_dc.sh` (Synopsys ASIC synthesis on SAED 14nm, comparing **unmodified baseline vs. security-extended design** 1-to-1).
+3. **Document Everything in `result.md`:** Record the authors' values vs. our measured values, comment on why they match or differ (e.g., 14nm SAED vs. 22nm FD-SOI, submodule vs. full SoC), and include the exact scripts used.
+4. **Mark `[x]` Only When Complete:** Update the tracker table below with `[x]` and a concise 1-to-1 finding only after all scripts run and `result.md` is verified.
 
 ---
 

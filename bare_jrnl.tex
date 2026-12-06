@@ -520,10 +520,10 @@ Conventional secure boot and key-provisioning schemes store root secrets in non-
 \label{sec:comparative_analysis}
 %==============================================================================
 
-To systematically answer our core research questions, this section synthesizes our empirical findings across the reviewed open-source RISC-V hardware architectures.
+To help SoC architects and security researchers navigate the design space, this section organizes our findings into three complementary comparative tables, each answering a distinct engineering question: \textbf{Table~\ref{tab:master_comparison}} provides the structural and implementation blueprint (what each architecture protects, where it hooks into the pipeline or SoC, what hardware/software changes it requires, and where its verified RTL resides); \textbf{Table~\ref{tab:ppa_comparison}} isolates the quantitative hardware and runtime cost alongside the exact \emph{unmodified baseline} used for each measurement; and \textbf{Table~\ref{tab:threat_coverage}} maps defensive coverage across nine concrete attack vectors so designers can spot protection gaps and combine complementary mechanisms.
 
 \subsection{Master Architectural Comparison Matrix}
-Table~\ref{tab:master_comparison} synthesizes the surveyed open-source architectures across their target core, protection targets, threat models, architectural locations, operational mechanisms, granularity, hardware modifications, software/OS roles, PPA overheads, and verified open-source repository artifacts (while Table~\ref{tab:ppa_comparison} and Table~\ref{tab:threat_coverage} expand the quantitative PPA and security-property dimensions of our eleven-dimensional framework).
+Table~\ref{tab:master_comparison} serves as a side-by-side reference across all 21 primary open-source architectures, linking their target core, protection target, threat model, microarchitectural location, enforcement mechanism, granularity, hardware/software modifications, PPA overhead, and verified repository (while Table~\ref{tab:ppa_comparison} and Table~\ref{tab:threat_coverage} expand the quantitative PPA and security-property dimensions of our eleven-dimensional framework). Reading across rows reveals how placement dictates integration effort: in-pipeline designs (e.g., CHERIoT, D-RI5CY) deliver fine-grained protection but require core RTL and compiler changes, whereas bus-level or RoT designs (e.g., Protego, Cheshire, OpenTitan, FTR-SE) protect unmodified host cores at the SoC interconnect boundary.
 
 \begin{table*}[t]
 \centering
@@ -562,41 +562,41 @@ Table~\ref{tab:master_comparison} synthesizes the surveyed open-source architect
 \end{table*}
 
 \subsection{Quantitative PPA Benchmark Comparison}
-Table~\ref{tab:ppa_comparison} synthesizes quantitative PPA metrics extracted across the surveyed implementations, categorizing them by target technology (ASIC standard cell libraries vs. FPGA look-up tables), maximum operating frequency degradation, runtime performance overhead, and memory storage overheads.
+Because percentage and multiplier overheads depend heavily on the reference design, Table~\ref{tab:ppa_comparison} explicitly pairs each architecture's published area, frequency, runtime, and memory overheads with both its \textbf{Target Implementation} (ASIC node or FPGA board) and the exact \textbf{Baseline Compared Against}. Relative percentages denote overhead over an unmodified baseline core or SoC (e.g., unmodified Ibex, CVA6, Rocket, or RI5CY), whereas standalone Root-of-Trust subsystems (OpenTitan, Caliptra, FTR-SE) report absolute silicon or cell budgets with zero impact on the host application core's clock or pipeline.
 
-\begin{table}[h]
+\begin{table*}[t]
 \centering
 \caption{Quantitative Hardware PPA Overhead Synthesis}
 \label{tab:ppa_comparison}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}llllll@{}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllllll@{}}
 \toprule
-\textbf{Architecture} & \textbf{Target Implementation} & \textbf{Area Overhead} & \textbf{Frequency Impact} & \textbf{Runtime Penalty} & \textbf{Memory / Storage Overhead} \\ \midrule
-\textbf{CHERIoT}~\cite{amar2023cheriot} & TSMC 28nm / Ibex & $\sim$60 kGE ($\sim$1.8$\times$ core) & $<2\%$ $F_{\text{max}}$ drop & $<5.0\%$ & 1 tag bit / 32b word (+3.1\% DRAM); 64b cap \\
-\textbf{RV-CURE}~\cite{rvcure2023} & 65nm CMOS / CV32E40P & $+28.4\%$ core area & $3.5\%$ $F_{\text{max}}$ drop & $1.2\%$ average & 100\% regfile expansion \\
-\textbf{CHERI-Flute}~\cite{rugg2024suite} & Xilinx VCU-118 FPGA / Flute & +49\% LUTs ($\sim$35 kGE) & $<3.0\%$ $F_{\text{max}}$ drop & $\sim$5.3\% (CoreMark) & 1 bit per 64-bit word ($+1.6\%$) \\
-\textbf{Protego}~\cite{wistoff2023protego} & GlobalFoundries 22nm & $<40$ kGE total & $0\%$ (no critical path) & $0\%$ (valid) / 1-cycle (DECERR) & Negligible (CSR bank only) \\
-\textbf{D-RI5CY}~\cite{palmiero2018design} & Xilinx ZedBoard (Zynq-7000) & $+0.82\%$ LUTs, $+1.2\%$ FFs & $0\%$ impact & $0.0\%$ (parallel) & $+12.5\%$ data memory (1 bit/B) \\
-\textbf{CVA6-CFI}~\cite{manoni2026cva6} & GlobalFoundries 22nm & $+1.0\%$ total core area & $<1.5\%$ $F_{\text{max}}$ drop & $0.5\%$--$15.6\%$ & Dedicated shadow stack buffer \\
-\textbf{FIXER}~\cite{werner2022fixer} & UMC 65nm / Xilinx Artix-7 & $<1.5$ kGE ($<3.2\%$ area) & $0\%$ impact & $<1.8\%$ & On-chip shadow return stack \\
-\textbf{TitanCFI}~\cite{titancfi2023} & CVA6 + OpenTitan (FPGA) & +2.3\% LUT, +5.8\% Reg (<1\% SoC) & $0\%$ impact & $<5\%$ (non-call-heavy) & OpenTitan scratchpad SRAM \\
-\textbf{Donky}~\cite{schilling2020donky} & GlobalFoundries 22nm / CVA6 & $+2.5\%$ core area & $<1.0\%$ impact & 0.10\% in-dom; 3--4\% cross-dom & Negligible (CSR domain keys) \\
-\textbf{HDFI}~\cite{song2016hdfi} & Xilinx Virtex-7 / Rocket & $+2.0\%$ core logic & $<1.0\%$ impact & $<1.5\%$ average & $+1.5\%$ tag memory storage \\
-\textbf{Timber-V}~\cite{weiser2022timberv} & Spike Simulator (Model B) & Tag Cache Logic / Model & Negligible & $2.8\%$--$5.9\%$ average & Tag cache SRAM buffer \\
-\textbf{Servas!}~\cite{steinegger2021servas} & CVA6 FPGA Prototype & $+8.5\%$ SoC area & $\sim$5\% $F_{\text{max}}$ drop & 1.8$\times$ miss latency & Ciphertext tag metadata \\
-\textbf{Raft}~\cite{wang2023raft} & Xilinx KC705 FPGA & +34.1\% LUT, +93.2\% FF & $<2.0\%$ impact & $<0.1\%$ & Dedicated shadow SRAM (+2.3\% pwr) \\
-\textbf{JARVIS}~\cite{zoni2025fpga} & Xilinx Artix-7 (XC7A100T) & $+4.2\%$ FPGA slices & Dynamic MMCM DFS & $3.8\%$ & None (actuator logic only) \\
-\textbf{Penglai}~\cite{feng2021penglai} & OpenHW CVA6 FPGA & $+3.8\%$ core area & $<1.5\%$ impact & $<4.2\%$ & Guard Page Table memory buffer \\
-\textbf{OpenTitan}~\cite{opentitan2024} & TSMC 0.18$\mu$m / Dual-Ibex & $\sim$350 kGE (RoT Element) & $0\%$ host impact & $0\%$ host runtime & 64-bit on-the-fly PRINCE SRAM \\
-\textbf{Cheshire}~\cite{cheshire2023pulp} & GlobalFoundries 22nm / CVA6 & $<5.0\%$ SoC wrapper & $0\%$ clock drop & $<1.5\%$ OS boot & Secure boot ROM + PMP CSRs \\
-\textbf{Caliptra}~\cite{caliptra2024chips} & TSMC 16nm / RoT Core & $\sim$250 kGE (RoT Subsystem) & $0\%$ host impact & $0\%$ host runtime & Key Vault SRAM + SHA/ECC \\
-\textbf{FTR-SE}~\cite{mohammad2021ftrse} & Ariane / CVA6 SoC (RTL) & 9,075 Yosys cells (\texttt{PUF\_Top}) & $0\%$ host impact & $0\%$ host runtime & Volatile PUF (no NVM key) \\ \bottomrule
+\textbf{Architecture} & \textbf{Target Implementation} & \textbf{Baseline Compared Against} & \textbf{Area Overhead} & \textbf{Frequency Impact} & \textbf{Runtime Penalty} & \textbf{Memory / Storage Overhead} \\ \midrule
+\textbf{CHERIoT}~\cite{amar2023cheriot} & TSMC 28nm / Ibex & Unmodified Ibex (RV32E) & $\sim$60 kGE ($\sim$1.8$\times$ core) & $<2\%$ $F_{\text{max}}$ drop & $<5.0\%$ & 1 tag bit / 32b word (+3.1\% DRAM); 64b cap \\
+\textbf{RV-CURE}~\cite{rvcure2023} & 65nm CMOS / CV32E40P & Unmodified CV32E40P (RV32) & $+28.4\%$ core area & $3.5\%$ $F_{\text{max}}$ drop & $1.2\%$ average & 100\% regfile expansion \\
+\textbf{CHERI-Flute}~\cite{rugg2024suite} & Xilinx VCU-118 FPGA / Flute & Unmodified Flute (RV64) & +49\% LUTs ($\sim$35 kGE) & $<3.0\%$ $F_{\text{max}}$ drop & $\sim$5.3\% (CoreMark) & 1 bit per 64-bit word ($+1.6\%$) \\
+\textbf{Protego}~\cite{wistoff2023protego} & GlobalFoundries 22nm & Unprotected AXI4 crossbar & $<40$ kGE total & $0\%$ (no critical path) & $0\%$ (valid) / 1-cycle (DECERR) & Negligible (CSR bank only) \\
+\textbf{D-RI5CY}~\cite{palmiero2018design} & Xilinx ZedBoard (Zynq-7000) & Unmodified RI5CY / PULPino & $+0.82\%$ LUTs, $+1.2\%$ FFs & $0\%$ impact & $0.0\%$ (parallel) & $+12.5\%$ data memory (1 bit/B) \\
+\textbf{CVA6-CFI}~\cite{manoni2026cva6} & GlobalFoundries 22nm & Unmodified CVA6 (RV64) & $+1.0\%$ total core area & $<1.5\%$ $F_{\text{max}}$ drop & $0.5\%$--$15.6\%$ & Dedicated shadow stack buffer \\
+\textbf{FIXER}~\cite{werner2022fixer} & UMC 65nm / Xilinx Artix-7 & Unmodified Rocket core & $<1.5$ kGE ($<3.2\%$ area) & $0\%$ impact & $<1.8\%$ & On-chip shadow return stack \\
+\textbf{TitanCFI}~\cite{titancfi2023} & CVA6 + OpenTitan (FPGA) & Unmodified CVA6 + OpenTitan SoC & +2.3\% LUT, +5.8\% Reg (<1\% SoC) & $0\%$ impact & $<5\%$ (non-call-heavy) & OpenTitan scratchpad SRAM \\
+\textbf{Donky}~\cite{schilling2020donky} & GlobalFoundries 22nm / CVA6 & Unmodified Ariane/CVA6 (RV64) & $+2.5\%$ core area & $<1.0\%$ impact & 0.10\% in-dom; 3--4\% cross-dom & Negligible (CSR domain keys) \\
+\textbf{HDFI}~\cite{song2016hdfi} & Xilinx Virtex-7 / Rocket & Unmodified Rocket (RV64) & $+2.0\%$ core logic & $<1.0\%$ impact & $<1.5\%$ average & $+1.5\%$ tag memory storage \\
+\textbf{Timber-V}~\cite{weiser2022timberv} & Spike Simulator (Model B) & Unmodified Spike / baseline run & Tag Cache Logic / Model & Negligible & $2.8\%$--$5.9\%$ average & Tag cache SRAM buffer \\
+\textbf{Servas!}~\cite{steinegger2021servas} & CVA6 FPGA Prototype & Unmodified CVA6 SoC & $+8.5\%$ SoC area & $\sim$5\% $F_{\text{max}}$ drop & 1.8$\times$ miss latency & Ciphertext tag metadata \\
+\textbf{Raft}~\cite{wang2023raft} & Xilinx KC705 FPGA & Unmodified Rocket (RV64) & +34.1\% LUT, +93.2\% FF & $<2.0\%$ impact & $<0.1\%$ & Dedicated shadow SRAM (+2.3\% pwr) \\
+\textbf{JARVIS}~\cite{zoni2025fpga} & Xilinx Artix-7 (XC7A100T) & Unprotected CVA6 SoC & $+4.2\%$ FPGA slices & Dynamic MMCM DFS & $3.8\%$ & None (actuator logic only) \\
+\textbf{Penglai}~\cite{feng2021penglai} & OpenHW CVA6 FPGA & Unmodified CVA6 (RV64) & $+3.8\%$ core area & $<1.5\%$ impact & $<4.2\%$ & Guard Page Table memory buffer \\
+\textbf{OpenTitan}~\cite{opentitan2024} & TSMC 0.18$\mu$m / Dual-Ibex & Standalone RoT (absolute) & $\sim$350 kGE (RoT Element) & $0\%$ host impact & $0\%$ host runtime & 64-bit on-the-fly PRINCE SRAM \\
+\textbf{Cheshire}~\cite{cheshire2023pulp} & GlobalFoundries 22nm / CVA6 & Unprotected CVA6 SoC & $<5.0\%$ SoC wrapper & $0\%$ clock drop & $<1.5\%$ OS boot & Secure boot ROM + PMP CSRs \\
+\textbf{Caliptra}~\cite{caliptra2024chips} & TSMC 16nm / RoT Core & Standalone RoT (absolute) & $\sim$250 kGE (RoT Subsystem) & $0\%$ host impact & $0\%$ host runtime & Key Vault SRAM + SHA/ECC \\
+\textbf{FTR-SE}~\cite{mohammad2021ftrse} & Ariane / CVA6 SoC (RTL) & Standalone RoT (\texttt{PUF\_Top} abs.) & 9,075 Yosys cells (\texttt{PUF\_Top}) & $0\%$ host impact & $0\%$ host runtime & Volatile PUF (no NVM key) \\ \bottomrule
 \end{tabular}%
 }
-\end{table}
+\end{table*}
 
 \subsection{Threat Defense Coverage Synthesis}
-Table~\ref{tab:threat_coverage} synthesizes the defensive coverage provided by each open-source hardware architecture against nine primary threat vectors observed in edge and IoT computing.
+Table~\ref{tab:threat_coverage} translates each architecture's security properties into concrete protection against nine common edge attack vectors, distinguishing direct hardware enforcement ($\bullet$), partial or software-assisted coverage ($\odot$), and threats outside the design's scope ($\circ$). No single mechanism covers every row: for example, capability processors (CHERIoT, RV-CURE, CHERI-Flute) eliminate spatial and temporal memory bugs but remain exposed to bus snooping and fault injection, whereas Silicon Roots of Trust (OpenTitan, Caliptra, FTR-SE) harden physical keys and boot integrity without enforcing fine-grained application memory safety---highlighting why full-system edge security requires composing mechanisms across pillars.
 
 \begin{table*}[t]
 \centering
@@ -733,6 +733,7 @@ This systematic survey has comprehensively analyzed the state-of-the-art across 
 \bibliography{references}
 
 \end{document}
+
 
 
 

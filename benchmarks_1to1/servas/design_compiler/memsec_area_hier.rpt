@@ -1,0 +1,178 @@
+Error: Can't find  port 'out_field_offset' on reference to 'rate_converter' in 'node_cache_read_fetcher_CACHE_DATA_WIDTH64'. (LINK-1)
+Error: Unable to match ports of cell cache_request_fetcher/cache_rate_converter ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_offset' on reference to 'rate_converter' in 'memory_read_fetcher_C_M_AXI_ID_WIDTH4_C_M_AXI_DATA_WIDTH64_C_M_AXI_RUSER_WIDTH134'. (LINK-1)
+Error: Unable to match ports of cell fetcher/data_deserialization ('rate_converter') to 'rate_converter_64_64_1'. (LINK-25)
+Error: Can't find  port 'out_field_offset' on reference to 'rate_converter' in 'stream_metadata_injector_METADATA_WIDTH64_INJECT_POSITION0'. (LINK-1)
+Error: Unable to match ports of cell metadata_injector/root_rate_conversion ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_offset' on reference to 'rate_converter' in 'stream_metadata_injector_METADATA_WIDTH64_INJECT_POSITION0'. (LINK-1)
+Error: Unable to match ports of cell metadata_injector/metadata_rate_conversion ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_offset' on reference to 'rate_converter' in 'stream_ascon_64_32_1_1'. (LINK-1)
+Error: Unable to match ports of cell decryption/data_deserialization ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_offset' on reference to 'rate_converter' in 'stream_ascon_64_32_1_1'. (LINK-1)
+Error: Unable to match ports of cell decryption/data_serialization ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_len' on reference to 'rate_converter' in 'stream_data_filter_to_stdlogic_64_1_0'. (LINK-1)
+Error: Unable to match ports of cell nonce_filter/rate_conversion ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_len' on reference to 'rate_converter' in 'stream_data_block_filter_64_0_0_1_1'. (LINK-1)
+Error: Unable to match ports of cell data_filter/data_serialization ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_len' on reference to 'rate_converter' in 'stream_treedata_modifier_METADATA_WIDTH64'. (LINK-1)
+Error: Unable to match ports of cell treedata_modifier/metadata_rate_converter ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_len' on reference to 'rate_converter' in 'stream_metadata_modifier_METADATA_WIDTH64'. (LINK-1)
+Error: Unable to match ports of cell metadata_modifier/metadata_rate_converter ('rate_converter') to 'rate_converter_64_64_1'. (LINK-25)
+Error: Can't find  port 'out_field_len' on reference to 'rate_converter' in 'stream_metadata_modifier_METADATA_WIDTH64'. (LINK-1)
+Error: Unable to match ports of cell metadata_modifier/root_rate_converter ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_offset' on reference to 'rate_converter' in 'stream_ascon_64_32_1_0'. (LINK-1)
+Error: Unable to match ports of cell encryption/data_deserialization ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_offset' on reference to 'rate_converter' in 'stream_ascon_64_32_1_0'. (LINK-1)
+Error: Unable to match ports of cell encryption/data_serialization ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_offset' on reference to 'rate_converter' in 'memory_write_data_64_134_1'. (LINK-1)
+Error: Unable to match ports of cell write_data/data_serialization ('rate_converter') to 'rate_converter_64_64_1'. (LINK-25)
+Error: Can't find  port 'out_field_len' on reference to 'rate_converter' in 'stream_data_block_filter_64_0_1_0_0'. (LINK-1)
+Error: Unable to match ports of cell nonce_filter/data_filter/data_serialization ('rate_converter') to 'rate_converter_64_64_0'. (LINK-25)
+Error: Can't find  port 'out_field_offset' on reference to 'rate_converter' in 'axi_deserialization_64_64_0_1'. (LINK-1)
+Error: Unable to match ports of cell data_modifier/deserialization/data_deserialization ('rate_converter') to 'rate_converter_64_64_1'. (LINK-25)
+Error: Can't find  port 'out_field_offset' on reference to 'rate_converter' in 'axi_deserialization_64_64_0_1'. (LINK-1)
+Error: Unable to match ports of cell data_modifier/deserialization/strobe_deserialization ('rate_converter') to 'rate_converter_8_8_1'. (LINK-25)
+Information: Updating graph... (UID-83)
+Warning: Design 'memsec_tectree_ascon_C_S_AXI_ID_WIDTH4_C_S_AXI_DATA_WIDTH64_C_S_AXI_ADDR_WIDTH64_C_S_AXI_AWUSER_WIDTH134_C_S_AXI_ARUSER_WIDTH134_C_S_AXI_WUSER_WIDTH134_C_S_AXI_RUSER_WIDTH134_C_S_AXI_BUSER_WIDTH134_C_M_AXI_ID_WIDTH4_C_M_AXI_ADDR_WIDTH64_C_M_AXI_DATA_WIDTH64_C_M_AXI_AWUSER_WIDTH134_C_M_AXI_ARUSER_WIDTH134_C_M_AXI_WUSER_WIDTH134_C_M_AXI_RUSER_WIDTH134_C_M_AXI_BUSER_WIDTH134_DATA_BLOCK_SIZE64_TREE_ARITY4_TREE_ROOTS4_TREE_NODE_CACHE_SIZE1024' contains 4 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : area
+Design : memsec_tectree_ascon_C_S_AXI_ID_WIDTH4_C_S_AXI_DATA_WIDTH64_C_S_AXI_ADDR_WIDTH64_C_S_AXI_AWUSER_WIDTH134_C_S_AXI_ARUSER_WIDTH134_C_S_AXI_WUSER_WIDTH134_C_S_AXI_RUSER_WIDTH134_C_S_AXI_BUSER_WIDTH134_C_M_AXI_ID_WIDTH4_C_M_AXI_ADDR_WIDTH64_C_M_AXI_DATA_WIDTH64_C_M_AXI_AWUSER_WIDTH134_C_M_AXI_ARUSER_WIDTH134_C_M_AXI_WUSER_WIDTH134_C_M_AXI_RUSER_WIDTH134_C_M_AXI_BUSER_WIDTH134_DATA_BLOCK_SIZE64_TREE_ARITY4_TREE_ROOTS4_TREE_NODE_CACHE_SIZE1024
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 00:24:18 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'memsec_tectree_ascon_C_S_AXI_ID_WIDTH4_C_S_AXI_DATA_WIDTH64_C_S_AXI_ADDR_WIDTH64_C_S_AXI_AWUSER_WIDTH134_C_S_AXI_ARUSER_WIDTH134_C_S_AXI_WUSER_WIDTH134_C_S_AXI_RUSER_WIDTH134_C_S_AXI_BUSER_WIDTH134_C_M_AXI_ID_WIDTH4_C_M_AXI_ADDR_WIDTH64_C_M_AXI_DATA_WIDTH64_C_M_AXI_AWUSER_WIDTH134_C_M_AXI_ARUSER_WIDTH134_C_M_AXI_WUSER_WIDTH134_C_M_AXI_RUSER_WIDTH134_C_M_AXI_BUSER_WIDTH134_DATA_BLOCK_SIZE64_TREE_ARITY4_TREE_ROOTS4_TREE_NODE_CACHE_SIZE1024' contains 4 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+    gtech (File: /usr/synopsys/syn/O-2018.06-SP5-3/libraries/syn/gtech.db)
+
+Number of ports:                        54925
+Number of nets:                         87221
+Number of cells:                        61368
+Number of combinational cells:          55870
+Number of sequential cells:              5409
+Number of macros/black boxes:               0
+Number of buf/inv:                      10976
+Number of references:                      42
+
+Combinational area:              22941.923515
+Buf/Inv area:                     1956.796762
+Noncombinational area:            4739.877561
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                 27681.801076
+Total area:                 undefined
+
+Information: This design contains unmapped logic. (RPT-7)
+Information: This design contains black box (unknown) components. (RPT-8)
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  ------------------------------------------------------------------------------------------------------
+memsec_tectree_ascon_C_S_AXI_ID_WIDTH4_C_S_AXI_DATA_WIDTH64_C_S_AXI_ADDR_WIDTH64_C_S_AXI_AWUSER_WIDTH134_C_S_AXI_ARUSER_WIDTH134_C_S_AXI_WUSER_WIDTH134_C_S_AXI_RUSER_WIDTH134_C_S_AXI_BUSER_WIDTH134_C_M_AXI_ID_WIDTH4_C_M_AXI_ADDR_WIDTH64_C_M_AXI_DATA_WIDTH64_C_M_AXI_AWUSER_WIDTH134_C_M_AXI_ARUSER_WIDTH134_C_M_AXI_WUSER_WIDTH134_C_M_AXI_RUSER_WIDTH134_C_M_AXI_BUSER_WIDTH134_DATA_BLOCK_SIZE64_TREE_ARITY4_TREE_ROOTS4_TREE_NODE_CACHE_SIZE1024
+                                  27681.8011    100.0      1.0656     0.0000  0.0000  memsec_tectree_ascon_C_S_AXI_ID_WIDTH4_C_S_AXI_DATA_WIDTH64_C_S_AXI_ADDR_WIDTH64_C_S_AXI_AWUSER_WIDTH134_C_S_AXI_ARUSER_WIDTH134_C_S_AXI_WUSER_WIDTH134_C_S_AXI_RUSER_WIDTH134_C_S_AXI_BUSER_WIDTH134_C_M_AXI_ID_WIDTH4_C_M_AXI_ADDR_WIDTH64_C_M_AXI_DATA_WIDTH64_C_M_AXI_AWUSER_WIDTH134_C_M_AXI_ARUSER_WIDTH134_C_M_AXI_WUSER_WIDTH134_C_M_AXI_RUSER_WIDTH134_C_M_AXI_BUSER_WIDTH134_DATA_BLOCK_SIZE64_TREE_ARITY4_TREE_ROOTS4_TREE_NODE_CACHE_SIZE1024
+beat_remover                         43.2900      0.2     35.8308     7.4592  0.0000  stream_beat_remover_DROP_POSITION0_DROP_COUNT1
+cache                                64.1580      0.2     31.9236     0.0000  0.0000  node_cache_ADDR_WIDTH26_DATA_WIDTH64_CACHE_SIZE1024
+cache/ram                             0.0000      0.0      0.0000     0.0000  0.0000  xilinx_TDP_RAM_synchronized_ADDR_WIDTH10_DATA_WIDTH81_ENTRIES1024
+cache/rtag_reg                       26.2848      0.1     10.4340    15.8508  0.0000  register_stage_16_1_1
+cache/synchronizer                    5.9496      0.0      3.1524     2.7972  0.0000  ready_synchronizer_OUT_WIDTH2_1
+cache_register_stage                286.0692      1.0      0.4884     0.0000  0.0000  stream_multi_register_stage_REGISTERS1_0
+cache_register_stage/r_0            285.5808      1.0    105.6276   179.9532  0.0000  stream_register_stage_1_1_3
+cache_request_fetcher                94.2168      0.3     84.6708     0.0000  0.0000  node_cache_read_fetcher_CACHE_DATA_WIDTH64
+cache_request_fetcher/synchronizer
+                                      9.5460      0.0      5.8164     3.7296  0.0000  ready_synchronizer_OUT_WIDTH2_6
+cache_request_issuer                 17.5824      0.1      9.0132     0.0000  0.0000  node_cache_read_issuer_CACHE_ADDR_WIDTH26_DATA_MEMORY_SIZE268435456_CACHE_DATA_WIDTH64
+cache_request_issuer/synchronizer     8.5692      0.0      4.8396     3.7296  0.0000  ready_synchronizer_OUT_WIDTH2_7
+cache_request_writer                 44.6220      0.2     44.6220     0.0000  0.0000  node_cache_writer_CACHE_ADDR_WIDTH26_DATA_MEMORY_SIZE268435456_CACHE_DATA_WIDTH64
+crypto_mod                          689.6208      2.5    689.6208     0.0000  0.0000  stream_crypto_request_modifier_64_40000000_64_8_0000000050000000_32_8_1_1_0_1
+data_filter                         611.6544      2.2    403.1520   208.5024  0.0000  stream_data_block_filter_64_0_0_1_1
+data_modifier                       639.8484      2.3      0.8880     0.0000  0.0000  cpu_write_data_C_S_AXI_DATA_WIDTH64_C_S_AXI_WUSER_WIDTH134
+data_modifier/deserialization       350.3160      1.3    185.8584    71.7060  0.0000  axi_deserialization_64_64_0_1
+data_modifier/deserialization/addr_reg
+                                     92.7516      0.3     34.9428    57.8088  0.0000  register_stage_64_1_1_0
+data_modifier/extractor             145.8540      0.5     80.5860    65.2680  0.0000  stream_request_extractor
+data_modifier/modifier              135.9528      0.5    135.0204     0.9324  0.0000  stream_data_modifier_0_1_1_0
+data_modifier/synchronizer            6.8376      0.0      0.8880     0.0000  0.0000  stream_ready_synchronizer_OUT_WIDTH2_REGISTERS0
+data_modifier/synchronizer/reg_stage
+                                      0.0000      0.0      0.0000     0.0000  0.0000  stream_multi_register_stage_REGISTERS0_0
+data_modifier/synchronizer/synchronization
+                                      5.9496      0.0      3.1524     2.7972  0.0000  ready_synchronizer_OUT_WIDTH2_0
+decryption                        10205.3398     36.9    374.9580   247.0860  0.0000  stream_ascon_64_32_1_1
+decryption/ascon_1                 8526.3538     30.8   8180.0338   346.3200  0.0000  ascon_UNROLED_ROUNDS3_DATA_BLOCK_SIZE64_ROUNDS_A12_ROUNDS_B6_DATA_BUS_WIDTH64_1
+decryption/output_buf              1056.9420      3.8    283.2276     1.8648  0.0000  stream_register_stage_fifo_1
+decryption/output_buf/left          385.9248      1.4    142.5684   243.3564  0.0000  stream_register_stage_0_1_3
+decryption/output_buf/right         385.9248      1.4    142.5684   243.3564  0.0000  stream_register_stage_0_1_2
+delay_register_stage                  0.0000      0.0      0.0000     0.0000  0.0000  stream_multi_register_stage_REGISTERS0_2
+encryption                         9037.4866     32.6    175.7352    78.3216  0.0000  stream_ascon_64_32_1_0
+encryption/ascon_1                 8459.2654     30.6   8112.9454   346.3200  0.0000  ascon_UNROLED_ROUNDS3_DATA_BLOCK_SIZE64_ROUNDS_A12_ROUNDS_B6_DATA_BUS_WIDTH64_0
+encryption/output_buf               324.1644      1.2     87.5124     1.8648  0.0000  stream_register_stage_fifo_0
+encryption/output_buf/left          117.3936      0.4     43.7340    73.6596  0.0000  stream_register_stage_0_1_1
+encryption/output_buf/right         117.3936      0.4     43.7340    73.6596  0.0000  stream_register_stage_0_1_0
+fetcher                             203.2188      0.7    195.7596     7.4592  0.0000  memory_read_fetcher_C_M_AXI_ID_WIDTH4_C_M_AXI_DATA_WIDTH64_C_M_AXI_RUSER_WIDTH134
+issuer_reg_stage                    766.2996      2.8      0.4884     0.0000  0.0000  stream_multi_register_stage_REGISTERS2
+issuer_reg_stage/r_0                382.8168      1.4    141.3252   241.4916  0.0000  stream_register_stage_1_1_2
+issuer_reg_stage/r_1                382.9944      1.4    141.5028   241.4916  0.0000  stream_register_stage_1_1_1
+metadata_injector                   282.9168      1.0    177.3780     8.3916  0.0000  stream_metadata_injector_METADATA_WIDTH64_INJECT_POSITION0
+metadata_injector/metadata_fifo      97.1472      0.4     36.5412    60.6060  0.0000  fifo_WIDTH64_ELEMENTS1
+metadata_modifier                   122.1888      0.4     38.0952     0.0000  0.0000  stream_metadata_modifier_METADATA_WIDTH64
+metadata_modifier/modifier           84.0936      0.3     75.7020     8.3916  0.0000  stream_data_modifier_2_0_0_0
+nonce_fb_register                    97.0584      0.4     36.4524    60.6060  0.0000  register_stage_64_0_1
+nonce_fb_synchronizer_stream         13.7196      0.0      0.8880     0.0000  0.0000  stream_ready_synchronizer_OUT_WIDTH3_REGISTERS0
+nonce_fb_synchronizer_stream/reg_stage
+                                      0.0000      0.0      0.0000     0.0000  0.0000  stream_multi_register_stage_REGISTERS0_1
+nonce_fb_synchronizer_stream/synchronization
+                                     12.8316      0.0      7.2372     5.5944  0.0000  ready_synchronizer_OUT_WIDTH3_0
+nonce_filter                        175.1580      0.6      1.0656     0.0000  0.0000  stream_data_filter_to_stdlogic_64_1_0
+nonce_filter/data_filter            163.8804      0.6    163.8804     0.0000  0.0000  stream_data_block_filter_64_0_1_0_0
+nonce_filter/synchronizer            10.2120      0.0      5.5500     4.6620  0.0000  ready_synchronizer_OUT_WIDTH3_1
+nonce_increment                      39.6492      0.1     39.6492     0.0000  0.0000  nonce_increment_NONCE_WIDTH64
+nonce_update_synchronizer             8.1252      0.0      4.3956     3.7296  0.0000  ready_synchronizer_OUT_WIDTH3_3
+pipeline_guard                      453.5460      1.6    227.4612   226.0848  0.0000  pipeline_guard_32_4_1
+pre_guard_register_stage            286.0692      1.0      0.4884     0.0000  0.0000  stream_multi_register_stage_REGISTERS1_1
+pre_guard_register_stage/r_0        285.5808      1.0    105.6276   179.9532  0.0000  stream_register_stage_1_1_4
+read_request_issuer                 413.2752      1.5    171.7836   241.4916  0.0000  memory_read_issuer_C_M_AXI_ID_WIDTH4_C_M_AXI_ADDR_WIDTH64_C_M_AXI_DATA_WIDTH64_C_M_AXI_ARUSER_WIDTH134
+read_responder                       40.5372      0.1     32.1456     8.3916  0.0000  cpu_read_responder_C_S_AXI_ID_WIDTH4_C_S_AXI_DATA_WIDTH64_C_S_AXI_RUSER_WIDTH134
+reg_stage                           120.4128      0.4     44.8884    75.5244  0.0000  stream_register_stage_1_1_6
+req_mod_read                        261.3384      0.9    176.3568    84.9816  0.0000  cpu_request_modifier_4_64_64_134_1_1
+req_mod_write                       261.4716      0.9    176.4012    85.0704  0.0000  cpu_request_modifier_4_64_64_134_0_1
+request_splitter                     82.8060      0.3     71.6172    11.1888  0.0000  stream_request_splitter_DATA_BLOCK_SIZE64
+scheduler                            52.3920      0.2     51.4596     0.9324  0.0000  stream_scheduler
+scheduler_register_stage            244.5552      0.9      0.0000     0.0000  0.0000  stream_multi_register_stage_REGISTERS1_2
+scheduler_register_stage/r_0        244.5552      0.9     90.7092   153.8460  0.0000  stream_register_stage_1_1_5
+secure_root                         284.6484      1.0     66.4224     0.0000  0.0000  secure_root_64_4_1
+secure_root/input_delay_reg           7.2372      0.0      3.5076     3.7296  0.0000  register_stage_3_1_1
+secure_root/input_synchronizer        5.9496      0.0      3.1524     2.7972  0.0000  ready_synchronizer_OUT_WIDTH2_5
+secure_root/ram                       0.0000      0.0      0.0000     0.0000  0.0000  xilinx_TDP_RAM_synchronized_ADDR_WIDTH2_DATA_WIDTH64_ENTRIES4
+secure_root/root_next_output_reg     97.1472      0.4     36.5412    60.6060  0.0000  register_stage_64_1_1_1
+secure_root/root_output_reg          97.1472      0.4     36.5412    60.6060  0.0000  register_stage_64_1_1_2
+secure_root/synchronizer             10.7448      0.0      6.0828     4.6620  0.0000  ready_synchronizer_OUT_WIDTH3_2
+tree_generator                      426.8616      1.5    363.1920    55.2780  0.0000  stream_tree_request_generator_0000000040000000_268435456_64_8_4_4
+tree_generator/synchronizer           8.3916      0.0      4.6620     3.7296  0.0000  ready_synchronizer_OUT_WIDTH2_8
+treedata_modifier                   149.8944      0.5     42.4464     0.0000  0.0000  stream_treedata_modifier_METADATA_WIDTH64
+treedata_modifier/modifier          107.4480      0.4    106.5156     0.9324  0.0000  stream_data_modifier_0_1_0_1
+wrap_burst_cache                    955.7100      3.5    423.3096   532.4004  0.0000  stream_axi_wrap_burst_cache_64_512_1
+write_data                           49.5948      0.2     26.4624     0.9324  0.0000  memory_write_data_64_134_1
+write_data/error_reg                  3.7740      0.0      1.9092     1.8648  0.0000  register_stage_1_1_1_0
+write_data/id_reg                     8.7024      0.0      4.0404     4.6620  0.0000  register_stage_4_1_1
+write_data/last_request_reg           3.7740      0.0      1.9092     1.8648  0.0000  register_stage_1_1_1_1
+write_data/ready_synchronizer         5.9496      0.0      3.1524     2.7972  0.0000  ready_synchronizer_OUT_WIDTH2_3
+write_issuer                         35.5200      0.1     28.6380     0.9324  0.0000  memory_write_issuer_4_64_64_134_1
+write_issuer/ready_synchronizer       5.9496      0.0      3.1524     2.7972  0.0000  ready_synchronizer_OUT_WIDTH2_4
+write_responder                      24.5976      0.1      4.8840     0.9324  0.0000  memory_to_cpu_write_responder_4_134_4_134_1
+write_responder/ready_synchronizer
+                                      5.6832      0.0      2.8860     2.7972  0.0000  ready_synchronizer_OUT_WIDTH2_2
+write_responder/reg_stage            13.0980      0.0      5.6388     7.4592  0.0000  stream_register_stage_1_1_0
+zero_initializer                     95.2824      0.3     93.4176     1.8648  0.0000  stream_request_zero_initializer
+--------------------------------  ----------  -------  ----------  ---------  ------  ------------------------------------------------------------------------------------------------------
+Total                                                  22941.9235  4739.8776  0.0000
+
+1

@@ -24,7 +24,7 @@
 | :--- | :--- | :--- | :--- |
 | **Verilator (`5.032`)** | `pmp` (`PLEN=56, PMP_LEN=54, NR_ENTRIES=16`) | **PASS** | `6/6 verification tests PASSED!` (`repositories/tb_pmp.cpp`) |
 | **Synopsys VCS (`T-2022.06-SP2`)** | Full `axi_io_pmp` (Table I params: `ID=4, USER=1, MaxTxns=4, NR_ENTRIES=16`) | **PASS** | Authorized AW: `mst_req.aw_valid=1` (0-cycle feed-through), `BRESP=00` (`OKAY`). Unauthorized AR: `mst_req.ar_valid=0` (blocked), `RRESP=10` (`SLVERR`, 0.320 s CPU) |
-| **Yosys (`0.52`)** | `pmp` (`read_verilog -sv`) | **FAIL (SV parser limit)** | `src/common_cells/src/cf_math_pkg.sv:24: ERROR: syntax error, unexpected TOK_AUTOMATIC` (`sv2v` / `yosys-slang` not installed) |
+| **Yosys (`0.71+211` + `slang`)** | Full `axi_io_pmp` (`protego_top`, Table I params, `read_slang`) | **PASS** | `33,826` wires (`100,263` bits), **`36,006` cells** (`1,198` FFs + `34,808` combinational gates), `0` check problems (`113.79 s`, `241.79 MB` peak) |
 | **Synopsys Design Compiler (`O-2018.06-SP5-3`)** | Pure `axi_io_pmp` (`protego_top`, Table I params, SAED 14 nm RVT `saed14rvt_base_tt0p8v25c.db`, 0.8 V, 25 °C, 700 ps / 1.4 GHz, 30% I/O delay) | **PASS** | Total Cell Area: **19,283.45 $\mu\text{m}^2$** (**62.04 kGE**, `SAEDRVT14_ND2_1 = 0.3108 um^2`); WNS: **-0.11 ns**; Total Power: **13.8661 mW** (Dynamic `13.8539 mW`, Leakage `12.3532 uW`) |
 
 ---
@@ -53,8 +53,8 @@
    - By contrast, the register file (`i_io_pmp_reg_top`, `8.67 kGE`) and demux/error slave (`2.58 kGE`) stayed compact.
 2. **Error Response Type (`SLVERR` vs. `DECERR`):**
    - The paper text states unauthorized accesses receive `DECERR` (`2'b11`), whereas `src/axi_io_pmp.sv:340` instantiates `i_axi_err_slv` with `.Resp(axi_pkg::RESP_SLVERR)` (`2'b10`), which VCS directly observed (`RRESP=10`).
-3. **Tool Compatibility Findings:**
-   - **Yosys `0.52`:** Native `read_verilog -sv` rejects `automatic` function declarations in `src/common_cells/src/cf_math_pkg.sv:24` (`unexpected TOK_AUTOMATIC`).
+3. **Tool Compatibility & Correlation Findings:**
+   - **Yosys `0.71+211` (`read_slang`) vs. Design Compiler:** Upgrading to `oss-cad-suite` (`Yosys 0.71+211` with the `slang` SystemVerilog frontend) enabled full elaboration and synthesis of `protego_top` (`36,006` generic cells, `1,198` FFs), closely tracking Design Compiler's `31,913` SAED14 cells (`1,183` sequential cells).
    - **Design Compiler `O-2018.06-SP5-3`:** Rejects `$clog2(num_idx)` inside `cf_math_pkg::idx_width` (`VER-720`). A synthesis-only shim (`design_compiler/cf_math_pkg_dc.sv`) with an equivalent bit-shift loop resolved elaboration without modifying `repositories/protego-axi-iopmp/`.
 
 ---
@@ -164,35 +164,64 @@ vcs -full64 -sverilog +define+SYNTHESIS -timescale=1ns/1ps -top tb_protego \
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# Description : Attempts open-source SystemVerilog elaboration and synthesis of
-#               Protego's `pmp` module (`PLEN=56, PMP_LEN=54, NR_ENTRIES=16`)
-#               using Yosys `read_verilog -sv`.
-# Expected Out: On Yosys 0.52 without `sv2v`/`yosys-slang`, exits at
-#               `cf_math_pkg.sv:24: ERROR: syntax error, unexpected TOK_AUTOMATIC`
-#               (documented in `yosys_protego.log`). With a full-SV frontend,
-#               prints `=== pmp ===` cell statistics.
+# Description : Elaborates and synthesizes the full `protego_top` (`axi_io_pmp`
+#               with Table I parameters: 64-bit AXI4, ID=4, USER=1, MaxTxns=4,
+#               NR_ENTRIES=16) using Yosys (`0.71+211`) with the `slang`
+#               SystemVerilog frontend (`read_slang`).
+# Expected Out: Generates `yosys_protego.log` and prints `=== protego_top ===`
+#               wire and cell statistics.
 # Usage       : bash run_yosys.sh
 # ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/protego-axi-iopmp" && pwd)"
+TOP_SV="$(cd "$SCRIPT_DIR/../design_compiler" && pwd)/protego_top.sv"
 
-cd "$REPO_DIR"
+export PATH="$HOME/local/oss-cad-suite/bin:$HOME/local/bin:$HOME/.local/bin:$PATH"
 if ! command -v yosys >/dev/null 2>&1; then
-  echo "[ERROR] yosys not found in PATH. Run this script in WSL where Yosys is installed." >&2
+  echo "[ERROR] yosys not found in PATH." >&2
   exit 1
 fi
 
+cd "$REPO_DIR"
 set +e
-yosys -p "
-read_verilog -sv -Isrc/common_cells/include -Isrc/axi/include -Isrc/register_interface/include \
+yosys -m slang -p "
+read_slang -DSYNTHESIS \
+  -Isrc/common_cells/include \
+  -Isrc/axi/include \
+  -Isrc/register_interface/include \
+  --top protego_top \
   src/pmp/include/riscv.sv \
   src/common_cells/src/cf_math_pkg.sv \
+  src/axi/src/axi_pkg.sv \
+  src/register/io_pmp_reg_pkg.sv \
   src/common_cells/src/lzc.sv \
+  src/common_cells/src/spill_register_flushable.sv \
+  src/common_cells/src/spill_register.sv \
+  src/common_cells/src/deprecated/fifo_v2.sv \
+  src/common_cells/src/fifo_v3.sv \
+  src/common_cells/src/stream_register.sv \
+  src/common_cells/src/stream_arbiter_flushable.sv \
+  src/common_cells/src/stream_arbiter.sv \
+  src/common_cells/src/delta_counter.sv \
+  src/common_cells/src/counter.sv \
+  src/common_cells/src/id_queue.sv \
+  src/common_cells/src/rr_arb_tree.sv \
+  src/common_cells/src/onehot_to_bin.sv \
+  src/register_interface/vendor/lowrisc_opentitan/src/prim_subreg.sv \
+  src/register_interface/vendor/lowrisc_opentitan/src/prim_subreg_arb.sv \
+  src/register_interface/vendor/lowrisc_opentitan/src/prim_subreg_ext.sv \
+  src/register_interface/vendor/lowrisc_opentitan/src/prim_subreg_shadow.sv \
   src/pmp/pmp_entry.sv \
-  src/pmp/pmp.sv;
-chparam -set PLEN 56 -set PMP_LEN 54 -set NR_ENTRIES 16 pmp;
-synth -top pmp;
+  src/pmp/pmp.sv \
+  src/axi/src/axi_err_slv.sv \
+  src/axi/src/axi_demux.sv \
+  src/axi/src/axi_atop_filter.sv \
+  src/axi/src/axi_burst_splitter.sv \
+  src/register/io_pmp_reg_top.sv \
+  src/axi_io_pmp.sv \
+  $TOP_SV;
+synth -top protego_top;
 stat
 " > "$SCRIPT_DIR/yosys_protego.log" 2>&1
 RC=$?
@@ -200,11 +229,11 @@ set -e
 
 if [ $RC -ne 0 ]; then
   echo "[Yosys FAILED (exit $RC)] Last lines of $SCRIPT_DIR/yosys_protego.log:"
-  tail -n 20 "$SCRIPT_DIR/yosys_protego.log"
+  tail -n 25 "$SCRIPT_DIR/yosys_protego.log"
   exit $RC
 fi
 
-grep -E "=== pmp ===|Number of wires:|Number of cells:" "$SCRIPT_DIR/yosys_protego.log" | tail -n 10
+grep -A 25 "=== protego_top ===" "$SCRIPT_DIR/yosys_protego.log" | tail -n 26
 ```
 
 ### 5.4 Synopsys Design Compiler (`design_compiler/run_dc.sh` & `design_compiler/synth_protego.tcl`)

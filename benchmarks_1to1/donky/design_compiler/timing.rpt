@@ -1,0 +1,1032 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : donky_top
+Version: O-2018.06-SP5-3
+Date   : Sun Dec  6 21:17:49 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  donky_top          70000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00 #     0.00 r
+  u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]/Q (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.45       0.45 f
+  u_ariane/issue_stage_i/i_scoreboard/U476/X (SAEDRVT14_INV_S_5)
+                                                          0.82       1.27 r
+  u_ariane/issue_stage_i/i_scoreboard/U405/X (SAEDRVT14_INV_S_1P5)
+                                                          0.84       2.11 f
+  u_ariane/issue_stage_i/i_scoreboard/U584/X (SAEDRVT14_ND2_1)
+                                                          0.96       3.07 r
+  u_ariane/issue_stage_i/i_scoreboard/U242/X (SAEDRVT14_BUF_6)
+                                                          0.57       3.64 r
+  u_ariane/issue_stage_i/i_scoreboard/U369/X (SAEDRVT14_DEL_R2V1_2)
+                                                          0.84       4.48 r
+  u_ariane/issue_stage_i/i_scoreboard/U363/X (SAEDRVT14_DEL_R2V1_1)
+                                                          0.84       5.32 r
+  u_ariane/issue_stage_i/i_scoreboard/U8309/X (SAEDRVT14_OAI22_0P5)
+                                                          0.19       5.52 f
+  u_ariane/issue_stage_i/i_scoreboard/U8310/X (SAEDRVT14_OR4_1)
+                                                          0.08       5.60 f
+  u_ariane/issue_stage_i/i_scoreboard/commit_instr_o[0][ex][valid] (scoreboard_00000008_00000004)
+                                                          0.00       5.60 f
+  u_ariane/issue_stage_i/commit_instr_o[0][ex][valid] (issue_stage_NR_ENTRIES8_NR_WB_PORTS4)
+                                                          0.00       5.60 f
+  u_ariane/commit_stage_i/commit_instr_i[0][ex][valid] (commit_stage)
+                                                          0.00       5.60 f
+  u_ariane/commit_stage_i/U6/X (SAEDRVT14_OR3_0P5)        0.09       5.69 f
+  u_ariane/commit_stage_i/U31/X (SAEDRVT14_INV_S_0P5)     0.10       5.79 r
+  u_ariane/commit_stage_i/U7/X (SAEDRVT14_ND2_CDC_1)      0.23       6.01 f
+  u_ariane/commit_stage_i/U198/X (SAEDRVT14_NR2_1)        0.45       6.47 r
+  u_ariane/commit_stage_i/csr_op_o[0] (commit_stage)      0.00       6.47 r
+  u_ariane/csr_regfile_i/csr_op_i[0] (csr_regfile_0000000000000000_1)
+                                                          0.00       6.47 r
+  u_ariane/csr_regfile_i/U411/X (SAEDRVT14_INV_4)         0.72       7.19 f
+  u_ariane/csr_regfile_i/U147/X (SAEDRVT14_BUF_S_0P5)     0.33       7.52 f
+  u_ariane/csr_regfile_i/U146/X (SAEDRVT14_NR2_1)         0.28       7.80 r
+  u_ariane/csr_regfile_i/U673/X (SAEDRVT14_OR2_MM_0P5)
+                                                          0.22       8.02 r
+  u_ariane/csr_regfile_i/U6044/X (SAEDRVT14_OAI22_0P5)
+                                                          0.15       8.17 f
+  u_ariane/csr_regfile_i/csr_exception_o[valid] (csr_regfile_0000000000000000_1)
+                                                          0.00       8.17 f
+  u_ariane/commit_stage_i/csr_exception_i[valid] (commit_stage)
+                                                          0.00       8.17 f
+  u_ariane/commit_stage_i/U16/X (SAEDRVT14_OAI21_0P5)     0.12       8.29 r
+  u_ariane/commit_stage_i/U193/X (SAEDRVT14_NR2_1)        0.27       8.56 f
+  u_ariane/commit_stage_i/exception_o[valid] (commit_stage)
+                                                          0.00       8.56 f
+  u_ariane/csr_regfile_i/ex_i[valid] (csr_regfile_0000000000000000_1)
+                                                          0.00       8.56 f
+  u_ariane/csr_regfile_i/U490/X (SAEDRVT14_INV_S_0P5)     0.32       8.88 r
+  u_ariane/csr_regfile_i/U503/X (SAEDRVT14_NR2_1)         0.12       9.00 f
+  u_ariane/csr_regfile_i/U504/X (SAEDRVT14_INV_S_0P5)     0.07       9.07 r
+  u_ariane/csr_regfile_i/U506/X (SAEDRVT14_ND2_CDC_1)     0.03       9.11 f
+  u_ariane/csr_regfile_i/U507/X (SAEDRVT14_AOI21_0P5)     0.06       9.17 r
+  u_ariane/csr_regfile_i/U426/X (SAEDRVT14_AOI21_0P5)     0.21       9.37 f
+  u_ariane/csr_regfile_i/set_debug_pc_o (csr_regfile_0000000000000000_1)
+                                                          0.00       9.37 f
+  u_ariane/controller_i/set_debug_pc_i (controller)       0.00       9.37 f
+  u_ariane/controller_i/U6/X (SAEDRVT14_OR3_0P5)          0.10       9.47 f
+  u_ariane/controller_i/U8/X (SAEDRVT14_ND2B_4)           0.43       9.91 f
+  u_ariane/controller_i/flush_ex_o (controller)           0.00       9.91 f
+  u_ariane/ex_stage_i/flush_i (ex_stage_)                 0.00       9.91 f
+  u_ariane/ex_stage_i/U12/X (SAEDRVT14_BUF_4)             0.57      10.48 f
+  u_ariane/ex_stage_i/i_mult/flush_i (mult)               0.00      10.48 f
+  u_ariane/ex_stage_i/i_mult/i_div/flush_i (serdiv_WIDTH64)
+                                                          0.00      10.48 f
+  u_ariane/ex_stage_i/i_mult/i_div/U47/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.17      10.64 f
+  u_ariane/ex_stage_i/i_mult/i_div/U1823/X (SAEDRVT14_OAI22_0P5)
+                                                          0.07      10.71 r
+  u_ariane/ex_stage_i/i_mult/i_div/out_vld_o (serdiv_WIDTH64)
+                                                          0.00      10.71 r
+  u_ariane/ex_stage_i/i_mult/U195/X (SAEDRVT14_OR2_MM_0P5)
+                                                          0.07      10.78 r
+  u_ariane/ex_stage_i/i_mult/mult_valid_o (mult)          0.00      10.78 r
+  u_ariane/ex_stage_i/U63/X (SAEDRVT14_AN3_2)             0.52      11.30 r
+  u_ariane/ex_stage_i/U943/X (SAEDRVT14_MUX2_MM_0P5)      0.20      11.49 f
+  u_ariane/ex_stage_i/flu_trans_id_o[1] (ex_stage_)       0.00      11.49 f
+  u_ariane/issue_stage_i/trans_id_i[3][1] (issue_stage_NR_ENTRIES8_NR_WB_PORTS4)
+                                                          0.00      11.49 f
+  u_ariane/issue_stage_i/i_scoreboard/trans_id_i[3][1] (scoreboard_00000008_00000004)
+                                                          0.00      11.49 f
+  u_ariane/issue_stage_i/i_scoreboard/U2040/X (SAEDRVT14_INV_S_0P5)
+                                                          0.13      11.62 r
+  u_ariane/issue_stage_i/i_scoreboard/U2054/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.30      11.93 f
+  u_ariane/issue_stage_i/i_scoreboard/U7411/X (SAEDRVT14_OAI22_0P5)
+                                                          0.13      12.05 r
+  u_ariane/issue_stage_i/i_scoreboard/U7412/X (SAEDRVT14_OR4_1)
+                                                          0.06      12.11 r
+  u_ariane/issue_stage_i/i_scoreboard/U7413/X (SAEDRVT14_INV_S_0P5)
+                                                          0.10      12.21 f
+  u_ariane/issue_stage_i/i_scoreboard/U7414/X (SAEDRVT14_OAI22_0P5)
+                                                          0.07      12.28 r
+  u_ariane/issue_stage_i/i_scoreboard/U7415/X (SAEDRVT14_AO221_0P5)
+                                                          0.06      12.34 r
+  u_ariane/issue_stage_i/i_scoreboard/U7430/X (SAEDRVT14_NR4_0P75)
+                                                          0.03      12.37 f
+  u_ariane/issue_stage_i/i_scoreboard/U7431/X (SAEDRVT14_OAI21_0P5)
+                                                          0.02      12.40 r
+  u_ariane/issue_stage_i/i_scoreboard/U7432/X (SAEDRVT14_AOI21_0P5)
+                                                          0.07      12.47 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/req_i[3] (rr_arb_tree_0000000c_64_1_1_2)
+                                                          0.00      12.47 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U15/X (SAEDRVT14_OR4_1)
+                                                          0.05      12.52 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U16/X (SAEDRVT14_NR2_1)
+                                                          0.05      12.58 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U17/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.07      12.65 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U18/X (SAEDRVT14_NR2_1)
+                                                          0.07      12.72 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U19/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.08      12.79 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U20/X (SAEDRVT14_NR2_1)
+                                                          0.07      12.86 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U21/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.11      12.97 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U22/X (SAEDRVT14_OR3_0P5)
+                                                          0.05      13.02 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/req_o (rr_arb_tree_0000000c_64_1_1_2)
+                                                          0.00      13.02 f
+  u_ariane/issue_stage_i/i_scoreboard/U9081/X (SAEDRVT14_OA31_1)
+                                                          0.02      13.04 f
+  u_ariane/issue_stage_i/i_scoreboard/rs1_valid_o (scoreboard_00000008_00000004)
+                                                          0.00      13.04 f
+  u_ariane/issue_stage_i/i_issue_read_operands/rs1_valid_i (issue_read_operands)
+                                                          0.00      13.04 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U517/X (SAEDRVT14_OA31_1)
+                                                          0.03      13.07 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U10/X (SAEDRVT14_OAI22_0P5)
+                                                          0.04      13.12 r
+  u_ariane/issue_stage_i/i_issue_read_operands/U32/X (SAEDRVT14_OAI22_0P5)
+                                                          0.05      13.16 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U31/X (SAEDRVT14_OAI21_0P5)
+                                                          0.04      13.21 r
+  u_ariane/issue_stage_i/i_issue_read_operands/U30/X (SAEDRVT14_AOI21_0P5)
+                                                          0.07      13.28 f
+  u_ariane/issue_stage_i/i_issue_read_operands/issue_ack_o (issue_read_operands)
+                                                          0.00      13.28 f
+  u_ariane/issue_stage_i/i_scoreboard/issue_ack_i (scoreboard_00000008_00000004)
+                                                          0.00      13.28 f
+  u_ariane/issue_stage_i/i_scoreboard/U308/X (SAEDRVT14_AN2_MM_0P5)
+                                                          0.07      13.35 f
+  u_ariane/issue_stage_i/i_scoreboard/U1640/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.04      13.38 r
+  u_ariane/issue_stage_i/i_scoreboard/U307/X (SAEDRVT14_NR2_1)
+                                                          0.10      13.48 f
+  u_ariane/issue_stage_i/i_scoreboard/U1642/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.21      13.70 r
+  u_ariane/issue_stage_i/i_scoreboard/U2913/X (SAEDRVT14_NR2_1)
+                                                          0.13      13.83 f
+  u_ariane/issue_stage_i/i_scoreboard/U558/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.55      14.38 r
+  u_ariane/issue_stage_i/i_scoreboard/U488/X (SAEDRVT14_BUF_3)
+                                                          0.66      15.03 r
+  u_ariane/issue_stage_i/i_scoreboard/U297/X (SAEDRVT14_BUF_3)
+                                                          0.62      15.66 r
+  u_ariane/issue_stage_i/i_scoreboard/U5194/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.71      16.36 f
+  u_ariane/issue_stage_i/i_scoreboard/U282/X (SAEDRVT14_BUF_6)
+                                                          0.41      16.78 f
+  u_ariane/issue_stage_i/i_scoreboard/U5195/X (SAEDRVT14_NR2_1)
+                                                          0.84      17.62 r
+  u_ariane/issue_stage_i/i_scoreboard/U515/X (SAEDRVT14_INV_S_0P5)
+                                                          0.23      17.85 f
+  u_ariane/issue_stage_i/i_scoreboard/U33/X (SAEDRVT14_INV_4)
+                                                          0.69      18.55 r
+  u_ariane/issue_stage_i/i_scoreboard/U10433/X (SAEDRVT14_AO21_1)
+                                                          0.12      18.67 r
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][0]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      18.67 r
+  data arrival time                                                 18.67
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][0]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.02      19.98
+  data required time                                                19.98
+  --------------------------------------------------------------------------
+  data required time                                                19.98
+  data arrival time                                                -18.67
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.31
+
+
+  Startpoint: u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  donky_top          70000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00 #     0.00 r
+  u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]/Q (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.45       0.45 f
+  u_ariane/issue_stage_i/i_scoreboard/U476/X (SAEDRVT14_INV_S_5)
+                                                          0.82       1.27 r
+  u_ariane/issue_stage_i/i_scoreboard/U405/X (SAEDRVT14_INV_S_1P5)
+                                                          0.84       2.11 f
+  u_ariane/issue_stage_i/i_scoreboard/U584/X (SAEDRVT14_ND2_1)
+                                                          0.96       3.07 r
+  u_ariane/issue_stage_i/i_scoreboard/U242/X (SAEDRVT14_BUF_6)
+                                                          0.57       3.64 r
+  u_ariane/issue_stage_i/i_scoreboard/U369/X (SAEDRVT14_DEL_R2V1_2)
+                                                          0.84       4.48 r
+  u_ariane/issue_stage_i/i_scoreboard/U363/X (SAEDRVT14_DEL_R2V1_1)
+                                                          0.84       5.32 r
+  u_ariane/issue_stage_i/i_scoreboard/U8309/X (SAEDRVT14_OAI22_0P5)
+                                                          0.19       5.52 f
+  u_ariane/issue_stage_i/i_scoreboard/U8310/X (SAEDRVT14_OR4_1)
+                                                          0.08       5.60 f
+  u_ariane/issue_stage_i/i_scoreboard/commit_instr_o[0][ex][valid] (scoreboard_00000008_00000004)
+                                                          0.00       5.60 f
+  u_ariane/issue_stage_i/commit_instr_o[0][ex][valid] (issue_stage_NR_ENTRIES8_NR_WB_PORTS4)
+                                                          0.00       5.60 f
+  u_ariane/commit_stage_i/commit_instr_i[0][ex][valid] (commit_stage)
+                                                          0.00       5.60 f
+  u_ariane/commit_stage_i/U6/X (SAEDRVT14_OR3_0P5)        0.09       5.69 f
+  u_ariane/commit_stage_i/U31/X (SAEDRVT14_INV_S_0P5)     0.10       5.79 r
+  u_ariane/commit_stage_i/U7/X (SAEDRVT14_ND2_CDC_1)      0.23       6.01 f
+  u_ariane/commit_stage_i/U198/X (SAEDRVT14_NR2_1)        0.45       6.47 r
+  u_ariane/commit_stage_i/csr_op_o[0] (commit_stage)      0.00       6.47 r
+  u_ariane/csr_regfile_i/csr_op_i[0] (csr_regfile_0000000000000000_1)
+                                                          0.00       6.47 r
+  u_ariane/csr_regfile_i/U411/X (SAEDRVT14_INV_4)         0.72       7.19 f
+  u_ariane/csr_regfile_i/U147/X (SAEDRVT14_BUF_S_0P5)     0.33       7.52 f
+  u_ariane/csr_regfile_i/U146/X (SAEDRVT14_NR2_1)         0.28       7.80 r
+  u_ariane/csr_regfile_i/U673/X (SAEDRVT14_OR2_MM_0P5)
+                                                          0.22       8.02 r
+  u_ariane/csr_regfile_i/U6044/X (SAEDRVT14_OAI22_0P5)
+                                                          0.15       8.17 f
+  u_ariane/csr_regfile_i/csr_exception_o[valid] (csr_regfile_0000000000000000_1)
+                                                          0.00       8.17 f
+  u_ariane/commit_stage_i/csr_exception_i[valid] (commit_stage)
+                                                          0.00       8.17 f
+  u_ariane/commit_stage_i/U16/X (SAEDRVT14_OAI21_0P5)     0.12       8.29 r
+  u_ariane/commit_stage_i/U193/X (SAEDRVT14_NR2_1)        0.27       8.56 f
+  u_ariane/commit_stage_i/exception_o[valid] (commit_stage)
+                                                          0.00       8.56 f
+  u_ariane/csr_regfile_i/ex_i[valid] (csr_regfile_0000000000000000_1)
+                                                          0.00       8.56 f
+  u_ariane/csr_regfile_i/U490/X (SAEDRVT14_INV_S_0P5)     0.32       8.88 r
+  u_ariane/csr_regfile_i/U503/X (SAEDRVT14_NR2_1)         0.12       9.00 f
+  u_ariane/csr_regfile_i/U504/X (SAEDRVT14_INV_S_0P5)     0.07       9.07 r
+  u_ariane/csr_regfile_i/U506/X (SAEDRVT14_ND2_CDC_1)     0.03       9.11 f
+  u_ariane/csr_regfile_i/U507/X (SAEDRVT14_AOI21_0P5)     0.06       9.17 r
+  u_ariane/csr_regfile_i/U426/X (SAEDRVT14_AOI21_0P5)     0.21       9.37 f
+  u_ariane/csr_regfile_i/set_debug_pc_o (csr_regfile_0000000000000000_1)
+                                                          0.00       9.37 f
+  u_ariane/controller_i/set_debug_pc_i (controller)       0.00       9.37 f
+  u_ariane/controller_i/U6/X (SAEDRVT14_OR3_0P5)          0.10       9.47 f
+  u_ariane/controller_i/U8/X (SAEDRVT14_ND2B_4)           0.43       9.91 f
+  u_ariane/controller_i/flush_ex_o (controller)           0.00       9.91 f
+  u_ariane/ex_stage_i/flush_i (ex_stage_)                 0.00       9.91 f
+  u_ariane/ex_stage_i/U12/X (SAEDRVT14_BUF_4)             0.57      10.48 f
+  u_ariane/ex_stage_i/i_mult/flush_i (mult)               0.00      10.48 f
+  u_ariane/ex_stage_i/i_mult/i_div/flush_i (serdiv_WIDTH64)
+                                                          0.00      10.48 f
+  u_ariane/ex_stage_i/i_mult/i_div/U47/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.17      10.64 f
+  u_ariane/ex_stage_i/i_mult/i_div/U1823/X (SAEDRVT14_OAI22_0P5)
+                                                          0.07      10.71 r
+  u_ariane/ex_stage_i/i_mult/i_div/out_vld_o (serdiv_WIDTH64)
+                                                          0.00      10.71 r
+  u_ariane/ex_stage_i/i_mult/U195/X (SAEDRVT14_OR2_MM_0P5)
+                                                          0.07      10.78 r
+  u_ariane/ex_stage_i/i_mult/mult_valid_o (mult)          0.00      10.78 r
+  u_ariane/ex_stage_i/U63/X (SAEDRVT14_AN3_2)             0.52      11.30 r
+  u_ariane/ex_stage_i/U943/X (SAEDRVT14_MUX2_MM_0P5)      0.20      11.49 f
+  u_ariane/ex_stage_i/flu_trans_id_o[1] (ex_stage_)       0.00      11.49 f
+  u_ariane/issue_stage_i/trans_id_i[3][1] (issue_stage_NR_ENTRIES8_NR_WB_PORTS4)
+                                                          0.00      11.49 f
+  u_ariane/issue_stage_i/i_scoreboard/trans_id_i[3][1] (scoreboard_00000008_00000004)
+                                                          0.00      11.49 f
+  u_ariane/issue_stage_i/i_scoreboard/U2040/X (SAEDRVT14_INV_S_0P5)
+                                                          0.13      11.62 r
+  u_ariane/issue_stage_i/i_scoreboard/U2054/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.30      11.93 f
+  u_ariane/issue_stage_i/i_scoreboard/U7411/X (SAEDRVT14_OAI22_0P5)
+                                                          0.13      12.05 r
+  u_ariane/issue_stage_i/i_scoreboard/U7412/X (SAEDRVT14_OR4_1)
+                                                          0.06      12.11 r
+  u_ariane/issue_stage_i/i_scoreboard/U7413/X (SAEDRVT14_INV_S_0P5)
+                                                          0.10      12.21 f
+  u_ariane/issue_stage_i/i_scoreboard/U7414/X (SAEDRVT14_OAI22_0P5)
+                                                          0.07      12.28 r
+  u_ariane/issue_stage_i/i_scoreboard/U7415/X (SAEDRVT14_AO221_0P5)
+                                                          0.06      12.34 r
+  u_ariane/issue_stage_i/i_scoreboard/U7430/X (SAEDRVT14_NR4_0P75)
+                                                          0.03      12.37 f
+  u_ariane/issue_stage_i/i_scoreboard/U7431/X (SAEDRVT14_OAI21_0P5)
+                                                          0.02      12.40 r
+  u_ariane/issue_stage_i/i_scoreboard/U7432/X (SAEDRVT14_AOI21_0P5)
+                                                          0.07      12.47 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/req_i[3] (rr_arb_tree_0000000c_64_1_1_2)
+                                                          0.00      12.47 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U15/X (SAEDRVT14_OR4_1)
+                                                          0.05      12.52 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U16/X (SAEDRVT14_NR2_1)
+                                                          0.05      12.58 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U17/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.07      12.65 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U18/X (SAEDRVT14_NR2_1)
+                                                          0.07      12.72 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U19/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.08      12.79 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U20/X (SAEDRVT14_NR2_1)
+                                                          0.07      12.86 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U21/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.11      12.97 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U22/X (SAEDRVT14_OR3_0P5)
+                                                          0.05      13.02 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/req_o (rr_arb_tree_0000000c_64_1_1_2)
+                                                          0.00      13.02 f
+  u_ariane/issue_stage_i/i_scoreboard/U9081/X (SAEDRVT14_OA31_1)
+                                                          0.02      13.04 f
+  u_ariane/issue_stage_i/i_scoreboard/rs1_valid_o (scoreboard_00000008_00000004)
+                                                          0.00      13.04 f
+  u_ariane/issue_stage_i/i_issue_read_operands/rs1_valid_i (issue_read_operands)
+                                                          0.00      13.04 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U517/X (SAEDRVT14_OA31_1)
+                                                          0.03      13.07 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U10/X (SAEDRVT14_OAI22_0P5)
+                                                          0.04      13.12 r
+  u_ariane/issue_stage_i/i_issue_read_operands/U32/X (SAEDRVT14_OAI22_0P5)
+                                                          0.05      13.16 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U31/X (SAEDRVT14_OAI21_0P5)
+                                                          0.04      13.21 r
+  u_ariane/issue_stage_i/i_issue_read_operands/U30/X (SAEDRVT14_AOI21_0P5)
+                                                          0.07      13.28 f
+  u_ariane/issue_stage_i/i_issue_read_operands/issue_ack_o (issue_read_operands)
+                                                          0.00      13.28 f
+  u_ariane/issue_stage_i/i_scoreboard/issue_ack_i (scoreboard_00000008_00000004)
+                                                          0.00      13.28 f
+  u_ariane/issue_stage_i/i_scoreboard/U308/X (SAEDRVT14_AN2_MM_0P5)
+                                                          0.07      13.35 f
+  u_ariane/issue_stage_i/i_scoreboard/U1640/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.04      13.38 r
+  u_ariane/issue_stage_i/i_scoreboard/U307/X (SAEDRVT14_NR2_1)
+                                                          0.10      13.48 f
+  u_ariane/issue_stage_i/i_scoreboard/U1642/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.21      13.70 r
+  u_ariane/issue_stage_i/i_scoreboard/U2913/X (SAEDRVT14_NR2_1)
+                                                          0.13      13.83 f
+  u_ariane/issue_stage_i/i_scoreboard/U558/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.55      14.38 r
+  u_ariane/issue_stage_i/i_scoreboard/U488/X (SAEDRVT14_BUF_3)
+                                                          0.66      15.03 r
+  u_ariane/issue_stage_i/i_scoreboard/U297/X (SAEDRVT14_BUF_3)
+                                                          0.62      15.66 r
+  u_ariane/issue_stage_i/i_scoreboard/U5194/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.71      16.36 f
+  u_ariane/issue_stage_i/i_scoreboard/U282/X (SAEDRVT14_BUF_6)
+                                                          0.41      16.78 f
+  u_ariane/issue_stage_i/i_scoreboard/U5195/X (SAEDRVT14_NR2_1)
+                                                          0.84      17.62 r
+  u_ariane/issue_stage_i/i_scoreboard/U515/X (SAEDRVT14_INV_S_0P5)
+                                                          0.23      17.85 f
+  u_ariane/issue_stage_i/i_scoreboard/U33/X (SAEDRVT14_INV_4)
+                                                          0.69      18.55 r
+  u_ariane/issue_stage_i/i_scoreboard/U10435/X (SAEDRVT14_AO21_1)
+                                                          0.12      18.67 r
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][1]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      18.67 r
+  data arrival time                                                 18.67
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][1]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.02      19.98
+  data required time                                                19.98
+  --------------------------------------------------------------------------
+  data required time                                                19.98
+  data arrival time                                                -18.67
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.31
+
+
+  Startpoint: u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  donky_top          70000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00 #     0.00 r
+  u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]/Q (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.45       0.45 f
+  u_ariane/issue_stage_i/i_scoreboard/U476/X (SAEDRVT14_INV_S_5)
+                                                          0.82       1.27 r
+  u_ariane/issue_stage_i/i_scoreboard/U405/X (SAEDRVT14_INV_S_1P5)
+                                                          0.84       2.11 f
+  u_ariane/issue_stage_i/i_scoreboard/U584/X (SAEDRVT14_ND2_1)
+                                                          0.96       3.07 r
+  u_ariane/issue_stage_i/i_scoreboard/U242/X (SAEDRVT14_BUF_6)
+                                                          0.57       3.64 r
+  u_ariane/issue_stage_i/i_scoreboard/U369/X (SAEDRVT14_DEL_R2V1_2)
+                                                          0.84       4.48 r
+  u_ariane/issue_stage_i/i_scoreboard/U363/X (SAEDRVT14_DEL_R2V1_1)
+                                                          0.84       5.32 r
+  u_ariane/issue_stage_i/i_scoreboard/U8309/X (SAEDRVT14_OAI22_0P5)
+                                                          0.19       5.52 f
+  u_ariane/issue_stage_i/i_scoreboard/U8310/X (SAEDRVT14_OR4_1)
+                                                          0.08       5.60 f
+  u_ariane/issue_stage_i/i_scoreboard/commit_instr_o[0][ex][valid] (scoreboard_00000008_00000004)
+                                                          0.00       5.60 f
+  u_ariane/issue_stage_i/commit_instr_o[0][ex][valid] (issue_stage_NR_ENTRIES8_NR_WB_PORTS4)
+                                                          0.00       5.60 f
+  u_ariane/commit_stage_i/commit_instr_i[0][ex][valid] (commit_stage)
+                                                          0.00       5.60 f
+  u_ariane/commit_stage_i/U6/X (SAEDRVT14_OR3_0P5)        0.09       5.69 f
+  u_ariane/commit_stage_i/U31/X (SAEDRVT14_INV_S_0P5)     0.10       5.79 r
+  u_ariane/commit_stage_i/U7/X (SAEDRVT14_ND2_CDC_1)      0.23       6.01 f
+  u_ariane/commit_stage_i/U198/X (SAEDRVT14_NR2_1)        0.45       6.47 r
+  u_ariane/commit_stage_i/csr_op_o[0] (commit_stage)      0.00       6.47 r
+  u_ariane/csr_regfile_i/csr_op_i[0] (csr_regfile_0000000000000000_1)
+                                                          0.00       6.47 r
+  u_ariane/csr_regfile_i/U411/X (SAEDRVT14_INV_4)         0.72       7.19 f
+  u_ariane/csr_regfile_i/U147/X (SAEDRVT14_BUF_S_0P5)     0.33       7.52 f
+  u_ariane/csr_regfile_i/U146/X (SAEDRVT14_NR2_1)         0.28       7.80 r
+  u_ariane/csr_regfile_i/U673/X (SAEDRVT14_OR2_MM_0P5)
+                                                          0.22       8.02 r
+  u_ariane/csr_regfile_i/U6044/X (SAEDRVT14_OAI22_0P5)
+                                                          0.15       8.17 f
+  u_ariane/csr_regfile_i/csr_exception_o[valid] (csr_regfile_0000000000000000_1)
+                                                          0.00       8.17 f
+  u_ariane/commit_stage_i/csr_exception_i[valid] (commit_stage)
+                                                          0.00       8.17 f
+  u_ariane/commit_stage_i/U16/X (SAEDRVT14_OAI21_0P5)     0.12       8.29 r
+  u_ariane/commit_stage_i/U193/X (SAEDRVT14_NR2_1)        0.27       8.56 f
+  u_ariane/commit_stage_i/exception_o[valid] (commit_stage)
+                                                          0.00       8.56 f
+  u_ariane/csr_regfile_i/ex_i[valid] (csr_regfile_0000000000000000_1)
+                                                          0.00       8.56 f
+  u_ariane/csr_regfile_i/U490/X (SAEDRVT14_INV_S_0P5)     0.32       8.88 r
+  u_ariane/csr_regfile_i/U503/X (SAEDRVT14_NR2_1)         0.12       9.00 f
+  u_ariane/csr_regfile_i/U504/X (SAEDRVT14_INV_S_0P5)     0.07       9.07 r
+  u_ariane/csr_regfile_i/U506/X (SAEDRVT14_ND2_CDC_1)     0.03       9.11 f
+  u_ariane/csr_regfile_i/U507/X (SAEDRVT14_AOI21_0P5)     0.06       9.17 r
+  u_ariane/csr_regfile_i/U426/X (SAEDRVT14_AOI21_0P5)     0.21       9.37 f
+  u_ariane/csr_regfile_i/set_debug_pc_o (csr_regfile_0000000000000000_1)
+                                                          0.00       9.37 f
+  u_ariane/controller_i/set_debug_pc_i (controller)       0.00       9.37 f
+  u_ariane/controller_i/U6/X (SAEDRVT14_OR3_0P5)          0.10       9.47 f
+  u_ariane/controller_i/U8/X (SAEDRVT14_ND2B_4)           0.43       9.91 f
+  u_ariane/controller_i/flush_ex_o (controller)           0.00       9.91 f
+  u_ariane/ex_stage_i/flush_i (ex_stage_)                 0.00       9.91 f
+  u_ariane/ex_stage_i/U12/X (SAEDRVT14_BUF_4)             0.57      10.48 f
+  u_ariane/ex_stage_i/i_mult/flush_i (mult)               0.00      10.48 f
+  u_ariane/ex_stage_i/i_mult/i_div/flush_i (serdiv_WIDTH64)
+                                                          0.00      10.48 f
+  u_ariane/ex_stage_i/i_mult/i_div/U47/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.17      10.64 f
+  u_ariane/ex_stage_i/i_mult/i_div/U1823/X (SAEDRVT14_OAI22_0P5)
+                                                          0.07      10.71 r
+  u_ariane/ex_stage_i/i_mult/i_div/out_vld_o (serdiv_WIDTH64)
+                                                          0.00      10.71 r
+  u_ariane/ex_stage_i/i_mult/U195/X (SAEDRVT14_OR2_MM_0P5)
+                                                          0.07      10.78 r
+  u_ariane/ex_stage_i/i_mult/mult_valid_o (mult)          0.00      10.78 r
+  u_ariane/ex_stage_i/U63/X (SAEDRVT14_AN3_2)             0.52      11.30 r
+  u_ariane/ex_stage_i/U943/X (SAEDRVT14_MUX2_MM_0P5)      0.20      11.49 f
+  u_ariane/ex_stage_i/flu_trans_id_o[1] (ex_stage_)       0.00      11.49 f
+  u_ariane/issue_stage_i/trans_id_i[3][1] (issue_stage_NR_ENTRIES8_NR_WB_PORTS4)
+                                                          0.00      11.49 f
+  u_ariane/issue_stage_i/i_scoreboard/trans_id_i[3][1] (scoreboard_00000008_00000004)
+                                                          0.00      11.49 f
+  u_ariane/issue_stage_i/i_scoreboard/U2040/X (SAEDRVT14_INV_S_0P5)
+                                                          0.13      11.62 r
+  u_ariane/issue_stage_i/i_scoreboard/U2054/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.30      11.93 f
+  u_ariane/issue_stage_i/i_scoreboard/U7411/X (SAEDRVT14_OAI22_0P5)
+                                                          0.13      12.05 r
+  u_ariane/issue_stage_i/i_scoreboard/U7412/X (SAEDRVT14_OR4_1)
+                                                          0.06      12.11 r
+  u_ariane/issue_stage_i/i_scoreboard/U7413/X (SAEDRVT14_INV_S_0P5)
+                                                          0.10      12.21 f
+  u_ariane/issue_stage_i/i_scoreboard/U7414/X (SAEDRVT14_OAI22_0P5)
+                                                          0.07      12.28 r
+  u_ariane/issue_stage_i/i_scoreboard/U7415/X (SAEDRVT14_AO221_0P5)
+                                                          0.06      12.34 r
+  u_ariane/issue_stage_i/i_scoreboard/U7430/X (SAEDRVT14_NR4_0P75)
+                                                          0.03      12.37 f
+  u_ariane/issue_stage_i/i_scoreboard/U7431/X (SAEDRVT14_OAI21_0P5)
+                                                          0.02      12.40 r
+  u_ariane/issue_stage_i/i_scoreboard/U7432/X (SAEDRVT14_AOI21_0P5)
+                                                          0.07      12.47 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/req_i[3] (rr_arb_tree_0000000c_64_1_1_2)
+                                                          0.00      12.47 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U15/X (SAEDRVT14_OR4_1)
+                                                          0.05      12.52 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U16/X (SAEDRVT14_NR2_1)
+                                                          0.05      12.58 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U17/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.07      12.65 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U18/X (SAEDRVT14_NR2_1)
+                                                          0.07      12.72 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U19/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.08      12.79 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U20/X (SAEDRVT14_NR2_1)
+                                                          0.07      12.86 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U21/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.11      12.97 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U22/X (SAEDRVT14_OR3_0P5)
+                                                          0.05      13.02 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/req_o (rr_arb_tree_0000000c_64_1_1_2)
+                                                          0.00      13.02 f
+  u_ariane/issue_stage_i/i_scoreboard/U9081/X (SAEDRVT14_OA31_1)
+                                                          0.02      13.04 f
+  u_ariane/issue_stage_i/i_scoreboard/rs1_valid_o (scoreboard_00000008_00000004)
+                                                          0.00      13.04 f
+  u_ariane/issue_stage_i/i_issue_read_operands/rs1_valid_i (issue_read_operands)
+                                                          0.00      13.04 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U517/X (SAEDRVT14_OA31_1)
+                                                          0.03      13.07 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U10/X (SAEDRVT14_OAI22_0P5)
+                                                          0.04      13.12 r
+  u_ariane/issue_stage_i/i_issue_read_operands/U32/X (SAEDRVT14_OAI22_0P5)
+                                                          0.05      13.16 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U31/X (SAEDRVT14_OAI21_0P5)
+                                                          0.04      13.21 r
+  u_ariane/issue_stage_i/i_issue_read_operands/U30/X (SAEDRVT14_AOI21_0P5)
+                                                          0.07      13.28 f
+  u_ariane/issue_stage_i/i_issue_read_operands/issue_ack_o (issue_read_operands)
+                                                          0.00      13.28 f
+  u_ariane/issue_stage_i/i_scoreboard/issue_ack_i (scoreboard_00000008_00000004)
+                                                          0.00      13.28 f
+  u_ariane/issue_stage_i/i_scoreboard/U308/X (SAEDRVT14_AN2_MM_0P5)
+                                                          0.07      13.35 f
+  u_ariane/issue_stage_i/i_scoreboard/U1640/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.04      13.38 r
+  u_ariane/issue_stage_i/i_scoreboard/U307/X (SAEDRVT14_NR2_1)
+                                                          0.10      13.48 f
+  u_ariane/issue_stage_i/i_scoreboard/U1642/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.21      13.70 r
+  u_ariane/issue_stage_i/i_scoreboard/U2913/X (SAEDRVT14_NR2_1)
+                                                          0.13      13.83 f
+  u_ariane/issue_stage_i/i_scoreboard/U558/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.55      14.38 r
+  u_ariane/issue_stage_i/i_scoreboard/U488/X (SAEDRVT14_BUF_3)
+                                                          0.66      15.03 r
+  u_ariane/issue_stage_i/i_scoreboard/U297/X (SAEDRVT14_BUF_3)
+                                                          0.62      15.66 r
+  u_ariane/issue_stage_i/i_scoreboard/U5194/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.71      16.36 f
+  u_ariane/issue_stage_i/i_scoreboard/U282/X (SAEDRVT14_BUF_6)
+                                                          0.41      16.78 f
+  u_ariane/issue_stage_i/i_scoreboard/U5195/X (SAEDRVT14_NR2_1)
+                                                          0.84      17.62 r
+  u_ariane/issue_stage_i/i_scoreboard/U515/X (SAEDRVT14_INV_S_0P5)
+                                                          0.23      17.85 f
+  u_ariane/issue_stage_i/i_scoreboard/U33/X (SAEDRVT14_INV_4)
+                                                          0.69      18.55 r
+  u_ariane/issue_stage_i/i_scoreboard/U10437/X (SAEDRVT14_AO21_1)
+                                                          0.12      18.67 r
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][2]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      18.67 r
+  data arrival time                                                 18.67
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][2]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.02      19.98
+  data required time                                                19.98
+  --------------------------------------------------------------------------
+  data required time                                                19.98
+  data arrival time                                                -18.67
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.31
+
+
+  Startpoint: u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  donky_top          70000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00 #     0.00 r
+  u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]/Q (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.45       0.45 f
+  u_ariane/issue_stage_i/i_scoreboard/U476/X (SAEDRVT14_INV_S_5)
+                                                          0.82       1.27 r
+  u_ariane/issue_stage_i/i_scoreboard/U405/X (SAEDRVT14_INV_S_1P5)
+                                                          0.84       2.11 f
+  u_ariane/issue_stage_i/i_scoreboard/U584/X (SAEDRVT14_ND2_1)
+                                                          0.96       3.07 r
+  u_ariane/issue_stage_i/i_scoreboard/U242/X (SAEDRVT14_BUF_6)
+                                                          0.57       3.64 r
+  u_ariane/issue_stage_i/i_scoreboard/U369/X (SAEDRVT14_DEL_R2V1_2)
+                                                          0.84       4.48 r
+  u_ariane/issue_stage_i/i_scoreboard/U363/X (SAEDRVT14_DEL_R2V1_1)
+                                                          0.84       5.32 r
+  u_ariane/issue_stage_i/i_scoreboard/U8309/X (SAEDRVT14_OAI22_0P5)
+                                                          0.19       5.52 f
+  u_ariane/issue_stage_i/i_scoreboard/U8310/X (SAEDRVT14_OR4_1)
+                                                          0.08       5.60 f
+  u_ariane/issue_stage_i/i_scoreboard/commit_instr_o[0][ex][valid] (scoreboard_00000008_00000004)
+                                                          0.00       5.60 f
+  u_ariane/issue_stage_i/commit_instr_o[0][ex][valid] (issue_stage_NR_ENTRIES8_NR_WB_PORTS4)
+                                                          0.00       5.60 f
+  u_ariane/commit_stage_i/commit_instr_i[0][ex][valid] (commit_stage)
+                                                          0.00       5.60 f
+  u_ariane/commit_stage_i/U6/X (SAEDRVT14_OR3_0P5)        0.09       5.69 f
+  u_ariane/commit_stage_i/U31/X (SAEDRVT14_INV_S_0P5)     0.10       5.79 r
+  u_ariane/commit_stage_i/U7/X (SAEDRVT14_ND2_CDC_1)      0.23       6.01 f
+  u_ariane/commit_stage_i/U198/X (SAEDRVT14_NR2_1)        0.45       6.47 r
+  u_ariane/commit_stage_i/csr_op_o[0] (commit_stage)      0.00       6.47 r
+  u_ariane/csr_regfile_i/csr_op_i[0] (csr_regfile_0000000000000000_1)
+                                                          0.00       6.47 r
+  u_ariane/csr_regfile_i/U411/X (SAEDRVT14_INV_4)         0.72       7.19 f
+  u_ariane/csr_regfile_i/U147/X (SAEDRVT14_BUF_S_0P5)     0.33       7.52 f
+  u_ariane/csr_regfile_i/U146/X (SAEDRVT14_NR2_1)         0.28       7.80 r
+  u_ariane/csr_regfile_i/U673/X (SAEDRVT14_OR2_MM_0P5)
+                                                          0.22       8.02 r
+  u_ariane/csr_regfile_i/U6044/X (SAEDRVT14_OAI22_0P5)
+                                                          0.15       8.17 f
+  u_ariane/csr_regfile_i/csr_exception_o[valid] (csr_regfile_0000000000000000_1)
+                                                          0.00       8.17 f
+  u_ariane/commit_stage_i/csr_exception_i[valid] (commit_stage)
+                                                          0.00       8.17 f
+  u_ariane/commit_stage_i/U16/X (SAEDRVT14_OAI21_0P5)     0.12       8.29 r
+  u_ariane/commit_stage_i/U193/X (SAEDRVT14_NR2_1)        0.27       8.56 f
+  u_ariane/commit_stage_i/exception_o[valid] (commit_stage)
+                                                          0.00       8.56 f
+  u_ariane/csr_regfile_i/ex_i[valid] (csr_regfile_0000000000000000_1)
+                                                          0.00       8.56 f
+  u_ariane/csr_regfile_i/U490/X (SAEDRVT14_INV_S_0P5)     0.32       8.88 r
+  u_ariane/csr_regfile_i/U503/X (SAEDRVT14_NR2_1)         0.12       9.00 f
+  u_ariane/csr_regfile_i/U504/X (SAEDRVT14_INV_S_0P5)     0.07       9.07 r
+  u_ariane/csr_regfile_i/U506/X (SAEDRVT14_ND2_CDC_1)     0.03       9.11 f
+  u_ariane/csr_regfile_i/U507/X (SAEDRVT14_AOI21_0P5)     0.06       9.17 r
+  u_ariane/csr_regfile_i/U426/X (SAEDRVT14_AOI21_0P5)     0.21       9.37 f
+  u_ariane/csr_regfile_i/set_debug_pc_o (csr_regfile_0000000000000000_1)
+                                                          0.00       9.37 f
+  u_ariane/controller_i/set_debug_pc_i (controller)       0.00       9.37 f
+  u_ariane/controller_i/U6/X (SAEDRVT14_OR3_0P5)          0.10       9.47 f
+  u_ariane/controller_i/U8/X (SAEDRVT14_ND2B_4)           0.43       9.91 f
+  u_ariane/controller_i/flush_ex_o (controller)           0.00       9.91 f
+  u_ariane/ex_stage_i/flush_i (ex_stage_)                 0.00       9.91 f
+  u_ariane/ex_stage_i/U12/X (SAEDRVT14_BUF_4)             0.57      10.48 f
+  u_ariane/ex_stage_i/i_mult/flush_i (mult)               0.00      10.48 f
+  u_ariane/ex_stage_i/i_mult/i_div/flush_i (serdiv_WIDTH64)
+                                                          0.00      10.48 f
+  u_ariane/ex_stage_i/i_mult/i_div/U47/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.17      10.64 f
+  u_ariane/ex_stage_i/i_mult/i_div/U1823/X (SAEDRVT14_OAI22_0P5)
+                                                          0.07      10.71 r
+  u_ariane/ex_stage_i/i_mult/i_div/out_vld_o (serdiv_WIDTH64)
+                                                          0.00      10.71 r
+  u_ariane/ex_stage_i/i_mult/U195/X (SAEDRVT14_OR2_MM_0P5)
+                                                          0.07      10.78 r
+  u_ariane/ex_stage_i/i_mult/mult_valid_o (mult)          0.00      10.78 r
+  u_ariane/ex_stage_i/U63/X (SAEDRVT14_AN3_2)             0.52      11.30 r
+  u_ariane/ex_stage_i/U943/X (SAEDRVT14_MUX2_MM_0P5)      0.20      11.49 f
+  u_ariane/ex_stage_i/flu_trans_id_o[1] (ex_stage_)       0.00      11.49 f
+  u_ariane/issue_stage_i/trans_id_i[3][1] (issue_stage_NR_ENTRIES8_NR_WB_PORTS4)
+                                                          0.00      11.49 f
+  u_ariane/issue_stage_i/i_scoreboard/trans_id_i[3][1] (scoreboard_00000008_00000004)
+                                                          0.00      11.49 f
+  u_ariane/issue_stage_i/i_scoreboard/U2040/X (SAEDRVT14_INV_S_0P5)
+                                                          0.13      11.62 r
+  u_ariane/issue_stage_i/i_scoreboard/U2054/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.30      11.93 f
+  u_ariane/issue_stage_i/i_scoreboard/U7411/X (SAEDRVT14_OAI22_0P5)
+                                                          0.13      12.05 r
+  u_ariane/issue_stage_i/i_scoreboard/U7412/X (SAEDRVT14_OR4_1)
+                                                          0.06      12.11 r
+  u_ariane/issue_stage_i/i_scoreboard/U7413/X (SAEDRVT14_INV_S_0P5)
+                                                          0.10      12.21 f
+  u_ariane/issue_stage_i/i_scoreboard/U7414/X (SAEDRVT14_OAI22_0P5)
+                                                          0.07      12.28 r
+  u_ariane/issue_stage_i/i_scoreboard/U7415/X (SAEDRVT14_AO221_0P5)
+                                                          0.06      12.34 r
+  u_ariane/issue_stage_i/i_scoreboard/U7430/X (SAEDRVT14_NR4_0P75)
+                                                          0.03      12.37 f
+  u_ariane/issue_stage_i/i_scoreboard/U7431/X (SAEDRVT14_OAI21_0P5)
+                                                          0.02      12.40 r
+  u_ariane/issue_stage_i/i_scoreboard/U7432/X (SAEDRVT14_AOI21_0P5)
+                                                          0.07      12.47 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/req_i[3] (rr_arb_tree_0000000c_64_1_1_2)
+                                                          0.00      12.47 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U15/X (SAEDRVT14_OR4_1)
+                                                          0.05      12.52 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U16/X (SAEDRVT14_NR2_1)
+                                                          0.05      12.58 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U17/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.07      12.65 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U18/X (SAEDRVT14_NR2_1)
+                                                          0.07      12.72 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U19/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.08      12.79 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U20/X (SAEDRVT14_NR2_1)
+                                                          0.07      12.86 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U21/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.11      12.97 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U22/X (SAEDRVT14_OR3_0P5)
+                                                          0.05      13.02 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/req_o (rr_arb_tree_0000000c_64_1_1_2)
+                                                          0.00      13.02 f
+  u_ariane/issue_stage_i/i_scoreboard/U9081/X (SAEDRVT14_OA31_1)
+                                                          0.02      13.04 f
+  u_ariane/issue_stage_i/i_scoreboard/rs1_valid_o (scoreboard_00000008_00000004)
+                                                          0.00      13.04 f
+  u_ariane/issue_stage_i/i_issue_read_operands/rs1_valid_i (issue_read_operands)
+                                                          0.00      13.04 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U517/X (SAEDRVT14_OA31_1)
+                                                          0.03      13.07 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U10/X (SAEDRVT14_OAI22_0P5)
+                                                          0.04      13.12 r
+  u_ariane/issue_stage_i/i_issue_read_operands/U32/X (SAEDRVT14_OAI22_0P5)
+                                                          0.05      13.16 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U31/X (SAEDRVT14_OAI21_0P5)
+                                                          0.04      13.21 r
+  u_ariane/issue_stage_i/i_issue_read_operands/U30/X (SAEDRVT14_AOI21_0P5)
+                                                          0.07      13.28 f
+  u_ariane/issue_stage_i/i_issue_read_operands/issue_ack_o (issue_read_operands)
+                                                          0.00      13.28 f
+  u_ariane/issue_stage_i/i_scoreboard/issue_ack_i (scoreboard_00000008_00000004)
+                                                          0.00      13.28 f
+  u_ariane/issue_stage_i/i_scoreboard/U308/X (SAEDRVT14_AN2_MM_0P5)
+                                                          0.07      13.35 f
+  u_ariane/issue_stage_i/i_scoreboard/U1640/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.04      13.38 r
+  u_ariane/issue_stage_i/i_scoreboard/U307/X (SAEDRVT14_NR2_1)
+                                                          0.10      13.48 f
+  u_ariane/issue_stage_i/i_scoreboard/U1642/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.21      13.70 r
+  u_ariane/issue_stage_i/i_scoreboard/U2913/X (SAEDRVT14_NR2_1)
+                                                          0.13      13.83 f
+  u_ariane/issue_stage_i/i_scoreboard/U558/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.55      14.38 r
+  u_ariane/issue_stage_i/i_scoreboard/U488/X (SAEDRVT14_BUF_3)
+                                                          0.66      15.03 r
+  u_ariane/issue_stage_i/i_scoreboard/U297/X (SAEDRVT14_BUF_3)
+                                                          0.62      15.66 r
+  u_ariane/issue_stage_i/i_scoreboard/U5194/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.71      16.36 f
+  u_ariane/issue_stage_i/i_scoreboard/U282/X (SAEDRVT14_BUF_6)
+                                                          0.41      16.78 f
+  u_ariane/issue_stage_i/i_scoreboard/U5195/X (SAEDRVT14_NR2_1)
+                                                          0.84      17.62 r
+  u_ariane/issue_stage_i/i_scoreboard/U515/X (SAEDRVT14_INV_S_0P5)
+                                                          0.23      17.85 f
+  u_ariane/issue_stage_i/i_scoreboard/U33/X (SAEDRVT14_INV_4)
+                                                          0.69      18.55 r
+  u_ariane/issue_stage_i/i_scoreboard/U10439/X (SAEDRVT14_AO21_1)
+                                                          0.12      18.67 r
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][3]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      18.67 r
+  data arrival time                                                 18.67
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][3]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.02      19.98
+  data required time                                                19.98
+  --------------------------------------------------------------------------
+  data required time                                                19.98
+  data arrival time                                                -18.67
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.31
+
+
+  Startpoint: u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][4]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  donky_top          70000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00 #     0.00 r
+  u_ariane/issue_stage_i/i_scoreboard/commit_pointer_q_reg[0][1]/Q (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.45       0.45 f
+  u_ariane/issue_stage_i/i_scoreboard/U476/X (SAEDRVT14_INV_S_5)
+                                                          0.82       1.27 r
+  u_ariane/issue_stage_i/i_scoreboard/U405/X (SAEDRVT14_INV_S_1P5)
+                                                          0.84       2.11 f
+  u_ariane/issue_stage_i/i_scoreboard/U584/X (SAEDRVT14_ND2_1)
+                                                          0.96       3.07 r
+  u_ariane/issue_stage_i/i_scoreboard/U242/X (SAEDRVT14_BUF_6)
+                                                          0.57       3.64 r
+  u_ariane/issue_stage_i/i_scoreboard/U369/X (SAEDRVT14_DEL_R2V1_2)
+                                                          0.84       4.48 r
+  u_ariane/issue_stage_i/i_scoreboard/U363/X (SAEDRVT14_DEL_R2V1_1)
+                                                          0.84       5.32 r
+  u_ariane/issue_stage_i/i_scoreboard/U8309/X (SAEDRVT14_OAI22_0P5)
+                                                          0.19       5.52 f
+  u_ariane/issue_stage_i/i_scoreboard/U8310/X (SAEDRVT14_OR4_1)
+                                                          0.08       5.60 f
+  u_ariane/issue_stage_i/i_scoreboard/commit_instr_o[0][ex][valid] (scoreboard_00000008_00000004)
+                                                          0.00       5.60 f
+  u_ariane/issue_stage_i/commit_instr_o[0][ex][valid] (issue_stage_NR_ENTRIES8_NR_WB_PORTS4)
+                                                          0.00       5.60 f
+  u_ariane/commit_stage_i/commit_instr_i[0][ex][valid] (commit_stage)
+                                                          0.00       5.60 f
+  u_ariane/commit_stage_i/U6/X (SAEDRVT14_OR3_0P5)        0.09       5.69 f
+  u_ariane/commit_stage_i/U31/X (SAEDRVT14_INV_S_0P5)     0.10       5.79 r
+  u_ariane/commit_stage_i/U7/X (SAEDRVT14_ND2_CDC_1)      0.23       6.01 f
+  u_ariane/commit_stage_i/U198/X (SAEDRVT14_NR2_1)        0.45       6.47 r
+  u_ariane/commit_stage_i/csr_op_o[0] (commit_stage)      0.00       6.47 r
+  u_ariane/csr_regfile_i/csr_op_i[0] (csr_regfile_0000000000000000_1)
+                                                          0.00       6.47 r
+  u_ariane/csr_regfile_i/U411/X (SAEDRVT14_INV_4)         0.72       7.19 f
+  u_ariane/csr_regfile_i/U147/X (SAEDRVT14_BUF_S_0P5)     0.33       7.52 f
+  u_ariane/csr_regfile_i/U146/X (SAEDRVT14_NR2_1)         0.28       7.80 r
+  u_ariane/csr_regfile_i/U673/X (SAEDRVT14_OR2_MM_0P5)
+                                                          0.22       8.02 r
+  u_ariane/csr_regfile_i/U6044/X (SAEDRVT14_OAI22_0P5)
+                                                          0.15       8.17 f
+  u_ariane/csr_regfile_i/csr_exception_o[valid] (csr_regfile_0000000000000000_1)
+                                                          0.00       8.17 f
+  u_ariane/commit_stage_i/csr_exception_i[valid] (commit_stage)
+                                                          0.00       8.17 f
+  u_ariane/commit_stage_i/U16/X (SAEDRVT14_OAI21_0P5)     0.12       8.29 r
+  u_ariane/commit_stage_i/U193/X (SAEDRVT14_NR2_1)        0.27       8.56 f
+  u_ariane/commit_stage_i/exception_o[valid] (commit_stage)
+                                                          0.00       8.56 f
+  u_ariane/csr_regfile_i/ex_i[valid] (csr_regfile_0000000000000000_1)
+                                                          0.00       8.56 f
+  u_ariane/csr_regfile_i/U490/X (SAEDRVT14_INV_S_0P5)     0.32       8.88 r
+  u_ariane/csr_regfile_i/U503/X (SAEDRVT14_NR2_1)         0.12       9.00 f
+  u_ariane/csr_regfile_i/U504/X (SAEDRVT14_INV_S_0P5)     0.07       9.07 r
+  u_ariane/csr_regfile_i/U506/X (SAEDRVT14_ND2_CDC_1)     0.03       9.11 f
+  u_ariane/csr_regfile_i/U507/X (SAEDRVT14_AOI21_0P5)     0.06       9.17 r
+  u_ariane/csr_regfile_i/U426/X (SAEDRVT14_AOI21_0P5)     0.21       9.37 f
+  u_ariane/csr_regfile_i/set_debug_pc_o (csr_regfile_0000000000000000_1)
+                                                          0.00       9.37 f
+  u_ariane/controller_i/set_debug_pc_i (controller)       0.00       9.37 f
+  u_ariane/controller_i/U6/X (SAEDRVT14_OR3_0P5)          0.10       9.47 f
+  u_ariane/controller_i/U8/X (SAEDRVT14_ND2B_4)           0.43       9.91 f
+  u_ariane/controller_i/flush_ex_o (controller)           0.00       9.91 f
+  u_ariane/ex_stage_i/flush_i (ex_stage_)                 0.00       9.91 f
+  u_ariane/ex_stage_i/U12/X (SAEDRVT14_BUF_4)             0.57      10.48 f
+  u_ariane/ex_stage_i/i_mult/flush_i (mult)               0.00      10.48 f
+  u_ariane/ex_stage_i/i_mult/i_div/flush_i (serdiv_WIDTH64)
+                                                          0.00      10.48 f
+  u_ariane/ex_stage_i/i_mult/i_div/U47/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.17      10.64 f
+  u_ariane/ex_stage_i/i_mult/i_div/U1823/X (SAEDRVT14_OAI22_0P5)
+                                                          0.07      10.71 r
+  u_ariane/ex_stage_i/i_mult/i_div/out_vld_o (serdiv_WIDTH64)
+                                                          0.00      10.71 r
+  u_ariane/ex_stage_i/i_mult/U195/X (SAEDRVT14_OR2_MM_0P5)
+                                                          0.07      10.78 r
+  u_ariane/ex_stage_i/i_mult/mult_valid_o (mult)          0.00      10.78 r
+  u_ariane/ex_stage_i/U63/X (SAEDRVT14_AN3_2)             0.52      11.30 r
+  u_ariane/ex_stage_i/U943/X (SAEDRVT14_MUX2_MM_0P5)      0.20      11.49 f
+  u_ariane/ex_stage_i/flu_trans_id_o[1] (ex_stage_)       0.00      11.49 f
+  u_ariane/issue_stage_i/trans_id_i[3][1] (issue_stage_NR_ENTRIES8_NR_WB_PORTS4)
+                                                          0.00      11.49 f
+  u_ariane/issue_stage_i/i_scoreboard/trans_id_i[3][1] (scoreboard_00000008_00000004)
+                                                          0.00      11.49 f
+  u_ariane/issue_stage_i/i_scoreboard/U2040/X (SAEDRVT14_INV_S_0P5)
+                                                          0.13      11.62 r
+  u_ariane/issue_stage_i/i_scoreboard/U2054/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.30      11.93 f
+  u_ariane/issue_stage_i/i_scoreboard/U7411/X (SAEDRVT14_OAI22_0P5)
+                                                          0.13      12.05 r
+  u_ariane/issue_stage_i/i_scoreboard/U7412/X (SAEDRVT14_OR4_1)
+                                                          0.06      12.11 r
+  u_ariane/issue_stage_i/i_scoreboard/U7413/X (SAEDRVT14_INV_S_0P5)
+                                                          0.10      12.21 f
+  u_ariane/issue_stage_i/i_scoreboard/U7414/X (SAEDRVT14_OAI22_0P5)
+                                                          0.07      12.28 r
+  u_ariane/issue_stage_i/i_scoreboard/U7415/X (SAEDRVT14_AO221_0P5)
+                                                          0.06      12.34 r
+  u_ariane/issue_stage_i/i_scoreboard/U7430/X (SAEDRVT14_NR4_0P75)
+                                                          0.03      12.37 f
+  u_ariane/issue_stage_i/i_scoreboard/U7431/X (SAEDRVT14_OAI21_0P5)
+                                                          0.02      12.40 r
+  u_ariane/issue_stage_i/i_scoreboard/U7432/X (SAEDRVT14_AOI21_0P5)
+                                                          0.07      12.47 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/req_i[3] (rr_arb_tree_0000000c_64_1_1_2)
+                                                          0.00      12.47 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U15/X (SAEDRVT14_OR4_1)
+                                                          0.05      12.52 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U16/X (SAEDRVT14_NR2_1)
+                                                          0.05      12.58 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U17/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.07      12.65 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U18/X (SAEDRVT14_NR2_1)
+                                                          0.07      12.72 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U19/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.08      12.79 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U20/X (SAEDRVT14_NR2_1)
+                                                          0.07      12.86 r
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U21/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.11      12.97 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/U22/X (SAEDRVT14_OR3_0P5)
+                                                          0.05      13.02 f
+  u_ariane/issue_stage_i/i_scoreboard/i_sel_rs1/req_o (rr_arb_tree_0000000c_64_1_1_2)
+                                                          0.00      13.02 f
+  u_ariane/issue_stage_i/i_scoreboard/U9081/X (SAEDRVT14_OA31_1)
+                                                          0.02      13.04 f
+  u_ariane/issue_stage_i/i_scoreboard/rs1_valid_o (scoreboard_00000008_00000004)
+                                                          0.00      13.04 f
+  u_ariane/issue_stage_i/i_issue_read_operands/rs1_valid_i (issue_read_operands)
+                                                          0.00      13.04 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U517/X (SAEDRVT14_OA31_1)
+                                                          0.03      13.07 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U10/X (SAEDRVT14_OAI22_0P5)
+                                                          0.04      13.12 r
+  u_ariane/issue_stage_i/i_issue_read_operands/U32/X (SAEDRVT14_OAI22_0P5)
+                                                          0.05      13.16 f
+  u_ariane/issue_stage_i/i_issue_read_operands/U31/X (SAEDRVT14_OAI21_0P5)
+                                                          0.04      13.21 r
+  u_ariane/issue_stage_i/i_issue_read_operands/U30/X (SAEDRVT14_AOI21_0P5)
+                                                          0.07      13.28 f
+  u_ariane/issue_stage_i/i_issue_read_operands/issue_ack_o (issue_read_operands)
+                                                          0.00      13.28 f
+  u_ariane/issue_stage_i/i_scoreboard/issue_ack_i (scoreboard_00000008_00000004)
+                                                          0.00      13.28 f
+  u_ariane/issue_stage_i/i_scoreboard/U308/X (SAEDRVT14_AN2_MM_0P5)
+                                                          0.07      13.35 f
+  u_ariane/issue_stage_i/i_scoreboard/U1640/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.04      13.38 r
+  u_ariane/issue_stage_i/i_scoreboard/U307/X (SAEDRVT14_NR2_1)
+                                                          0.10      13.48 f
+  u_ariane/issue_stage_i/i_scoreboard/U1642/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.21      13.70 r
+  u_ariane/issue_stage_i/i_scoreboard/U2913/X (SAEDRVT14_NR2_1)
+                                                          0.13      13.83 f
+  u_ariane/issue_stage_i/i_scoreboard/U558/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.55      14.38 r
+  u_ariane/issue_stage_i/i_scoreboard/U488/X (SAEDRVT14_BUF_3)
+                                                          0.66      15.03 r
+  u_ariane/issue_stage_i/i_scoreboard/U297/X (SAEDRVT14_BUF_3)
+                                                          0.62      15.66 r
+  u_ariane/issue_stage_i/i_scoreboard/U5194/X (SAEDRVT14_ND2_CDC_1)
+                                                          0.71      16.36 f
+  u_ariane/issue_stage_i/i_scoreboard/U282/X (SAEDRVT14_BUF_6)
+                                                          0.41      16.78 f
+  u_ariane/issue_stage_i/i_scoreboard/U5195/X (SAEDRVT14_NR2_1)
+                                                          0.84      17.62 r
+  u_ariane/issue_stage_i/i_scoreboard/U515/X (SAEDRVT14_INV_S_0P5)
+                                                          0.23      17.85 f
+  u_ariane/issue_stage_i/i_scoreboard/U33/X (SAEDRVT14_INV_4)
+                                                          0.69      18.55 r
+  u_ariane/issue_stage_i/i_scoreboard/U10441/X (SAEDRVT14_AO21_1)
+                                                          0.12      18.67 r
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][4]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      18.67 r
+  data arrival time                                                 18.67
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  u_ariane/issue_stage_i/i_scoreboard/mem_q_reg[3][sbe][bp][predict_address][4]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.02      19.98
+  data required time                                                19.98
+  --------------------------------------------------------------------------
+  data required time                                                19.98
+  data arrival time                                                -18.67
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.31
+
+
+1

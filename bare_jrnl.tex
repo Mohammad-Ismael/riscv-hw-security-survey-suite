@@ -494,15 +494,15 @@ Power analysis attacks (Differential Power Analysis, DPA; Correlation Power Anal
 \label{sec:root_of_trust}
 %==============================================================================
 
-A secure edge processor requires an immutable hardware anchor---a Root of Trust (RoT)---to guarantee initial system state integrity, verify cryptographic signatures of firmware updates, and accelerate security ciphers without software latency.
+A secure edge processor requires an immutable hardware Root of Trust (RoT) to guarantee initial system state integrity, verify cryptographic signatures of firmware updates, and accelerate security ciphers without software latency.
 
 \subsection{Silicon Root-of-Trust: OpenTitan}
-OpenTitan~\cite{opentitan2024} represents the industry's premier silicon-proven, open-source Root of Trust SoC. Engineered around the 32-bit lowRISC Ibex core, OpenTitan integrates an extensive suite of hardware security mechanisms designed for commercial-grade silicon assurance:
+OpenTitan~\cite{opentitan2024} represents the industry's premier silicon-proven, open-source RoT SoC. Engineered around Ibex, it integrates an extensive suite of hardware security mechanisms designed for commercial-grade silicon security, such as:
 \begin{itemize}
-    \item \textbf{Dual-Core Lockstep:} The Ibex core executes in lockstep with an identical shadow core delayed by two clock cycles, detecting fault injection and clock glitching attacks instantly.
-    \item \textbf{Memory Scrambling:} Integrated hardware memory scramblers encrypt on-chip SRAM and flash memory using PRINCE ciphers and ephemeral keys, preventing physical probing of silicon metal layers.
-    \item \textbf{Dedicated Cryptographic Coprocessors:} OpenTitan offloads security algorithms to dedicated hardware accelerators: the OpenTitan Big Number (OTBN) accelerator for post-quantum and elliptic curve cryptography (RSA, ECC, Kyber), alongside dedicated AES-256 GCM, HMAC, and KMAC engines.
-    \item \textbf{Physical Attack Countermeasures:} Silicon-level digital glitch detectors, voltage monitors, and randomized clock jitter units defend against invasive physical attacks.
+    \item \textbf{Dual-Core Lockstep:} The Ibex core executes in lockstep with an identical shadow core delayed by two clock cycles, detecting fault injection and clock glitching attacks instantly \cite{tollec2024fault,nasahl2022synfi}.
+    \item \textbf{Memory Scrambling:} Integrated hardware memory scramblers encrypt on-chip SRAM and flash memory using PRINCE ciphers \cite{borghoff2012prince} and ephemeral keys, preventing physical probing of silicon metal layers\cite{nasahl2023scramble, ciani2025unleashing, singh2026evaluating}.
+    \item \textbf{Dedicated Cryptographic Coprocessors:} OpenTitan offloads security algorithms to dedicated hardware accelerators: the OpenTitan Big Number (OTBN) accelerator for post-quantum and elliptic curve cryptography (RSA, ECC, Kyber), alongside dedicated AES-256 GCM, HMAC, and KMAC engines \cite{parisi2024assessing, stelzer2025extended, stelzer2023enabling}.
+    \item \textbf{Physical Attack Countermeasures:} Silicon-level digital glitch detectors, voltage monitors, and randomized clock jitter units defend against invasive physical attacks \cite{breier2022practical, mitard2026chypnosis, dana2026chypothermia}.
 \end{itemize}
 
 \subsection{PUF-Based Secure Boot}
@@ -722,4 +722,5 @@ This systematic survey has comprehensively analyzed the state-of-the-art across 
 \bibliography{references}
 
 \end{document}
+
 

@@ -1,0 +1,138 @@
+ 
+****************************************
+Report : area
+Design : cheriot_top
+Version: O-2018.06-SP5-3
+Date   : Sun Dec  6 19:22:24 2026
+****************************************
+
+Information: Changed wire load model for 'cheriot_top' from '35000' to '16000'. (OPT-170)
+Information: Updating design information... (UID-85)
+Warning: Design 'cheriot_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+Number of ports:                        14077
+Number of nets:                         44325
+Number of cells:                        33142
+Number of combinational cells:          29863
+Number of sequential cells:              3232
+Number of macros/black boxes:               0
+Number of buf/inv:                       5925
+Number of references:                       3
+
+Combinational area:              10696.581570
+Buf/Inv area:                     1534.064379
+Noncombinational area:            3448.903319
+Macro/Black Box area:                0.000000
+Net Interconnect area:           26897.332764
+
+Total cell area:                 14145.484890
+Total area:                      41042.817654
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+cheriot_top                       14145.4849    100.0      0.6660     0.0000  0.0000  cheriot_top
+u_cheriot_ibex                    14144.8189    100.0      0.9768     1.0656  0.0000  ibex_top_1_0_2_1_1_33_1_1
+u_cheriot_ibex/genblk1.register_file_i
+                                   2531.4660     17.9   1411.9200  1119.5460  0.0000  cheri_regfile_16_16_1
+u_cheriot_ibex/u_ibex_core        11611.3105     82.1     23.3988     0.0000  0.0000  ibex_core_0_0_4_00000000_00000028_1_2_0_1_1_0_0_00000020_00000016_00000040_0_1_00000002_1_ac533bf4_0_0_0_00000020_1a110800_1a110808_1_00000021_20010000_2002f000_00000400_0_1_0_1_1_00000080_00000040_0
+u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i
+                                   1103.6508      7.8     32.1456     4.2624  0.0000  cheri_tbre_wrapper_1_1_1_00000080_00000040_00000021
+u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_stkz.cheri_stkz_i
+                                    448.4400      3.2    309.9120   138.5280  0.0000  cheri_stkz_00000021
+u_cheriot_ibex/u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i
+                                    618.8028      4.4    334.2876   284.5152  0.0000  cheri_tbre_4_23_00000021
+u_cheriot_ibex/u_ibex_core/cs_registers_i
+                                   2898.0768     20.5   1463.4240   440.2704  0.0000  ibex_cs_registers_1_00000002_0_0_0_0_00000000_00000028_0_00000000_00000004_1_2_0_1
+u_cheriot_ibex/u_ibex_core/cs_registers_i/g_mshwm.u_cdbg_ctrl_csr
+                                      1.5096      0.0      0.4440     1.0656  0.0000  ibex_csr_32_0_00000000_0
+u_cheriot_ibex/u_ibex_core/cs_registers_i/g_mshwm.u_mshwm_csr
+                                     44.1780      0.3     14.3412    29.8368  0.0000  ibex_csr_32_0_00000000_2
+u_cheriot_ibex/u_ibex_core/cs_registers_i/g_mshwm.u_mshwmb_csr
+                                     42.8460      0.3     13.0092    29.8368  0.0000  ibex_csr_32_0_00000000_1
+u_cheriot_ibex/u_ibex_core/cs_registers_i/gen_trigger_regs.g_dbg_tmatch_reg[0].u_tmatch_control_csr
+                                      1.5096      0.0      0.4440     1.0656  0.0000  ibex_csr_00000001_0_0_1
+u_cheriot_ibex/u_ibex_core/cs_registers_i/gen_trigger_regs.g_dbg_tmatch_reg[0].u_tmatch_value_csr
+                                     49.1952      0.3     15.0960    34.0992  0.0000  ibex_csr_32_0_0_1
+u_cheriot_ibex/u_ibex_core/cs_registers_i/gen_trigger_regs.g_dbg_tmatch_reg[1].u_tmatch_control_csr
+                                      1.5096      0.0      0.4440     1.0656  0.0000  ibex_csr_00000001_0_0_0
+u_cheriot_ibex/u_ibex_core/cs_registers_i/gen_trigger_regs.g_dbg_tmatch_reg[1].u_tmatch_value_csr
+                                     49.4616      0.3     15.3624    34.0992  0.0000  ibex_csr_32_0_0_0
+u_cheriot_ibex/u_ibex_core/cs_registers_i/gen_trigger_regs.u_tselect_csr
+                                      1.5096      0.0      0.4440     1.0656  0.0000  ibex_csr_00000001_0_0_2
+u_cheriot_ibex/u_ibex_core/cs_registers_i/mcycle_counter_i
+                                    166.2780      1.2     98.0796    68.1984  0.0000  ibex_counter_CounterWidth64
+u_cheriot_ibex/u_ibex_core/cs_registers_i/minstret_counter_i
+                                    167.1216      1.2     98.9232    68.1984  0.0000  ibex_counter_CounterWidth64_ProvideValUpd1
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_cpuctrl_csr
+                                      3.0192      0.0      0.8880     2.1312  0.0000  ibex_csr_8_0_0
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_dcsr_csr
+                                     13.9416      0.1      4.2624     9.6792  0.0000  ibex_csr_32_0_40000003
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_depc_csr
+                                     49.4616      0.3     15.3624    34.0992  0.0000  ibex_csr_32_0_0_5
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_dscratch0_csr
+                                     49.1064      0.3     15.0072    34.0992  0.0000  ibex_csr_32_0_0_4
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_dscratch1_csr
+                                     49.4172      0.3     15.3180    34.0992  0.0000  ibex_csr_32_0_0_3
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_mcause_csr
+                                      9.0576      0.1      2.6640     6.3936  0.0000  ibex_csr_6_0_0_1
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_mepc_csr
+                                     49.9056      0.4     15.8064    34.0992  0.0000  ibex_csr_32_0_0_8
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_mie_csr
+                                     27.4392      0.2      8.2584    19.1808  0.0000  ibex_csr_18_0_0
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_mscratch_csr
+                                     49.1064      0.3     15.0072    34.0992  0.0000  ibex_csr_32_0_0_7
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_mstack_cause_csr
+                                      9.0576      0.1      2.6640     6.3936  0.0000  ibex_csr_6_0_0_0
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_mstack_csr
+                                      4.5732      0.0      1.3320     3.2412  0.0000  ibex_csr_3_0_4
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_mstack_epc_csr
+                                     49.1064      0.3     15.0072    34.0992  0.0000  ibex_csr_32_0_0_2
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_mstatus_csr
+                                      9.1020      0.1      2.6640     6.4380  0.0000  ibex_csr_6_0_10
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_mtval_csr
+                                     49.5948      0.4     15.4956    34.0992  0.0000  ibex_csr_32_0_0_6
+u_cheriot_ibex/u_ibex_core/cs_registers_i/u_mtvec_csr
+                                     47.3748      0.3     14.2968    33.0780  0.0000  ibex_csr_32_0_00000001
+u_cheriot_ibex/u_ibex_core/ex_block_i
+                                   1267.8420      9.0    108.8244     0.0000  0.0000  ibex_ex_block_2_0_1
+u_cheriot_ibex/u_ibex_core/ex_block_i/alu_i
+                                    426.6840      3.0    426.6840     0.0000  0.0000  ibex_alu_RV32B0
+u_cheriot_ibex/u_ibex_core/ex_block_i/gen_multdiv_fast.multdiv_i
+                                    732.3336      5.2    652.2804    80.0532  0.0000  ibex_multdiv_fast_RV32M2
+u_cheriot_ibex/u_ibex_core/g_cheri_ex.u_cheri_ex
+                                   3661.5792     25.9   3645.5952    15.9840  0.0000  cheri_ex_1_0_20010000_2002f000_1_0_1_0
+u_cheriot_ibex/u_ibex_core/g_trvk_stage.cheri_trvk_stage_i
+                                    202.2420      1.4    115.9284    86.3136  0.0000  cheri_trvk_stage_20010000_00000400
+u_cheriot_ibex/u_ibex_core/id_stage_i
+                                    717.9924      5.1    305.8272    72.4608  0.0000  ibex_id_stage_1_2_0_0_1_1_0_1_1_0
+u_cheriot_ibex/u_ibex_core/id_stage_i/controller_i
+                                    168.2760      1.2    152.2920    15.9840  0.0000  ibex_controller_1_1_0
+u_cheriot_ibex/u_ibex_core/id_stage_i/decoder_i
+                                    171.4284      1.2    111.1776     0.0000  0.0000  ibex_decoder_1_2_0_1_1_1_0
+u_cheriot_ibex/u_ibex_core/id_stage_i/decoder_i/gen_cheri_decoder.u_cheri_decoder
+                                     60.2508      0.4     60.2508     0.0000  0.0000  cheri_decoder_1_0
+u_cheriot_ibex/u_ibex_core/if_stage_i
+                                    949.9380      6.7    195.3600   110.6004  0.0000  ibex_if_stage_1a110800_1a110808_0_0_0_00000020_00000016_00000040_0_1_ac533bf4_0_1
+u_cheriot_ibex/u_ibex_core/if_stage_i/compressed_decoder_i
+                                    101.3652      0.7    101.3652     0.0000  0.0000  ibex_compressed_decoder_1
+u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i
+                                    542.6124      3.8    145.0104    70.3296  0.0000  ibex_prefetch_buffer_1
+u_cheriot_ibex/u_ibex_core/if_stage_i/gen_prefetch_buffer.prefetch_buffer_i/fifo_i
+                                    327.2724      2.3    185.5032   141.7692  0.0000  ibex_fetch_fifo_00000002_1
+u_cheriot_ibex/u_ibex_core/load_store_unit_i
+                                    470.6400      3.3    353.4240   117.2160  0.0000  ibex_load_store_unit_00000021_1_0_1_0
+u_cheriot_ibex/u_ibex_core/wb_stage_i
+                                    315.9504      2.2    159.7068   156.2436  0.0000  ibex_wb_stage_1_1
+--------------------------------  ----------  -------  ----------  ---------  ------  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total                                                  10696.5816  3448.9033  0.0000
+
+1

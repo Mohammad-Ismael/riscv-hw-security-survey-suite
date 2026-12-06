@@ -27,7 +27,7 @@ Each architecture folder (`benchmarks_1to1/<arch>/`) contains:
 | Done | # | Architecture | Baseline Compared Against | Verilator | VCS | Yosys | DC / FC (14nm) | Key Findings / 1-to-1 Summary |
 | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | [x] | 1 | **Protego** | Unprotected AXI4 crossbar | [x] | [x] | [x] | [x] | Verilator `pmp` 6/6 PASS; VCS 0-cycle feed-through `BRESP=00` & blocked `RRESP=10` (`SLVERR`); Yosys (`0.71+211` + `slang`) `protego_top`: `36,006` cells (`1,198` FFs); DC SAED14 RVT (700 ps): **62.04 kGE** (`19,283.45 um^2`), WNS `-0.11 ns`, `13.87 mW` (vs. paper ~38 kGE GF 22FDX). See [`protego/result.md`](protego/result.md) |
-| [ ] | 2 | **CHERIoT-Ibex** | Unmodified Ibex (RV32E) | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
+| [x] | 2 | **CHERIoT-Ibex** | Unmodified Ibex (RV32E) | [x] | [x] | [x] | [x] | Verilator & VCS PASS (`auipc` cap load OK, forged `sw` blocked); Yosys (`0.71+211` + `slang`) `cheriot_top`: `40,140` cells (`3,225` FFs); DC SAED14 RVT (300 MHz): **45.51 kGE** (`14,145.48 um^2`), WNS `-2.43 ns`, `4.98 mW` (vs. paper 61.42 kGE TSMC 28 nm). See [`cheriot_ibex/result.md`](cheriot_ibex/result.md) |
 | [ ] | 3 | **Donky** | Unmodified Ariane/CVA6 (RV64) | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
 | [ ] | 4 | **Timber-V** | Unmodified Spike / baseline run | [ ] | N/A | N/A | N/A | *Spike ISA simulator model (C++), non-RTL* |
 | [ ] | 5 | **Servas!** | Unmodified CVA6 SoC (RV64) | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |

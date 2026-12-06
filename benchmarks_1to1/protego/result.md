@@ -64,6 +64,14 @@
 ### 5.1 Verilator (`verilator/run_verilator.sh`)
 ```bash
 #!/usr/bin/env bash
+# ==============================================================================
+# Author      : mismael
+# Description : Compiles and runs the Protego PMP module (`pmp`) using Verilator
+#               with the C++ testbench (`repositories/tb_pmp.cpp`) to verify
+#               NAPOT/TOR/OFF matching, privilege checks, and 4 KiB granularity.
+# Expected Out: Builds `build/Vpmp` and prints `6/6 verification tests PASSED!`.
+# Usage       : bash run_verilator.sh
+# ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/protego-axi-iopmp" && pwd)"
@@ -89,6 +97,17 @@ verilator --cc --exe --build -j 4 \
 ### 5.2 Synopsys VCS (`vcs/run_vcs.sh`)
 ```bash
 #!/usr/bin/env bash
+# ==============================================================================
+# Author      : mismael
+# Description : Compiles and simulates the full `axi_io_pmp` design in Synopsys
+#               VCS using `tb_protego.sv` under Table I parameters (64-bit AXI4,
+#               ID=4, USER=1, MaxTxns=4, NR_ENTRIES=16).
+# Expected Out: Prints `[VCS Test 1] Authorized AW: mst_req.aw_valid=1` (0-cycle
+#               feed-through, `BRESP=00`) and `[VCS Test 2] Unauthorized AR:
+#               mst_req.ar_valid=0` (blocked, `RRESP=10 SLVERR`), saved to
+#               `vcs_sim.log`.
+# Usage       : bash run_vcs.sh
+# ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/protego-axi-iopmp" && pwd)"
@@ -143,6 +162,17 @@ vcs -full64 -sverilog +define+SYNTHESIS -timescale=1ns/1ps -top tb_protego \
 ### 5.3 Yosys (`yosys/run_yosys.sh`)
 ```bash
 #!/usr/bin/env bash
+# ==============================================================================
+# Author      : mismael
+# Description : Attempts open-source SystemVerilog elaboration and synthesis of
+#               Protego's `pmp` module (`PLEN=56, PMP_LEN=54, NR_ENTRIES=16`)
+#               using Yosys `read_verilog -sv`.
+# Expected Out: On Yosys 0.52 without `sv2v`/`yosys-slang`, exits at
+#               `cf_math_pkg.sv:24: ERROR: syntax error, unexpected TOK_AUTOMATIC`
+#               (documented in `yosys_protego.log`). With a full-SV frontend,
+#               prints `=== pmp ===` cell statistics.
+# Usage       : bash run_yosys.sh
+# ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/protego-axi-iopmp" && pwd)"
@@ -166,6 +196,16 @@ grep -E "=== pmp ===|Number of wires:|Number of cells:" "$SCRIPT_DIR/yosys_prote
 ### 5.4 Synopsys Design Compiler (`design_compiler/run_dc.sh` & `design_compiler/synth_protego.tcl`)
 ```bash
 #!/usr/bin/env bash
+# ==============================================================================
+# Author      : mismael
+# Description : Synthesizes `protego_top` (pure `axi_io_pmp` wrapper with Table I
+#               parameters) in Synopsys Design Compiler targeting SAED 14 nm RVT
+#               (`saed14rvt_base_tt0p8v25c.db`, 0.8 V, 25 C) at 700 ps (1.4 GHz).
+# Expected Out: Generates `area_hier.rpt`, `timing.rpt`, `power.rpt`,
+#               `reference.rpt`, and `dc.log`; prints SAED 14 nm area summary
+#               (~19,283.45 um^2 / 62.04 kGE, WNS -0.11 ns, 13.87 mW).
+# Usage       : bash run_dc.sh
+# ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PROTEGO_REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/protego-axi-iopmp" && pwd)"

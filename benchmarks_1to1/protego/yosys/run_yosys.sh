@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# ==============================================================================
+# Author      : mismael
+# Description : Attempts open-source SystemVerilog elaboration and synthesis of
+#               Protego's `pmp` module (`PLEN=56, PMP_LEN=54, NR_ENTRIES=16`)
+#               using Yosys `read_verilog -sv`.
+# Expected Out: On Yosys 0.52 without `sv2v`/`yosys-slang`, exits at
+#               `cf_math_pkg.sv:24: ERROR: syntax error, unexpected TOK_AUTOMATIC`
+#               (documented in `yosys_protego.log`). With a full-SV frontend,
+#               prints `=== pmp ===` cell statistics.
+# Usage       : bash run_yosys.sh
+# ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/protego-axi-iopmp" && pwd)"

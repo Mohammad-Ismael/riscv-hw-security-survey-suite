@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# ==============================================================================
+# Author      : mismael
+# Description : Compiles and simulates the full `axi_io_pmp` design in Synopsys
+#               VCS using `tb_protego.sv` under Table I parameters (64-bit AXI4,
+#               ID=4, USER=1, MaxTxns=4, NR_ENTRIES=16).
+# Expected Out: Prints `[VCS Test 1] Authorized AW: mst_req.aw_valid=1` (0-cycle
+#               feed-through, `BRESP=00`) and `[VCS Test 2] Unauthorized AR:
+#               mst_req.ar_valid=0` (blocked, `RRESP=10 SLVERR`), saved to
+#               `vcs_sim.log`.
+# Usage       : bash run_vcs.sh
+# ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/protego-axi-iopmp" && pwd)"

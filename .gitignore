@@ -16,6 +16,7 @@ simv
 simv.daidir/
 csrc/
 work/
+alib-52/
 ucli.key
 *.svf
 command.log

@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# ==============================================================================
+# Author      : mismael
+# Description : Compiles and runs the Protego PMP module (`pmp`) using Verilator
+#               with the C++ testbench (`repositories/tb_pmp.cpp`) to verify
+#               NAPOT/TOR/OFF matching, privilege checks, and 4 KiB granularity.
+# Expected Out: Builds `build/Vpmp` and prints `6/6 verification tests PASSED!`.
+# Usage       : bash run_verilator.sh
+# ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/protego-axi-iopmp" && pwd)"

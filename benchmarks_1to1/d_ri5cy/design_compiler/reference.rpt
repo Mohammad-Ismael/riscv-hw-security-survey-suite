@@ -1,0 +1,65 @@
+ 
+****************************************
+Report : reference
+Design : riscv_core
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 01:19:43 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+SAEDRVT14_AN2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.310800       1      0.310800  
+SAEDRVT14_AN3_0P5  saed14rvt_base_tt0p8v25c
+                                  0.355200       1      0.355200  
+SAEDRVT14_AO32_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.444000      12      5.328000  
+SAEDRVT14_BUF_1    saed14rvt_base_tt0p8v25c
+                                  0.266400       1      0.266400  
+SAEDRVT14_BUF_1P5  saed14rvt_base_tt0p8v25c
+                                  0.310800       1      0.310800  
+SAEDRVT14_INV_S_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.177600       1      0.177600  
+SAEDRVT14_INV_S_9  saed14rvt_base_tt0p8v25c
+                                  0.577200       1      0.577200  
+SAEDRVT14_MUX2_MM_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.444000      33     14.652000  
+SAEDRVT14_ND2B_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800       2      0.621600  
+SAEDRVT14_ND2_CDC_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.222000       1      0.222000  
+SAEDRVT14_NR2_1    saed14rvt_base_tt0p8v25c
+                                  0.222000       2      0.444000  
+SAEDRVT14_OAI22_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800       1      0.310800  
+SAEDRVT14_TIE0_V1_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       1      0.488400  
+cluster_clock_gating              0.000000       1      0.000000  h
+riscv_cs_registers_N_EXT_CNT0  1509.200413       1   1509.200413  h, n
+riscv_debug_unit                182.128803       1    182.128803  h, n
+riscv_ex_stage                 3088.419545       1   3088.419545  h, n
+riscv_id_stage_N_HWLP2         4577.329206       1   4577.329206  h, n
+riscv_if_stage_N_HWLP2_RDATA_WIDTH32
+                                944.343609       1    944.343609  h, n
+riscv_load_store_unit           258.452399       1    258.452399  h, n
+-----------------------------------------------------------------------------
+Total 20 references                                 10583.938774
+1

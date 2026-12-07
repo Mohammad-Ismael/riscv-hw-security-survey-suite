@@ -1,0 +1,36 @@
+module instr_tracer #(
+  parameter config_pkg::cva6_cfg_t CVA6Cfg = config_pkg::cva6_cfg_empty,
+  parameter type bp_resolve_t       = logic,
+  parameter type scoreboard_entry_t = logic,
+  parameter type interrupts_t       = logic,
+  parameter type exception_t        = logic,
+  parameter logic [63:0] INTERRUPTS = '0
+) (
+  input logic pck,
+  input logic rstn,
+  input logic flush_unissued,
+  input logic flush_all,
+  input logic [31:0] instruction [CVA6Cfg.NrIssuePorts-1:0],
+  input logic [CVA6Cfg.NrIssuePorts-1:0] fetch_valid,
+  input logic [CVA6Cfg.NrIssuePorts-1:0] fetch_ack,
+  input logic [CVA6Cfg.NrCommitPorts-1:0] issue_ack,
+  input scoreboard_entry_t [CVA6Cfg.NrCommitPorts-1:0] issue_sbe,
+  input logic [CVA6Cfg.NrCommitPorts-1:0][4:0] waddr,
+  input logic [CVA6Cfg.NrCommitPorts-1:0][63:0] wdata,
+  input logic [CVA6Cfg.NrCommitPorts-1:0] we_gpr,
+  input logic [CVA6Cfg.NrCommitPorts-1:0] we_fpr,
+  input scoreboard_entry_t [CVA6Cfg.NrCommitPorts-1:0] commit_instr,
+  input logic [CVA6Cfg.NrCommitPorts-1:0] commit_ack,
+  input logic [CVA6Cfg.NrCommitPorts-1:0] commit_drop,
+  input logic st_valid,
+  input logic [CVA6Cfg.PLEN-1:0] st_paddr,
+  input logic ld_valid,
+  input logic ld_kill,
+  input logic [CVA6Cfg.PLEN-1:0] ld_paddr,
+  input bp_resolve_t resolve_branch,
+  input exception_t commit_exception,
+  input riscv::priv_lvl_t priv_lvl,
+  input logic debug_mode,
+  input logic [CVA6Cfg.XLEN-1:0] hart_id_i
+);
+endmodule

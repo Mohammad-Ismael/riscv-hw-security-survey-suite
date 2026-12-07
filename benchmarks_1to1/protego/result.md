@@ -38,7 +38,7 @@ Across the primary paper (Section IV-A, Listing 1) and the upstream repository (
 | Parameter / Metric | Our Experimental Configuration |
 | :--- | :--- |
 | **Evaluated RTL & Parameters** | Upstream `repositories/protego-axi-iopmp` (`axi_io_pmp`, Table I parameters: `ADDR_WIDTH=64`, `DATA_WIDTH=64`, `ID_WIDTH=4`, `USER_WIDTH=1`, `MaxTxns=4`, `NR_ENTRIES=16`, `PMPGranularity=10`, `PLEN=56`, `PMP_LEN=54`) |
-| **Simulators & Testbench** | **Synopsys VCS `T-2022.06-SP2`** (run first) and **Verilator `5.055`** (`--binary --timing`, run second), sharing the identical SystemVerilog testbench [`tb_protego.sv`](tb_protego.sv) (`100 MHz` / `10 ns` sim clock) |
+| **Simulators & Testbench** | **Synopsys VCS `T-2022.06-SP2`** (run first) and **Verilator `5.055`** (`--binary --timing`, run second), both executing our identical SystemVerilog testbench [`tb_protego.sv`](tb_protego.sv) (`100 MHz` / `10 ns` sim clock; ported/reconstructed from upstream `tests/test_axi_io_pmp.py` and Paper Listing 1) |
 | **Open-Source RTL Synthesis** | **Yosys `0.71+211` + `slang`** (`read_slang -DSYNTHESIS --top protego_top; synth -top protego_top; stat`) |
 | **ASIC Technology & Synthesis Tool** | **SAED 14 nm RVT** (`saed14rvt_base_tt0p8v25c.db`, `0.8 V`, `25 C`, `SAEDRVT14_ND2_1 = 0.3108 um^2`); **Synopsys Design Compiler `O-2018.06-SP5-3`** (`compile_ultra -no_autoungroup`) |
 | **Timing & I/O Constraints** | `700 ps` clock period (`1.428 GHz`) with `30%` input/output external delays (`0.21 ns` in + `0.21 ns` out, matching Protego Fig. 5) |
@@ -48,7 +48,7 @@ Across the primary paper (Section IV-A, Listing 1) and the upstream repository (
 
 ## 4. Detailed Simulation Breakdown (VCS & Verilator vs. Authors)
 
-Both **Synopsys VCS (`T-2022.06-SP2`, run first)** and **Verilator (`5.055 --binary --timing`, run second)** compiled and executed the identical [`tb_protego.sv`](tb_protego.sv) testbench against full `axi_io_pmp` (Table I parameters).
+Both **Our Synopsys VCS (`T-2022.06-SP2`, run first)** and **Our Verilator (`5.055 --binary --timing`, run second)** compiled and executed our identical [`tb_protego.sv`](tb_protego.sv) testbench against full `axi_io_pmp` (Table I parameters).
 
 | Test ID | Test Description (Our Repo Link) | Provenance | Authors' Expected Result | Our Synopsys VCS (`T-2022.06-SP2`, `0.350 s` CPU) | Our Verilator (`5.055`, `0.003 s` sim) | Verdict | 100% Match (Authors vs. Our VCS/Verilator)? / Issues |
 | :---: | :--- | :---: | :--- | :--- | :--- | :---: | :--- |

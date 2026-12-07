@@ -39,7 +39,7 @@ Across `dv/cheriot/` in `microsoft/cheriot-ibex` and Section 7.2 of `CHERIoT_Pap
 | Parameter / Metric | Our Experimental Configuration |
 | :--- | :--- |
 | **Evaluated RTL & Parameters** | Upstream `repositories/cheriot-ibex` (`ibex_top` in `rtl/ibexc_top.sv`: `RV32E=1`, `RV32M=RV32MFast`, `RV32B=RV32BNone`, `WritebackStage=1`, `CHERIoTEn=1`, `DataWidth=33`, `CheriPPLBC=1`, `CheriTBRE=1`) |
-| **Simulators & Testbench** | **Synopsys VCS `T-2022.06-SP2`** (run first) and **Verilator `5.055`** (`--binary --timing`, run second), sharing the identical SystemVerilog testbench [`tb_cheriot.sv`](tb_cheriot.sv) (`100 MHz` / `10 ns` sim clock) |
+| **Simulators & Testbench** | **Synopsys VCS `T-2022.06-SP2`** (run first) and **Verilator `5.055`** (`--binary --timing`, run second), both executing our identical SystemVerilog testbench [`tb_cheriot.sv`](tb_cheriot.sv) (`100 MHz` / `10 ns` sim clock; reconstructed around `isa_test1`, `cheri_tbre_wrapper`, and the author-provided `instr_stream_example.vhx`) |
 | **Open-Source RTL Synthesis** | **Yosys `0.71+211` + `slang`** (`read_slang` with `CHERIoTEn=1`, `CheriPPLBC=1`, `CheriTBRE=1`, `DataWidth=33`; `synth -top cheriot_top; stat`) |
 | **ASIC Technology & Synthesis Tool** | **SAED 14 nm RVT** (`saed14rvt_base_tt0p8v25c.db`, `0.8 V`, `25 C`, `SAEDRVT14_ND2_1 = 0.3108 um^2`); **Synopsys Design Compiler `O-2018.06-SP5-3`** (`compile_ultra -no_autoungroup`) |
 | **Timing & I/O Constraints** | `300 MHz` (`3.33 ns` clock period) matching CHERIoT-Ibex Table 2 |
@@ -49,7 +49,7 @@ Across `dv/cheriot/` in `microsoft/cheriot-ibex` and Section 7.2 of `CHERIoT_Pap
 
 ## 4. Detailed Simulation Breakdown (VCS & Verilator vs. Authors)
 
-Both **Synopsys VCS (`T-2022.06-SP2`, run first)** and **Verilator (`5.055 --binary --timing`, run second)** compiled and executed the identical [`tb_cheriot.sv`](tb_cheriot.sv) testbench against full `ibex_top` (`CHERIoTEn=1, CheriPPLBC=1, CheriTBRE=1, DataWidth=33`).
+Both **Our Synopsys VCS (`T-2022.06-SP2`, run first)** and **Our Verilator (`5.055 --binary --timing`, run second)** compiled and executed our identical [`tb_cheriot.sv`](tb_cheriot.sv) testbench against full `ibex_top` (`CHERIoTEn=1, CheriPPLBC=1, CheriTBRE=1, DataWidth=33`).
 
 | Test ID | Test Description (Our Repo Link) | Provenance | Authors' Expected Result | Our Synopsys VCS (`T-2022.06-SP2`, `0.310 s` CPU) | Our Verilator (`5.055`, `0.002 s` sim) | Verdict | 100% Match (Authors vs. Our VCS/Verilator)? / Issues |
 | :---: | :--- | :---: | :--- | :--- | :--- | :---: | :--- |

@@ -40,5 +40,5 @@ Each architecture folder (`benchmarks_1to1/<arch>/`) contains:
 | [x] | 12 | **JARVIS** | Artix-7 SoC (`jarvisTop`) | [x] | [x] | [x] | [x] | Verilator & VCS PASS (`sysUartTx=1`, `TRIGGER_PIN_0=0` @ 50 MHz); Yosys `jarvisTop`: `11,532` LUTs, `7,484` FFs, `3` MMCME2, `66` BRAMs; DC SAED14 RVT (50 MHz, BRAM/DSP black-boxed): **48.92 kGE** (`15,203.71 um^2`, `7,541` FFs, WNS `+4.07 ns`, `37.79 mW`). See [`jarvis/result.md`](jarvis/result.md) |
 | [x] | 13 | **SPEAR-V** | Unmodified CVA6 (RV64) | [x] | [x] | [x] | [x] | Verilator & VCS PASS (`CSR_U_TAG_SIZE=128`, `CSR_U_TAG_MODE=3`, `0x10010000` via AXI4); Yosys (`0.71+211` + `slang`) `ariane` (SRAM black-boxed): `38,481` vs. `36,221` hierarchical cells (`+6.24%`); DC SAED14 RVT (50 MHz, SRAM black-boxed): **244.31 kGE** (`75,930.97 um^2`, WNS `+2.37 ns`, `2.65 mW`) vs. **239.77 kGE** (`+1.89%` area, `+1.71%` FFs). See [`spearv/result.md`](spearv/result.md) |
 | [ ] | 14 | **Cheshire** | Unprotected CVA6 SoC | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
-| [ ] | 15 | **Caliptra** | Standalone RoT Subsystem | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
+| [x] | 15 | **Caliptra** | Standalone RoT Subsystem | [x] | [x] | [x] | [x] | [caliptra/result.md](caliptra/result.md) |
 | [ ] | 16 | **FTR-SE** | Standalone RoT (`PUF_Top` / Ariane) | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |

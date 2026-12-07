@@ -41,4 +41,4 @@ Each architecture folder (`benchmarks_1to1/<arch>/`) contains:
 | [x] | 13 | **SPEAR-V** | Unmodified CVA6 (RV64) | [x] | [x] | [x] | [x] | Verilator & VCS PASS (`CSR_U_TAG_SIZE=128`, `CSR_U_TAG_MODE=3`, `0x10010000` via AXI4); Yosys (`0.71+211` + `slang`) `ariane` (SRAM black-boxed): `38,481` vs. `36,221` hierarchical cells (`+6.24%`); DC SAED14 RVT (50 MHz, SRAM black-boxed): **244.31 kGE** (`75,930.97 um^2`, WNS `+2.37 ns`, `2.65 mW`) vs. **239.77 kGE** (`+1.89%` area, `+1.71%` FFs). See [`spearv/result.md`](spearv/result.md) |
 | [ ] | 14 | **Cheshire** | Unprotected CVA6 SoC | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
 | [x] | 15 | **Caliptra** | Standalone RoT Subsystem | [x] | [x] | [x] | [x] | [caliptra/result.md](caliptra/result.md) |
-| [ ] | 16 | **FTR-SE** | Standalone RoT (`PUF_Top` / Ariane) | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
+| [x] | 16 | **FTR-SE** | Standalone RoT (`PUF_Top` / Ariane) | [x] | [x] | [x] | [x] | [ftr_se/result.md](ftr_se/result.md) |

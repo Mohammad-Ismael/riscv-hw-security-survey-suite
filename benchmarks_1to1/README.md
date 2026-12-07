@@ -37,7 +37,7 @@ Each architecture folder (`benchmarks_1to1/<arch>/`) contains:
 | [x] | 9 | **HDFI** | Unmodified Rocket (RV64) | N/A | N/A | N/A | N/A | *Chisel/Scala source (`DFITaggerTop.scala`, `DFITagXactTracker.scala`); no pre-generated HDFI Verilog and no `sbt`/`javac` on `BZU_Account`. Paper: `< 2%` SPEC CINT 2000, `1.56%` mem overhead.* See [`hdfi/result.md`](hdfi/result.md) |
 | [x] | 10 | **CellIFT** | Baseline Ibex (RV32) | [x] | [x] | [x] | [x] | Verilator & VCS PASS (clean `0x5a` `t0=0`, tainted `0x1234+1=0x1235` `t0=0x1ff`); Yosys `ibex_cellift`: `83,710` cells (`3,902` FFs) vs. `17,470` (`1,962` FFs); DC SAED14 RVT (100 MHz): **54.38 kGE** (`16,902.72 um^2`, WNS `0.00 ns`) vs. **17.06 kGE** = **3.19x** (vs. GLIFT 72x). See [`cellift/result.md`](cellift/result.md) |
 | [ ] | 11 | **CHERI-Flute** | Unmodified Flute (RV64) | [ ] | [ ] | [ ] | [ ] | *Bluespec BSV source (requires `bsc`)* |
-| [ ] | 12 | **JARVIS** | Unprotected CVA6 SoC | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
+| [x] | 12 | **JARVIS** | Artix-7 SoC (`jarvisTop`) | [x] | [x] | [x] | [x] | Verilator & VCS PASS (`sysUartTx=1`, `TRIGGER_PIN_0=0` @ 50 MHz); Yosys `jarvisTop`: `11,532` LUTs, `7,484` FFs, `3` MMCME2, `66` BRAMs; DC SAED14 RVT (50 MHz, BRAM/DSP black-boxed): **48.92 kGE** (`15,203.71 um^2`, `7,541` FFs, WNS `+4.07 ns`, `37.79 mW`). See [`jarvis/result.md`](jarvis/result.md) |
 | [ ] | 13 | **SPEAR-V** | Unmodified CVA6 (RV64) | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
 | [ ] | 14 | **Cheshire** | Unprotected CVA6 SoC | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |
 | [ ] | 15 | **Caliptra** | Standalone RoT Subsystem | [ ] | [ ] | [ ] | [ ] | *Pending 1-to-1 run* |

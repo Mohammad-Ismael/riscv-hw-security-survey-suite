@@ -1,0 +1,260 @@
+Warning: Design 'jarvisTop' has '7' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : jarvisTop
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 04:07:04 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: CLK_PIN (clock source 'CLK_PIN')
+  Endpoint: wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[11].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[1].Q_reg
+            (rising edge-triggered flip-flop clocked by CLK_PIN)
+  Path Group: CLK_PIN
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  jarvisTop          16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK_PIN (fall edge)                              10.00      10.00
+  CLK_PIN (in)                                            0.00 #    10.00 f
+  U32041/X (SAEDRVT14_INV_6)                              0.63 #    10.63 r
+  U35595/X (SAEDRVT14_NR2_5)                              0.67      11.30 f
+  U33541/X (SAEDRVT14_INV_4)                              1.06      12.36 r
+  U35318/X (SAEDRVT14_INV_S_2)                            1.07      13.43 f
+  U32994/X (SAEDRVT14_OAI21_0P5)                          0.26      13.68 r
+  U32995/X (SAEDRVT14_AOI21_0P5)                          0.13      13.81 f
+  U32996/X (SAEDRVT14_AOI21_0P5)                          0.15      13.96 r
+  U32711/X (SAEDRVT14_OAI22_0P5)                          0.46      14.43 f
+  U34608/X (SAEDRVT14_AN2_MM_0P5)                         0.11      14.54 f
+  U32357/X (SAEDRVT14_AOI21_0P5)                          0.14      14.68 r
+  U32358/X (SAEDRVT14_AOI22_0P5)                          0.14      14.81 f
+  U32359/X (SAEDRVT14_AOI22_0P5)                          0.14      14.95 r
+  U32360/X (SAEDRVT14_AOI22_0P5)                          0.12      15.07 f
+  U32062/X (SAEDRVT14_OA2BB2_V1_1)                        0.12      15.19 f
+  U32063/X (SAEDRVT14_AOI22_0P5)                          0.21      15.40 r
+  U33559/X (SAEDRVT14_OA2BB2_V1_0P5)                      0.31      15.71 f
+  U35598/X (SAEDRVT14_INV_S_0P5)                          0.18      15.89 r
+  wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[11].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[1].Q_reg/D (SAEDRVT14_FDP_V2LP_0P5)
+                                                          0.00      15.89 r
+  data arrival time                                                 15.89
+
+  clock CLK_PIN (rise edge)                              20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[11].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[1].Q_reg/CK (SAEDRVT14_FDP_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.04      19.96
+  data required time                                                19.96
+  --------------------------------------------------------------------------
+  data required time                                                19.96
+  data arrival time                                                -15.89
+  --------------------------------------------------------------------------
+  slack (MET)                                                        4.07
+
+
+  Startpoint: CLK_PIN (clock source 'CLK_PIN')
+  Endpoint: wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[0].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[1].Q_reg
+            (rising edge-triggered flip-flop clocked by CLK_PIN)
+  Path Group: CLK_PIN
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  jarvisTop          16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK_PIN (fall edge)                              10.00      10.00
+  CLK_PIN (in)                                            0.00 #    10.00 f
+  U32041/X (SAEDRVT14_INV_6)                              0.63 #    10.63 r
+  U35595/X (SAEDRVT14_NR2_5)                              0.67      11.30 f
+  U33541/X (SAEDRVT14_INV_4)                              1.06      12.36 r
+  U35325/X (SAEDRVT14_INV_S_2)                            1.07      13.43 f
+  U32989/X (SAEDRVT14_OAI21_0P5)                          0.26      13.68 r
+  U32990/X (SAEDRVT14_AOI21_0P5)                          0.13      13.81 f
+  U32991/X (SAEDRVT14_AOI21_0P5)                          0.15      13.96 r
+  U32694/X (SAEDRVT14_OAI22_0P5)                          0.46      14.42 f
+  U34610/X (SAEDRVT14_AN2_MM_0P5)                         0.11      14.54 f
+  U32334/X (SAEDRVT14_AOI21_0P5)                          0.14      14.67 r
+  U32335/X (SAEDRVT14_AOI22_0P5)                          0.14      14.81 f
+  U32336/X (SAEDRVT14_AOI22_0P5)                          0.14      14.95 r
+  U32337/X (SAEDRVT14_AOI22_0P5)                          0.12      15.07 f
+  U32049/X (SAEDRVT14_OA2BB2_V1_1)                        0.12      15.19 f
+  U32050/X (SAEDRVT14_AOI22_0P5)                          0.21      15.39 r
+  U33556/X (SAEDRVT14_OA2BB2_V1_0P5)                      0.31      15.71 f
+  U34683/X (SAEDRVT14_INV_S_0P5)                          0.18      15.89 r
+  wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[0].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[1].Q_reg/D (SAEDRVT14_FDP_V2LP_0P5)
+                                                          0.00      15.89 r
+  data arrival time                                                 15.89
+
+  clock CLK_PIN (rise edge)                              20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[0].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[1].Q_reg/CK (SAEDRVT14_FDP_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.04      19.96
+  data required time                                                19.96
+  --------------------------------------------------------------------------
+  data required time                                                19.96
+  data arrival time                                                -15.89
+  --------------------------------------------------------------------------
+  slack (MET)                                                        4.07
+
+
+  Startpoint: CLK_PIN (clock source 'CLK_PIN')
+  Endpoint: wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[0].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[0].Q_reg
+            (rising edge-triggered flip-flop clocked by CLK_PIN)
+  Path Group: CLK_PIN
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  jarvisTop          16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK_PIN (fall edge)                              10.00      10.00
+  CLK_PIN (in)                                            0.00 #    10.00 f
+  U32041/X (SAEDRVT14_INV_6)                              0.63 #    10.63 r
+  U35595/X (SAEDRVT14_NR2_5)                              0.67      11.30 f
+  U33541/X (SAEDRVT14_INV_4)                              1.06      12.36 r
+  U35324/X (SAEDRVT14_INV_S_2)                            1.07      13.43 f
+  U33177/X (SAEDRVT14_OAI21_0P5)                          0.26      13.68 r
+  U33178/X (SAEDRVT14_AOI21_0P5)                          0.13      13.81 f
+  U34619/X (SAEDRVT14_NR2_1)                              0.08      13.90 r
+  U33180/X (SAEDRVT14_OAI21_0P5)                          0.20      14.10 f
+  U33090/X (SAEDRVT14_OA22_0P75)                          0.07      14.16 f
+  U53665/X (SAEDRVT14_INV_S_0P5)                          0.24      14.40 r
+  U34611/X (SAEDRVT14_AN2_MM_0P5)                         0.08      14.48 r
+  U32329/X (SAEDRVT14_AOI21_0P5)                          0.12      14.60 f
+  U32330/X (SAEDRVT14_AOI22_0P5)                          0.15      14.74 r
+  U32331/X (SAEDRVT14_AOI22_0P5)                          0.12      14.87 f
+  U32332/X (SAEDRVT14_AOI22_0P5)                          0.14      15.00 r
+  U32044/X (SAEDRVT14_OA2BB2_V1_1)                        0.18      15.18 r
+  U32046/X (SAEDRVT14_AOI22_0P5)                          0.19      15.38 f
+  U33560/X (SAEDRVT14_OA2BB2_V1_0P5)                      0.30      15.68 r
+  U34759/X (SAEDRVT14_INV_S_0P5)                          0.18      15.86 f
+  wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[0].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[0].Q_reg/D (SAEDRVT14_FDP_V2LP_0P5)
+                                                          0.00      15.86 f
+  data arrival time                                                 15.86
+
+  clock CLK_PIN (rise edge)                              20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[0].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[0].Q_reg/CK (SAEDRVT14_FDP_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.04      19.96
+  data required time                                                19.96
+  --------------------------------------------------------------------------
+  data required time                                                19.96
+  data arrival time                                                -15.86
+  --------------------------------------------------------------------------
+  slack (MET)                                                        4.11
+
+
+  Startpoint: CLK_PIN (clock source 'CLK_PIN')
+  Endpoint: wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[18].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[0].Q_reg
+            (rising edge-triggered flip-flop clocked by CLK_PIN)
+  Path Group: CLK_PIN
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  jarvisTop          16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK_PIN (fall edge)                              10.00      10.00
+  CLK_PIN (in)                                            0.00 #    10.00 f
+  U32041/X (SAEDRVT14_INV_6)                              0.63 #    10.63 r
+  U35595/X (SAEDRVT14_NR2_5)                              0.67      11.30 f
+  U33541/X (SAEDRVT14_INV_4)                              1.06      12.36 r
+  U35326/X (SAEDRVT14_INV_S_2)                            1.07      13.43 f
+  U33009/X (SAEDRVT14_OAI21_0P5)                          0.26      13.68 r
+  U33010/X (SAEDRVT14_AOI21_0P5)                          0.13      13.81 f
+  U33011/X (SAEDRVT14_AOI21_0P5)                          0.15      13.96 r
+  U32764/X (SAEDRVT14_OAI22_0P5)                          0.46      14.43 f
+  U34604/X (SAEDRVT14_AN2_MM_0P5)                         0.11      14.54 f
+  U32432/X (SAEDRVT14_AOI21_0P5)                          0.14      14.68 r
+  U32433/X (SAEDRVT14_AOI22_0P5)                          0.14      14.82 f
+  U32434/X (SAEDRVT14_AOI22_0P5)                          0.14      14.95 r
+  U32435/X (SAEDRVT14_AOI22_0P5)                          0.12      15.07 f
+  U32104/X (SAEDRVT14_OA2BB2_V1_1)                        0.12      15.19 f
+  U32105/X (SAEDRVT14_AOI22_0P5)                          0.21      15.40 r
+  U33867/X (SAEDRVT14_OA2BB2_V1_1)                        0.20      15.60 f
+  U34716/X (SAEDRVT14_INV_S_0P5)                          0.15      15.75 r
+  wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[18].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[0].Q_reg/D (SAEDRVT14_FDP_V2LP_0P5)
+                                                          0.00      15.75 r
+  data arrival time                                                 15.75
+
+  clock CLK_PIN (rise edge)                              20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[18].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[0].Q_reg/CK (SAEDRVT14_FDP_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.04      19.96
+  data required time                                                19.96
+  --------------------------------------------------------------------------
+  data required time                                                19.96
+  data arrival time                                                -15.75
+  --------------------------------------------------------------------------
+  slack (MET)                                                        4.21
+
+
+  Startpoint: CLK_PIN (clock source 'CLK_PIN')
+  Endpoint: wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[17].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[1].Q_reg
+            (rising edge-triggered flip-flop clocked by CLK_PIN)
+  Path Group: CLK_PIN
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  jarvisTop          16000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK_PIN (fall edge)                              10.00      10.00
+  CLK_PIN (in)                                            0.00 #    10.00 f
+  U32041/X (SAEDRVT14_INV_6)                              0.63 #    10.63 r
+  U35595/X (SAEDRVT14_NR2_5)                              0.67      11.30 f
+  U33541/X (SAEDRVT14_INV_4)                              1.06      12.36 r
+  U35325/X (SAEDRVT14_INV_S_2)                            1.07      13.43 f
+  U33004/X (SAEDRVT14_OAI21_0P5)                          0.26      13.68 r
+  U33005/X (SAEDRVT14_AOI21_0P5)                          0.13      13.81 f
+  U33006/X (SAEDRVT14_AOI21_0P5)                          0.15      13.96 r
+  U32763/X (SAEDRVT14_OAI22_0P5)                          0.46      14.43 f
+  U34605/X (SAEDRVT14_AN2_MM_0P5)                         0.11      14.54 f
+  U32427/X (SAEDRVT14_AOI21_0P5)                          0.14      14.68 r
+  U32428/X (SAEDRVT14_AOI22_0P5)                          0.14      14.82 f
+  U32429/X (SAEDRVT14_AOI22_0P5)                          0.14      14.95 r
+  U32430/X (SAEDRVT14_AOI22_0P5)                          0.12      15.07 f
+  U32100/X (SAEDRVT14_OA2BB2_V1_1)                        0.12      15.19 f
+  U32101/X (SAEDRVT14_AOI22_0P5)                          0.21      15.40 r
+  U33868/X (SAEDRVT14_OA2BB2_V1_1)                        0.20      15.60 f
+  U34715/X (SAEDRVT14_INV_S_0P5)                          0.15      15.75 r
+  wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[17].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[1].Q_reg/D (SAEDRVT14_FDP_V2LP_0P5)
+                                                          0.00      15.75 r
+  data arrival time                                                 15.75
+
+  clock CLK_PIN (rise edge)                              20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  wbSoC0.wbUncore0.trng_wb.trng0.genblk3_0.genblk1[17].trng_ringOscillator0.genblk1_0.roNlfiro_impl0.rnd_digital_reg[1].Q_reg/CK (SAEDRVT14_FDP_V2LP_0P5)
+                                                          0.00      20.00 r
+  library setup time                                     -0.04      19.96
+  data required time                                                19.96
+  --------------------------------------------------------------------------
+  data required time                                                19.96
+  data arrival time                                                -15.75
+  --------------------------------------------------------------------------
+  slack (MET)                                                        4.21
+
+
+1

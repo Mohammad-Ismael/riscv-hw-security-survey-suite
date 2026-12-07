@@ -54,7 +54,7 @@ vcs -full64 -sverilog +define+PULP_FPGA_EMUL +define+SYNTHESIS -timescale=1ns/1p
   "$REPO_DIR/tag_propagation_logic.sv" \
   "$REPO_DIR/tag_check_logic.sv" \
   "$REPO_DIR/riscv_core.sv" \
-  "$SCRIPT_DIR/tb_dri5cy.sv" \
+  "$SCRIPT_DIR/../tb_dri5cy.sv" \
   -o "$SCRIPT_DIR/simv" -l "$SCRIPT_DIR/vcs_compile.log"
 
 "$SCRIPT_DIR/simv" | tee "$SCRIPT_DIR/vcs_sim.log"

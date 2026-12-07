@@ -1,0 +1,128 @@
+set target_library "/usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db"
+set link_library "* $target_library"
+set REPO_DIR $env(BASE_REPO_DIR)
+set BASE_DIR $env(SPEARV_BASE_DIR)
+set OUT_DIR  $env(SPEARV_OUT_DIR)
+
+set_app_var search_path [list . \
+  "$REPO_DIR/src/common_cells/include" \
+  "$REPO_DIR/src/util" \
+  "$REPO_DIR/include"]
+
+define_design_lib WORK -path "$OUT_DIR/work_baseline"
+
+set sv_files [list \
+  "$REPO_DIR/src/common_cells/src/deprecated/rrarbiter.sv" \
+  "$REPO_DIR/src/common_cells/src/deprecated/fifo_v1.sv" \
+  "$REPO_DIR/src/common_cells/src/deprecated/fifo_v2.sv" \
+  "$REPO_DIR/src/common_cells/src/fifo_v3.sv" \
+  "$REPO_DIR/src/common_cells/src/lfsr_8bit.sv" \
+  "$REPO_DIR/src/common_cells/src/lzc.sv" \
+  "$REPO_DIR/src/common_cells/src/rr_arb_tree.sv" \
+  "$REPO_DIR/src/common_cells/src/rstgen_bypass.sv" \
+  "$REPO_DIR/src/common_cells/src/cdc_2phase.sv" \
+  "$REPO_DIR/src/common_cells/src/shift_reg.sv" \
+  "$REPO_DIR/src/common_cells/src/unread.sv" \
+  "$REPO_DIR/src/common_cells/src/popcount.sv" \
+  "$REPO_DIR/src/common_cells/src/exp_backoff.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_pkg.sv" \
+  "$REPO_DIR/src/fpu/src/fpu_div_sqrt_mvp/hdl/defs_div_sqrt_mvp.sv" \
+  "$REPO_DIR/src/fpu/src/fpu_div_sqrt_mvp/hdl/control_mvp.sv" \
+  "$REPO_DIR/src/fpu/src/fpu_div_sqrt_mvp/hdl/div_sqrt_mvp_wrapper.sv" \
+  "$REPO_DIR/src/fpu/src/fpu_div_sqrt_mvp/hdl/div_sqrt_top_mvp.sv" \
+  "$REPO_DIR/src/fpu/src/fpu_div_sqrt_mvp/hdl/iteration_div_sqrt_mvp.sv" \
+  "$REPO_DIR/src/fpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv" \
+  "$REPO_DIR/src/fpu/src/fpu_div_sqrt_mvp/hdl/nrbd_nrsc_mvp.sv" \
+  "$REPO_DIR/src/fpu/src/fpu_div_sqrt_mvp/hdl/preprocess_mvp.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_cast_multi.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_classifier.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_divsqrt_multi.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_fma_multi.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_fma.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_noncomp.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_opgroup_block.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_opgroup_fmt_slice.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_opgroup_multifmt_slice.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_rounding.sv" \
+  "$REPO_DIR/src/fpu/src/fpnew_top.sv" \
+  "$REPO_DIR/src/axi/src/axi_pkg.sv" \
+  "$REPO_DIR/src/riscv-dbg/src/dm_pkg.sv" \
+  "$REPO_DIR/include/riscv_pkg.sv" \
+  "$REPO_DIR/include/ariane_pkg.sv" \
+  "$REPO_DIR/tb/ariane_soc_pkg.sv" \
+  "$REPO_DIR/include/ariane_axi_pkg.sv" \
+  "$REPO_DIR/include/wt_cache_pkg.sv" \
+  "$REPO_DIR/include/std_cache_pkg.sv" \
+  "$BASE_DIR/sram_blackbox.sv" \
+  "$REPO_DIR/src/tech_cells_generic/src/pulp_clock_gating.sv" \
+  "$REPO_DIR/src/tech_cells_generic/src/cluster_clock_inverter.sv" \
+  "$REPO_DIR/src/tech_cells_generic/src/pulp_clock_mux2.sv" \
+  "$REPO_DIR/src/pmp/src/pmp_entry.sv" \
+  "$REPO_DIR/src/pmp/src/pmp.sv" \
+  "$REPO_DIR/src/axi_adapter.sv" \
+  "$REPO_DIR/src/axi_shim.sv" \
+  "$REPO_DIR/src/alu.sv" \
+  "$REPO_DIR/src/fpu_wrap.sv" \
+  "$REPO_DIR/src/branch_unit.sv" \
+  "$REPO_DIR/src/compressed_decoder.sv" \
+  "$REPO_DIR/src/controller.sv" \
+  "$REPO_DIR/src/csr_buffer.sv" \
+  "$REPO_DIR/src/csr_regfile.sv" \
+  "$REPO_DIR/src/decoder.sv" \
+  "$REPO_DIR/src/ex_stage.sv" \
+  "$REPO_DIR/src/instr_realign.sv" \
+  "$REPO_DIR/src/frontend/btb.sv" \
+  "$REPO_DIR/src/frontend/bht.sv" \
+  "$REPO_DIR/src/frontend/ras.sv" \
+  "$REPO_DIR/src/frontend/instr_scan.sv" \
+  "$REPO_DIR/src/frontend/instr_queue.sv" \
+  "$REPO_DIR/src/frontend/frontend.sv" \
+  "$REPO_DIR/src/id_stage.sv" \
+  "$REPO_DIR/src/issue_read_operands.sv" \
+  "$REPO_DIR/src/issue_stage.sv" \
+  "$REPO_DIR/src/load_unit.sv" \
+  "$REPO_DIR/src/load_store_unit.sv" \
+  "$REPO_DIR/src/mmu.sv" \
+  "$REPO_DIR/src/mult.sv" \
+  "$REPO_DIR/src/multiplier.sv" \
+  "$REPO_DIR/src/serdiv.sv" \
+  "$REPO_DIR/src/perf_counters.sv" \
+  "$REPO_DIR/src/ptw.sv" \
+  "$REPO_DIR/src/ariane_regfile_ff.sv" \
+  "$REPO_DIR/src/re_name.sv" \
+  "$REPO_DIR/src/scoreboard.sv" \
+  "$REPO_DIR/src/store_buffer.sv" \
+  "$REPO_DIR/src/amo_buffer.sv" \
+  "$REPO_DIR/src/store_unit.sv" \
+  "$REPO_DIR/src/tlb.sv" \
+  "$REPO_DIR/src/commit_stage.sv" \
+  "$REPO_DIR/src/cache_subsystem/wt_dcache_ctrl.sv" \
+  "$REPO_DIR/src/cache_subsystem/wt_dcache_mem.sv" \
+  "$REPO_DIR/src/cache_subsystem/wt_dcache_missunit.sv" \
+  "$REPO_DIR/src/cache_subsystem/wt_dcache_wbuffer.sv" \
+  "$REPO_DIR/src/cache_subsystem/wt_dcache.sv" \
+  "$REPO_DIR/src/cache_subsystem/cva6_icache.sv" \
+  "$REPO_DIR/src/cache_subsystem/wt_axi_adapter.sv" \
+  "$REPO_DIR/src/cache_subsystem/wt_l15_adapter.sv" \
+  "$REPO_DIR/src/cache_subsystem/wt_cache_subsystem.sv" \
+  "$REPO_DIR/src/ariane.sv" \
+]
+
+analyze -format sverilog -define {WT_DCACHE SYNTHESIS} $sv_files
+elaborate ariane
+current_design ariane
+set_dont_touch [get_designs *sram*]
+link
+
+# 50 MHz (20.0 ns) constraint matching SPEAR-V Genesys 2 FPGA evaluation
+create_clock -name clk -period 20.0 [get_ports clk_i]
+set_input_delay  6.0 -clock clk [remove_from_collection [all_inputs] [get_ports clk_i]]
+set_output_delay 6.0 -clock clk [all_outputs]
+
+compile_ultra -no_autoungroup
+
+report_area -hierarchy > "$OUT_DIR/area_hier_baseline.rpt"
+report_timing -max_paths 5 > "$OUT_DIR/timing_baseline.rpt"
+report_power > "$OUT_DIR/power_baseline.rpt"
+report_reference > "$OUT_DIR/reference_baseline.rpt"
+exit

@@ -1,0 +1,46 @@
+ 
+****************************************
+Report : reference
+Design : ariane
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 11:16:28 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+SAEDRVT14_AN2_MM_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800       1      0.310800  
+SAEDRVT14_INV_S_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.177600       1      0.177600  
+SAEDRVT14_TIE0_V1_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       1      0.488400  
+SAEDRVT14_TIE1_4   saed14rvt_base_tt0p8v25c
+                                  0.399600       1      0.399600  
+commit_stage_NR_COMMIT_PORTS2   135.908395       1    135.908395  h
+controller                        2.264400       1      2.264400  h
+csr_regfile_0000000000000000_16_2_00000008
+                               3956.928034       1   3956.928034  h, n
+ex_stage_16                   32455.689580       1  32455.689580  h, n
+frontend_                      8451.762140       1   8451.762140  h, n
+id_stage                        696.858013       1    696.858013  h, n
+issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2
+                              18654.926453       1  18654.926453  h, n
+perf_counters                  2247.084016       1   2247.084016  h, n
+wt_cache_subsystem_            7918.740063       1   7918.740063  b, h, n
+-----------------------------------------------------------------------------
+Total 13 references                                 74521.537495
+1

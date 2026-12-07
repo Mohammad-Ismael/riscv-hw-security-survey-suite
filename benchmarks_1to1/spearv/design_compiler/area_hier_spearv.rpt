@@ -1,0 +1,503 @@
+ 
+****************************************
+Report : area
+Design : ariane
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 10:50:26 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'ariane' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Information: Timing loop detected. (OPT-150)
+	commit_stage_i/U185/A2 commit_stage_i/U185/X commit_stage_i/U83/B commit_stage_i/U83/X commit_stage_i/U85/D0 commit_stage_i/U85/X commit_stage_i/U87/A2 commit_stage_i/U87/X commit_stage_i/U88/A commit_stage_i/U88/X commit_stage_i/U206/A2 commit_stage_i/U206/X commit_stage_i/U50/A1 commit_stage_i/U50/X commit_stage_i/U51/A1 commit_stage_i/U51/X commit_stage_i/U52/A1 commit_stage_i/U52/X commit_stage_i/U7/A commit_stage_i/U7/X commit_stage_i/U170/A1 commit_stage_i/U170/X csr_regfile_i/U1435/A csr_regfile_i/U1435/X csr_regfile_i/U1438/A2 csr_regfile_i/U1438/X csr_regfile_i/U1439/A2 csr_regfile_i/U1439/X csr_regfile_i/U1440/A csr_regfile_i/U1440/X csr_regfile_i/U1449/A1 csr_regfile_i/U1449/X csr_regfile_i/U1458/A1 csr_regfile_i/U1458/X csr_regfile_i/U1459/A2 csr_regfile_i/U1459/X 
+Information: Timing loop detected. (OPT-150)
+	commit_stage_i/U206/A3 commit_stage_i/U206/X commit_stage_i/U50/A1 commit_stage_i/U50/X commit_stage_i/U51/A1 commit_stage_i/U51/X commit_stage_i/U52/A1 commit_stage_i/U52/X commit_stage_i/U7/A commit_stage_i/U7/X commit_stage_i/U170/A1 commit_stage_i/U170/X csr_regfile_i/U1435/A csr_regfile_i/U1435/X csr_regfile_i/U1438/A2 csr_regfile_i/U1438/X csr_regfile_i/U1439/A2 csr_regfile_i/U1439/X csr_regfile_i/U1440/A csr_regfile_i/U1440/X csr_regfile_i/U1449/A1 csr_regfile_i/U1449/X csr_regfile_i/U1458/A1 csr_regfile_i/U1458/X csr_regfile_i/U1459/A2 csr_regfile_i/U1459/X commit_stage_i/U43/A commit_stage_i/U43/X commit_stage_i/U8/A2 commit_stage_i/U8/X commit_stage_i/U44/B commit_stage_i/U44/X 
+Warning: Disabling timing arc between pins 'A2' and 'X' on cell 'commit_stage_i/U185'
+         to break a timing loop. (OPT-314)
+Warning: Disabling timing arc between pins 'A2' and 'X' on cell 'commit_stage_i/U185'
+         to break a timing loop. (OPT-314)
+Warning: Disabling timing arc between pins 'A3' and 'X' on cell 'commit_stage_i/U206'
+         to break a timing loop. (OPT-314)
+Warning: Disabling timing arc between pins 'A3' and 'X' on cell 'commit_stage_i/U206'
+         to break a timing loop. (OPT-314)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+Number of ports:                        78465
+Number of nets:                        240846
+Number of cells:                       180558
+Number of combinational cells:         156308
+Number of sequential cells:             24006
+Number of macros/black boxes:               0
+Number of buf/inv:                      34408
+Number of references:                      13
+
+Combinational area:              50395.331397
+Buf/Inv area:                     6844.259913
+Noncombinational area:           25535.639694
+Macro/Black Box area:                0.000000
+Net Interconnect area:          362703.201656
+
+Total cell area:                 75930.971090
+Total area:                     438634.172747
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ------------------------------ 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
+                                  Total       Total    national    national    boxes   Design
+--------------------------------  ----------  -------  ----------  ----------  ------  ---------------------------------------------------------
+ariane                            75930.9711    100.0      1.3764      0.0000  0.0000  ariane
+commit_stage_i                      133.9992      0.2    133.9992      0.0000  0.0000  commit_stage_NR_COMMIT_PORTS2
+controller_i                          2.3976      0.0      2.3976      0.0000  0.0000  controller
+csr_regfile_i                      4302.8040      5.7   2246.5956   2056.2085  0.0000  csr_regfile_0000000000000000_16_2_00000008
+ex_stage_i                        33574.3920     44.2    309.4236     86.3136  0.0000  ex_stage_16
+ex_stage_i/alu_i                    567.5208      0.7    567.5208      0.0000  0.0000  alu
+ex_stage_i/branch_unit_i            214.2300      0.3    214.2300      0.0000  0.0000  branch_unit
+ex_stage_i/csr_buffer_i              20.6460      0.0      6.7932     13.8528  0.0000  csr_buffer
+ex_stage_i/fpu_gen.fpu_i          11189.6436     14.7    225.8628    225.9072  0.0000  fpu_wrap
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk
+                                  10737.8736     14.1     19.4028      0.0000  0.0000  fpnew_top_00000020383
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block
+                                   6453.8507      8.5      2.8860      0.0000  0.0000  fpnew_opgroup_block_0_00000040_0_18_3_155_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[0].active_format.i_fmt_slice
+                                   1689.7308      2.2     11.9880      0.0000  0.0000  fpnew_opgroup_fmt_slice_0_0_00000040_0_00000002_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[0].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fma
+                                   1677.7428      2.2   1344.5208    253.6128  0.0000  fpnew_fma_0_00000002_3__logic_Z_1yB_
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[0].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fma/i_class_inputs
+                                     22.6440      0.0     22.6440      0.0000  0.0000  fpnew_classifier_0_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[0].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fma/i_fpnew_rounding
+                                     27.9720      0.0     27.9720      0.0000  0.0000  fpnew_rounding_0000001f
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[0].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fma/i_lzc
+                                     28.9932      0.0     28.9932      0.0000  0.0000  lzc_00000033_1
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[1].active_format.i_fmt_slice
+                                   4722.6059      6.2     22.6884      0.0000  0.0000  fpnew_opgroup_fmt_slice_0_1_00000040_0_00000003_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[1].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fma
+                                   4699.9175      6.2   4013.0495    533.8656  0.0000  fpnew_fma_1_00000003_3__logic_Z_1yB_
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[1].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fma/i_class_inputs
+                                     36.4524      0.0     36.4524      0.0000  0.0000  fpnew_classifier_1_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[1].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fma/i_fpnew_rounding
+                                     53.5020      0.1     53.5020      0.0000  0.0000  fpnew_rounding_0000003f
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block/gen_parallel_slices[1].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fma/i_lzc
+                                     63.0480      0.1     63.0480      0.0000  0.0000  lzc_0000006d_1
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[0].i_opgroup_block/i_arbiter
+                                     38.6280      0.1     35.4312      3.1968  0.0000  rr_arb_tree_00000005_1
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block
+                                   2358.3060      3.1      1.4652      0.0000  0.0000  fpnew_opgroup_block_1_00000040_0_18_3_2aa_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice
+                                   2333.7972      3.1     26.7732      0.0000  0.0000  fpnew_opgroup_multifmt_slice_1_00000040_18_3_0_00000002_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_divsqrt_multi
+                                   2307.0240      3.0    168.6312    308.3580  0.0000  fpnew_divsqrt_multi_18_00000002_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_divsqrt_multi/i_divsqrt_lei
+                                   1830.0348      2.4      0.4884      0.0000  0.0000  div_sqrt_top_mvp
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_divsqrt_multi/i_divsqrt_lei/fpu_norm_U0
+                                    372.5604      0.5    372.5604      0.0000  0.0000  norm_div_sqrt_mvp
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_divsqrt_multi/i_divsqrt_lei/nrbd_nrsc_U0
+                                    807.7692      1.1      0.4884      0.0000  0.0000  nrbd_nrsc_mvp
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_divsqrt_multi/i_divsqrt_lei/nrbd_nrsc_U0/control_U0
+                                    807.2808      1.1    475.1688    151.3596  0.0000  control_mvp
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_divsqrt_multi/i_divsqrt_lei/nrbd_nrsc_U0/control_U0/genblk4[0].iteration_div_sqrt
+                                     60.2508      0.1     60.2508      0.0000  0.0000  iteration_div_sqrt_mvp_WIDTH58_2
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_divsqrt_multi/i_divsqrt_lei/nrbd_nrsc_U0/control_U0/genblk4[1].iteration_div_sqrt
+                                     60.2508      0.1     60.2508      0.0000  0.0000  iteration_div_sqrt_mvp_WIDTH58_1
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_divsqrt_multi/i_divsqrt_lei/nrbd_nrsc_U0/control_U0/genblk4[2].iteration_div_sqrt
+                                     60.2508      0.1     60.2508      0.0000  0.0000  iteration_div_sqrt_mvp_WIDTH58_0
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_divsqrt_multi/i_divsqrt_lei/preprocess_U0
+                                    649.2168      0.9    439.8264    151.3152  0.0000  preprocess_mvp
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_divsqrt_multi/i_divsqrt_lei/preprocess_U0/LOD_Ua
+                                     29.0376      0.0     29.0376      0.0000  0.0000  lzc_WIDTH53_MODE1_1
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_divsqrt_multi/i_divsqrt_lei/preprocess_U0/LOD_Ub
+                                     29.0376      0.0     29.0376      0.0000  0.0000  lzc_WIDTH53_MODE1_0
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[1].i_opgroup_block/i_arbiter
+                                     23.0436      0.0     23.0436      0.0000  0.0000  rr_arb_tree_00000005_1_1
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[2].i_opgroup_block
+                                    665.8668      0.9      3.1524      0.0000  0.0000  fpnew_opgroup_block_2_00000040_0_18_3_155_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[2].i_opgroup_block/gen_parallel_slices[0].active_format.i_fmt_slice
+                                    230.7024      0.3     16.6944      0.0000  0.0000  fpnew_opgroup_fmt_slice_2_0_00000040_0_00000001_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[2].i_opgroup_block/gen_parallel_slices[0].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_noncomp
+                                    214.0080      0.3    116.5500     83.1168  0.0000  fpnew_noncomp_0_00000001_3__logic_Z_1yB_
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[2].i_opgroup_block/gen_parallel_slices[0].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_noncomp/i_class_a
+                                     14.3412      0.0     14.3412      0.0000  0.0000  fpnew_classifier_0_2
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[2].i_opgroup_block/gen_parallel_slices[1].active_format.i_fmt_slice
+                                    392.8956      0.5     28.8156      0.0000  0.0000  fpnew_opgroup_fmt_slice_2_1_00000040_0_00000001_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[2].i_opgroup_block/gen_parallel_slices[1].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_noncomp
+                                    364.0800      0.5    190.3428    150.2496  0.0000  fpnew_noncomp_1_00000001_3__logic_Z_1yB_
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[2].i_opgroup_block/gen_parallel_slices[1].active_format.i_fmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_noncomp/i_class_a
+                                     23.4876      0.0     23.4876      0.0000  0.0000  fpnew_classifier_1_2
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[2].i_opgroup_block/i_arbiter
+                                     39.1164      0.1     35.9196      3.1968  0.0000  rr_arb_tree_00000005_1_2
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[3].i_opgroup_block
+                                   1149.0276      1.5      1.7316      0.0000  0.0000  fpnew_opgroup_block_3_00000040_0_18_3_2aa_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[3].i_opgroup_block/gen_merged_slice.i_multifmt_slice
+                                   1123.9416      1.5     31.7016      0.0000  0.0000  fpnew_opgroup_multifmt_slice_3_00000040_18_3_0_00000002_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[3].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_cast_multi
+                                   1092.2400      1.4    775.1352    217.3824  0.0000  fpnew_cast_multi_18_3_00000002_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[3].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_cast_multi/fmt_init_inputs[0].active_format.i_fpnew_classifier
+                                      7.8588      0.0      7.8588      0.0000  0.0000  fpnew_classifier_0_1
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[3].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_cast_multi/fmt_init_inputs[1].active_format.i_fpnew_classifier
+                                     12.4320      0.0     12.4320      0.0000  0.0000  fpnew_classifier_1_1
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[3].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_cast_multi/i_fpnew_rounding
+                                     44.4444      0.1     44.4444      0.0000  0.0000  fpnew_rounding_00000040
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[3].i_opgroup_block/gen_merged_slice.i_multifmt_slice/gen_num_lanes[0].active_lane.lane_instance.i_fpnew_cast_multi/i_lzc
+                                     34.9872      0.0     34.9872      0.0000  0.0000  lzc_WIDTH64_MODE1_0
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/gen_operation_groups[3].i_opgroup_block/i_arbiter
+                                     23.3544      0.0     23.3544      0.0000  0.0000  rr_arb_tree_00000005_1_3
+ex_stage_i/fpu_gen.fpu_i/fpu_gen.i_fpnew_bulk/i_arbiter
+                                     91.4196      0.1     89.2884      2.1312  0.0000  rr_arb_tree_00000004_1
+ex_stage_i/i_mult                  4743.8735      6.2     88.4448      1.0656  0.0000  mult
+ex_stage_i/i_mult/i_div             969.4740      1.3    676.7892    222.7104  0.0000  serdiv_WIDTH64
+ex_stage_i/i_mult/i_div/i_lzc_a      34.9872      0.0     34.9872      0.0000  0.0000  lzc_WIDTH64_MODE1_2
+ex_stage_i/i_mult/i_div/i_lzc_b      34.9872      0.0     34.9872      0.0000  0.0000  lzc_WIDTH64_MODE1_1
+ex_stage_i/i_mult/i_multiplier     3684.8891      4.9   3536.6375    148.2516  0.0000  multiplier
+ex_stage_i/lsu_i                  16442.7409     21.7    140.6592      0.0000  0.0000  load_store_unit_00000010
+ex_stage_i/lsu_i/i_load_unit        154.4676      0.2    131.0244     23.4432  0.0000  load_unit_
+ex_stage_i/lsu_i/i_mmu            13016.5260     17.1    220.0464    216.7164  0.0000  mmu_16_16_00000010
+ex_stage_i/lsu_i/i_mmu/i_dtlb      3713.8380      4.9   2044.0428   1669.7953  0.0000  tlb_00000010_00000010_0
+ex_stage_i/lsu_i/i_mmu/i_itlb      3587.2536      4.7   1985.6568   1601.5969  0.0000  tlb_00000010_00000010_1
+ex_stage_i/lsu_i/i_mmu/i_pmp_data  1478.6532      1.9     18.7812      0.0000  0.0000  pmp_56_54_00000008_1
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[0].i_pmp_entry
+                                    139.1940      0.2    110.0676      0.0000  0.0000  pmp_entry_00000038_00000036_15
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[0].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_15
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[1].i_pmp_entry
+                                    188.5668      0.2    159.4404      0.0000  0.0000  pmp_entry_00000038_00000036_14
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[1].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_14
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[2].i_pmp_entry
+                                    188.7444      0.2    159.6180      0.0000  0.0000  pmp_entry_00000038_00000036_13
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[2].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_13
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[3].i_pmp_entry
+                                    189.3660      0.2    160.2396      0.0000  0.0000  pmp_entry_00000038_00000036_12
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[3].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_12
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[4].i_pmp_entry
+                                    188.8776      0.2    159.7512      0.0000  0.0000  pmp_entry_00000038_00000036_11
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[4].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_11
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[5].i_pmp_entry
+                                    188.6556      0.2    159.5292      0.0000  0.0000  pmp_entry_00000038_00000036_10
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[5].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_10
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[6].i_pmp_entry
+                                    187.6344      0.2    158.5080      0.0000  0.0000  pmp_entry_00000038_00000036_9
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[6].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_9
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[7].i_pmp_entry
+                                    188.8332      0.2    159.7956      0.0000  0.0000  pmp_entry_00000038_00000036_8
+ex_stage_i/lsu_i/i_mmu/i_pmp_data/gen_pmp.genblk1[7].i_pmp_entry/i_lzc
+                                     29.0376      0.0     29.0376      0.0000  0.0000  lzc_00000038_0_8
+ex_stage_i/lsu_i/i_mmu/i_pmp_if    1448.6388      1.9     11.4552      0.0000  0.0000  pmp_56_54_00000008_2
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[0].i_pmp_entry
+                                    138.2616      0.2    109.1352      0.0000  0.0000  pmp_entry_00000038_00000036_23
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[0].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_23
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[1].i_pmp_entry
+                                    185.5920      0.2    156.4656      0.0000  0.0000  pmp_entry_00000038_00000036_22
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[1].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_22
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[2].i_pmp_entry
+                                    186.0360      0.2    156.9096      0.0000  0.0000  pmp_entry_00000038_00000036_21
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[2].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_21
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[3].i_pmp_entry
+                                    185.1480      0.2    156.0216      0.0000  0.0000  pmp_entry_00000038_00000036_20
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[3].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_20
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[4].i_pmp_entry
+                                    185.5032      0.2    156.3768      0.0000  0.0000  pmp_entry_00000038_00000036_19
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[4].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_19
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[5].i_pmp_entry
+                                    185.8584      0.2    156.7320      0.0000  0.0000  pmp_entry_00000038_00000036_18
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[5].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_18
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[6].i_pmp_entry
+                                    185.2368      0.2    156.1104      0.0000  0.0000  pmp_entry_00000038_00000036_17
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[6].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_17
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[7].i_pmp_entry
+                                    185.5476      0.2    156.4212      0.0000  0.0000  pmp_entry_00000038_00000036_16
+ex_stage_i/lsu_i/i_mmu/i_pmp_if/gen_pmp.genblk1[7].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_16
+ex_stage_i/lsu_i/i_mmu/i_ptw       2351.3796      3.1    571.9608    288.9552  0.0000  ptw_s00000010
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw
+                                   1490.4636      2.0      9.7236      0.0000  0.0000  pmp_56_54_00000008_0
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[0].i_pmp_entry
+                                    139.3716      0.2    110.2452      0.0000  0.0000  pmp_entry_00000038_00000036_7
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[0].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_7
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[1].i_pmp_entry
+                                    192.3852      0.3    163.2588      0.0000  0.0000  pmp_entry_00000038_00000036_6
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[1].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_6
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[2].i_pmp_entry
+                                    191.8524      0.3    162.7260      0.0000  0.0000  pmp_entry_00000038_00000036_5
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[2].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_5
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[3].i_pmp_entry
+                                    192.0300      0.3    162.9036      0.0000  0.0000  pmp_entry_00000038_00000036_4
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[3].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_4
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[4].i_pmp_entry
+                                    191.8524      0.3    162.7260      0.0000  0.0000  pmp_entry_00000038_00000036_3
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[4].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_3
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[5].i_pmp_entry
+                                    191.4972      0.3    162.3708      0.0000  0.0000  pmp_entry_00000038_00000036_2
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[5].i_pmp_entry/i_lzc
+                                     29.1264      0.0     29.1264      0.0000  0.0000  lzc_00000038_0_2
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[6].i_pmp_entry
+                                    191.4528      0.3    162.5484      0.0000  0.0000  pmp_entry_00000038_00000036_1
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[6].i_pmp_entry/i_lzc
+                                     28.9044      0.0     28.9044      0.0000  0.0000  lzc_00000038_0_1
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[7].i_pmp_entry
+                                    190.2984      0.3    161.4828      0.0000  0.0000  pmp_entry_00000038_00000036_0
+ex_stage_i/lsu_i/i_mmu/i_ptw/i_pmp_ptw/gen_pmp.genblk1[7].i_pmp_entry/i_lzc
+                                     28.8156      0.0     28.8156      0.0000  0.0000  lzc_00000038_0_0
+ex_stage_i/lsu_i/i_pipe_reg_load    150.2496      0.2      3.1968    147.0528  0.0000  shift_reg_00000001
+ex_stage_i/lsu_i/i_pipe_reg_store     0.0000      0.0      0.0000      0.0000  0.0000  shift_reg_00000000
+ex_stage_i/lsu_i/i_store_unit      2375.0892      3.1    160.9056     88.4448  0.0000  store_unit
+ex_stage_i/lsu_i/i_store_unit/i_amo_buffer
+                                    198.7344      0.3      1.2432      0.0000  0.0000  amo_buffer
+ex_stage_i/lsu_i/i_store_unit/i_amo_buffer/i_amo_fifo
+                                    197.4912      0.3     62.1600    135.3312  0.0000  fifo_v3_DEPTH1
+ex_stage_i/lsu_i/i_store_unit/store_buffer_i
+                                   1927.0044      2.5    838.9824   1088.0220  0.0000  store_buffer
+ex_stage_i/lsu_i/lsu_bypass_i       605.7492      0.8    279.6756    326.0736  0.0000  lsu_bypass
+i_cache_subsystem                  7924.6897     10.4      1.1544      0.0000  0.0000  wt_cache_subsystem_
+i_cache_subsystem/i_adapter        1367.0316      1.8    270.5292    295.3044  0.0000  wt_axi_adapter
+i_cache_subsystem/i_adapter/i_axi_shim
+                                     10.1232      0.0      6.9264      3.1968  0.0000  axi_shim_00000002_4
+i_cache_subsystem/i_adapter/i_b_fifo
+                                     33.3444      0.0     17.3604     15.9840  0.0000  fifo_v3_1_5_00000004
+i_cache_subsystem/i_adapter/i_dcache_data_fifo
+                                    476.0568      0.6    192.6072    283.4496  0.0000  fifo_v3_00000002_1
+i_cache_subsystem/i_adapter/i_icache_data_fifo
+                                    201.7536      0.3     82.4064    119.3472  0.0000  fifo_v3_00000002
+i_cache_subsystem/i_adapter/i_rd_dcache_id
+                                     31.5240      0.0     15.5400     15.9840  0.0000  fifo_v3_2_00000004_1
+i_cache_subsystem/i_adapter/i_rd_icache_id
+                                      8.5692      0.0      5.3724      3.1968  0.0000  fifo_v3_2_00000004_2
+i_cache_subsystem/i_adapter/i_rr_arb_tree
+                                      7.7700      0.0      3.5076      4.2624  0.0000  rr_arb_tree_2_1_1_1
+i_cache_subsystem/i_adapter/i_wr_dcache_id
+                                     32.0568      0.0     16.0728     15.9840  0.0000  fifo_v3_2_00000004_0
+i_cache_subsystem/i_cva6_icache     558.4632      0.7    405.9492    136.8408  0.0000  cva6_icache_0
+i_cache_subsystem/i_cva6_icache/i_lfsr
+                                     13.8528      0.0      5.3280      8.5248  0.0000  lfsr_8bit_00000004
+i_cache_subsystem/i_cva6_icache/i_lzc
+                                      1.1544      0.0      1.1544      0.0000  0.0000  lzc_00000004_1
+i_cache_subsystem/i_cva6_icache/i_lzc_hit
+                                      0.6660      0.0      0.6660      0.0000  0.0000  lzc_00000004_0
+i_cache_subsystem/i_wt_dcache      5998.0404      7.9      0.8880      0.0000  0.0000  wt_dcache_1
+i_cache_subsystem/i_wt_dcache/gen_rd_ports[0].i_wt_dcache_ctrl
+                                    125.4300      0.2     49.7724     75.6576  0.0000  wt_dcache_ctrl_1_1
+i_cache_subsystem/i_wt_dcache/gen_rd_ports[1].i_wt_dcache_ctrl
+                                    128.0496      0.2     52.3920     75.6576  0.0000  wt_dcache_ctrl_1_0
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_mem
+                                   1484.6028      2.0   1459.5168     12.7872  0.0000  wt_dcache_mem_1_3
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_mem/i_lzc_rd_hit
+                                      2.8860      0.0      2.8860      0.0000  0.0000  lzc_00000008_0
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_mem/i_lzc_wbuffer_hit
+                                      2.8860      0.0      2.8860      0.0000  0.0000  lzc_00000008_1
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_mem/i_rr_arb_tree
+                                      6.5268      0.0      4.3956      2.1312  0.0000  rr_arb_tree_00000003_1
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_missunit
+                                    612.9420      0.8    420.7788     87.4680  0.0000  wt_dcache_missunit_1_1_3
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_missunit/i_exp_backoff
+                                     86.6244      0.1     35.3868     51.2376  0.0000  exp_backoff_Seed3_MaxExp16
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_missunit/i_lfsr_inv
+                                     14.1192      0.0      5.5944      8.5248  0.0000  lfsr_8bit_00000008
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_missunit/i_lzc_inv
+                                      3.2412      0.0      3.2412      0.0000  0.0000  lzc_00000008_5
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_missunit/i_lzc_reqs
+                                      0.7104      0.0      0.7104      0.0000  0.0000  lzc_00000003
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_wbuffer
+                                   3646.1280      4.8   1704.4716   1403.3952  0.0000  wt_dcache_wbuffer_
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_wbuffer/i_clean_rr
+                                    151.3152      0.2    148.1184      3.1968  0.0000  rr_arb_tree_NumIn8
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_wbuffer/i_dirty_rr
+                                    332.6004      0.4    319.8132     12.7872  0.0000  rr_arb_tree_8_1
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_wbuffer/i_hit_lzc
+                                      2.8860      0.0      2.8860      0.0000  0.0000  lzc_00000008_2
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_wbuffer/i_rtrn_id_fifo
+                                     31.8348      0.0     15.8508     15.9840  0.0000  fifo_v3_0_2_4
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_wbuffer/i_tx_id_rr
+                                     13.4976      0.0      6.0384      7.4592  0.0000  rr_arb_tree_4_1_1
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_wbuffer/i_vld_bdirty
+                                      2.8860      0.0      2.8860      0.0000  0.0000  lzc_00000008_4
+i_cache_subsystem/i_wt_dcache/i_wt_dcache_wbuffer/i_vld_lzc
+                                      3.2412      0.0      3.2412      0.0000  0.0000  lzc_00000008_3
+i_frontend                         8423.4349     11.1    673.5480    246.2424  0.0000  frontend_
+i_frontend/gen_instr_scan[0].i_instr_scan
+                                     15.4068      0.0     15.4068      0.0000  0.0000  instr_scan_1
+i_frontend/gen_instr_scan[1].i_instr_scan
+                                     11.7660      0.0     11.7660      0.0000  0.0000  instr_scan_0
+i_frontend/i_bht                    868.1976      1.1    459.0072    409.1904  0.0000  bht_NR_ENTRIES128
+i_frontend/i_btb                   3898.0980      5.1   1681.6500   2216.4481  0.0000  btb_NR_ENTRIES32
+i_frontend/i_instr_queue           2304.6265      3.0    212.6760     72.5496  0.0000  instr_queue
+i_frontend/i_instr_queue/gen_instr_fifo[0].i_fifo_instr_data
+                                    763.8132      1.0    325.8516    437.9616  0.0000  fifo_v3_00000004_1
+i_frontend/i_instr_queue/gen_instr_fifo[1].i_fifo_instr_data
+                                    765.2784      1.0    327.3168    437.9616  0.0000  fifo_v3_00000004_0
+i_frontend/i_instr_queue/i_fifo_address
+                                    489.8208      0.6    209.5680    280.2528  0.0000  fifo_v3_64_00000004
+i_frontend/i_instr_queue/i_popcount
+                                      0.4884      0.0      0.4884      0.0000  0.0000  popcount_00000002_1
+i_frontend/i_instr_realign          181.9956      0.2     96.7476     85.2480  0.0000  instr_realign
+i_frontend/i_ras                    223.5540      0.3     85.0260    138.5280  0.0000  ras_DEPTH2
+i_perf_counters                    2246.5512      3.0   1291.7736    954.7776  0.0000  perf_counters
+id_stage_i                          700.4544      0.9    144.4776    316.4832  0.0000  id_stage
+id_stage_i/compressed_decoder_i      64.0248      0.1     64.0248      0.0000  0.0000  compressed_decoder
+id_stage_i/decoder_i                175.4688      0.2    175.4688      0.0000  0.0000  decoder
+issue_stage_i                     18620.8717     24.5      0.7548      0.0000  0.0000  issue_stage_NR_ENTRIES8_NR_WB_PORTS4_NR_COMMIT_PORTS2
+issue_stage_i/i_issue_read_operands
+                                  11235.6420     14.8    432.7224    370.8288  0.0000  issue_read_operands_00000002
+issue_stage_i/i_issue_read_operands/float_regfile_gen.i_ariane_fp_regfile
+                                   5516.1672      7.3   3333.8183   2182.3489  0.0000  ariane_regfile_64_3_00000002_0
+issue_stage_i/i_issue_read_operands/i_ariane_regfile
+                                   4915.9236      6.5   2801.7731   2114.1505  0.0000  ariane_regfile_64_2_00000002_1
+issue_stage_i/i_re_name              21.6228      0.0     21.6228      0.0000  0.0000  re_name
+issue_stage_i/i_scoreboard         7362.8521      9.7   3562.6115   2416.7809  0.0000  scoreboard_00000008_00000004_00000002
+issue_stage_i/i_scoreboard/gen_sel_clobbers[0].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_126
+issue_stage_i/i_scoreboard/gen_sel_clobbers[10].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_106
+issue_stage_i/i_scoreboard/gen_sel_clobbers[10].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_107
+issue_stage_i/i_scoreboard/gen_sel_clobbers[11].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_104
+issue_stage_i/i_scoreboard/gen_sel_clobbers[11].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_105
+issue_stage_i/i_scoreboard/gen_sel_clobbers[12].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_102
+issue_stage_i/i_scoreboard/gen_sel_clobbers[12].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_103
+issue_stage_i/i_scoreboard/gen_sel_clobbers[13].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_100
+issue_stage_i/i_scoreboard/gen_sel_clobbers[13].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_101
+issue_stage_i/i_scoreboard/gen_sel_clobbers[14].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_98
+issue_stage_i/i_scoreboard/gen_sel_clobbers[14].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_99
+issue_stage_i/i_scoreboard/gen_sel_clobbers[15].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_96
+issue_stage_i/i_scoreboard/gen_sel_clobbers[15].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_97
+issue_stage_i/i_scoreboard/gen_sel_clobbers[16].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_94
+issue_stage_i/i_scoreboard/gen_sel_clobbers[16].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_95
+issue_stage_i/i_scoreboard/gen_sel_clobbers[17].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_92
+issue_stage_i/i_scoreboard/gen_sel_clobbers[17].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_93
+issue_stage_i/i_scoreboard/gen_sel_clobbers[18].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_90
+issue_stage_i/i_scoreboard/gen_sel_clobbers[18].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_91
+issue_stage_i/i_scoreboard/gen_sel_clobbers[19].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_88
+issue_stage_i/i_scoreboard/gen_sel_clobbers[19].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_89
+issue_stage_i/i_scoreboard/gen_sel_clobbers[1].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_124
+issue_stage_i/i_scoreboard/gen_sel_clobbers[1].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_125
+issue_stage_i/i_scoreboard/gen_sel_clobbers[20].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_86
+issue_stage_i/i_scoreboard/gen_sel_clobbers[20].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_87
+issue_stage_i/i_scoreboard/gen_sel_clobbers[21].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_84
+issue_stage_i/i_scoreboard/gen_sel_clobbers[21].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_85
+issue_stage_i/i_scoreboard/gen_sel_clobbers[22].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_82
+issue_stage_i/i_scoreboard/gen_sel_clobbers[22].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_83
+issue_stage_i/i_scoreboard/gen_sel_clobbers[23].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_80
+issue_stage_i/i_scoreboard/gen_sel_clobbers[23].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_81
+issue_stage_i/i_scoreboard/gen_sel_clobbers[24].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_78
+issue_stage_i/i_scoreboard/gen_sel_clobbers[24].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_79
+issue_stage_i/i_scoreboard/gen_sel_clobbers[25].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_76
+issue_stage_i/i_scoreboard/gen_sel_clobbers[25].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_77
+issue_stage_i/i_scoreboard/gen_sel_clobbers[26].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_74
+issue_stage_i/i_scoreboard/gen_sel_clobbers[26].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_75
+issue_stage_i/i_scoreboard/gen_sel_clobbers[27].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_72
+issue_stage_i/i_scoreboard/gen_sel_clobbers[27].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_73
+issue_stage_i/i_scoreboard/gen_sel_clobbers[28].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_70
+issue_stage_i/i_scoreboard/gen_sel_clobbers[28].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_71
+issue_stage_i/i_scoreboard/gen_sel_clobbers[29].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_68
+issue_stage_i/i_scoreboard/gen_sel_clobbers[29].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_69
+issue_stage_i/i_scoreboard/gen_sel_clobbers[2].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_122
+issue_stage_i/i_scoreboard/gen_sel_clobbers[2].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_123
+issue_stage_i/i_scoreboard/gen_sel_clobbers[30].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_66
+issue_stage_i/i_scoreboard/gen_sel_clobbers[30].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_67
+issue_stage_i/i_scoreboard/gen_sel_clobbers[31].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_64
+issue_stage_i/i_scoreboard/gen_sel_clobbers[31].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_65
+issue_stage_i/i_scoreboard/gen_sel_clobbers[3].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_120
+issue_stage_i/i_scoreboard/gen_sel_clobbers[3].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_121
+issue_stage_i/i_scoreboard/gen_sel_clobbers[4].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_118
+issue_stage_i/i_scoreboard/gen_sel_clobbers[4].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_119
+issue_stage_i/i_scoreboard/gen_sel_clobbers[5].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_116
+issue_stage_i/i_scoreboard/gen_sel_clobbers[5].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_117
+issue_stage_i/i_scoreboard/gen_sel_clobbers[6].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_114
+issue_stage_i/i_scoreboard/gen_sel_clobbers[6].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_115
+issue_stage_i/i_scoreboard/gen_sel_clobbers[7].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_112
+issue_stage_i/i_scoreboard/gen_sel_clobbers[7].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_113
+issue_stage_i/i_scoreboard/gen_sel_clobbers[8].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_110
+issue_stage_i/i_scoreboard/gen_sel_clobbers[8].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_111
+issue_stage_i/i_scoreboard/gen_sel_clobbers[9].i_sel_fpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_108
+issue_stage_i/i_scoreboard/gen_sel_clobbers[9].i_sel_gpr_clobbers
+                                     11.2332      0.0     11.2332      0.0000  0.0000  rr_arb_tree_00000009_1_1_109
+issue_stage_i/i_scoreboard/i_popcount
+                                      0.6660      0.0      0.6660      0.0000  0.0000  popcount_00000002_0
+issue_stage_i/i_scoreboard/i_sel_rs1
+                                    225.0636      0.3    225.0636      0.0000  0.0000  rr_arb_tree_0000000c_64_1_1_2
+issue_stage_i/i_scoreboard/i_sel_rs2
+                                    225.0636      0.3    225.0636      0.0000  0.0000  rr_arb_tree_0000000c_64_1_1_1
+issue_stage_i/i_scoreboard/i_sel_rs3
+                                    224.9748      0.3    224.9748      0.0000  0.0000  rr_arb_tree_0000000c_64_1_1_0
+--------------------------------  ----------  -------  ----------  ----------  ------  ---------------------------------------------------------
+Total                                                  50395.3314  25535.6397  0.0000
+
+1

@@ -3,15 +3,14 @@
 # Author      : mismael
 # What It Does: Compiles and simulates CHERIoT-Ibex (`ibex_top` from
 #               `rtl/ibexc_top.sv` with RV32E=1, CHERIoTEn=1, CheriPPLBC=1,
-#               CheriTBRE=1, DataWidth=33) in Synopsys VCS using `tb_cheriot.sv`.
-# The Test    : Runs the 2-part spatial-safety test at 0x00100080:
-#               (1) `auipc + lw` using a valid PCC-derived capability, and
-#               (2) `lui + sw` using an untagged integer pointer (tag=0).
+#               CheriTBRE=1, DataWidth=33) in Synopsys VCS using `../tb_cheriot.sv`.
+# The Test    : Executes 5 1-to-1 author-parity tests: (1) valid PCC cap load vs.
+#               forged untagged store, (2) `CSetBoundsImm` 4B bounds trap,
+#               (3) `CheriPPLBC` load-filter `tsmap` tag stripping, (4) `CheriTBRE`
+#               background revoker sweep, and (5) `instr_stream_example.vhx`.
 # What Results Indicate:
-#               - `data_reads >= 1` confirms normal capability load execution.
-#               - `data_writes == 0` confirms the hardware tag check trapped the
-#                 untagged-pointer store, preventing any memory write.
-#               Output is saved to `vcs_sim.log`.
+#               - `[VERDICT] PASS` confirms spatial safety, bounds, temporal
+#                 load filter, background revoker, and CHERIoT ISA stream execution.
 # Usage       : bash run_vcs.sh
 # ==============================================================================
 set -euo pipefail
@@ -64,7 +63,7 @@ vcs -full64 -sverilog +define+SYNTHESIS -timescale=1ns/1ps -top tb_cheriot \
   "$REPO_DIR/rtl/ibex_register_file_ff.sv" \
   "$REPO_DIR/rtl/ibex_core.sv" \
   "$REPO_DIR/rtl/ibexc_top.sv" \
-  "$SCRIPT_DIR/tb_cheriot.sv" \
+  "$SCRIPT_DIR/../tb_cheriot.sv" \
   -o "$SCRIPT_DIR/simv" -l "$SCRIPT_DIR/vcs_compile.log"
 
 "$SCRIPT_DIR/simv" | tee "$SCRIPT_DIR/vcs_sim.log"

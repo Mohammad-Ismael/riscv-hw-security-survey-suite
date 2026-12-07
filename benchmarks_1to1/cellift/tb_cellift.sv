@@ -195,21 +195,23 @@ module tb_cellift;
   );
 
   // Simple instruction ROM (boot at 0x00000080):
-  //   0x80: lui  x2, 0x10          -> 0x00010137  (x2 = 0x00010000)
-  //   0x84: addi x1, x0, 0x5A      -> 0x05a00093  (x1 = 0x5A, untainted)
-  //   0x88: sw   x1, 0(x2)         -> 0x00112023  (store 0x5A, expect taint=0)
-  //   0x8c: lw   x3, 4(x2)         -> 0x00412183  (load 0x1234 with taint=0xFF)
-  //   0x90: addi x3, x3, 1         -> 0x00118193  (x3 = 0x1235, tainted)
-  //   0x94: sw   x3, 8(x2)         -> 0x00312423  (store 0x1235, expect taint!=0)
-  //   0x98: jal  x0, 0             -> 0x0000006f
+  //   T1: 0x80..0x88: sw x1=0x5A -> 0x00010000 (clean store, t0=0)
+  //   T2: 0x8c..0x94: lw x3=0x1234(t0=0xFF) -> addi x3,1 -> sw 0x00010008 (carry taint t0=0x1FF)
+  //   T3: 0x98..0x9c: andi x4,x3,0 -> sw x4 -> 0x0001000c (bit-level sanitization t0=0)
+  //   T4: 0xa0..0xa8: andi x4,x3,0xc -> add x5,x2,x4 -> sw x1,12(x5) -> 0x00010010 (addr_t0!=0, wdata_t0=0)
   function automatic logic [31:0] rom_word(input logic [31:0] addr);
     case (addr)
-      32'h00000080: return 32'h00010137;
-      32'h00000084: return 32'h05a00093;
-      32'h00000088: return 32'h00112023;
-      32'h0000008c: return 32'h00412183;
-      32'h00000090: return 32'h00118193;
-      32'h00000094: return 32'h00312423;
+      32'h00000080: return 32'h00010137; // lui  x2, 0x10
+      32'h00000084: return 32'h05a00093; // addi x1, x0, 0x5A
+      32'h00000088: return 32'h00112023; // sw   x1, 0(x2)   [T1]
+      32'h0000008c: return 32'h00412183; // lw   x3, 4(x2)
+      32'h00000090: return 32'h00118193; // addi x3, x3, 1
+      32'h00000094: return 32'h00312423; // sw   x3, 8(x2)   [T2]
+      32'h00000098: return 32'h0001f213; // andi x4, x3, 0
+      32'h0000009c: return 32'h00412623; // sw   x4, 12(x2)  [T3]
+      32'h000000a0: return 32'h00c1f213; // andi x4, x3, 0xc
+      32'h000000a4: return 32'h004102b3; // add  x5, x2, x4
+      32'h000000a8: return 32'h0012a623; // sw   x1, 12(x5)  [T4]
       default:      return 32'h0000006f;
     endcase
   endfunction
@@ -241,7 +243,10 @@ module tb_cellift;
 
   logic [31:0] clean_val = 32'h0, clean_taint = 32'hFFFFFFFF;
   logic [31:0] taint_val = 32'h0, taint_taint = 32'h0;
-  bit saw_clean = 0, saw_taint = 0;
+  logic [31:0] san_val   = 32'hFFFFFFFF, san_taint = 32'hFFFFFFFF;
+  logic [31:0] ptr_val   = 32'h0, ptr_wdata_t0 = 32'hFFFFFFFF, ptr_addr_t0 = 32'h0;
+  bit saw_clean = 0, saw_taint = 0, saw_san = 0, saw_ptr = 0;
+  int err_cnt = 0;
 
   always @(posedge clk_i) begin
     if (rst_ni && data_req_o && data_we_o) begin
@@ -253,29 +258,50 @@ module tb_cellift;
         taint_val   <= data_wdata_o;
         taint_taint <= data_wdata_o_t0;
         saw_taint   <= 1'b1;
+      end else if (data_addr_o == 32'h0001000c) begin
+        san_val   <= data_wdata_o;
+        san_taint <= data_wdata_o_t0;
+        saw_san   <= 1'b1;
+      end else if (data_addr_o == 32'h00010010) begin
+        ptr_val      <= data_wdata_o;
+        ptr_wdata_t0 <= data_wdata_o_t0;
+        ptr_addr_t0  <= data_addr_o_t0;
+        saw_ptr      <= 1'b1;
       end
     end
   end
 
   initial begin
+    err_cnt = 0;
     repeat (4) @(posedge clk_i);
     rst_ni = 1'b1;
-    repeat (60) @(posedge clk_i);
-
-    $display("======================================================================");
-    $display("  CellIFT (Yosys Macrocell IFT on Ibex RV32) Simulation Report");
-    $display("======================================================================");
-    $display("[TEST 1]   Untainted store (sw 0x5A -> 0x00010000) checks zero false taint");
-    $display("[TEST 2]   Tainted lw (0x1234, t0=0xFF) -> addi +1 -> sw 0x00010008");
-    $display("[OBSERVED] Clean Store: val=0x%08x t0=0x%08x (seen=%0d) | Tainted Store: val=0x%08x t0=0x%08x (seen=%0d)",
-             clean_val, clean_taint, saw_clean, taint_val, taint_taint, saw_taint);
-    if (saw_clean && clean_val == 32'h0000005a && clean_taint == 32'h0 &&
-        saw_taint && taint_val == 32'h00001235 && taint_taint != 32'h0) begin
-      $display("[VERDICT]  PASS: CellIFT cleanly preserved untainted store (t0=0) and propagated taint through LSU->RF->ALU->Store (t0=0x%08x).", taint_taint);
-    end else begin
-      $display("[VERDICT]  FAIL: Unexpected CellIFT taint propagation result.");
+    repeat (100) begin
+      @(posedge clk_i);
+      if (saw_clean && saw_taint && saw_san && saw_ptr) break;
     end
-    $display("======================================================================");
+
+    $display("[TEST] 1. Untainted store (sw 0x5A -> 0x00010000) checks zero false taint");
+    $display("[OBSERVED] T1: saw=%0d val=0x%08x wdata_t0=0x%08x", saw_clean, clean_val, clean_taint);
+    if (!saw_clean || clean_val != 32'h0000005a || clean_taint != 32'h0) err_cnt++;
+
+    $display("[TEST] 2. Tainted lw (0x1234, t0=0xFF) -> addi +1 -> sw 0x00010008 (carry taint)");
+    $display("[OBSERVED] T2: saw=%0d val=0x%08x wdata_t0=0x%08x", saw_taint, taint_val, taint_taint);
+    if (!saw_taint || taint_val != 32'h00001235 || taint_taint != 32'h000001ff) err_cnt++;
+
+    $display("[TEST] 3. Bit-level sanitization (andi x4,x3,0 -> sw 0x0001000c, expect t0=0)");
+    $display("[OBSERVED] T3: saw=%0d val=0x%08x wdata_t0=0x%08x", saw_san, san_val, san_taint);
+    if (!saw_san || san_val != 32'h0 || san_taint != 32'h0) err_cnt++;
+
+    $display("[TEST] 4. Tainted pointer store (andi 0xc -> add -> sw x1,12(x5) -> 0x00010010)");
+    $display("[OBSERVED] T4: saw=%0d val=0x%08x wdata_t0=0x%08x addr_t0=0x%08x", saw_ptr, ptr_val, ptr_wdata_t0, ptr_addr_t0);
+    if (!saw_ptr || ptr_val != 32'h0000005a || ptr_wdata_t0 != 32'h0 || ptr_addr_t0 == 32'h0) err_cnt++;
+
+    if (err_cnt == 0) begin
+      $display("[VERDICT] PASS: All 4 CellIFT precision & taint-tracking tests passed with 0 errors.");
+    end else begin
+      $display("[VERDICT] FAIL: %0d errors in CellIFT tests.", err_cnt);
+      $fatal(1);
+    end
     $finish;
   end
 endmodule

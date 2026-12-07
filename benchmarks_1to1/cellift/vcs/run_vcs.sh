@@ -22,7 +22,7 @@ CELLIFT_V="$SCRIPT_DIR/../yosys/build/ibex_cellift.v"
 cd "$SCRIPT_DIR"
 vcs -full64 -sverilog -timescale=1ns/1ps -top tb_cellift \
   "$CELLIFT_V" \
-  "$SCRIPT_DIR/tb_cellift.sv" \
+  "$SCRIPT_DIR/../tb_cellift.sv" \
   -o "$SCRIPT_DIR/simv" -l "$SCRIPT_DIR/vcs_compile.log"
 
 "$SCRIPT_DIR/simv" | tee "$SCRIPT_DIR/vcs_sim.log"

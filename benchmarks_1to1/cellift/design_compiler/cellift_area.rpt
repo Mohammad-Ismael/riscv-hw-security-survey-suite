@@ -1,0 +1,45 @@
+ 
+****************************************
+Report : area
+Design : ibex_top
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 03:05:14 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'ibex_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+Number of ports:                         1954
+Number of nets:                         49335
+Number of cells:                        48059
+Number of combinational cells:          44161
+Number of sequential cells:              3898
+Number of macros/black boxes:               0
+Number of buf/inv:                       8082
+Number of references:                     157
+
+Combinational area:              12823.297056
+Buf/Inv area:                     1692.971974
+Noncombinational area:            4079.427718
+Macro/Black Box area:                0.000000
+Net Interconnect area:           56845.223109
+
+Total cell area:                 16902.724774
+Total area:                      73747.947882
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------
+ibex_top                          16902.7248    100.0  12823.2971  4079.4277  0.0000  ibex_top
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------
+Total                                                  12823.2971  4079.4277  0.0000
+
+1

@@ -1,0 +1,45 @@
+ 
+****************************************
+Report : area
+Design : ibex_top
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 03:08:05 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'ibex_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+Number of ports:                          979
+Number of nets:                         13692
+Number of cells:                        13204
+Number of combinational cells:          11238
+Number of sequential cells:              1966
+Number of macros/black boxes:               0
+Number of buf/inv:                       2547
+Number of references:                     121
+
+Combinational area:               3249.769154
+Buf/Inv area:                      488.577594
+Noncombinational area:            2052.523259
+Macro/Black Box area:                0.000000
+Net Interconnect area:           11791.182818
+
+Total cell area:                  5302.292412
+Total area:                      17093.475231
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+ibex_top                          5302.2924    100.0  3249.7692  2052.5233  0.0000  ibex_top
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+Total                                                 3249.7692  2052.5233  0.0000
+
+1

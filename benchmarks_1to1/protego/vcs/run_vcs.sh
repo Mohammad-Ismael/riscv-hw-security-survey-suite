@@ -2,17 +2,14 @@
 # ==============================================================================
 # Author      : mismael
 # What It Does: Compiles and simulates the full `axi_io_pmp` design in Synopsys
-#               VCS using `tb_protego.sv` under Table I parameters (64-bit AXI4,
-#               ID=4, USER=1, MaxTxns=4, NR_ENTRIES=16).
-# The Test    : Programs PMP entry 0 via register bus (`0x00`/`0x80`), then:
-#               (1) Issues an authorized AXI4 write to `0x80FFD000` (match-all).
-#               (2) Locks `0x80FFE000` (4 KiB, RWX=000) and issues an
-#                   unauthorized AXI4 read.
+#               VCS using `../tb_protego.sv` under Table I parameters (64-bit
+#               AXI4, ID=4, USER=1, MaxTxns=4, NR_ENTRIES=16).
+# The Test    : Executes 1-to-1 parity tests matching `tests/test_axi_io_pmp.py`
+#               (granularity, NAPOT bounds/crossing, 16-slot priority, RW sizes
+#               & bursts) plus Paper Listing 1 DMA Allow/Block scenarios.
 # What Results Indicate:
-#               - `mst_req.aw_valid=1` & `BRESP=00 (OKAY)`: authorized writes
-#                 pass through in 0 extra cycles.
-#               - `mst_req.ar_valid=0` & `RRESP=10 (SLVERR)`: unauthorized reads
-#                 are blocked from memory and terminated at `i_axi_err_slv`.
+#               - `[VERDICT] PASS` confirms 0-cycle authorized forwarding,
+#                 16-slot priority, 4 KiB granularity, and `SLVERR` isolation.
 # Usage       : bash run_vcs.sh
 # ==============================================================================
 set -euo pipefail
@@ -59,8 +56,7 @@ vcs -full64 -sverilog +define+SYNTHESIS -timescale=1ns/1ps -top tb_protego \
     "$REPO_DIR/src/connector/axi_master_connector.sv" \
     "$REPO_DIR/src/connector/axi_slave_connector.sv" \
     "$REPO_DIR/src/axi_io_pmp.sv" \
-    "$REPO_DIR/tb/dut.sv" \
-    "$SCRIPT_DIR/tb_protego.sv" \
+    "$SCRIPT_DIR/../tb_protego.sv" \
     -o "$SCRIPT_DIR/simv" -l "$SCRIPT_DIR/vcs_compile.log"
 
 "$SCRIPT_DIR/simv" | tee "$SCRIPT_DIR/vcs_sim.log"

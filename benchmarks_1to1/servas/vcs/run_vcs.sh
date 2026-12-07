@@ -121,7 +121,7 @@ vcs -full64 -sverilog +define+RVAS +define+WT_DCACHE +define+SYNTHESIS +define+V
   "$REPO_DIR/src/cache_subsystem/wt_l15_adapter.sv" \
   "$REPO_DIR/src/cache_subsystem/wt_cache_subsystem.sv" \
   "$REPO_DIR/src/ariane.sv" \
-  "$SCRIPT_DIR/tb_servas.sv" \
+  "$SCRIPT_DIR/../tb_servas.sv" \
   -o "$SCRIPT_DIR/simv" -l "$SCRIPT_DIR/vcs_compile.log"
 
 "$SCRIPT_DIR/simv" | tee "$SCRIPT_DIR/vcs_sim.log"

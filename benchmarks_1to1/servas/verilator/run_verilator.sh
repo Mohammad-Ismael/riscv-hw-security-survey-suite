@@ -21,14 +21,14 @@ REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/servas/hardware/cva6" && pwd)"
 cd "$REPO_DIR"
 mkdir -p "$SCRIPT_DIR/build"
 
-verilator --cc --exe --build -j 4 \
+verilator --binary --timing -j 4 \
   -DRVAS -DWT_DCACHE -DSYNTHESIS \
   -Wno-fatal -Wno-TIMESCALEMOD -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-LATCH \
   -Wno-UNOPTFLAT -Wno-UNSIGNED -Wno-CMPCONST -Wno-CASEINCOMPLETE -Wno-PINMISSING \
   -Wno-DECLFILENAME -Wno-BLKANDNBLK -Wno-VARHIDDEN -Wno-LITENDIAN -Wno-ENUMVALUE -Wno-WIDTHCONCAT \
   -Isrc/common_cells/include -Isrc/util -Iinclude \
-  --Mdir "$SCRIPT_DIR/build" -o Variane_verilator_wrap \
-  "$SCRIPT_DIR/tb_servas.cpp" \
+  --Mdir "$SCRIPT_DIR/build" -o Vservas \
+  "$SCRIPT_DIR/../tb_servas.sv" \
   src/common_cells/src/deprecated/rrarbiter.sv \
   src/common_cells/src/deprecated/fifo_v1.sv \
   src/common_cells/src/deprecated/fifo_v2.sv \
@@ -126,7 +126,6 @@ verilator --cc --exe --build -j 4 \
   src/cache_subsystem/wt_l15_adapter.sv \
   src/cache_subsystem/wt_cache_subsystem.sv \
   src/ariane.sv \
-  "$SCRIPT_DIR/ariane_verilator_wrap.sv" \
-  --top-module ariane_verilator_wrap
+  --top-module tb_servas
 
-"$SCRIPT_DIR/build/Variane_verilator_wrap"
+"$SCRIPT_DIR/build/Vservas"

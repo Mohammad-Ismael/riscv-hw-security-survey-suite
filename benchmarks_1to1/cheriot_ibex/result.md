@@ -1,7 +1,7 @@
 # 1-to-1 Benchmark & Verification Report: CHERIoT-Ibex (`microsoft/cheriot-ibex`)
 
 - **Paper:** *CHERIoT: Complete Memory Safety for Embedded Devices* (`CHERIoT_Paper.pdf`, MICRO '23)
-- **Repository:** `repositories/cheriot-ibex` (`rtl/ibexc_top.sv`, `rtl/cheri_*.sv`, `rtl/ibex_*.sv`)
+- **Repository:** `repositories/cheriot-ibex` (`rtl/ibexc_top.sv`, `rtl/cheri_*.sv`, `rtl/ibex_*.sv`, `dv/cheriot/`)
 - **Baseline Compared Against in Paper:** Unmodified Ibex `RV32E` (`26,988 GE`, `1.437 mW`) and `RV32E + PMP16` (`55,905 GE`, `2.16 mW`)
 
 ---
@@ -12,24 +12,66 @@
 | :--- | :--- |
 | **Core Configuration (Section 4 & 7.1)** | 32-bit `RV32E` (16 registers), 3-stage pipeline (`WritebackStage=1`), 33-bit data memory bus (`DataWidth=33`: 32-bit word + 1-bit capability tag), hardware load filter (`CheriPPLBC=1`), background pipelined revoker (`CheriTBRE=1`) |
 | **Target Technology & Frequency** | TSMC 28 nm HPC+ @ **300 MHz** ($F_{\max} = 330\text{ MHz}$) |
-| **Published Area (Table 2, Gates)** | `RV32E`: **26,988 GE**; `RV32E + PMP16`: **55,905 GE** (2.07×); `RV32E + capabilities`: **58,110 GE** (2.15×); `+ load filter`: **58,431 GE** (2.17×); **`+ background revoker` (full CHERIoT-Ibex): 61,422 GE (2.28×)** |
-| **Published Power (Table 2, CoreMark @ 300 MHz)** | `RV32E`: **1.437 mW**; `RV32E + PMP16`: **2.16 mW**; `+ capabilities`: **2.58 mW**; `+ load filter`: **2.58 mW**; **`+ background revoker`: 2.73 mW (1.90×)** |
+| **Published Area (Table 2, Gates)** | `RV32E`: **26,988 GE**; `RV32E + PMP16`: **55,905 GE** (2.07x); `RV32E + capabilities`: **58,110 GE** (2.15x); `+ load filter`: **58,431 GE** (2.17x); **`+ background revoker` (full CHERIoT-Ibex): 61,422 GE (2.28x)** |
+| **Published Power (Table 2, CoreMark @ 300 MHz)** | `RV32E`: **1.437 mW**; `RV32E + PMP16`: **2.16 mW**; `+ capabilities`: **2.58 mW**; `+ load filter`: **2.58 mW**; **`+ background revoker`: 2.73 mW (1.90x)** |
 | **Published Performance (Table 3, CoreMark/MHz)** | `RV32E`: `2.086`; `+ Capabilities`: `1.811` (`13.18%` overhead); `+ Load filter`: `1.624` (`21.28%` overhead) |
 
 ---
 
-## 2. 1-to-1 Measured Results Summary
+## 2. Authors' Simulation & Benchmark Workload
 
-| Tool / Flow | Target / Scope | Status | Key Measured Results |
-| :--- | :--- | :--- | :--- |
-| **Verilator (`v5.008`)** | `ibex_top` (`RV32E=1, CHERIoTEn=1, CheriPPLBC=1, CheriTBRE=1, DataWidth=33`) | **PASS** | `[Verilator CHERIoT-Ibex] PASS` (`instr_fetches=8, data_reads=1, data_writes=0, written_val=0` — `auipc`-derived capability load permitted; forged untagged-pointer `sw` blocked) |
-| **Synopsys VCS (`T-2022.06-SP2`)** | `ibex_top` (same Table 2 params) | **PASS** | `[VCS CHERIoT-Ibex] PASS` (`instr_fetches=79, data_reads=2, data_writes=0, cheri_fatal_err=0`, `0.300 s` CPU time) |
-| **Yosys (`0.71+211` + `slang`)** | Full `cheriot_top` (`ibex_top`, Table 2 params, `read_slang`) | **PASS** | `34,352` wires (`69,059` bits), **`40,140` generic cells** (`3,225` FFs + `36,915` combinational gates), `0` check problems |
-| **Synopsys Design Compiler (`O-2018.06-SP5-3`)** | Full `cheriot_top` (SAED 14 nm RVT `saed14rvt_base_tt0p8v25c.db`, 0.8 V, 25 °C, 300 MHz / 3.33 ns) | **PASS** | Total Cell Area: **14,145.48 $\mu\text{m}^2$** (**45.51 kGE**, `SAEDRVT14_ND2_1 = 0.3108 um^2`); WNS: **-2.43 ns**; Total Power: **4.9808 mW** (Dynamic `4.9758 mW`, Leakage `5.0678 uW`) |
+Across `dv/cheriot/` in `microsoft/cheriot-ibex` and Section 7.2 of `CHERIoT_Paper.pdf`, the authors evaluated CHERIoT-Ibex using **hardware ISA/DV unit tests** and **compiled C/RTOS benchmarks**:
+
+| Test ID | Test Name & Origin | Provenance | Target / Parameters | Authors' Expected Result |
+| :---: | :--- | :---: | :--- | :--- |
+| **T1** | Forged Untagged Pointer Trap ([`isa_test1`](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/tests/isa_test1/cheri_atest.S#L131-L169), Sec. 2.3) | [**Reconstructed 1-to-1**](CHERIoT_Paper.pdf) (in [`tb_cheriot.sv`](tb_cheriot.sv)) | `ibex_top` (`CHERIoTEn=1`): `auipc + lw` (valid PCC cap) vs. `lui + sw` (tag=0 integer pointer) | Valid capability `lw` permitted; untagged `sw` traps with `0` memory writes |
+| **T2** | Spatial Bounds Check ([`test_bounds`](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/tests/isa_test1/cheri_atest.S#L170-L247)) | [**Reconstructed 1-to-1**](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/tests/isa_test1/cheri_atest.S#L170-L247) (in [`tb_cheriot.sv`](tb_cheriot.sv)) | `csetboundsimm c6, c3, 4`: `lw 0(c6)` (in bounds) vs. `lw 8(c6)` (out of bounds) | In-bounds `lw` executes; out-of-bounds `lw` traps with `0` external reads |
+| **T3** | Hardware Load Filter ([`test_lsft`](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/tests/isa_test1/cheri_atest.S#L573-L672), Sec. 3.3.2) | [**Reconstructed 1-to-1**](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/tests/isa_test1/cheri_atest.S#L573-L672) (in [`tb_cheriot.sv`](tb_cheriot.sv)) | `CheriPPLBC=1`: `clc` loads `mem-cap-rw` cap while `tsmap=1` (revoked), followed by `lw` | `tsmap_cs_o` triggers, load filter clears tag (`tag=0`), subsequent `lw` traps (`0` non-cap reads) |
+| **T4** | Background Pipelined Revoker ([`cheri_tbre`](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/rtl/cheri_tbre_wrapper.sv#L88-L93), Sec. 3.3.3) | [**Reconstructed 1-to-1**](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/rtl/cheri_tbre_wrapper.sv#L88-L93) (in [`tb_cheriot.sv`](tb_cheriot.sv)) | `CheriTBRE=1`: MMIO `mmreg_corein` kick sweep `[0x00100100, 0x00100120)` while core idles | `tbre_stat` asserts `1` and background LSU sweeps range reads |
+| **T5** | Pre-Compiled Instruction Stream ([`instr_stream_example.vhx`](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/run/bin/instr_stream_example.vhx)) | [**Author-Provided**](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/run/bin/instr_stream_example.vhx) (loaded into [`tb_cheriot.sv`](tb_cheriot.sv)) | 32-instruction CHERIoT ISA stream executed from `0x00100080` | Clean instruction fetch/execution with `cheri_fatal_err=0` |
+| **T6** | Bare-Metal CoreMark ([`tests/coremark`](https://github.com/microsoft/cheriot-ibex/tree/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/tests/coremark), Table 3) | [Author-Provided](https://github.com/microsoft/cheriot-ibex/tree/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/tests/coremark) (C source; requires `cheriot-llvm`) | CoreMark compiled with CHERIoT Clang 13 `-Oz` (`RV32E` vs. `+Cap` vs. `+LoadFilter`) | `2.086` $\rightarrow$ `1.811` (`13.18%`) $\rightarrow$ `1.624` (`21.28%` overhead) CM/MHz |
+| **T7** | Allocator (Table 4) & End-to-End IoT App (Sec. 7.2.2–7.2.3) | [Paper-Evaluated](CHERIoT_Paper.pdf) (CHERIoT-RTOS + FreeRTOS TCP/mBedTLS/MQTT/Microvium) | `1 MiB` heap (`32B`–`128KiB`) & FPGA @ 20 MHz (`17.5%` avg CPU load) | Hardware revoker + stack HWM beats baseline up to `512B` on Flute and tracks baseline on Ibex |
 
 ---
 
-## 3. Detailed Synthesis Breakdown (Design Compiler SAED 14 nm)
+## 3. Our Experimental Setup
+
+| Parameter / Metric | Our Experimental Configuration |
+| :--- | :--- |
+| **Evaluated RTL & Parameters** | Upstream `repositories/cheriot-ibex` (`ibex_top` in `rtl/ibexc_top.sv`: `RV32E=1`, `RV32M=RV32MFast`, `RV32B=RV32BNone`, `WritebackStage=1`, `CHERIoTEn=1`, `DataWidth=33`, `CheriPPLBC=1`, `CheriTBRE=1`) |
+| **Simulators & Testbench** | **Synopsys VCS `T-2022.06-SP2`** (run first) and **Verilator `5.055`** (`--binary --timing`, run second), sharing the identical SystemVerilog testbench [`tb_cheriot.sv`](tb_cheriot.sv) (`100 MHz` / `10 ns` sim clock) |
+| **Open-Source RTL Synthesis** | **Yosys `0.71+211` + `slang`** (`read_slang` with `CHERIoTEn=1`, `CheriPPLBC=1`, `CheriTBRE=1`, `DataWidth=33`; `synth -top cheriot_top; stat`) |
+| **ASIC Technology & Synthesis Tool** | **SAED 14 nm RVT** (`saed14rvt_base_tt0p8v25c.db`, `0.8 V`, `25 C`, `SAEDRVT14_ND2_1 = 0.3108 um^2`); **Synopsys Design Compiler `O-2018.06-SP5-3`** (`compile_ultra -no_autoungroup`) |
+| **Timing & I/O Constraints** | `300 MHz` (`3.33 ns` clock period) matching CHERIoT-Ibex Table 2 |
+| **Synthesis Tool Compatibility Shims** | `-define XCELIUM` in DC (`prim_util_pkg.sv` `_clog2` fallback for `VER-720`); `/tmp/cheri_regfile_yosys.sv` `else` branch for Yosys `slang` |
+
+---
+
+## 4. Detailed Simulation Breakdown (VCS & Verilator vs. Authors)
+
+Both **Synopsys VCS (`T-2022.06-SP2`, run first)** and **Verilator (`5.055 --binary --timing`, run second)** compiled and executed the identical [`tb_cheriot.sv`](tb_cheriot.sv) testbench against full `ibex_top` (`CHERIoTEn=1, CheriPPLBC=1, CheriTBRE=1, DataWidth=33`).
+
+| Test ID | Test Description (Our Repo Link) | Provenance | Authors' Expected Result | Our Synopsys VCS (`T-2022.06-SP2`, `0.310 s` CPU) | Our Verilator (`5.055`, `0.002 s` sim) | Verdict | 100% Match (Authors vs. Our VCS/Verilator)? / Issues |
+| :---: | :--- | :---: | :--- | :--- | :--- | :---: | :--- |
+| **T1** | [`Spatial Safety`](tb_cheriot.sv#L173-L185): `auipc+lw` (valid PCC) vs. `lui+sw` (forged tag=0) | [Reconstructed 1-to-1](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/tests/isa_test1/cheri_atest.S#L131-L169) | Valid `lw` succeeds; untagged `sw` traps (`0` writes) | `fetches=58 data_reads=2 data_writes=0` | `fetches=58 data_reads=2 data_writes=0` | **PASS** | **Yes — Mechanism Match** (reconstructed bare-metal sequence; both VCS & Verilator match `0` writes) |
+| **T2** | [`Spatial Bounds`](tb_cheriot.sv#L190-L200): `csetboundsimm 4B` + `lw 0(c6)` vs. `lw 8(c6)` | [Reconstructed 1-to-1](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/tests/isa_test1/cheri_atest.S#L170-L247) | In-bounds `lw` OK; `+8` OOB `lw` traps | `data_reads=2 oob_reads(0x00100088)=0` | `data_reads=2 oob_reads(0x00100088)=0` | **PASS** | **No — Partial Scope** (tests 4B bounds trap deterministically vs. full C `isa_test1` handler) |
+| **T3** | [`Load Filter`](tb_cheriot.sv#L205-L218): `tsmap=1` $\rightarrow$ `clc` strips tag $\rightarrow$ `lw` blocked | [Reconstructed 1-to-1](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/tests/isa_test1/cheri_atest.S#L573-L672) | `tsmap` lookup clears tag; `lw` traps (`0` reads) | `tsmap_lookups=1 cap_reads=4 noncap_reads(lw)=0` | `tsmap_lookups=1 cap_reads=4 noncap_reads(lw)=0` | **PASS** | **Yes — Mechanism Match** (preloaded `mem-cap-rw` cap due to `W^X` on PCC; both VCS & Verilator show `noncap_reads=0`) |
+| **T4** | [`Background Revoker`](tb_cheriot.sv#L223-L239): `CheriTBRE=1` MMIO kick `[0x00100100, 0x00100120)` | [Reconstructed 1-to-1](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/rtl/cheri_tbre_wrapper.sv#L88-L93) | `tbre_stat=1`, sweeps range reads | `tbre_seen_active=1 range_reads=8` | `tbre_seen_active=1 range_reads=8` | **PASS** | **Yes — Mechanism Match** (our VCS & Verilator identically observe `8` background sweep reads) |
+| **T5** | [`instr_stream_example.vhx`](tb_cheriot.sv#L244-L257): 32-instruction author stream | [Author-Provided](https://github.com/microsoft/cheriot-ibex/blob/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/run/bin/instr_stream_example.vhx) | Clean execution (`cheri_fatal_err=0`) | `stream_fetches=72 cheri_fatal_err=0` | `stream_fetches=72 cheri_fatal_err=0` | **PASS** | **Yes — 100% Match** (exact author `.vhx` stream executed cleanly in both VCS & Verilator) |
+| **T6** | CoreMark (`RV32E` vs. `+Cap` vs. `+LoadFilter`, Table 3) | [Author-Provided](https://github.com/microsoft/cheriot-ibex/tree/7263188db616b0a78ac786a775e355bcf507f3ec/dv/cheriot/tests/coremark) | `2.086` / `1.811` / `1.624` CM/MHz | **N/A** (Toolchain missing) | **N/A** (Toolchain missing) | **N/A** | **No — Blocked by Missing Compiler** (`cheriot-llvm` Clang 13 absent on `BZU_Account`; cannot compile CHERI C) |
+| **T7** | Allocator (`32B`–`128KiB`) & End-to-End IoT App (Table 4, Sec. 7.2.3) | [Paper-Evaluated](CHERIoT_Paper.pdf) | Table 4 cycles; `17.5%` IoT CPU load | **N/A** (RTOS/toolchain missing) | **N/A** (RTOS/toolchain missing) | **N/A** | **No — Blocked by Missing Stack** (requires `cheriot-llvm` + `CHERIoT-RTOS` + external Azure IoT/FreeRTOS stack) |
+
+- **Simulation Totals (T1–T5):** `3,425,000 ps` (`3 us`), **`0` errors**, **bit-exact parity** between Synopsys VCS (`0.310 s` CPU sim) and Verilator (`12.181 s` build, `0.002 s` sim).
+
+---
+
+## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
+
+### 5.1 Open-Source RTL Synthesis (`Yosys 0.71+211` + `slang`)
+- **Target:** `cheriot_top` (`ibex_top`, Table 2 params, `read_slang`)
+- **Measured Cells:** `34,352` wires (`69,059` bits), **`40,140` generic cells** (`3,225` FFs + `36,915` combinational gates), `0` check problems.
+
+### 5.2 ASIC Physical Synthesis (`Design Compiler O-2018.06-SP5-3`, SAED 14 nm RVT @ 300 MHz / 3.33 ns)
 
 | Submodule (`cheriot_top/u_cheriot_ibex`) | SAED 14 nm Area ($\mu\text{m}^2$) | SAED 14 nm kGE | Share (%) | Role |
 | :--- | ---: | ---: | ---: | :--- |
@@ -43,358 +85,30 @@
 | `u_ibex_core/load_store_unit_i` | 470.64 | 1.51 | 3.3% | 33-bit tagged load/store unit |
 | `u_ibex_core/wb_stage_i` | 315.95 | 1.02 | 2.2% | Writeback pipeline stage |
 | `u_ibex_core/g_trvk_stage.cheri_trvk_stage_i` | 202.24 | 0.65 | 1.4% | Hardware load filter / temporal revocation check |
-| **Total Cell Area** | **14,145.48** | **45.51** | **100.0%** | **Paper Table 2: 61.42 kGE (TSMC 28 nm HPC+)** |
+| **Total Cell Area (`SAEDRVT14_ND2_1 = 0.3108 um^2`)** | **14,145.48** | **45.51** | **100.0%** | **Paper Table 2: 61.42 kGE (TSMC 28 nm HPC+)** |
 
 - **Combinational vs. Sequential:** `10,696.58 um^2` combinational (`29,863` cells, including `1,534.06 um^2` across `5,925` buffers/inverters) + `3,448.90 um^2` noncombinational (`3,232` sequential cells). Net interconnect area estimate: `26,897.33 um^2`.
-- **Critical Timing Path (`timing.rpt`):** `u_ibex_core/cheri_tbre_wrapper_i/g_tbre.cheri_tbre_i/cur_load_addr8_reg[0]/CK` $\rightarrow$ `tbre_sch_q_reg[1]/D`, arrival `5.73 ns` vs. `3.30 ns` required (`WNS = -2.43 ns`, ~$174\text{ MHz}$ on SAED 14 nm EDK RVT typical).
+- **Critical Timing & Power (`300 MHz` / `3.33 ns`):** `cheri_tbre_i/cur_load_addr8_reg[0]/CK` $\rightarrow$ `tbre_sch_q_reg[1]/D`, WNS = **`-2.43 ns`** (~`174 MHz` on SAED 14 nm RVT); Total Power: **`4.9808 mW`** (Dynamic `4.9758 mW`, Leakage `5.0678 uW`).
+- **Synthesis Fairness Assessment:** Identical RTL (`ibexc_top.sv` with `RV32E=1, CHERIoTEn=1, CheriPPLBC=1, CheriTBRE=1, DataWidth=33`), identical `300 MHz` constraint, and `kGE` normalization (`Area / ND2_1`). **The One Non-Identical Factor:** Different standard-cell PDKs — commercial **TSMC 28 nm HPC+** (authors, `61.42 kGE` @ `330 MHz`) vs. educational **SAED 14 nm RVT** (ours, `45.51 kGE`, WNS `-2.43 ns` where `compile_ultra` kept compact `0P5` cells on `cheri_tbre`).
 
 ---
 
-## 4. Discrepancy & Correlation Comments
+## 6. Issues We Faced
 
-1. **Area (45.51 kGE on SAED 14 nm vs. 61.42 kGE on TSMC 28 nm HPC+):**
-   - Our synthesis used `SAED14nm_EDK_STD_RVT` (`saed14rvt_base_tt0p8v25c.db`, `SAEDRVT14_ND2_1 = 0.3108 um^2`) with FF-based `cheri_regfile`, `RV32MFast`, `CHERIoTEn=1`, `CheriPPLBC=1`, `CheriTBRE=1`, and `CheriStkZ=1`. Because `compile_ultra` did not aggressively upsize `cheri_tbre` (leaving `0P5` cells on the critical path), total area stayed compact at **45.51 kGE**.
-   - **Yosys (`0.71+211` + `slang`)** reported **`40,140` generic cells** (`3,225` FFs), closely matching Design Compiler's `33,142` mapped cells (`3,232` sequential cells).
-2. **Functional Capability Enforcement (Verilator & VCS):**
-   - Both Verilator and VCS confirmed capability-mode enforcement at boot: an `auipc`-derived capability load (`lw` through `PCC`) executed cleanly (`data_reads=1` in Verilator, `2` in VCS), while an integer-forged `lui`+`sw` store (tag=0) was deterministically blocked (`data_writes=0`) and trapped before reaching memory.
-3. **Tool Compatibility Notes:**
-   - **Design Compiler `O-2018.06-SP5-3`:** `prim_util_pkg.sv:85` uses `$clog2(value)` inside `vbits()`, triggering `VER-720`. Passing `-define XCELIUM` activates `prim_util_pkg.sv`'s built-in `_clog2(value)` fallback cleanly without modifying upstream RTL.
-   - **Yosys `slang`:** `rtl/cheri_regfile.sv` lines 170 & 188 omit an `else` branch in `always_ff @(posedge clk_i or negedge rst_ni)` for constant `reg_rdy_vec[0]` and unused upper bits. `yosys/run_yosys.sh` adds the equivalent `else` branch in `/tmp/cheri_regfile_yosys.sv` for elaboration without altering `repositories/cheriot-ibex/`.
+1. **Missing `cheriot-llvm` Toolchain for C/RTOS Benchmarks (`T6`–`T7`):**
+   - `dv/cheriot/tests/coremark/`, `isa_test1/`, and the Allocator/End-to-End IoT suites require Microsoft's custom `cheriot-llvm` compiler (Clang 13 with CHERIoT capability ABI) and `CHERIoT-RTOS`. Because `cheriot-llvm` is absent on `BZU_Account`, we tested the exact hardware mechanisms (`T1`–`T4` via machine-encoded SV in `tb_cheriot.sv`) and the pre-compiled author stream (`T5`, `instr_stream_example.vhx`), while documenting `T6`–`T7` as `N/A`.
+2. **`W^X` Executable `PCC` Restriction During Load-Filter Test (`T3`):**
+   - Attempting `csc` through an `auipc`-derived capability (`PCC`) traps by design because CHERIoT enforces hardware `W^X` (`executable` format lacks `SD`). We resolved `T3` cleanly by preloading a valid tagged `mem-cap-rw` capability at `0x00100100` in `tb_cheriot.sv` so `clc` + `tsmap` revocation tag-stripping could be verified cleanly.
+3. **Design Compiler `O-2018.06` & Yosys `slang` Compatibility:**
+   - DC Presto rejects `$clog2(value)` in `prim_util_pkg.sv:85` (`VER-720`); passing `-define XCELIUM` activates the built-in `_clog2()` fallback cleanly.
+   - Yosys `slang` flags missing `else` branches in `rtl/cheri_regfile.sv:170,188`; `yosys/run_yosys.sh` adds the equivalent `else` branch in `/tmp/cheri_regfile_yosys.sv` without altering `repositories/cheriot-ibex/`.
 
 ---
 
-## 5. Exact Scripts Used
+## 7. Exact Scripts Used
 
-### 5.1 Verilator (`verilator/run_verilator.sh`)
-```bash
-#!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# Description : Compiles and simulates CHERIoT-Ibex (`ibex_top` from
-#               `rtl/ibexc_top.sv` with `RV32E=1, CHERIoTEn=1, CheriPPLBC=1,
-#               CheriTBRE=1, DataWidth=33`) in Verilator using `tb_cheriot.cpp`.
-# Expected Out: Builds `build/Vibex_top` and prints `[Verilator CHERIoT-Ibex] PASS`
-#               with instruction fetches, capability-bus store (`written_val=12`),
-#               and data load counts.
-# Usage       : bash run_verilator.sh
-# ==============================================================================
-set -euo pipefail
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/cheriot-ibex" && pwd)"
-PRIM_WRAP="$(cd "$SCRIPT_DIR/.." && pwd)/prim_wrappers.sv"
-
-cd "$REPO_DIR"
-mkdir -p "$SCRIPT_DIR/build"
-
-verilator --cc --exe --build -j 4 \
-  -DSYNTHESIS -DRV32M=ibex_pkg::RV32MFast \
-  -GRV32E=1 -GCHERIoTEn=1 -GCheriPPLBC=1 -GCheriTBRE=1 -GDataWidth=33 \
-  -Wno-fatal -Wno-TIMESCALEMOD -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-LATCH \
-  -Wno-UNOPTFLAT -Wno-UNSIGNED -Wno-CMPCONST -Wno-CASEINCOMPLETE -Wno-PINMISSING \
-  -Irtl -Ivendor/lowrisc_ip/ip/prim/rtl -Ivendor/lowrisc_ip/dv/sv/dv_utils \
-  --Mdir "$SCRIPT_DIR/build" -o Vibex_top \
-  "$SCRIPT_DIR/tb_cheriot.cpp" \
-  vendor/lowrisc_ip/ip/prim/rtl/prim_ram_1p_pkg.sv \
-  vendor/lowrisc_ip/ip/prim/rtl/prim_secded_pkg.sv \
-  vendor/lowrisc_ip/ip/prim/rtl/prim_util_pkg.sv \
-  vendor/lowrisc_ip/ip/prim/rtl/prim_cipher_pkg.sv \
-  vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_buf.sv \
-  vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_flop.sv \
-  vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_clock_gating.sv \
-  vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_clock_mux2.sv \
-  "$PRIM_WRAP" \
-  rtl/ibex_pkg.sv \
-  rtl/cheri_pkg.sv \
-  rtl/cheri_decoder.sv \
-  rtl/cheri_ex.sv \
-  rtl/cheri_tbre.sv \
-  rtl/cheri_stkz.sv \
-  rtl/cheri_tbre_wrapper.sv \
-  rtl/cheri_trvk_stage.sv \
-  rtl/cheri_regfile.sv \
-  rtl/ibex_alu.sv \
-  rtl/ibex_branch_predict.sv \
-  rtl/ibex_compressed_decoder.sv \
-  rtl/ibex_controller.sv \
-  rtl/ibex_cs_registers.sv \
-  rtl/ibex_csr.sv \
-  rtl/ibex_counter.sv \
-  rtl/ibex_decoder.sv \
-  rtl/ibex_ex_block.sv \
-  rtl/ibex_fetch_fifo.sv \
-  rtl/ibex_id_stage.sv \
-  rtl/ibex_if_stage.sv \
-  rtl/ibex_load_store_unit.sv \
-  rtl/ibex_multdiv_fast.sv \
-  rtl/ibex_multdiv_slow.sv \
-  rtl/ibex_prefetch_buffer.sv \
-  rtl/ibex_pmp.sv \
-  rtl/ibex_wb_stage.sv \
-  rtl/ibex_dummy_instr.sv \
-  rtl/ibex_register_file_ff.sv \
-  rtl/ibex_core.sv \
-  rtl/ibexc_top.sv \
-  --top-module ibex_top
-
-"$SCRIPT_DIR/build/Vibex_top"
-```
-
-### 5.2 Synopsys VCS (`vcs/run_vcs.sh`)
-```bash
-#!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# Description : Compiles and simulates CHERIoT-Ibex (`ibex_top` from
-#               `rtl/ibexc_top.sv` with `RV32E=1, CHERIoTEn=1, CheriPPLBC=1,
-#               CheriTBRE=1, DataWidth=33`) in Synopsys VCS using `tb_cheriot.sv`.
-# Expected Out: Compiles `simv`, executes RV32E/CHERIoT store+load test, and
-#               prints `[VCS CHERIoT-Ibex] PASS` to `vcs_sim.log`.
-# Usage       : bash run_vcs.sh
-# ==============================================================================
-set -euo pipefail
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/cheriot-ibex" && pwd)"
-PRIM_WRAP="$(cd "$SCRIPT_DIR/.." && pwd)/prim_wrappers.sv"
-
-cd "$SCRIPT_DIR"
-vcs -full64 -sverilog +define+SYNTHESIS -timescale=1ns/1ps -top tb_cheriot \
-  +incdir+"$REPO_DIR/rtl" \
-  +incdir+"$REPO_DIR/vendor/lowrisc_ip/ip/prim/rtl" \
-  +incdir+"$REPO_DIR/vendor/lowrisc_ip/dv/sv/dv_utils" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim/rtl/prim_ram_1p_pkg.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim/rtl/prim_secded_pkg.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim/rtl/prim_util_pkg.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim/rtl/prim_cipher_pkg.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_buf.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_flop.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_clock_gating.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_clock_mux2.sv" \
-  "$PRIM_WRAP" \
-  "$REPO_DIR/rtl/ibex_pkg.sv" \
-  "$REPO_DIR/rtl/cheri_pkg.sv" \
-  "$REPO_DIR/rtl/cheri_decoder.sv" \
-  "$REPO_DIR/rtl/cheri_ex.sv" \
-  "$REPO_DIR/rtl/cheri_tbre.sv" \
-  "$REPO_DIR/rtl/cheri_stkz.sv" \
-  "$REPO_DIR/rtl/cheri_tbre_wrapper.sv" \
-  "$REPO_DIR/rtl/cheri_trvk_stage.sv" \
-  "$REPO_DIR/rtl/cheri_regfile.sv" \
-  "$REPO_DIR/rtl/ibex_alu.sv" \
-  "$REPO_DIR/rtl/ibex_branch_predict.sv" \
-  "$REPO_DIR/rtl/ibex_compressed_decoder.sv" \
-  "$REPO_DIR/rtl/ibex_controller.sv" \
-  "$REPO_DIR/rtl/ibex_cs_registers.sv" \
-  "$REPO_DIR/rtl/ibex_csr.sv" \
-  "$REPO_DIR/rtl/ibex_counter.sv" \
-  "$REPO_DIR/rtl/ibex_decoder.sv" \
-  "$REPO_DIR/rtl/ibex_ex_block.sv" \
-  "$REPO_DIR/rtl/ibex_fetch_fifo.sv" \
-  "$REPO_DIR/rtl/ibex_id_stage.sv" \
-  "$REPO_DIR/rtl/ibex_if_stage.sv" \
-  "$REPO_DIR/rtl/ibex_load_store_unit.sv" \
-  "$REPO_DIR/rtl/ibex_multdiv_fast.sv" \
-  "$REPO_DIR/rtl/ibex_multdiv_slow.sv" \
-  "$REPO_DIR/rtl/ibex_prefetch_buffer.sv" \
-  "$REPO_DIR/rtl/ibex_pmp.sv" \
-  "$REPO_DIR/rtl/ibex_wb_stage.sv" \
-  "$REPO_DIR/rtl/ibex_dummy_instr.sv" \
-  "$REPO_DIR/rtl/ibex_register_file_ff.sv" \
-  "$REPO_DIR/rtl/ibex_core.sv" \
-  "$REPO_DIR/rtl/ibexc_top.sv" \
-  "$SCRIPT_DIR/tb_cheriot.sv" \
-  -o "$SCRIPT_DIR/simv" -l "$SCRIPT_DIR/vcs_compile.log"
-
-"$SCRIPT_DIR/simv" | tee "$SCRIPT_DIR/vcs_sim.log"
-```
-
-### 5.3 Yosys (`yosys/run_yosys.sh`)
-```bash
-#!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# Description : Elaborates and synthesizes CHERIoT-Ibex (`cheriot_top`: RV32E=1,
-#               CHERIoTEn=1, CheriPPLBC=1, CheriTBRE=1, DataWidth=33) using
-#               Yosys (`0.71+211`) with the `slang` SystemVerilog frontend.
-# Expected Out: Generates `yosys_cheriot.log` and prints `=== cheriot_top ===`
-#               wire and cell statistics.
-# Usage       : bash run_yosys.sh
-# ==============================================================================
-set -euo pipefail
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/cheriot-ibex" && pwd)"
-PRIM_WRAP="$(cd "$SCRIPT_DIR/.." && pwd)/prim_wrappers.sv"
-TOP_SV="$(cd "$SCRIPT_DIR/../design_compiler" && pwd)/cheriot_top.sv"
-
-export PATH="$HOME/local/oss-cad-suite/bin:$HOME/local/bin:$HOME/.local/bin:$PATH"
-if ! command -v yosys >/dev/null 2>&1; then
-  echo "[ERROR] yosys not found in PATH." >&2
-  exit 1
-fi
-
-cd "$REPO_DIR"
-sed -e "171a\\      else reg_rdy_vec[0] <= 1'b1;" -e "189a\\        else reg_rdy_vec[i] <= 1'b1;" rtl/cheri_regfile.sv > /tmp/cheri_regfile_yosys.sv
-set +e
-yosys -m slang -p "
-read_slang -DSYNTHESIS -DRV32M=ibex_pkg::RV32MFast \
-  -Irtl \
-  -Ivendor/lowrisc_ip/ip/prim/rtl \
-  -Ivendor/lowrisc_ip/dv/sv/dv_utils \
-  --top cheriot_top \
-  vendor/lowrisc_ip/ip/prim/rtl/prim_ram_1p_pkg.sv \
-  vendor/lowrisc_ip/ip/prim/rtl/prim_secded_pkg.sv \
-  vendor/lowrisc_ip/ip/prim/rtl/prim_util_pkg.sv \
-  vendor/lowrisc_ip/ip/prim/rtl/prim_cipher_pkg.sv \
-  vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_buf.sv \
-  vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_flop.sv \
-  vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_clock_gating.sv \
-  vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_clock_mux2.sv \
-  $PRIM_WRAP \
-  rtl/ibex_pkg.sv \
-  rtl/cheri_pkg.sv \
-  rtl/cheri_decoder.sv \
-  rtl/cheri_ex.sv \
-  rtl/cheri_tbre.sv \
-  rtl/cheri_stkz.sv \
-  rtl/cheri_tbre_wrapper.sv \
-  rtl/cheri_trvk_stage.sv \
-  /tmp/cheri_regfile_yosys.sv \
-  rtl/ibex_alu.sv \
-  rtl/ibex_branch_predict.sv \
-  rtl/ibex_compressed_decoder.sv \
-  rtl/ibex_controller.sv \
-  rtl/ibex_cs_registers.sv \
-  rtl/ibex_csr.sv \
-  rtl/ibex_counter.sv \
-  rtl/ibex_decoder.sv \
-  rtl/ibex_ex_block.sv \
-  rtl/ibex_fetch_fifo.sv \
-  rtl/ibex_id_stage.sv \
-  rtl/ibex_if_stage.sv \
-  rtl/ibex_load_store_unit.sv \
-  rtl/ibex_multdiv_fast.sv \
-  rtl/ibex_multdiv_slow.sv \
-  rtl/ibex_prefetch_buffer.sv \
-  rtl/ibex_pmp.sv \
-  rtl/ibex_wb_stage.sv \
-  rtl/ibex_dummy_instr.sv \
-  rtl/ibex_register_file_ff.sv \
-  rtl/ibex_core.sv \
-  rtl/ibexc_top.sv \
-  $TOP_SV;
-synth -top cheriot_top;
-stat
-" > "$SCRIPT_DIR/yosys_cheriot.log" 2>&1
-RC=$?
-set -e
-
-if [ $RC -ne 0 ]; then
-  echo "[Yosys FAILED (exit $RC)] Last lines of $SCRIPT_DIR/yosys_cheriot.log:"
-  tail -n 25 "$SCRIPT_DIR/yosys_cheriot.log"
-  exit $RC
-fi
-
-grep -A 25 "=== cheriot_top ===" "$SCRIPT_DIR/yosys_cheriot.log" | tail -n 26
-```
-
-### 5.4 Synopsys Design Compiler (`design_compiler/run_dc.sh` & `design_compiler/synth_cheriot.tcl`)
-```bash
-#!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# Description : Synthesizes `cheriot_top` (CHERIoT-Ibex: RV32E=1, CHERIoTEn=1,
-#               CheriPPLBC=1, CheriTBRE=1, DataWidth=33) in Synopsys Design
-#               Compiler targeting SAED 14 nm RVT (`saed14rvt_base_tt0p8v25c.db`,
-#               0.8 V, 25 C) at 300 MHz (3.33 ns), matching Paper Table 2.
-# Expected Out: Generates `area_hier.rpt`, `timing.rpt`, `power.rpt`,
-#               `reference.rpt`, and `dc.log`; prints SAED 14 nm area summary.
-# Usage       : bash run_dc.sh
-# ==============================================================================
-set -euo pipefail
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-export CHERIOT_REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/cheriot-ibex" && pwd)"
-export CHERIOT_BASE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-export CHERIOT_OUT_DIR="$SCRIPT_DIR"
-
-mkdir -p "$SCRIPT_DIR/work"
-dc_shell -f "$SCRIPT_DIR/synth_cheriot.tcl" | tee "$SCRIPT_DIR/dc.log"
-
-echo "=== SAED 14nm Area Summary ==="
-head -n 45 "$SCRIPT_DIR/area_hier.rpt"
-```
-
-```tcl
-set target_library "/usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db"
-set link_library "* $target_library"
-set REPO_DIR $env(CHERIOT_REPO_DIR)
-set BASE_DIR $env(CHERIOT_BASE_DIR)
-set OUT_DIR  $env(CHERIOT_OUT_DIR)
-
-set_app_var search_path [list . \
-  "$REPO_DIR/rtl" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim/rtl" \
-  "$REPO_DIR/vendor/lowrisc_ip/dv/sv/dv_utils"]
-
-define_design_lib WORK -path "$OUT_DIR/work"
-
-set sv_files [list \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim/rtl/prim_ram_1p_pkg.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim/rtl/prim_secded_pkg.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim/rtl/prim_util_pkg.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim/rtl/prim_cipher_pkg.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_buf.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_flop.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_clock_gating.sv" \
-  "$REPO_DIR/vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_clock_mux2.sv" \
-  "$BASE_DIR/prim_wrappers.sv" \
-  "$REPO_DIR/rtl/ibex_pkg.sv" \
-  "$REPO_DIR/rtl/cheri_pkg.sv" \
-  "$REPO_DIR/rtl/cheri_decoder.sv" \
-  "$REPO_DIR/rtl/cheri_ex.sv" \
-  "$REPO_DIR/rtl/cheri_tbre.sv" \
-  "$REPO_DIR/rtl/cheri_stkz.sv" \
-  "$REPO_DIR/rtl/cheri_tbre_wrapper.sv" \
-  "$REPO_DIR/rtl/cheri_trvk_stage.sv" \
-  "$REPO_DIR/rtl/cheri_regfile.sv" \
-  "$REPO_DIR/rtl/ibex_alu.sv" \
-  "$REPO_DIR/rtl/ibex_branch_predict.sv" \
-  "$REPO_DIR/rtl/ibex_compressed_decoder.sv" \
-  "$REPO_DIR/rtl/ibex_controller.sv" \
-  "$REPO_DIR/rtl/ibex_cs_registers.sv" \
-  "$REPO_DIR/rtl/ibex_csr.sv" \
-  "$REPO_DIR/rtl/ibex_counter.sv" \
-  "$REPO_DIR/rtl/ibex_decoder.sv" \
-  "$REPO_DIR/rtl/ibex_ex_block.sv" \
-  "$REPO_DIR/rtl/ibex_fetch_fifo.sv" \
-  "$REPO_DIR/rtl/ibex_id_stage.sv" \
-  "$REPO_DIR/rtl/ibex_if_stage.sv" \
-  "$REPO_DIR/rtl/ibex_load_store_unit.sv" \
-  "$REPO_DIR/rtl/ibex_multdiv_fast.sv" \
-  "$REPO_DIR/rtl/ibex_multdiv_slow.sv" \
-  "$REPO_DIR/rtl/ibex_prefetch_buffer.sv" \
-  "$REPO_DIR/rtl/ibex_pmp.sv" \
-  "$REPO_DIR/rtl/ibex_wb_stage.sv" \
-  "$REPO_DIR/rtl/ibex_dummy_instr.sv" \
-  "$REPO_DIR/rtl/ibex_register_file_ff.sv" \
-  "$REPO_DIR/rtl/ibex_core.sv" \
-  "$REPO_DIR/rtl/ibexc_top.sv" \
-  "$OUT_DIR/cheriot_top.sv" \
-]
-
-analyze -format sverilog -define {SYNTHESIS XCELIUM RV32M=ibex_pkg::RV32MFast} $sv_files
-elaborate cheriot_top
-current_design cheriot_top
-link
-
-# 300 MHz (3.33 ns) constraint matching CHERIoT Paper Table 2
-create_clock -name clk -period 3.33 [get_ports clk_i]
-set_input_delay  1.00 -clock clk [remove_from_collection [all_inputs] [get_ports clk_i]]
-set_output_delay 1.00 -clock clk [all_outputs]
-
-compile_ultra -no_autoungroup
-
-report_area -hierarchy > "$OUT_DIR/area_hier.rpt"
-report_timing -max_paths 5 > "$OUT_DIR/timing.rpt"
-report_power > "$OUT_DIR/power.rpt"
-report_reference > "$OUT_DIR/reference.rpt"
-exit
-```
+- **Shared 1-to-1 Testbench:** [`tb_cheriot.sv`](tb_cheriot.sv)
+- **Synopsys VCS (`vcs/run_vcs.sh`):** [`vcs/run_vcs.sh`](vcs/run_vcs.sh) (`vcs -full64 -sverilog +define+SYNTHESIS -timescale=1ns/1ps -top tb_cheriot ...`)
+- **Verilator (`verilator/run_verilator.sh`):** [`verilator/run_verilator.sh`](verilator/run_verilator.sh) (`verilator --binary --timing -j 4 -DSYNTHESIS ... --top-module tb_cheriot`)
+- **Yosys (`yosys/run_yosys.sh`):** [`yosys/run_yosys.sh`](yosys/run_yosys.sh) (`yosys -m slang`, `read_slang` with `/tmp/cheri_regfile_yosys.sv`, `synth -top cheriot_top; stat`)
+- **Synopsys Design Compiler (`design_compiler/run_dc.sh`, `synth_cheriot.tcl`):** [`design_compiler/run_dc.sh`](design_compiler/run_dc.sh) (`300 MHz` / `3.33 ns`, `saed14rvt_base_tt0p8v25c.db`, `-define XCELIUM`, `compile_ultra -no_autoungroup`)

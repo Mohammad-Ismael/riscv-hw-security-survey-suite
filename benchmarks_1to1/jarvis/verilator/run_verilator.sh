@@ -31,7 +31,7 @@ verilator --binary -j 4 --no-assert --timing \
   "$XIL_CELLS" \
   "$SCRIPT_DIR/../vcs/xil_extra_prims.sv" \
   /tmp/jarvisTop_sim_noglbl.v \
-  "$SCRIPT_DIR/../vcs/tb_jarvis.sv" \
+  "$SCRIPT_DIR/../tb_jarvis.sv" \
   --top-module tb_jarvis
 
 "$SCRIPT_DIR/build/Vtb_jarvis"

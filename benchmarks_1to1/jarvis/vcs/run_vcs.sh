@@ -26,7 +26,7 @@ vcs -full64 -sverilog +vcs+loopdetect -timescale=1ns/1ps -top tb_jarvis +define+
   "$XIL_CELLS" \
   "$SCRIPT_DIR/xil_extra_prims.sv" \
   /tmp/jarvisTop_sim_noglbl.v \
-  "$SCRIPT_DIR/tb_jarvis.sv" \
+  "$SCRIPT_DIR/../tb_jarvis.sv" \
   -o "$SCRIPT_DIR/simv" -l "$SCRIPT_DIR/vcs_compile.log"
 
 "$SCRIPT_DIR/simv" | tee "$SCRIPT_DIR/vcs_sim.log"

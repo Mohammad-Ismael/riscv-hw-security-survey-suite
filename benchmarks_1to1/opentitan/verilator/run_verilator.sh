@@ -78,7 +78,7 @@ verilator --binary -j 4 --no-assert --timing \
   "$IBEX_DIR/ibex_core.sv" \
   "$IBEX_DIR/ibex_lockstep.sv" \
   "$IBEX_DIR/ibex_top.sv" \
-  "$SCRIPT_DIR/../vcs/tb_opentitan.sv" \
+  "$SCRIPT_DIR/../tb_opentitan.sv" \
   --top-module tb_opentitan
 
 "$SCRIPT_DIR/build/Vtb_opentitan"

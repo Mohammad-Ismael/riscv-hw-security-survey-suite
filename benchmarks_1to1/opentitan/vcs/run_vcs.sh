@@ -74,7 +74,7 @@ vcs -full64 -sverilog +define+SYNTHESIS +define+VERILATOR -timescale=1ns/1ps -to
   "$IBEX_DIR/ibex_core.sv" \
   "$IBEX_DIR/ibex_lockstep.sv" \
   "$IBEX_DIR/ibex_top.sv" \
-  "$SCRIPT_DIR/tb_opentitan.sv" \
+  "$SCRIPT_DIR/../tb_opentitan.sv" \
   -o "$SCRIPT_DIR/simv" -l "$SCRIPT_DIR/vcs_compile.log"
 
 "$SCRIPT_DIR/simv" | tee "$SCRIPT_DIR/vcs_sim.log"

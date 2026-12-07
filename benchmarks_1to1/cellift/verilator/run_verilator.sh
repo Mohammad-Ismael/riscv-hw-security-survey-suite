@@ -27,7 +27,7 @@ verilator --binary -j 4 --no-assert --timing \
   -Wno-DECLFILENAME -Wno-ENUMVALUE -Wno-GENUNNAMED -Wno-ASCRANGE \
   --Mdir "$SCRIPT_DIR/build" -o Vtb_cellift \
   "$CELLIFT_V" \
-  "$SCRIPT_DIR/../vcs/tb_cellift.sv" \
+  "$SCRIPT_DIR/../tb_cellift.sv" \
   --top-module tb_cellift
 
 "$SCRIPT_DIR/build/Vtb_cellift"

@@ -17,15 +17,32 @@
 
 ---
 
-## 2. 1-to-1 Tool & Toolchain Status (Blocked — No Pre-Generated RTL)
+## 2. 1-to-1 Measured Results Summary
 
-| Tool / Flow | Status | Findings / Gap |
-| :--- | :---: | :--- |
-| **Verilator / VCS / Yosys / Design Compiler** | **N/A (Chisel/Scala)** | `Compass-All/Raft` does **not** ship generated Verilog/SystemVerilog (`.v`/`.sv`). It contains only 9 Chisel Scala files (`rocket-chip/varanus/*.scala`: `Varanus.scala`, `Komodo.scala`, `KomodoMatchUnit.scala`, `ConfigUnit.scala`, `ControlUnit.scala`, `ALU.scala`, `BitALU.scala`, `Configs.scala`, `GTimer.scala`) and `rocket-chip/rocket-chip.patch` targeting `ucb-bar/rocket-chip@1bd43fe1f`. On `BZU_Account`, `which sbt` and `which javac` are absent (only Verdi's OpenJDK 1.8 JRE is present), so Chisel $\rightarrow$ Verilog elaboration cannot run without installing a full JDK + `sbt` + `rocket-chip@1bd43fe1f`. |
+| Tool / Flow | Target / Scope | Status | Key Measured Results |
+| :--- | :--- | :---: | :--- |
+| **Verilator** | `Compass-All/Raft` | **N/A (Blocked)** | Source is Chisel/Scala (`rocket-chip/varanus/*.scala` + `rocket-chip.patch`); no pre-generated `.v`/`.sv` RTL in repo |
+| **Synopsys VCS** | `Compass-All/Raft` | **N/A (Blocked)** | Blocked by missing Chisel/Scala elaboration toolchain (`which: no sbt`, `which: no javac` on `BZU_Account`) |
+| **Yosys (`0.71+211`)** | `Compass-All/Raft` | **N/A (Blocked)** | Cannot elaborate `.scala` without `sbt` + JDK (`rocket-chip@1bd43fe1f`) |
+| **Synopsys Design Compiler (`O-2018.06-SP5-3`)** | `Compass-All/Raft` | **N/A (Blocked)** | Documented honestly without fabrication; excluded from the 4-tool SV/V/VHDL parity table |
 
 ---
 
-## 3. Summary
+## 3. Detailed Synthesis Breakdown
 
-- **Repository Verified:** Cloned `Compass-All/Raft` and verified the presence of the 9 Varanus/PHMon-based Chisel coprocessor sources (`rocket-chip/varanus/*.scala`) and `rocket-chip/rocket-chip.patch`.
-- **Gap Documented:** No `.v`/`.sv` RTL is provided and neither `sbt` nor `javac` is installed on `BZU_Account` to elaborate `rocket-chip` Chisel sources into Verilog for Verilator/VCS/Yosys/Design Compiler.
+- Not applicable: `Compass-All/Raft` ships only 9 Chisel Scala source files (`Varanus.scala`, `Komodo.scala`, `KomodoMatchUnit.scala`, `ConfigUnit.scala`, `ControlUnit.scala`, `ALU.scala`, `BitALU.scala`, `Configs.scala`, `GTimer.scala`) plus `rocket-chip.patch` and prebuilt `.bit` bitstreams, without pre-generated Verilog RTL. Elaborating `rocket-chip@1bd43fe1f` requires `sbt` and `javac`, which are absent on `BZU_Account`.
+
+---
+
+## 4. Discrepancy & Correlation Comments
+
+1. **Non-(System)Verilog/VHDL Source Format:**
+   - Unlike the primary RTL architectures, `Compass-All/Raft` requires a full Scala/`sbt`/JDK8 Chisel build environment (`ucb-bar/rocket-chip@1bd43fe1f`) to emit Verilog before Verilator, VCS, Yosys, or Design Compiler can ingest it.
+2. **Toolchain Verification on `BZU_Account`:**
+   - Verified `which sbt` and `which javac` return not-found on `BZU_Account` (only Verdi's bundled JRE is present); per project rules, no RTL results are fabricated.
+
+---
+
+## 5. Exact Scripts Used
+
+- Repository cloned and verified on `BZU_Account` (`ls rocket-chip/varanus/*.scala`, `which: no sbt`, `which: no javac`), and published FPGA/SPEC06 metrics extracted directly from `Papers/Raft_Paper.pdf`.

@@ -3,6 +3,7 @@
 - **Paper:** *JARVIS: An FPGA-Based Open-Source Hardware-Software Framework for Side-Channel Security Research* (IEEE TC 2025, `10.1109/TC.2025.3551936`)
 - **Repository:** `repositories/JARVIS` (`hardware_flow/hdl_src/netlist/jarvisTop_synth.v`)
 - **Baseline Compared Against in Paper:** Artix-7 (`xc7a100tftg256-1`) RISC-V SCA SoC (`jarvisTop`)
+- **Disclaimer:** Upstream `hardware-fab/JARVIS` releases only a post-Vivado Artix-7 gate-level netlist (`jarvisTop_synth.v`), not pre-synthesis SystemVerilog/Verilog RTL, and provides no unmodified baseline comparison pair.
 
 ---
 

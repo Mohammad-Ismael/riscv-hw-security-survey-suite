@@ -33,10 +33,10 @@
 
 | Submodule (`riscv_core`) | D-RI5CY Area ($\mu\text{m}^2$) | Baseline RI5CY ($\mu\text{m}^2$) | Delta / Notes |
 | :--- | ---: | ---: | :--- |
-| `id_stage_i` (incl. `registers_i`, `registers_i_tag`, tag decoders) | 4,577.33 | — | Includes `registers_i_tag` (`116.24`), `mode_i_tag` (`16.03`), `check_i_tag` (`14.34`), `load_i_propagation` (`1.82`), `enable_i_tag` (`1.64`), `load_i_check` (`0.98`) |
+| `id_stage_i` (incl. `registers_i`, `registers_i_tag`, tag decoders) | 4,577.33 | 4,394.31 | **`+183.02 um^2`** (`+4.16%`): `registers_i_tag` (`116.24`), `mode_i_tag` (`16.03`), `check_i_tag` (`14.34`), `load_i_propagation` (`1.82`), `enable_i_tag` (`1.64`), `load_i_check` (`0.98`) |
 | `ex_stage_i` (incl. `alu_i`, `mult_i`, tag prop/check logic) | 3,088.42 | 3,082.43 | `+5.99 um^2` (`tag_propagation_logic_i` `1.33`, `tag_check_logic_i` `0.93`) |
 | `cs_registers_i` (CSRs + `TPR` `0x700` + `TCR` `0x701`) | 1,509.20 | 1,391.41 | **`+117.79 um^2`** (`+0.38 kGE`) for `TPR` & `TCR` registers |
-| `if_stage_i` + `load_store_unit_i` + `debug_unit_i` | 1,384.93 | — | `if_stage_i` (`944.34`), `load_store_unit_i` (`258.45`), `debug_unit_i` (`182.13`) |
+| `if_stage_i` + `load_store_unit_i` + `debug_unit_i` | 1,384.93 | 1,365.48 | **`+19.45 um^2`** (`+1.42%`): `if_stage_i` (`944.34` vs `941.19`), `load_store_unit_i` (`258.45` vs `242.16`), `debug_unit_i` (`182.13` vs `182.13`) |
 | **Total Core Area** | **10,583.94 (34.05 kGE)** | **10,257.78 (33.00 kGE)** | **`+326.16 um^2` (`+1.05 kGE`, `+3.18%` core-only; `+124` FFs)** |
 
 ---

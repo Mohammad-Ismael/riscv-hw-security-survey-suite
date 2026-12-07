@@ -1,34 +1,33 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# What It Does: Compiles and simulates the Donky-modified Ariane/CVA6 RV64IMAC
-#               core (`ariane` with `WT_DCACHE` and `CSR_MPK = 12'h046`) in
-#               Verilator using `tb_donky.cpp` with a 64-bit AXI4 memory model.
-# The Test    : Executes a bare-metal sequence at 0x80000000 that writes key 5
-#               into Donky's `CSR_MPK` (`DKRU`, 0x046), reads it back, and
-#               stores it to `0x00010000` over AXI4.
+# What It Does: Compiles and simulates Donky-modified Ariane/CVA6 RV64IMAC
+#               (`ariane` with `WT_DCACHE`) in Verilator (`--binary --timing`)
+#               using our identical `../tb_donky.sv` testbench used in VCS.
+# The Test    : Runs 3 1-to-1 tests: (1) `CSR_MPK` (0x046) write/read/commit,
+#               (2) N-extension `utvec` (0x005) U-mode `ecall` trap gate, and
+#               (3) Sv39 PTE `MPKEY=3` vs `DKRU=0` `MPKEY_MISMATCH_FAULT` (14).
 # What Results Indicate:
-#               - `ar_count > 0`: Ariane I-cache/frontend fetched instructions.
-#               - `aw_count > 0` & `written_dkru == 0x5`: Donky's `CSR_MPK`
-#                 hardware register is functional and committed through the
-#                 6-stage pipeline without trapping.
+#               - `[VERDICT] PASS` confirms bit-exact parity between Verilator
+#                 and Synopsys VCS across Donky's hardware security extensions.
 # Usage       : bash run_verilator.sh
 # ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/Donky/cva6" && pwd)"
+export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
 
 cd "$REPO_DIR"
 mkdir -p "$SCRIPT_DIR/build"
 
-verilator --cc --exe --build -j 4 \
+verilator --binary --timing -j 4 \
   -DWT_DCACHE -DSYNTHESIS \
   -Wno-fatal -Wno-TIMESCALEMOD -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-LATCH \
   -Wno-UNOPTFLAT -Wno-UNSIGNED -Wno-CMPCONST -Wno-CASEINCOMPLETE -Wno-PINMISSING \
   -Wno-DECLFILENAME -Wno-BLKANDNBLK -Wno-VARHIDDEN -Wno-LITENDIAN -Wno-ENUMVALUE -Wno-WIDTHCONCAT \
+  -Wno-INITIALDLY \
   -Isrc/common_cells/include -Isrc/util -Iinclude \
-  --Mdir "$SCRIPT_DIR/build" -o Variane_verilator_wrap \
-  "$SCRIPT_DIR/tb_donky.cpp" \
+  --Mdir "$SCRIPT_DIR/build" -o Vdonky \
   src/common_cells/src/deprecated/rrarbiter.sv \
   src/common_cells/src/deprecated/fifo_v1.sv \
   src/common_cells/src/deprecated/fifo_v2.sv \
@@ -122,7 +121,7 @@ verilator --cc --exe --build -j 4 \
   src/cache_subsystem/wt_l15_adapter.sv \
   src/cache_subsystem/wt_cache_subsystem.sv \
   src/ariane.sv \
-  "$SCRIPT_DIR/ariane_verilator_wrap.sv" \
-  --top-module ariane_verilator_wrap
+  "$SCRIPT_DIR/../tb_donky.sv" \
+  --top-module tb_donky
 
-"$SCRIPT_DIR/build/Variane_verilator_wrap"
+"$SCRIPT_DIR/build/Vdonky" | tee "$SCRIPT_DIR/verilator_sim.log"

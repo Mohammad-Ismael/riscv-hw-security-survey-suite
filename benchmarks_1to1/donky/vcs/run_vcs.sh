@@ -2,17 +2,14 @@
 # ==============================================================================
 # Author      : mismael
 # What It Does: Compiles and simulates the Donky-modified Ariane/CVA6 RV64IMAC
-#               core (`ariane` with `WT_DCACHE` and `CSR_MPK = 12'h046`) in
-#               Synopsys VCS using `tb_donky.sv` with a 64-bit AXI4 memory model.
-# The Test    : Executes a bare-metal sequence at 0x80000000 that writes key 5
-#               into Donky's `CSR_MPK` (`DKRU`, 0x046), reads it back, and
-#               stores it to `0x00010000` over AXI4.
+#               core (`ariane` with `WT_DCACHE`) in Synopsys VCS using
+#               `../tb_donky.sv` with a 64-bit AXI4 memory model.
+# The Test    : Runs 3 1-to-1 tests: (1) `CSR_MPK` (0x046) write/read/commit,
+#               (2) N-extension `utvec` (0x005) U-mode `ecall` trap gate, and
+#               (3) Sv39 PTE `MPKEY=3` vs `DKRU=0` `MPKEY_MISMATCH_FAULT` (14).
 # What Results Indicate:
-#               - `ar_count > 0`: Ariane I-cache/frontend fetched instructions.
-#               - `aw_count > 0` & `written_dkru == 0x5`: Donky's `CSR_MPK`
-#                 hardware register is functional and committed through the
-#                 6-stage pipeline without trapping.
-#               Output is saved to `vcs_sim.log`.
+#               - `[VERDICT] PASS` confirms Donky DKRU, N-extension call gate,
+#                 and MMU protection-key fault enforcement in 64-bit CVA6 RTL.
 # Usage       : bash run_vcs.sh
 # ==============================================================================
 set -euo pipefail
@@ -117,7 +114,7 @@ vcs -full64 -sverilog +define+WT_DCACHE +define+SYNTHESIS +define+VERILATOR -tim
   "$REPO_DIR/src/cache_subsystem/wt_l15_adapter.sv" \
   "$REPO_DIR/src/cache_subsystem/wt_cache_subsystem.sv" \
   "$REPO_DIR/src/ariane.sv" \
-  "$SCRIPT_DIR/tb_donky.sv" \
+  "$SCRIPT_DIR/../tb_donky.sv" \
   -o "$SCRIPT_DIR/simv" -l "$SCRIPT_DIR/vcs_compile.log"
 
 "$SCRIPT_DIR/simv" | tee "$SCRIPT_DIR/vcs_sim.log"

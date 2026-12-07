@@ -61,7 +61,7 @@ verilator --binary -j 4 --no-assert --timing \
   tag_propagation_logic.sv \
   tag_check_logic.sv \
   riscv_core.sv \
-  "$SCRIPT_DIR/../vcs/tb_dri5cy.sv" \
+  "$SCRIPT_DIR/../tb_dri5cy.sv" \
   --top-module tb_dri5cy
 
 "$SCRIPT_DIR/build/Vtb_dri5cy"

@@ -86,7 +86,7 @@ Both **Synopsys VCS (`T-2022.06-SP2`, run first)** and **Verilator (`5.055 --bin
 
 - **Combinational vs. Sequential:** `17,907.23 um^2` combinational (`30,543` cells, including `3,429.99 um^2` across `7,736` buffers/inverters) + `1,376.22 um^2` noncombinational (`1,183` sequential cells). Net interconnect area estimate: `16,924.06 um^2`.
 - **Critical Timing & Power (`700 ps` / 1.4 GHz):** `slv_aw_burst_i[1]` $\rightarrow$ `i_write_pmp` $\rightarrow$ `i_axi_demux` $\rightarrow$ `i_axi_err_slv` $\rightarrow$ `slv_w_ready_o`, WNS = **`-0.11 ns`** (`0.21 ns` input + `0.21 ns` output delay); Total Power: **`13.8661 mW`** (Dynamic `13.8539 mW`, Leakage `12.3532 uW`).
-- **Synthesis Fairness Assessment:** The RTL, Table I parameterization, `700 ps` period, `30%` I/O delay budget, `-no_autoungroup` hierarchy preservation, and `kGE` normalization ($\text{Area} / \text{ND2\_1}$) are **100% 1-to-1 matched** with Protego Fig. 5. **The One Non-Identical Factor:** Different standard-cell PDKs — commercial **GF 22FDX** (authors, `~38 kGE`) vs. educational **SAED 14 nm RVT** (ours, `62.04 kGE`, WNS `-0.11 ns`), where `compile_ultra` heavily upsized the `0.28 ns` combinational PMP path with `7,736` buffers/inverters.
+- **Synthesis Fairness Assessment:** The RTL, Table I parameterization, `700 ps` period, `30%` I/O delay budget, `-no_autoungroup` hierarchy preservation, and `kGE` normalization (`Area / ND2_1`) are **100% 1-to-1 matched** with Protego Fig. 5. **The One Non-Identical Factor:** Different standard-cell PDKs — commercial **GF 22FDX** (authors, `~38 kGE`) vs. educational **SAED 14 nm RVT** (ours, `62.04 kGE`, WNS `-0.11 ns`), where `compile_ultra` heavily upsized the `0.28 ns` combinational PMP path with `7,736` buffers/inverters.
 
 ---
 

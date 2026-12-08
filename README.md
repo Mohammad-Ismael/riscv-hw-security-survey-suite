@@ -1,6 +1,6 @@
 # Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Edge Processors — 1-to-1 RTL Parity & ASIC Evaluation
 
-This repository hosts the LaTeX survey manuscript ([`bare_jrnl.tex`](bare_jrnl.tex)) and a **strict 1-to-1 hardware verification & ASIC synthesis suite** ([`benchmarks_1to1/`](benchmarks_1to1/README.md)) evaluating **12 open-source RISC-V security architectures** that distribute synthesizable SystemVerilog, Verilog, or VHDL RTL.
+This repository hosts a **strict 1-to-1 hardware verification & ASIC synthesis suite** ([`benchmarks_1to1/`](benchmarks_1to1/README.md)) evaluating **12 open-source RISC-V security architectures** that distribute synthesizable SystemVerilog, Verilog, or VHDL RTL.
 
 Every evaluated architecture is tested across a unified 4-tool flow:
 1. **Synopsys VCS (`T-2022.06-SP2`)** — 4-state cycle-accurate RTL simulation
@@ -73,8 +73,6 @@ To run `vcs/run_vcs.sh` and `design_compiler/run_dc.sh`:
 
 ```text
 .
-├── bare_jrnl.tex                 # IEEE IoT Journal survey manuscript
-├── references.bib                # BibTeX bibliography
 ├── Papers/                       # Reference PDFs
 ├── repositories/                 # Upstream RTL submodules & dependency setup scripts
 │   ├── setup_environment.sh

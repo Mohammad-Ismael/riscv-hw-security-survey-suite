@@ -38,16 +38,3 @@ Each architecture folder (`benchmarks_1to1/<arch>/`) contains:
 | [ ] | 10 | **Cheshire** | Unprotected CVA6 SoC | [x] | [x] | [x] | [ ] | **2/2 SoC parity PASS** (`200` cyc `PMP=0` vs `PMP=8`, `dbg=0`, `uart=1`, `0` errors) in **Our VCS** (`3.510 s` CPU, `1.048 us`) & **Our Verilator** (`459.836 s` bld, `0.075 s` sim); Yosys `176,334` vs `180,821` cells (`+2.54%`); *DC SAED14 RVT running (`PID 23081`, `compile -map_effort medium`)*. See [`cheshire/result.md`](cheshire/result.md) |
 | [x] | 11 | **Caliptra** | Standalone RoT Subsystem (`sha256_core` vs `sha256_ctrl`) | [x] | [x] | [x] | [x] | **3/3 NIST/RoT parity PASS** (`sha256_core` `"abc"` `66` cyc + `zeroize`, `sha256_ctrl` AHB `23` polls + `ZEROIZE`, `0` errors) in **Our VCS** (`0.340 s` CPU, `1.153 us`) & **Our Verilator** (`11.220 s` bld, `0.001 s` sim); Yosys `1,224` vs `2,317` cells; DC SAED14 RVT (`200 MHz`): **9.82 kGE** vs **18.86 kGE** (**+92.16%**, WNS `+0.01 ns`). See [`caliptra/result.md`](caliptra/result.md) |
 | [x] | 12 | **FTR-SE** | Standalone RoT (`PUF_Top` vs `PUF_wrapper`) | [x] | [x] | [x] | [x] | **2/2 PUF parity PASS** (`Enroll` `260` cyc `0x395720baf8ddec05` exact; `ECC Decode` `30` cyc VCS / `286` cyc Verilator, `0` errors) in **Our VCS** (`0.330 s` CPU, `3.045 us`) & **Our Verilator** (`11.737 s` bld, `0.001 s` sim); Yosys `191` vs `590` cells; DC SAED14 RVT (`100 MHz`): `PUF_Top` **3.82 kGE** + `PUF_wrapper` **3.48 kGE** (`LINK-3` documented). See [`ftr_se/result.md`](ftr_se/result.md) |
-
----
-
-## Non-(System)Verilog / VHDL Architectures (4 Excluded from 4-Tool RTL Parity)
-
-These 4 architectures do **not** distribute synthesizable SystemVerilog / Verilog / VHDL RTL (they are implemented in C++ Spike, Chisel/Scala without `sbt`/`javac`, or Bluespec BSV without `bsc`) and are therefore separated from the 1-to-1 RTL synthesis table:
-
-| Status | # | Architecture | Source Artifact | Why Excluded from 4-Tool RTL Parity | Paper Claims & Documentation |
-| :---: | :---: | :--- | :--- | :--- | :--- |
-| [x] | N1 | **Timber-V** | C++ Spike ISA simulator (`RV32IMAFD`) | Non-RTL C++ simulator model; no `.v`/`.sv`/`.vhd` hardware description. | Paper: `25.2%` (Model A) / `2.6%` (Model B) runtime, `6.25%` memory overhead. See [`timber_v/result.md`](timber_v/result.md) |
-| [x] | N2 | **Raft** | Chisel/Scala (`varanus/*.scala` + `rocket-chip.patch`) | No pre-generated Verilog; requires `sbt` + `javac` (absent on `BZU_Account`). | Paper: `+34.07%` LUTs, `+93.17%` FFs, `0.13%` SPEC06. See [`raft/result.md`](raft/result.md) |
-| [x] | N3 | **HDFI** | Chisel/Scala (`DFITaggerTop.scala`, `DFITagXactTracker.scala`) | No pre-generated HDFI Verilog; requires `sbt` + `javac` (absent on `BZU_Account`). | Paper: `< 2%` SPEC CINT 2000, `1.56%` mem overhead. See [`hdfi/result.md`](hdfi/result.md) |
-| [x] | N4 | **CHERI-Flute** | Bluespec BSV (`.bsv` + `cheri-cap-lib`) | Requires Bluespec compiler `bsc` (absent on `BZU_Account`). | Paper (VCU-118 @ 100 MHz): `+49%` LUTs, `110.7` vs `102.3 MHz`, `3.6` vs `3.8` CM/MHz. See [`cheri_flute/result.md`](cheri_flute/result.md) |

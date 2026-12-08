@@ -94,7 +94,7 @@ The primary contributions of this survey are summarized as follows:
     \item \textbf{12-Dimensional Extraction Framework:} We extract and analyze each architecture across twelve distinct dimensions (synthesized across Tables~\ref{tab:master_comparison}--\ref{tab:empirical_replication}): protection target, threat model, architectural location, enforcement mechanism, granularity, security properties, hardware/architectural modifications, software changes, OS/compiler roles, PPA overheads, edge suitability, and open-source reproducibility.
     \item \textbf{Quantitative PPA Trade-Off Synthesis:} We synthesize empirical FPGA and ASIC synthesis results into multi-dimensional comparative tables, gate counts, LUT utilization, clock frequency degradation, and memory/tag overheads, offering clear design guidelines for resource-constrained edge SoCs.
     \item \textbf{Empirical Open-Source Hardware Verification Suite:} We establish a ready-to-use hardware verification suite with 12 automated 1-to-1 verification suites combining Synopsys VCS and Verilator co-simulation, Yosys logic synthesis, and SAED 14 nm Design Compiler ASIC synthesis, empirically benchmarking the functional claims, cycle penalties, and silicon gate overheads of the reviewed architectures on real open-source RTL.
-    \item \textbf{Identification of Critical Open Challenges:} We identify and analyze pressing research challenges, including microarchitectural verification gaps, capability-to-interconnect translation, security versus real-time determinism trade-offs, and hardware security for edge Artificial Inelegance (AI) acceleration.
+    \item \textbf{Identification of Critical Open Challenges:} We identify and analyze pressing research challenges, including microarchitectural verification gaps, capability-to-interconnect translation, security versus real-time determinism trade-offs, and hardware security for edge Artificial Intelligence (AI) acceleration.
 \end{itemize}
 
 \subsection{Paper Organization}
@@ -123,8 +123,8 @@ Every candidate paper retrieved from the search was screened against five mandat
     \item \textbf{RISC-V Based:} The proposed architecture targets or extends the RISC-V ISA.
     \item \textbf{Edge / IoT / Resource-Constrained:} The design explicitly targets edge, IoT, embedded, or resource-constrained silicon envelopes.
     \item \textbf{Sensitive-Data Protection:} The mechanism enforces confidentiality, integrity, isolation, information-flow protection, or protection of sensitive memory/peripheral/accelerator data.
-    \item \textbf{Hardware Implementation:} The work implements concrete hardware protection via processor-core modifications, ISA/security extensions, cache/memory-system modifications, memory tagging, Hardware Information Flow Tracking (IFT), TEE/enclave hardware, Dynamic Memory Access (DMA)/peripheral firewalls, or dedicated security hardware (FPGA/ASIC/RTL).
-    \item \textbf{Open-Source Synthesizable Hardware Code:} The work provides publicly accessible open-source hardware code (RTL)
+    \item \textbf{Hardware Implementation:} The work implements concrete hardware protection via processor-core modifications, ISA/security extensions, cache/memory-system modifications, memory tagging, Hardware Information Flow Tracking (IFT), TEE/enclave hardware, Direct Memory Access (DMA)/peripheral firewalls, or dedicated security hardware (FPGA/ASIC/RTL).
+    \item \textbf{Open-Source Synthesizable Hardware Code:} The work provides publicly accessible open-source hardware code (RTL) and design verification (DV) code.
 \end{enumerate}
 
 Conversely, papers were discarded if they met any of the following exclusion criteria: (1) non-RISC-V architectures. (2) purely software-based security mechanisms without a hardware implementation. (3) security mechanisms that do not address sensitive-data protection. (4) conceptual architectures lacking a hardware implementation. (5) implementations targeting cloud, server, or general-purpose systems without a clear edge/resource-constrained target. (6) attack-only analyses without implementing or evaluating a hardware defense. (7) papers without publicly accessible RTL and DV code. (8) works whose available implementation is insufficient to understand or evaluate the proposed hardware mechanism. (9) duplicate publications. and (10) extended versions of the same architecture (carefully deduplicated so each architecture is counted once). Applying these strict filters yielded the 12 verified open-source RTL architectures evaluated across Sections~\ref{sec:isolation}--\ref{sec:replication_study}.
@@ -389,7 +389,7 @@ Cheshire~\cite{cheshire2023pulp} provides a modular, Linux-capable 64-bit RISC-V
 \label{sec:memory_protection}
 %==============================================================================
 
-Spatial buffer overflows and temporal  UAF exploits are memory corruption vulnerabilities that represent the single largest class of software security flaws in embedded C/C++ firmware. Hardware-assisted memory protection mechanisms redesign memory access semantics to enforce spatial and temporal safety directly in silicon.
+Spatial buffer overflows and temporal UAF exploits are memory corruption vulnerabilities that represent the single largest class of software security flaws in embedded C/C++ firmware. Hardware-assisted memory protection mechanisms redesign memory access semantics to enforce spatial and temporal safety directly in silicon.
 
 \subsection{Physical Memory Protection and I/O Protection}
 
@@ -405,7 +405,7 @@ The CHERIoT architecture provides deterministic spatial and temporal memory safe
 \begin{itemize}
     \item \textbf{Spatial Safety:} Every pointer is replaced by a hardware-enforced capability carrying base bounds, length, and fine-grained permissions (load, store, execute, load-capability, store-capability). Any attempt to dereference a capability out of bounds triggers an immediate, unmaskable hardware capability exception.
     \item \textbf{Temporal Safety:} To eliminate UAF vulnerabilities without expensive garbage collection, CHERIoT introduces a hardware revocation bitmap engine. When a heap object is freed, the revoker scans memory and clears the capability tags of dangling pointers in the background.
-    \item \textbf{Sub-Nanosecond Classification:} CHERIoT co-designs the hardware with a lightweight real-time operating system (CHERIoT RTOS), enabling mutual distrust isolation between software libraries. Cross-compartment calls execute in fewer than 10 clock cycles, orders of magnitude faster than conventional MMU-based context switches.
+    \item \textbf{Sub-Nanosecond Compartmentalization:} CHERIoT co-designs the hardware with a lightweight real-time operating system (CHERIoT RTOS), enabling mutual distrust isolation between software libraries. Cross-compartment calls execute in fewer than 10 clock cycles, orders of magnitude faster than conventional MMU-based context switches.
 \end{itemize}
 Synthesized in standard cell libraries, CHERIoT-Ibex incurs an area overhead of 61 kGE ($\sim$1.8$\times$ base Ibex area) and $<5\%$ execution overhead, delivering complete C/C++ memory safety on an edge microcontroller budget.
 

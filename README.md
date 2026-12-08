@@ -96,8 +96,8 @@ Below is a complete walkthrough to clone the repository, fetch upstream RTL sour
 
 ### Step 1 — Clone the Repository & Initialize Upstream RTL Sources
 ```bash
-git clone --recursive https://github.com/Mohammad-Ismael/IEEE-Internet-of-Things-Journal---SEREPA-Survey.git
-cd IEEE-Internet-of-Things-Journal---SEREPA-Survey
+git clone --recursive https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite.git
+cd riscv-hw-security-survey-suite
 
 # If any upstream RTL directory under repositories/ is empty, populate it via:
 bash repositories/clone_extra_repos.sh

@@ -50,15 +50,13 @@ bash run_all_simulations.sh
 | 3 | **D-RI5CY** | PULPino RI5CY | `bash run_d_ri5cy.sh` | **Yosys 0.52** | Synthesizes DIFT tag mux and bus wrapper logic (`ram_mux.sv`, `periph_bus_wrap.sv`) generating 142 generic logic cells, verifying $<1\%$ core overhead ($+0.82\%$ LUTs). |
 | 4 | **CellIFT** | CVA6 / Ibex | `bash run_cellift.sh` | **Yosys 0.52** | Macrocell-level RTL automated taint tracking synthesis pass in Yosys. Confirms word-level macrocell taint propagation eliminating netlist gate flattening. |
 | 5 | **Servas!** | OpenHW CVA6 (RV64) | `bash run_servas.sh` | RTL Inspector | Validates CVA6 authenticryption shield RTL patches, AES-128 and Ascon-128a cryptographic engines, confirming zero-copy shared memory ABI without TLB flushes. |
-| 6 | **SPEAR-V** | lowRISC Ibex (RV32IMC) | `bash run_spearv.sh` | RTL Inspector | Validates word-level MAC authenticryption hardware enclave structure for Ibex, confirming avoidance of cache-line alignment buffers in cacheless edge microcontrollers. |
-| 7 | **Raft** | Berkeley Rocket (RV64) | `bash run_raft.sh` | Hardware Inspector | Validates decoupled DIFT coprocessor RTL, RoCC interface, and asynchronous instruction trace FIFO isolating shadow memory updates from the main pipeline. |
-| 8 | **JARVIS** | OpenHW CVA6 / Artix-7 | `bash run_jarvis.sh` | Netlist Inspector | Parses post-synthesis netlist on Artix-7: confirms 13,805 LUTs, 6,745 Flip-Flops, and 3 MMCME2 clock tiles, verifying $+3.8\%$ slice overhead for dynamic 50--100 MHz clock jitter. |
-| 9 | **Donky** | OpenHW CVA6 (RV64) | `bash run_donky.sh` | RTL Inspector | Inspects CVA6 hardware domain key CSR bank and LSU permission comparators, confirming in-process memory domain isolation without TLB flushes ($<2.5\%$ core area). |
-| 10 | **HDFI** | Berkeley Rocket (RV64) | `bash run_hdfi.sh` | Hardware Inspector | Validates 1-bit word-level memory tagging logic in Rocket Chip LSU and memory bus, confirming parallel tag verification with $<2\%$ runtime penalty. |
-| 11 | **OpenTitan** | Dual-Ibex (RV32) | `bash run_opentitan.sh` | RTL Inspector | Validates dual-core lockstep Ibex comparator, PRINCE 64-bit real-time SRAM scrambler, and OTBN PQC coprocessor, confirming hardware RoT silicon security boundary. |
-| 12 | **PULP Cheshire**| OpenHW CVA6 (RV64) | `bash run_cheshire.sh` | RTL Inspector | Validates CVA6 64-bit SoC wrapper, secure boot ROM, and AXI4 PMP address slicing filters, confirming modular lightweight peripheral isolation ($<5\%$ SoC area). |
-| 13 | **FTR-SE** | Ariane / CVA6 (RV64) | `bash run_ftr_se.sh` | **Verilator 5.032** + **Yosys 0.52** | Synthesizes `PUF_Top` (9,075 generic cells in Yosys) and executes Verilator C++ co-simulation of the PUF/ECC key-reconstruction controller alongside POCA FSM, TRNG, and SHA/RSA/DH RTL. |
-| 14 | **Caliptra** | RoT Core (RV32) | `bash run_caliptra.sh` | **Verilator 5.032** + **Yosys 0.52** | Synthesizes `sha256_core` (10,064 generic cells in Yosys) and executes Verilator C++ co-simulation of SHA-256 compression alongside KeyVault/PCRVault RTL. |
+| 6 | **SPEAR-V** | OpenHW CVA6 (RV64) | `bash run_spearv.sh` | RTL Inspector | Validates page-granular memory tagging in CVA6 PTW/TLB and SATP monitor. |
+| 7 | **JARVIS** | OpenHW CVA6 / Artix-7 | `bash run_jarvis.sh` | Netlist Inspector | Parses post-synthesis netlist on Artix-7 (`11,544` LUTs, `7,484` FFs, `3` MMCM). |
+| 8 | **Donky** | OpenHW CVA6 (RV64) | `bash run_donky.sh` | RTL Inspector | Inspects CVA6 hardware domain key CSR bank and LSU permission comparators, confirming in-process memory domain isolation without TLB flushes ($<2.5\%$ core area). |
+| 9 | **OpenTitan** | Dual-Ibex (RV32) | `bash run_opentitan.sh` | RTL Inspector | Validates dual-core lockstep Ibex comparator, PRINCE 64-bit real-time SRAM scrambler, and OTBN PQC coprocessor, confirming hardware RoT silicon security boundary. |
+| 10 | **PULP Cheshire**| OpenHW CVA6 (RV64) | `bash run_cheshire.sh` | RTL Inspector | Validates CVA6 64-bit SoC wrapper, secure boot ROM, and AXI4 PMP address slicing filters, confirming modular lightweight peripheral isolation ($<5\%$ SoC area). |
+| 11 | **FTR-SE** | Security Engine (RoT) | `bash run_ftr_se.sh` | **Verilator** + **Yosys** | Synthesizes `PUF_Top` + `PUF_wrapper` and executes co-simulation of the PUF/ECC key-reconstruction controller alongside POCA FSM, TRNG, and crypto RTL. |
+| 12 | **Caliptra** | RoT Core (RV32) | `bash run_caliptra.sh` | **Verilator** + **Yosys** | Synthesizes `sha256_ctrl` and executes co-simulation of NIST SHA-256 + `ZEROIZE` over AHB-Lite. |
 
 ---
 

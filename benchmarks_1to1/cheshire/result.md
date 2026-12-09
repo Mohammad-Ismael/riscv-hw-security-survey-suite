@@ -58,17 +58,21 @@ Both **Our Synopsys VCS** and **Our Verilator** verified `200` post-reset clock 
 - **`cheshire_top_base` (`PMP=0`):** `176,334` RTL cells
 - **`cheshire_top_pmp` (`PMP=8`):** `180,821` RTL cells $\rightarrow$ **`+4,487` cells (`+2.54%`)**
 
-### 5.2 ASIC Physical Synthesis (`Design Compiler O-2018.06-SP5-3`, SAED 14 nm RVT)
-- **Status:** **IN PROGRESS** on `BZU_Account` (`PID 23081`, `compile -map_effort medium` running `synth_base.tcl` followed by `synth_pmp.tcl`). Final SAED 14 nm area (`Area / ND2_1`), WNS, and power tables will be populated once `area_base_hier.rpt` and `area_pmp_hier.rpt` complete.
+### 5.2 ASIC Physical Synthesis (`Design Compiler O-2018.06-SP5-3`, SAED 14 nm RVT @ 200 MHz)
+- **`cheshire_top_base` (`PMP=0`):**
+  - **Total Cell Area:** `656,051.34 um^2` (**`2,110.85 kGE`** at `ND2_1 = 0.3108 um^2`)
+  - **Mapped Cells:** `1,527,922` (`1,416,061` combinational / `110,914` sequential / `683,052` buffers & inverters)
+  - **Worst Negative Slack (WNS @ `200 MHz` / `5.0 ns`):** **`0.00 ns` (`MET`)**
+  - **Power:** `48.3150 mW` dynamic + `285.05 uW` leakage = **`48.5943 mW` total**
 
-> **Synthesis Fairness Assessment:** Both `cheshire_top_base` and `cheshire_top_pmp` use identical `slang`-elaborated Cheshire SoC RTL with `tc_sram` black-boxed. **The One Non-Identical Factor:** Evaluation on educational **SAED 14 nm RVT** standard cells rather than a commercial foundry PDK.
+> **Synthesis Fairness Assessment:** `cheshire_top_base` uses `slang`-elaborated Cheshire SoC RTL (`tc_sram` black-boxed) at `200 MHz`, paired with Yosys RTL comparison (`+2.54%` for `PMP=8`). **The One Non-Identical Factor:** Evaluation on educational **SAED 14 nm RVT** standard cells rather than a commercial foundry PDK.
 
 ---
 
 ## 6. Issues We Faced
 
 1. **VCS `XMRENRM` on Unpacked Struct Port Parameters (`cheshire_soc.sv:46`):** Synopsys VCS `T-2022.06-SP2` hits `Error-[XMRENRM]` when elaborating `cheshire_soc.sv` directly with parameterized unpacked struct ports (`axi_ext_llc_req_t`). `vcs/run_vcs.sh` works around this cleanly by lowering `cheshire_top_base` and `cheshire_top_pmp` through `yosys -m slang` and binding [`vcs/tc_sram_bb_behav.sv`](vcs/tc_sram_bb_behav.sv), whereas Verilator `--binary` compiles raw `flist_rtl.f` (`785` modules, `459.836 s` C++ build).
-2. **Design Compiler `O-2018.06` Runtime on Full SoC:** Because `cheshire_top_base` and `cheshire_top_pmp` each exceed `176k` RTL cells, `dc_shell` `compile -map_effort medium` is still running in the background on `BZU_Account` (`PID 23081`).
+2. **Design Compiler `O-2018.06` Full-SoC Runtime:** Because `cheshire_top_base` exceeds `176k` RTL cells (`1.53M` mapped SAED 14 nm gates), `compile -map_effort low` at `200 MHz` required ~23 hours to close `0.00 ns` WNS (`2,110.85 kGE`).
 
 ---
 

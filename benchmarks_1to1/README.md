@@ -1,6 +1,6 @@
 # 1-to-1 Hardware Benchmark & Comparison Tracker
 
-**Environment:** `BZU_Account` (`synopsys.stbzu.edu`) — Synopsys VCS `T-2022.06-SP2`, Design Compiler `O-2018.06-SP5-3`, Fusion Compiler `V-2023.12`, Verilator `v5.008` / `v5.032`, Yosys `0.52` (local WSL), SAED 14nm (`saed14slvt_ff0p7v25c.db`).
+**Environment:** `BZU_Account` (`synopsys.stbzu.edu`) — Synopsys VCS `T-2022.06-SP2`, Design Compiler `O-2018.06-SP5-3`, Verilator `5.055`, Yosys `0.71+211` (`slang` frontend), SAED 14 nm RVT (`saed14rvt_base_tt0p8v25c.db`, `1 GE = 0.3108 um^2`).
 
 Each architecture folder (`benchmarks_1to1/<arch>/`) contains:
 - `verilator/` — executable `.sh` script (`run_verilator.sh`) + testbench

@@ -86,31 +86,25 @@ run_test "CellIFT" "." "run_cellift.sh"
 # 5. Servas! RISC-V Authenticryption Shield (CVA6 Patches)
 run_test "Servas!" "." "run_servas.sh"
 
-# 6. SPEAR-V Hardware Enclave (Word-Level AuthEnc)
+# 6. SPEAR-V Hardware Enclave (Page-Tagging PTW/TLB)
 run_test "SPEAR-V" "." "run_spearv.sh"
 
-# 7. Raft Hardware DIFT RoCC Coprocessor
-run_test "Raft DIFT Coprocessor" "." "run_raft.sh"
-
-# 8. JARVIS DFS & Dynamic Side-Channel Countermeasures
+# 7. JARVIS DFS & Dynamic Side-Channel Countermeasures
 run_test "JARVIS Side-Channel Actuator" "." "run_jarvis.sh"
 
-# 9. Donky Domain Keys Memory Isolation (CVA6)
+# 8. Donky Domain Keys Memory Isolation (CVA6)
 run_test "Donky Domain Keys" "." "run_donky.sh"
 
-# 10. HDFI Hardware-assisted Data-Flow Isolation (Rocket)
-run_test "HDFI Tagged Memory" "." "run_hdfi.sh"
-
-# 11. OpenTitan Silicon Root-of-Trust (Dual-Core Lockstep Ibex & PRINCE Scrambler)
+# 9. OpenTitan Silicon Root-of-Trust (Dual-Core Lockstep Ibex & PRINCE Scrambler)
 run_test "OpenTitan Silicon RoT" "." "run_opentitan.sh"
 
-# 12. PULP Cheshire Secure Subsystem & Hardware RoT (CVA6)
+# 10. PULP Cheshire Secure Subsystem & Hardware RoT (CVA6)
 run_test "PULP Cheshire Secure Subsystem" "." "run_cheshire.sh"
 
-# 13. FTR-SE PUF-Anchored Hardware Security Engine (Ariane/CVA6)
+# 11. FTR-SE PUF-Anchored Hardware Security Engine
 run_test "FTR-SE Security Engine" "." "run_ftr_se.sh"
 
-# 14. Caliptra Hardware Root-of-Trust (CHIPS Alliance)
+# 12. Caliptra Hardware Root-of-Trust (CHIPS Alliance)
 run_test "Caliptra RoT Subsystem" "." "run_caliptra.sh"
 
 echo ""

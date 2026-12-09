@@ -1,4 +1,4 @@
-set_host_options -max_cores 16
+set_host_options -max_cores 4
 set target_library "/usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db"
 set link_library "* $target_library"
 set OUT_DIR $env(CHESHIRE_OUT_DIR)

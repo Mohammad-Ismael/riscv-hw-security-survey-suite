@@ -5,8 +5,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 declare -A REPOS=(
-    ["Raft"]="https://github.com/Compass-All/Raft.git"
-    ["hdfi"]="https://github.com/sslab-gatech/hdfi.git"
     ["Donky"]="https://github.com/IAIK/Donky.git"
     ["JARVIS"]="https://github.com/hardware-fab/JARVIS.git"
 )

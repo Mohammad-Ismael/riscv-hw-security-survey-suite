@@ -1,0 +1,27 @@
+# Revision Roadmap — Reviewer Comments
+
+Title: *Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation*
+
+## Phase A — Scope, Positioning & Architecture Selection
+- [x] **Comment 1:** Remove the term "systematic survey" throughout the manuscript and position the paper as a technical survey with empirical hardware evaluation; revise relevant sections, tables, taxonomies, figures, etc. accordingly.
+- [ ] **Comment 2:** Do not restrict the literature coverage to edge processors; consider IoT and embedded processors as well.
+- [ ] **Comment 3:** Do not require existing DV environments as a mandatory inclusion criterion if we can develop our own.
+- [ ] **Comment 4:** Reconsider the selected architectures based on the revised scope rather than maintaining a fixed number of 12 architectures.
+- [ ] **Comment 5:** Consider additional architectures addressing memory encryption, authentication, replay protection, selective data protection, memory tagging, and sensitive data propagation.
+- [ ] **Comment 6:** Move general control-flow integrity mechanisms to the background unless their direct contribution to sensitive data protection is demonstrated; restrict the discussion of root-of-trust architectures to mechanisms directly protecting sensitive data and cryptographic keys.
+- [ ] **Comment 16:** Consider compiler-assisted protection mechanisms.
+- [ ] **Comment 10:** Consider including more recent and closely related surveys in Table I.
+
+## Phase B — Deep Technical & Experimental Extensions
+- [ ] **Comment 7:** Explain, where applicable, how sensitive data is identified, marked, tracked, protected, shared, and eventually cleared in each architecture, and include this in the comparison tables.
+- [ ] **Comment 8:** Extend the existing threat model analysis to identify the trusted components, security assumptions, and protection limitations of each architecture.
+- [ ] **Comment 12:** Conduct a security assessment of each architecture, at least through descriptive attack scenarios consistent with its threat model; where feasible, complement this assessment with RTL experiments demonstrating successful protection against unauthorized operations.
+- [ ] **Comment 11:** Distinguish literature-reported results from our obtained experimental results.
+- [ ] **Comment 13:** Extend the existing quantitative analysis to include power and energy consumption wherever available, in addition to the already reported area, performance, memory, and metadata storage overheads.
+
+## Phase C — Synthesis, Guidelines, Figures & Polish
+- [ ] **Comment 14:** Strengthen the existing architectural trade-off analysis by discussing the implications of selective versus region-based protection, protection granularity, metadata overhead, security coverage, and hardware/software complexity.
+- [ ] **Comment 15:** Derive practical design guidelines and recommendations for architects selecting sensitive data protection mechanisms for different RISC-V applications.
+- [ ] **Comment 9:** Improve the existing architectural figures to illustrate sensitive data movement, metadata propagation, protection boundaries, and enforcement points wherever applicable.
+- [ ] **Comment 17:** Fix small text in Tables II–VI.
+- [ ] **Comment 18:** Remove repetitive content.

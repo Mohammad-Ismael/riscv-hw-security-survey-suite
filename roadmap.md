@@ -5,7 +5,7 @@ Title: *Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Proces
 ## Phase A — Scope, Positioning & Architecture Selection
 - [x] **Comment 1:** Remove the term "systematic survey" throughout the manuscript and position the paper as a technical survey with empirical hardware evaluation; revise relevant sections, tables, taxonomies, figures, etc. accordingly.
 - [x] **Comment 2:** Do not restrict the literature coverage to edge processors; consider IoT and embedded processors as well.
-- [ ] **Comment 3:** Do not require existing DV environments as a mandatory inclusion criterion if we can develop our own.
+- [x] **Comment 3:** Do not require existing DV environments as a mandatory inclusion criterion if we can develop our own.
 - [ ] **Comment 4:** Reconsider the selected architectures based on the revised scope rather than maintaining a fixed number of 12 architectures.
 - [ ] **Comment 5:** Consider additional architectures addressing memory encryption, authentication, replay protection, selective data protection, memory tagging, and sensitive data propagation.
 - [ ] **Comment 6:** Move general control-flow integrity mechanisms to the background unless their direct contribution to sensitive data protection is demonstrated; restrict the discussion of root-of-trust architectures to mechanisms directly protecting sensitive data and cryptographic keys.

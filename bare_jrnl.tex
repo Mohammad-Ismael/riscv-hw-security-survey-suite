@@ -108,7 +108,7 @@ A common run means applying a shared RTL simulation and synthesis flow across de
 \begin{itemize}
     \item \textbf{Protection mechanisms.} We classify 17 open-source RISC-V designs under five pillars and use 12 attributes to compare the 12 primary designs, linking the asset and threat model to the enforcement point and software dependencies (Table~\ref{tab:master_comparison}). We also compare six stages of the data lifecycle across all 17 designs (Tables~\ref{tab:life_in} and~\ref{tab:life_out}). Table~\ref{tab:trust} identifies whose correct behavior each guarantee depends on and where it ends.
     \item \textbf{Hardware evidence.} Our \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite}{public verification suite} separates reported claims from our observations and pairs directed VCS and Verilator tests with expected outcomes. We separate 12 primary benchmarks from five partial reproductions and document which results depend on simulator initialization or cover only an extracted component. Table~\ref{tab:scenarios} compares one threat scenario per design with the evidence for its expected response.
-    \item \textbf{Interpreting cost.} We distinguish published FPGA and ASIC measurements from our Yosys cell counts and Design Compiler results using a common SAED 14~nm library. We identify the baseline and measured block so that readers can distinguish a standalone component cost from incremental processor overhead.
+    \item \textbf{Interpreting cost.} We distinguish published FPGA and ASIC measurements from our Yosys cell counts and Design Compiler results using a common SAED 14~nm library. Table~\ref{tab:power_energy} identifies the scope of each power estimate, compares seven pairs and reports published energy where available.
 \end{itemize}
 
 \subsection{Paper Organization}
@@ -891,6 +891,58 @@ At revision \texttt{39751d4}, we wrote a known word to slot 3 and enabled client
 
 \subsubsection{OpenTitan: DPE sideload routing and clearing}
 We exercised the DPE sideload controller at revision \texttt{269ce1b} with deterministic entropy inputs. Nine checks covered initialization, inactive hardware selection, AES and HMAC routing, selective AES clearing, reloading, wipe, attempted reuse and restart. Clearing AES replaced its shares with the supplied pattern while retaining HMAC data. Wipe invalidated the outputs and replaced both tested payloads. A subsequent request did not restore validity until reset and initialization. We connected the controller's FSM error assertion at the block boundary. The experiment excludes top-level alert delivery, entropy quality and copies inside consumers.
+
+\subsection{Power and Energy Across Evaluation Platforms}
+\label{sec:power_evidence}
+Table~\ref{tab:power_energy} separates published results from our synthesis estimates. The two columns often cover different hardware. For example, the Raft authors report a $2.31\%$ increase for a whole FPGA system~\cite{wang2023raft}. Our estimate covers just the extracted shadow-register update and its test wrapper. Likewise, the OpenTitan and Caliptra power figures describe the primary benchmarks in Table~\ref{tab:synth_comparison}, not the key-delivery experiments in Section~\ref{sec:scenarios}.
+
+\begin{table*}[t]
+\centering
+\caption{Published Power and Energy Results and Our SAED 14 nm Power Estimates for 17 Designs}
+\label{tab:power_energy}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l>{\raggedright\arraybackslash}p{.245\textwidth}>{\raggedright\arraybackslash}p{.265\textwidth}rrr@{}}
+\toprule
+ & \textbf{Published (P)} & \multicolumn{4}{c}{\textbf{Our synthesis estimates (E) and derived changes (D)}} \\
+\cmidrule(l){3-6}
+\textbf{Design} & \textbf{Power or energy} & \textbf{Scope (A / B for pairs)} & \textbf{A (mW)} & \textbf{B (mW)} & \textbf{Change} \\ \midrule
+Servas!~\cite{steinegger2021servas} & NR & Core with RVAS, separate engine 0.8078~mW & 3.1573 & -- & -- \\
+SPEAR-V~\cite{schrammel2023spear} & NR & Baseline / modified CVA6 & 2.6087 & 2.6524 & $+1.68\%$ \\
+Cheshire~\cite{cheshire2023pulp} & Neo up to 300~mW, RPC DRAM interface $\approx 250$~pJ/B & Zero / eight PMP entries & 48.5943 & 48.8067 & $+0.44\%$ \\
+DASICS~\cite{jin2025dasics} & NR & Permission checker & 3.7228 & -- & -- \\
+\midrule
+CHERIoT~\cite{amar2023cheriot} & CoreMark at 300~MHz, 1.437 to 2.73~mW (estimated) & CHERIoT-Ibex & 4.9808 & -- & -- \\
+Donky~\cite{schilling2020donky} & NR & CVA6 with domain keys & 2.4464 & -- & -- \\
+Protego~\cite{wistoff2023protego} & NR & AXI I/O filter & 13.8661 & -- & -- \\
+CHERI-Crypt~\cite{jackson2025chericrypt} & FPGA dynamic power, 143 to 257~mW & CHERI-Proteus / encrypted variant & 3.7051 & 9.2329 & $+149.19\%$ \\
+\midrule
+D-RI5CY~\cite{palmiero2018design} & NR & Plain / tagged RI5CY & 0.5394 & 0.5663 & $+4.99\%$ \\
+CellIFT~\cite{solt2022cellift} & NR & Plain / instrumented Ibex & 61.8216 & 64.3506 & $+4.09\%$ \\
+HDFI~\cite{song2016hdfi} & NR & Modified Rocket core & 0.9604 & -- & -- \\
+RVDFI~\cite{feng2022rvdfi} & NR & Load pruning buffer & 1.9743 & -- & -- \\
+Raft~\cite{wang2023raft} & Whole FPGA system, 3.46 to 3.54~W & Register update and wrapper & 0.015343 & -- & -- \\
+\midrule
+JARVIS~\cite{zoniJarvis2024} & NR & FPGA fabric, conflicting totals & NR & -- & -- \\
+\midrule
+OpenTitan~\cite{otkeymgr,ciani2025unleashing} & NR & Baseline / hardened Ibex & 310.2911 & 322.6686 & $+3.99\%$ \\
+Caliptra~\cite{caliptrahwspec} & NR & SHA core / bus controller including core & 1.1907 & 1.4220 & $+19.43\%$ \\
+FTR-SE~\cite{ftrRTL} & NR & PUF core, separate wrapper 0.6265~mW & 0.1447 & -- & -- \\
+\bottomrule
+\end{tabular*}
+\begin{flushleft}
+\footnotesize NR indicates insufficient evidence for the stated quantity in the reviewed sources. A dash indicates no matched comparison. The published energy figure applies only to transferred bytes at the specified memory interface. No per-operation energy was established for our RTL runs.
+\end{flushleft}
+\end{table*}
+
+\subsubsection{Comparing estimated power}
+We used the grouped total in each of 26 archived power reports at the typical 0.8~V, $25\,^{\circ}$C corner, retaining the displayed precision for reproducibility. For seven pairs with the same clock constraint, the change is $100(B-A)/A$ percent. These estimates depend on switching assumptions, including default activity where workloads were absent. They do not measure board power. We excluded the conflicting JARVIS total discussed above. Small differences between grouped totals and the sum of the separately printed dynamic and leakage values also occur, including about 0.006~mW for each Cheshire configuration.
+
+The eight-entry Cheshire build missed its 200~MHz timing target by 0.04~ns. Its estimated change therefore compares two synthesis runs at a common constraint without demonstrating equal throughput. CHERIoT-Ibex and Protego also missed their targets. For CHERI-Crypt the paper reports FPGA dynamic power alongside different maximum frequencies, while our paired totals use a common 100~MHz constraint and adapted memory initialization. The estimates do not resolve the simulation timeout. Caliptra's change includes controller logic and cannot quantify Key Vault overhead.
+
+\subsubsection{Energy per unit of work}
+The Cheshire authors divide interface power by throughput to obtain energy per transferred byte~\cite{cheshire2023pulp}. That value does not isolate PMP energy. For a fixed workload, energy per completed operation is average power multiplied by elapsed time and divided by the number of completed operations over the same interval. Our stored synthesis estimates and directed simulation cycle counts lack a common activity trace and measurement interval. Combining them would give an unsupported energy figure.
 
 %==============================================================================
 \section{Open Challenges and Future Directions}

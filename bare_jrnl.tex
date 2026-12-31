@@ -201,25 +201,65 @@ We distinguish four adversary profiles. A trusted computing base (TCB) comprises
     \item \textbf{Physical and Microarchitectural Adversaries ($T_{\text{phys}}$):} A physical adversary may observe external memory traffic, measure power or inject faults. A software adversary may infer secrets through shared caches or execution timing without physical access. We separate these channels when comparing coverage.
 \end{enumerate}
 
-To defend against these multi-tier threat vectors, hardware-assisted security mechanisms are physically distributed across multiple microarchitectural domains within the edge system-on-chip, as illustrated in Fig.~\ref{fig:soc_architecture}.
+Figure~\ref{fig:soc_architecture} traces three independent routes. A CPU checks its own requests, while Protego can reject a DMA request before it reaches the interconnect~\cite{wistoff2023protego}. Servas! passes an encryption tweak alongside the AXI request to select the cryptographic context~\cite{steinegger2021servas}. The tweak differs from authentication metadata stored with protected memory. A separate key path can restrict which engine receives a secret~\cite{otkeymgr,caliptrahwspec}.
 
+
+% Shared visual conventions for the three architectural figures.
+\definecolor{socInk}{HTML}{183952}
+\definecolor{socMeta}{HTML}{A34B08}
+\definecolor{socAllow}{HTML}{116550}
+\definecolor{socDeny}{HTML}{A22932}
+\definecolor{socKey}{HTML}{643A90}
+\tikzset{
+ survey/.style={font=\footnotesize,text=socInk,>=Stealth},
+ unit/.style={draw=socInk,fill=socInk!4,rounded corners=2pt,align=center,
+   minimum height=8mm,inner sep=2pt,text width=3.1cm},
+ gate/.style={unit,draw=socAllow,fill=socAllow!6},
+ tagbox/.style={unit,draw=socMeta,fill=socMeta!5},
+ reject/.style={unit,draw=socDeny,text=socDeny,fill=socDeny!4},
+ dataflow/.style={draw=socInk,thick,<->},
+ meta/.style={draw=socMeta,dashed,thick,->},
+ grant/.style={draw=socAllow,thick,->},
+ deny/.style={draw=socDeny,thick,-Bar},
+ keypath/.style={draw=socKey,double,double distance=1pt,->},
+ optional/.style={draw=black!70,densely dotted,very thick,->}
+}
 
 \begin{figure*}[t]
-    \centering
-\begin{tikzpicture}[x=\linewidth,y=1cm,
- box/.style={draw=blue!35!black,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3pt,fill=blue!4},
- flow/.style={-{Stealth},thick,blue!45!black}]
-\node[box,text width=.27\linewidth] (cpu) at (0,0) {\textbf{Processor core}\\Load/store permissions};
-\node[box,text width=.27\linewidth] (dma) at (.33,0) {\textbf{DMA master}\\I/O access checks};
-\node[box,text width=.27\linewidth] (keys) at (.66,0) {\textbf{Key manager}\\Hardware key delivery};
-\node[box,text width=.60\linewidth,fill=teal!8] (mem) at (.165,-1.3) {\textbf{Memory controller}\\Data encryption and integrity checks};
-\node[box,text width=.27\linewidth,fill=teal!8] (engine) at (.66,-1.3) {\textbf{Crypto engine}\\Keyed operations};
-\draw[flow] (cpu) -- (cpu |- mem.north);
-\draw[flow] (dma) -- (dma |- mem.north);
-\draw[flow] (keys) -- (engine);
+\centering
+\begin{tikzpicture}[survey]
+\draw[socInk,dashed,rounded corners] (-1.9,.85) rectangle (14.95,-4.58);
+\node[fill=white,anchor=west,font=\footnotesize\bfseries] at (-1.55,.85) {SoC boundary with trusted checks and key paths};
+\node[unit] (cpu) at (0,0) {\textbf{Processor}\\Load or store};
+\node[unit] (dma) at (4.35,0) {\textbf{DMA master}\\Potentially hostile};
+\node[unit] (puf) at (8.7,0) {\textbf{PUF response}\\Device identity};
+\node[unit] (key) at (13.05,0) {\textbf{Key manager or vault}\\Derived or stored key};
+\node[gate] (cpucheck) at (0,-1.48) {\textbf{E1 ~ CPU policy}\\Bounds or PMP};
+\node[gate] (io) at (4.35,-1.48) {\textbf{E2 ~ I/O policy}\\AXI range check};
+\node[reject] (error) at (8.7,-1.48) {\textbf{Denied}\\AXI error response};
+\node[gate] (dest) at (13.05,-1.48) {\textbf{E4 ~ Key destination}\\Authorized client};
+\node[unit,text width=7.46cm,minimum height=6mm] (bus) at (2.175,-2.72) {\textbf{Interconnect} \quad Authorized transactions};
+\node[unit] (engine) at (13.05,-2.72) {\textbf{Crypto engine}\\Keyed operation};
+\node[gate,text width=7.46cm] (mee) at (2.175,-3.99) {\textbf{E3 ~ Memory protection engine}\\Encrypt on write, authenticate and decrypt on read};
+\node[tagbox,text width=5.7cm] (ctx) at (10.5,-3.99) {\textbf{Encryption context}\\Servas! tweak on AXI user signals};
+\node[unit,text width=7.46cm] (dram) at (2.175,-5.36) {\textbf{External DRAM} \quad Potentially untrusted\\Ciphertext and authentication metadata};
+\draw[dataflow] (cpu)--(cpucheck);
+\draw[dataflow] (dma)--(io);
+\draw[grant] (cpucheck)--(cpucheck |- bus.north);
+\draw[grant] (io)--(io |- bus.north);
+\draw[deny] (io)--(error);
+\draw[keypath] (key)--(dest);
+\draw[keypath] (dest)--(engine);
+\draw[dataflow] (bus)--node[above]{Input and output buffers}(engine);
+\draw[dataflow] (bus)--(mee);
+\draw[meta] (ctx)--(mee);
+\draw[dataflow] (mee)--(dram);
+\foreach \x/\y/\style/\txt in {7.1/-5/dataflow/Data,10.95/-5/keypath/Key delivery,7.1/-5.62/meta/Metadata,10.95/-5.62/grant/Allowed request}{
+ \draw[\style] (\x,\y)--++(.78,0) node[right,text=socInk]{\txt};
+}
 \end{tikzpicture}
-    \caption{Illustrative SoC data paths. Core and DMA requests reach memory through distinct access checks. A dedicated key path can supply an engine without placing the key in a host buffer.}
-    \label{fig:soc_architecture}
+\caption{Composite SoC paths. The dashed outline separates the chip from external memory. Trust applies to the checks and key paths, not to the DMA master. E1 and E2 independently authorize transactions. E3 protects external traffic. E4 delivers a key separately from engine buffers. A PUF response illustrates identity, with no implied key connection.}
+\label{fig:soc_architecture}
 \end{figure*}
 
 %==============================================================================
@@ -231,7 +271,7 @@ To evaluate how open-source RISC-V edge, IoT, and embedded processors defend sen
 
 \subsection{Classification of Hardware Security Pillars}
 \label{sec:pillars_taxonomy}
-Figure~\ref{fig:taxonomy_tree} assigns each design to one pillar according to the protection mechanism examined in this survey. A design can also implement mechanisms from other pillars.
+Figure~\ref{fig:taxonomy_tree} assigns each design to one pillar according to the protection mechanism examined in this survey. A design can also implement mechanisms from other pillars. A column groups related functions. For example, Caliptra restricts key use, whereas FTR-SE can supply a device identity~\cite{caliptrahwspec,ftrRTL}.
 \begin{enumerate}
     \item \textbf{Execution isolation and compartmentalization.} Which code may access a protected region? Enclave boundaries and library compartments separate principals that share a processor (Section~\ref{sec:isolation}).
     \item \textbf{Memory protection, capabilities, and tagging.} Which addresses may a pointer, protection domain, or peripheral access? Capabilities, domain tags, and I/O filters enforce these limits (Section~\ref{sec:memory_protection}).
@@ -242,54 +282,75 @@ Figure~\ref{fig:taxonomy_tree} assigns each design to one pillar according to th
 
 
 \begin{figure*}[t]
-    \centering
-\begin{tikzpicture}[x=\linewidth,y=1cm,
- box/.style={draw=blue!35!black,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3pt,fill=blue!4},
- flow/.style={-{Stealth},thick,blue!45!black}]
-\node[box,text width=.178\linewidth,minimum height=1cm,fill=blue!65!black,text=white,font=\footnotesize\bfseries] (h0) at (0.0,0) {Execution isolation\\and compartments};
-\node[box,text width=.178\linewidth,minimum height=1cm] (d0) at (0.0,-1.12) {Servas!, SPEAR-V\\Cheshire, DASICS};
-\node[box,text width=.178\linewidth,minimum height=1cm,fill=blue!65!black,text=white,font=\footnotesize\bfseries] (h1) at (0.198,0) {Memory protection\\and tagging};
-\node[box,text width=.178\linewidth,minimum height=1cm] (d1) at (0.198,-1.12) {CHERIoT, Donky\\Protego, CHERI-Crypt};
-\node[box,text width=.178\linewidth,minimum height=1cm,fill=blue!65!black,text=white,font=\footnotesize\bfseries] (h2) at (0.396,0) {Information flow\\and data isolation};
-\node[box,text width=.178\linewidth,minimum height=1cm] (d2) at (0.396,-1.12) {D-RI5CY, CellIFT\\HDFI, RVDFI, Raft};
-\node[box,text width=.178\linewidth,minimum height=1cm,fill=blue!65!black,text=white,font=\footnotesize\bfseries] (h3) at (0.5940000000000001,0) {Side-channel\\countermeasures};
-\node[box,text width=.178\linewidth,minimum height=1cm] (d3) at (0.5940000000000001,-1.12) {JARVIS};
-\node[box,text width=.178\linewidth,minimum height=1cm,fill=blue!65!black,text=white,font=\footnotesize\bfseries] (h4) at (0.792,0) {Roots of trust\\and key protection};
-\node[box,text width=.178\linewidth,minimum height=1cm] (d4) at (0.792,-1.12) {OpenTitan, Caliptra\\FTR-SE};
-
+\centering
+\begin{tikzpicture}[survey,
+ card/.style={align=center,text width=3.12cm,inner sep=1pt},
+ head/.style={card,fill=socInk,text=white,font=\footnotesize\bfseries,minimum height=1cm}]
+\foreach \x/\pillar/\asset/\info/\action/\designs in {
+0/{I. Execution\\isolation}/{Enclave pages and\\library buffers}/{Ownership, page tags\\or region bounds}/{Separate principals\\and check access}/{Servas!, SPEAR-V\\Cheshire, DASICS},
+3.36/{II. Memory\\protection}/{Objects, pages and\\peripheral buffers}/{Capabilities, domain\\keys or I/O rules}/{Limit addresses or\\encrypt selected data}/{CHERIoT, Donky\\Protego, CHERI-Crypt},
+6.72/{III. Information\\flow}/{Values and their\\dependencies}/{Taint bits or\\definition identifiers}/{Check uses or trace\\flows for analysis}/{D-RI5CY, CellIFT\\HDFI, RVDFI, Raft},
+10.08/{IV. Side-channel\\countermeasures}/{Secret-dependent\\computation}/{Clock settings and\\chaff schedules}/{Vary execution and\\evaluate leakage}/{JARVIS},
+13.44/{V. Roots of trust\\and key protection}/{Keys and device\\identity}/{Slot permissions or\\enrollment state}/{Restrict key use or\\derive an identity}/{OpenTitan, Caliptra\\FTR-SE}}{
+ \fill[socInk!4] (\x-1.61,-.5) rectangle (\x+1.61,-5.32);
+ \node[head] at (\x,0) {\pillar};
+ \foreach \y/\title/\detail in {-0.81/Asset/\asset,-2.03/Control or metadata/\info,-3.25/Function/\action}{
+  \node[card,font=\footnotesize\bfseries,text=socAllow] at (\x,\y) {\title};
+  \node[card] at (\x,\y-.56) {\detail};
+ }
+ \node[card,fill=socInk!11,minimum height=.9cm] at (\x,-4.85) {\designs};
+}
 \end{tikzpicture}
-    \caption{Five pillars of sensitive data protection and the 17 surveyed designs. MEMSEC is a supporting framework.}
-    \label{fig:taxonomy_tree}
+\caption{Five pillars and 17 designs. Read each column from asset to mechanism. The alternatives describe different members of a pillar. CellIFT observes flows in instrumented RTL. JARVIS supports leakage experiments. MEMSEC is supporting infrastructure.}
+\label{fig:taxonomy_tree}
 \end{figure*}
 
 \begin{figure*}[t]
-    \centering
-\begin{tikzpicture}[x=\linewidth,y=1cm,
- box/.style={draw=blue!35!black,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3pt,fill=blue!4},
- flow/.style={-{Stealth},thick,blue!45!black}]
-\node[box,text width=.158\linewidth,minimum height=1.05cm] (p0) at (0.0,0) {\textbf{Fetch}\\Instruction};
-\node[box,text width=.158\linewidth,minimum height=1.05cm] (p1) at (0.198,0) {\textbf{Decode}\\Operand tags};
-\node[box,text width=.158\linewidth,minimum height=1.05cm] (p2) at (0.396,0) {\textbf{Execute}\\Tag propagation};
-\node[box,text width=.158\linewidth,minimum height=1.05cm] (p3) at (0.5940000000000001,0) {\textbf{Memory}\\Access checks};
-\node[box,text width=.158\linewidth,minimum height=1.05cm] (p4) at (0.792,0) {\textbf{Writeback}\\Data and tags};
-\draw[flow] (p0) -- (p1);
-\draw[flow] (p1) -- (p2);
-\draw[flow] (p2) -- (p3);
-\draw[flow] (p3) -- (p4);
+\centering
+\begin{tikzpicture}[survey,
+ logicbox/.style={unit,text width=2.58cm},
+ check/.style={gate,text width=2.58cm}]
+\node[logicbox] (inst) at (0,0) {\textbf{Instruction}\\Code context};
+\node[logicbox] (read) at (3.47,0) {\textbf{Operands}\\Register values};
+\node[logicbox] (ex) at (6.94,0) {\textbf{Execution}\\Result or address};
+\node[logicbox] (mem) at (10.41,0) {\textbf{Load response}\\Returned data};
+\node[check] (commit) at (13.88,0) {\textbf{Writeback gate}\\Commit if allowed};
+\foreach \a/\b in {inst/read,read/ex,mem/commit}
+ \draw[thick,socInk,->] (\a)--(\b);
+\node[tagbox,text width=2.58cm] (src) at (3.47,-1.68) {\textbf{Source tags}\\Register metadata};
+\node[tagbox,text width=2.58cm] (prop) at (6.94,-1.68) {\textbf{Propagation}\\Apply tag policy};
+\node[tagbox,text width=2.58cm] (mtag) at (10.41,-1.68) {\textbf{Memory tag}\\Returned with load};
+\node[check] (cmp) at (13.88,-1.68) {\textbf{Tag check}\\Expected vs. actual};
+\draw[meta] (read)--(src);
+\draw[meta] (src)--(prop);
+\draw[meta] (prop.north)--(ex.south);
+\draw[meta] (mem)--(mtag);
+\draw[meta] (mtag)--(cmp);
+\draw[grant] (cmp)--node[right]{Pass}(commit);
+\node[unit,text width=5.92cm,densely dotted] (cop) at (1.735,-3.48) {\textbf{Optional coprocessor} \quad RVDFI or Raft\\Check definitions or propagate shadow tags};
+\draw[optional] (inst)--node[right,align=left]{Instruction\\events}(cop.north -| inst);
+\node[gate,text width=5.92cm] (mmu) at (8.675,-3.48) {\textbf{Address translation} \quad MMU / TLB / PTW\\Check page keys or consult a page tag store};
+\draw[thick,socInk,->] (ex.east) -- (8.56,0) -- ([xshift=-1.15mm]mmu.north);
+\draw[thick,socInk,->] ([xshift=2.15mm]mmu.north) -- (8.89,0) -- (mem.west);
+\node[reject,text width=2.58cm] (fail) at (13.88,-3.48) {\textbf{Mismatch}\\Signal violation};
+\draw[thick,socDeny,->] (cmp)--(fail);
+\node[reject,text width=5.92cm] (stop) at (10.41,-4.97) {\textbf{Required for rejection}\\Suppress the write and raise the specified trap};
+\draw[deny] (fail) |- (stop);
+\node[unit,text width=7.58cm] at (2.59,-4.97) {\textbf{HDFI observation} \quad Both mismatched loads\\raised an alarm but wrote the register without trapping.};
 \end{tikzpicture}
-    \caption{Illustrative placement of data protection checks in a five-stage pipeline. Actual stage boundaries depend on the implementation.}
-    \label{fig:pipeline_interception}
+\caption{Logical functions for a checked load. Solid arrows carry values or decisions, dashed arrows show metadata and the dotted branch represents optional offload. Arithmetic tag propagation and load-tag comparison are distinct examples. The barred path shows the required rejection behavior, which the tested HDFI core did not exhibit.}
+\label{fig:pipeline_interception}
 \end{figure*}
 
 \subsection{Pipeline Dataflow and Security Interception Points}
 \label{sec:interception_points}
-Figure~\ref{fig:pipeline_interception} follows an instruction through a generic in-order core. The checks below illustrate how protection can extend beyond the pipeline.
+Figure~\ref{fig:pipeline_interception} separates logical functions from pipeline depth. D-RI5CY uses four stages, whereas CHERIoT-Ibex supports two or three~\cite{palmiero2018design,amar2023cheriot}.
 \begin{enumerate}
     \item \textbf{Fetch and decode.} The program counter identifies the executing code. DASICS uses this context to select access restrictions~\cite{jin2025dasics}. In a capability machine, operand metadata also determines what the instruction may do~\cite{amar2023cheriot}.
-    \item \textbf{Execute.} Information-flow tracking logic computes how input tags affect the result. The propagation rules determine which dependencies the design records~\cite{palmiero2018design,solt2022cellift}.
-    \item \textbf{Load-Store Unit (LSU/MEM) Interception:} The memory stage enforces spatial memory safety and access control. In addition to core Physical Memory Protection (PMP/Smepmp) address comparators and address translation hardware, domain-key architectures (e.g., Donky~\cite{schilling2020donky}) validate memory domain tags against the executing domain register (\textit{DKRU}). At the address translation boundary, extended Page Table Walkers (PTW) and TLBs (e.g., SPEAR-V~\cite{schrammel2023spear}) validate physical page tags fetched from a dedicated DRAM Tag Store to thwart controlled-channel attacks.
+    \item \textbf{Execution and tracking.} D-RI5CY propagates operand tags according to policy~\cite{palmiero2018design}. CellIFT instruments RTL to observe dependencies~\cite{solt2022cellift}. RVDFI and Raft can instead send events to a coprocessor for definition checks or shadow-state updates~\cite{feng2022rvdfi,wang2023raft}.
+    \item \textbf{Address translation.} Donky compares a page key against loaded key slots~\cite{schilling2020donky}. In SPEAR-V the page-table walker computes a physical tag address and consults a dedicated tag store~\cite{schrammel2023spear}. These checks precede use of a translated access.
     \item \textbf{Writeback.} A policy that rejects a load must prevent the destination register from receiving the rejected value. Section~\ref{sec:partial_reproductions} examines this distinction in HDFI.
-    \item \textbf{Interconnect and Memory Controller Protection:} Autonomous DMA masters and high-speed peripherals can issue memory transactions without traversing the core LSU. Hardware I/O firewalls, specifically the Protego AXI-IOPMP unit~\cite{wistoff2023protego}, sit on the master side of the system interconnect to intercept peripheral transactions before they enter the crossbar, validating burst addresses against programmed security rules. Beyond the on-chip fabric, authenticryption shields (e.g., Servas! RVAS~\cite{steinegger2021servas}) encrypt cache-line evictions via ASCON-128 and verify integrity tags to defeat physical bus snooping and memory tampering.
+    \item \textbf{Peripheral accesses.} DMA traffic can bypass the processor pipeline. The independent I/O check in Fig.~\ref{fig:soc_architecture} routes a rejected request to an AXI error slave~\cite{wistoff2023protego}.
 \end{enumerate}
 
 

@@ -2,7 +2,7 @@
 
 *Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation*
 
-**10 of 18 complete** · 8 open · Next comment **9** · **Not yet ready for supervisor review**
+**11 of 18 complete** · 7 open · Next comment **11** · **Not yet ready for supervisor review**
 
 Work through the open comments in numerical order. After each approved revision, check the manuscript and run draft-mode TeX and BibTeX checks without generating PDFs. Record the change and verification, update the count and mark the comment complete. Record the commit once published. Keep partial work unchecked.
 
@@ -18,7 +18,8 @@ Work through the open comments in numerical order. After each approved revision,
   - **Verified.** Integrated all 102 assessments across 17 designs into Tables VIII and IX. Compiled the 17-page manuscript and checked both tables.
 - [x] **8.** Extend the existing threat model analysis to identify the trusted components, security assumptions, and protection limitations of each architecture.
   - **Verified locally.** Table X covers 51 assessments across 17 designs. Revised Tables II and IV and qualified the OpenTitan clearing entry in Table IX. Draft-mode TeX and BibTeX checks passed without PDF generation.
-- [ ] **9.** Improve the existing architectural figures to illustrate sensitive data movement, metadata propagation, protection boundaries, and enforcement points wherever applicable.
+- [x] **9.** Improve the existing architectural figures to illustrate sensitive data movement, metadata propagation, protection boundaries, and enforcement points wherever applicable.
+  - **Verified locally.** Redrew Figures 1–3 in TikZ, separating CPU, DMA and key paths, mapping the five pillars to assets and controls, and distinguishing tag checks from writeback suppression. Inspected standalone figure previews and checked numbering, references and draft-mode TeX/BibTeX without PDF output.
 - [x] **10.** Consider including more recent and closely related surveys in Table I. Compared nine surveys and distinguished published costs, source inspection, and independent RTL evaluation. `d1c696e`
 - [ ] **11.** Distinguish literature-reported results from our obtained experimental results.
 - [ ] **12.** Conduct a security assessment of each architecture, at least through descriptive attack scenarios consistent with its threat model. Where feasible, complement this assessment with RTL experiments demonstrating successful protection against unauthorized operations.

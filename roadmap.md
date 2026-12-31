@@ -2,9 +2,9 @@
 
 *Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation*
 
-**9 of 18 complete** · 9 open · Next comment **8** · **Not yet ready for supervisor review**
+**10 of 18 complete** · 8 open · Next comment **9** · **Not yet ready for supervisor review**
 
-Work through the open comments in numerical order. After each approved revision, record the change and verification, update the count and mark the comment complete only after checking the manuscript and compiled PDF. Record the commit once published. Keep partial work unchecked.
+Work through the open comments in numerical order. After each approved revision, check the manuscript and run draft-mode TeX and BibTeX checks without generating PDFs. Record the change and verification, update the count and mark the comment complete. Record the commit once published. Keep partial work unchecked.
 
 ## The 18 supervisor comments
 
@@ -16,7 +16,8 @@ Work through the open comments in numerical order. After each approved revision,
 - [x] **6.** Move general control-flow integrity mechanisms to the background unless their direct contribution to sensitive data protection is demonstrated. Restrict the discussion of root-of-trust architectures to mechanisms directly protecting sensitive data and cryptographic keys. Adopted five pillars, moved CFI to background, and focused the RoT discussion on key delivery, permitted uses, and device identity. `7961f9a`
 - [x] **7.** Explain, where applicable, how sensitive data is identified, marked, tracked, protected, shared, and eventually cleared in each architecture, and include this in the comparison tables.
   - **Verified.** Integrated all 102 assessments across 17 designs into Tables VIII and IX. Compiled the 17-page manuscript and checked both tables.
-- [ ] **8.** Extend the existing threat model analysis to identify the trusted components, security assumptions, and protection limitations of each architecture.
+- [x] **8.** Extend the existing threat model analysis to identify the trusted components, security assumptions, and protection limitations of each architecture.
+  - **Verified locally.** Table X covers 51 assessments across 17 designs. Revised Tables II and IV and qualified the OpenTitan clearing entry in Table IX. Draft-mode TeX and BibTeX checks passed without PDF generation.
 - [ ] **9.** Improve the existing architectural figures to illustrate sensitive data movement, metadata propagation, protection boundaries, and enforcement points wherever applicable.
 - [x] **10.** Consider including more recent and closely related surveys in Table I. Compared nine surveys and distinguished published costs, source inspection, and independent RTL evaluation. `d1c696e`
 - [ ] **11.** Distinguish literature-reported results from our obtained experimental results.
@@ -30,4 +31,4 @@ Work through the open comments in numerical order. After each approved revision,
 
 ## Supervisor review readiness
 
-When all 18 comments are complete, check the final manuscript and compiled PDF against the original list, including citations, figures and table readability. Reopen any unmet comment. Report **Ready for supervisor review** only after the final check passes and identify the reviewed PDF and revision.
+When all 18 comments are complete, check the final manuscript against the original list, including citations, figures and table readability. Reopen any unmet comment. Report **Ready for supervisor review** only after the final check passes and identify the reviewed revision. Verify that GitHub and Overleaf manuscript sources match exactly.

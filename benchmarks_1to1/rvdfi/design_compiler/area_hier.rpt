@@ -1,0 +1,109 @@
+ 
+****************************************
+Report : area
+Design : DFILdOptBuf
+Version: O-2018.06-SP5-3
+Date   : Thu Dec 31 20:54:23 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'DFILdOptBuf' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+Number of ports:                         8725
+Number of nets:                         33599
+Number of cells:                        25323
+Number of combinational cells:          20139
+Number of sequential cells:              5120
+Number of macros/black boxes:               0
+Number of buf/inv:                       7876
+Number of references:                      82
+
+Combinational area:               6466.193990
+Buf/Inv area:                     1592.184000
+Noncombinational area:            4319.231873
+Macro/Black Box area:                0.000000
+Net Interconnect area:           15858.444276
+
+Total cell area:                 10785.425862
+Total area:                      26643.870138
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area           Local cell area
+                                  -------------------  ---------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-     Noncombi-  Black-
+                                  Total       Total    national   national   boxes   Design
+--------------------------------  ----------  -------  ---------  ---------  ------  -------------------------
+DFILdOptBuf                       10785.4259    100.0  3849.0803  4319.2319  0.0000  DFILdOptBuf
+eq_269                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_126
+eq_271                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_124
+eq_273                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_122
+eq_275                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_120
+eq_277                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_118
+eq_279                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_116
+eq_281                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_114
+eq_283                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_112
+eq_285                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_110
+eq_287                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_108
+eq_289                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_106
+eq_291                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_104
+eq_293                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_102
+eq_295                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_100
+eq_297                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_98
+eq_299                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_96
+eq_301                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_94
+eq_303                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_92
+eq_305                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_90
+eq_307                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_88
+eq_309                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_86
+eq_311                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_84
+eq_313                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_82
+eq_315                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_80
+eq_317                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_78
+eq_319                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_76
+eq_321                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_74
+eq_323                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_72
+eq_325                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_70
+eq_327                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_68
+eq_329                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_66
+eq_331                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_64
+eq_333                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_62
+eq_335                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_60
+eq_337                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_58
+eq_339                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_56
+eq_341                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_54
+eq_343                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_52
+eq_345                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_50
+eq_347                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_48
+eq_349                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_46
+eq_351                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_44
+eq_353                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_42
+eq_355                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_40
+eq_357                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_38
+eq_359                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_36
+eq_361                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_34
+eq_363                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_32
+eq_365                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_30
+eq_367                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_28
+eq_369                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_26
+eq_371                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_24
+eq_373                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_22
+eq_375                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_20
+eq_377                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_18
+eq_379                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_16
+eq_381                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_14
+eq_383                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_12
+eq_385                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_10
+eq_387                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_8
+eq_389                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_6
+eq_391                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_4
+eq_393                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_2
+eq_395                               40.8924      0.4    40.8924     0.0000  0.0000  DFILdOptBuf_DW01_cmp6_0
+--------------------------------  ----------  -------  ---------  ---------  ------  -------------------------
+Total                                                  6466.1940  4319.2319  0.0000
+
+1

@@ -1,0 +1,129 @@
+ 
+****************************************
+Report : reference
+Design : DFILdOptBuf
+Version: O-2018.06-SP5-3
+Date   : Thu Dec 31 20:54:26 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+DFILdOptBuf_DW01_cmp6_0          40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_2          40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_4          40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_6          40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_8          40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_10         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_12         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_14         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_16         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_18         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_20         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_22         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_24         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_26         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_28         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_30         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_32         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_34         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_36         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_38         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_40         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_42         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_44         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_46         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_48         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_50         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_52         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_54         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_56         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_58         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_60         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_62         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_64         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_66         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_68         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_70         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_72         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_74         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_76         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_78         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_80         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_82         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_84         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_86         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_88         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_90         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_92         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_94         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_96         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_98         40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_100        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_102        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_104        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_106        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_108        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_110        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_112        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_114        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_116        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_118        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_120        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_122        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_124        40.892401       1     40.892401  h
+DFILdOptBuf_DW01_cmp6_126        40.892401       1     40.892401  h
+SAEDRVT14_AN2_1    saed14rvt_base_tt0p8v25c
+                                  0.310800      64     19.891199  
+SAEDRVT14_AO22_0P5 saed14rvt_base_tt0p8v25c
+                                  0.532800      16      8.524800  
+SAEDRVT14_AO221_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400      16      7.814400  
+SAEDRVT14_BUF_S_1  saed14rvt_base_tt0p8v25c
+                                  0.266400    2114    563.169620  
+SAEDRVT14_EN2_1    saed14rvt_base_tt0p8v25c
+                                  0.532800     474    252.547209  
+SAEDRVT14_EO2_0P5  saed14rvt_base_tt0p8v25c
+                                  0.488400     410    200.244005  
+SAEDRVT14_EO2_1    saed14rvt_base_tt0p8v25c
+                                  0.488400      12      5.860800  
+SAEDRVT14_FDPQB_V2_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.843600    5120   4319.231873  n
+SAEDRVT14_INV_S_1  saed14rvt_base_tt0p8v25c
+                                  0.177600    5506    977.865580  
+SAEDRVT14_NR2_1    saed14rvt_base_tt0p8v25c
+                                  0.222000      64     14.208000  
+SAEDRVT14_NR3B_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800       1      0.532800  
+SAEDRVT14_NR4_0P75 saed14rvt_base_tt0p8v25c
+                                  0.488400      64     31.257601  
+SAEDRVT14_OA22_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.399600     128     51.148800  
+SAEDRVT14_OAI22_1  saed14rvt_base_tt0p8v25c
+                                  0.310800    5120   1591.295929  
+SAEDRVT14_OR2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.310800      63     19.580399  
+SAEDRVT14_OR3_1    saed14rvt_base_tt0p8v25c
+                                  0.355200       1      0.355200  
+SAEDRVT14_OR4_1    saed14rvt_base_tt0p8v25c
+                                  0.399600     261    104.295600  
+SAEDRVT14_TIE0_V1_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       1      0.488400  
+-----------------------------------------------------------------------------
+Total 82 references                                 10785.425862
+1

@@ -1,0 +1,21 @@
+# RVDFI (#16) - component test
+
+[Paper](https://jyhuang91.github.io/papers/tc2021-rvdfi.pdf), pp. 5-8, and [source](https://github.com/flwave/RVDFI/blob/e09324d074b288428a4d150b937f7d0b73d7d08e/rocket-chip/src/main/scala/tile/LazyRoCC.scala#L211-L254). The paper uses LLVM IR and static value-flow analysis to identify allowed definitions. The release describes LLVM 6 for SVF, 7 for instrumentation and 11 for binary generation. We inspected programs/instru.py and the hardware source. We did not compile an application or reproduce the complete DFI enforcement path.
+
+[Generation](generate.sh) extracts DFILdOptBuf, removes the unused implicit Parameters argument and supplies the Chisel import. The parent selects 64 entries. We used a 64-bit address and a 16-bit instruction ID. The buffer flags repeated ID/address pairs for pruning. This signal alone does not determine whether a load is authorized.
+
+[Directed simulation](tb.sv) checked 64 initial misses, 192 pair and mismatch probes, and six further comparisons covering replacement, retention, invalidation and reset. The scope excludes the RoCC interface, policy tables, compiler correctness and processor response.
+
+Generated dut.v SHA-256 cab05c2268d2d236012715e3657c4bfb69ef9670347350eab61462f4b1a59b9d.
+
+- VCS and Verilator each passed the same 262 comparisons.
+- Yosys reported 21,283 generic cells.
+- [DC area](design_compiler/area_hier.rpt) 25,323 cells, 10785.425862 um^2 / 310.8 = 34.702 kGE.
+- [Worst reported slack](design_compiler/timing.rpt) +6.19 ns. DC used a fanout estimate of 1000 for one high-fanout net (TIM-134).
+- [Estimated power](design_compiler/power.rpt) 1.9705 mW dynamic, 3.9582 uW leakage.
+
+## Reproduction on BZU
+
+Set JDK17 to a JDK 17 directory or use the existing local JDK under dasics/build. Run bash generate.sh then bash run.sh from this directory. The generator uses Mill 0.11.7, Scala 2.12.17 and Chisel 3.4.4 with a pinned source check. Check all four exit codes in the run output and both simulator PASS lines.
+
+VCS T-2022.06-SP2, Verilator 5.055, Yosys 0.71+211 and Design Compiler O-2018.06-SP5-3. SAED 14 nm RVT TT 0.8 V 25 C, 10 ns clock with 1 ns input and output delays. DC reported library sequential mapping warnings (OPT-1201). Power estimates use default activity with unannotated inputs and sequential outputs (PWR-414/415). No whole-system cost, application overhead, or security guarantee can be inferred from this component test.

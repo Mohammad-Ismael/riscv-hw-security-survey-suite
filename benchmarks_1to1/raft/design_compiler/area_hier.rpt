@@ -1,0 +1,44 @@
+ 
+****************************************
+Report : area
+Design : ShadowSlice
+Version: O-2018.06-SP5-3
+Date   : Thu Dec 31 20:53:28 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+Number of ports:                           57
+Number of nets:                           380
+Number of cells:                          323
+Number of combinational cells:            291
+Number of sequential cells:                32
+Number of macros/black boxes:               0
+Number of buf/inv:                         87
+Number of references:                      20
+
+Combinational area:                 76.989600
+Buf/Inv area:                       16.428000
+Noncombinational area:              29.836800
+Macro/Black Box area:                0.000000
+Net Interconnect area:             159.034542
+
+Total cell area:                   106.826399
+Total area:                        265.860942
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  --------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-    Noncombi-  Black-
+                                  Total      Total    national  national   boxes   Design
+--------------------------------  ---------  -------  --------  ---------  ------  ---------
+ShadowSlice                        106.8264    100.0   76.9896    29.8368  0.0000  ShadowSlice
+--------------------------------  ---------  -------  --------  ---------  ------  ---------
+Total                                                  76.9896    29.8368  0.0000
+
+1

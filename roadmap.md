@@ -2,7 +2,7 @@
 
 *Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation*
 
-**14 of 18 complete** · 4 open · Next comment **14** · **Not yet ready for supervisor review**
+**15 of 18 complete** · 3 open · Next comment **15** · **Not yet ready for supervisor review**
 
 Work through the open comments in numerical order. After each approved revision, check the manuscript and run draft-mode TeX and BibTeX checks without generating PDFs. Record the change and verification, update the count and mark the comment complete. Record the commit once published. Keep partial work unchecked.
 
@@ -27,7 +27,8 @@ Work through the open comments in numerical order. After each approved revision,
   - **Verified locally.** Table XI compares 17 scenarios with observed responses. Matched VCS and Verilator traces for the Cheshire PMP, Caliptra Key Vault and OpenTitan DPE sideload controller. Updated lifecycle evidence counts and checked TeX and BibTeX in draft mode without PDF output.
 - [x] **13.** Extend the existing quantitative analysis to include power and energy consumption wherever available, in addition to the already reported area, performance, memory, and metadata storage overheads.
   - **Verified locally.** Table XII separates published evidence from archived synthesis estimates for 17 designs. Checked seven paired changes, documented conflicting JARVIS totals and limited energy reporting to supported evidence. Draft-mode TeX and BibTeX passed without PDF generation.
-- [ ] **14.** Strengthen the existing architectural trade-off analysis by discussing the implications of selective versus region-based protection, protection granularity, metadata overhead, security coverage, and hardware/software complexity.
+- [x] **14.** Strengthen the existing architectural trade-off analysis by discussing the implications of selective versus region-based protection, protection granularity, metadata overhead, security coverage, and hardware/software complexity.
+  - **Verified locally.** Rewrote the analysis around six dimensions with examples from all 17 designs, including paired area and power estimates and timing limitations. Draft-mode TeX and BibTeX passed without PDF output.
 - [ ] **15.** Derive practical design guidelines and recommendations for architects selecting sensitive data protection mechanisms for different RISC-V applications.
 - [x] **16.** Consider compiler-assisted protection mechanisms. Added RVDFI and Raft as partial reproductions under Pillar 3. The survey covers 17 designs and distinguishes compiler instrumentation from runtime support and RTL verification. The two new tests cover hardware components only. `48e6b76`
 - [ ] **17.** Fix small text in Tables II–VI.

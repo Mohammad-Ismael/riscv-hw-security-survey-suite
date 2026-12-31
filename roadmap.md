@@ -2,7 +2,7 @@
 
 *Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation*
 
-**11 of 18 complete** · 7 open · Next comment **11** · **Not yet ready for supervisor review**
+**12 of 18 complete** · 6 open · Next comment **12** · **Not yet ready for supervisor review**
 
 Work through the open comments in numerical order. After each approved revision, check the manuscript and run draft-mode TeX and BibTeX checks without generating PDFs. Record the change and verification, update the count and mark the comment complete. Record the commit once published. Keep partial work unchecked.
 
@@ -21,7 +21,8 @@ Work through the open comments in numerical order. After each approved revision,
 - [x] **9.** Improve the existing architectural figures to illustrate sensitive data movement, metadata propagation, protection boundaries, and enforcement points wherever applicable.
   - **Verified locally.** Redrew Figures 1–3 in TikZ, separating CPU, DMA and key paths, mapping the five pillars to assets and controls, and distinguishing tag checks from writeback suppression. Inspected standalone figure previews and checked numbering, references and draft-mode TeX/BibTeX without PDF output.
 - [x] **10.** Consider including more recent and closely related surveys in Table I. Compared nine surveys and distinguished published costs, source inspection, and independent RTL evaluation. `d1c696e`
-- [ ] **11.** Distinguish literature-reported results from our obtained experimental results.
+- [x] **11.** Distinguish literature-reported results from our obtained experimental results.
+  - **Verified locally.** Separated published, repository, experimental and derived results. Revised Tables II, III and V–VII, documented conflicting measurements and removed an unsupported citation. Draft-mode TeX and BibTeX checks passed without PDF output.
 - [ ] **12.** Conduct a security assessment of each architecture, at least through descriptive attack scenarios consistent with its threat model. Where feasible, complement this assessment with RTL experiments demonstrating successful protection against unauthorized operations.
 - [ ] **13.** Extend the existing quantitative analysis to include power and energy consumption wherever available, in addition to the already reported area, performance, memory, and metadata storage overheads.
 - [ ] **14.** Strengthen the existing architectural trade-off analysis by discussing the implications of selective versus region-based protection, protection granularity, metadata overhead, security coverage, and hardware/software complexity.

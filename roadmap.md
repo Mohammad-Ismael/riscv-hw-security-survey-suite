@@ -10,7 +10,7 @@ Title: *Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Proces
 - [x] **Comment 5:** Consider additional architectures addressing memory encryption, authentication, replay protection, selective data protection, memory tagging, and sensitive data propagation. Added DASICS as design #15 for selective access control and documented the inconclusive MEMSEC replay experiment separately. The survey now covers 12 primary benchmarks and three partial reproductions.
 - [x] **Comment 6:** Move general control-flow integrity mechanisms to the background unless their direct contribution to sensitive data protection is demonstrated; restrict the discussion of root-of-trust architectures to mechanisms directly protecting sensitive data and cryptographic keys. Adopted five pillars, moved CFI to background, and focused the RoT discussion on key delivery, permitted uses, and device identity.
 - [x] **Comment 16:** Consider compiler-assisted protection mechanisms. Added RVDFI and Raft as partial reproductions under Pillar 3. The survey covers 17 designs and distinguishes compiler instrumentation from runtime support and RTL verification. The two new tests cover hardware components only.
-- [ ] **Comment 10:** Consider including more recent and closely related surveys in Table I.
+- [x] **Comment 10:** Consider including more recent and closely related surveys in Table I. Compared nine surveys and distinguished published costs, source inspection, and independent RTL evaluation.
 
 ## Phase B — Deep Technical & Experimental Extensions
 - [ ] **Comment 7:** Explain, where applicable, how sensitive data is identified, marked, tracked, protected, shared, and eventually cleared in each architecture, and include this in the comparison tables.

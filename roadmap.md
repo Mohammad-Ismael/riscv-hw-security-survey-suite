@@ -8,7 +8,7 @@ Title: *Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Proces
 - [x] **Comment 3:** Do not require existing DV environments as a mandatory inclusion criterion if we can develop our own.
 - [x] **Comment 4:** Reconsider the selected architectures based on the revised scope rather than maintaining a fixed number of 12 architectures. Retained 12 primary benchmarks and added HDFI and CHERI-Crypt as partial reproductions. MEMSEC remains a supporting framework.
 - [x] **Comment 5:** Consider additional architectures addressing memory encryption, authentication, replay protection, selective data protection, memory tagging, and sensitive data propagation. Added DASICS as design #15 for selective access control and documented the inconclusive MEMSEC replay experiment separately. The survey now covers 12 primary benchmarks and three partial reproductions.
-- [ ] **Comment 6:** Move general control-flow integrity mechanisms to the background unless their direct contribution to sensitive data protection is demonstrated; restrict the discussion of root-of-trust architectures to mechanisms directly protecting sensitive data and cryptographic keys.
+- [x] **Comment 6:** Move general control-flow integrity mechanisms to the background unless their direct contribution to sensitive data protection is demonstrated; restrict the discussion of root-of-trust architectures to mechanisms directly protecting sensitive data and cryptographic keys. Adopted five pillars, moved CFI to background, and focused the RoT discussion on key delivery, permitted uses, and device identity.
 - [ ] **Comment 16:** Consider compiler-assisted protection mechanisms.
 - [ ] **Comment 10:** Consider including more recent and closely related surveys in Table I.
 

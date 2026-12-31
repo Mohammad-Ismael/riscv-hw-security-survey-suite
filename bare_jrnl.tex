@@ -42,7 +42,7 @@
 \maketitle
 
 \begin{abstract}
-Edge and Internet of Things (IoT) processors operate in physically accessible, untrusted environments where confidential assets (cryptographic keys, machine learning weights, biometric telemetry, and control pointers) face both remote software exploits and local physical tampering. Because pure software defenses fail upon operating system compromise and impose prohibitive overheads on resource-constrained silicon, hardware-assisted security mechanisms embed protection directly into open-source RISC-V pipelines, memory subsystems, and bus interconnects. This paper presents a technical survey and empirical hardware evaluation addressing how hardware-assisted mechanisms protect sensitive data in RISC-V processors, where they reside in the processor/SoC, how they operate, and what security-versus-Power, Performance, and Area (PPA) trade-offs arise. We apply five inclusion criteria and organize 17 designs into five architectural pillars. The empirical study comprises 12 primary benchmarks and five partial reproductions. In the released HDFI core, mismatched tags triggered a diagnostic flag but the tested loads still wrote their results. CHERI-Crypt completed encrypted execution in Verilator and in zero-initialized VCS, but timed out under default VCS initialization. The standalone DASICS checker passed all 1,100 directed permission checks in both simulators. RVDFI and Raft passed component tests for redundant load detection and taint propagation, respectively. These tests leave compiler-generated instrumentation unverified. The results illustrate why a security evaluation must check both the architectural effect of a violation and the assumptions made at reset.
+Edge and Internet of Things (IoT) processors operate in physically accessible, untrusted environments where confidential assets (cryptographic keys, machine learning weights, biometric telemetry, and control pointers) face both remote software exploits and local physical tampering. Because pure software defenses fail upon operating system compromise and impose prohibitive overheads on resource-constrained silicon, hardware-assisted security mechanisms embed protection directly into open-source RISC-V pipelines, memory subsystems, and bus interconnects. This paper presents a technical survey and empirical hardware evaluation addressing how hardware-assisted mechanisms protect sensitive data in RISC-V processors, where they reside in the processor/SoC, how they operate, and what security-versus-Power, Performance, and Area (PPA) trade-offs arise. We apply five inclusion criteria and organize 17 designs into five architectural pillars. We trace how each design identifies, marks, tracks, protects, shares, and clears sensitive data where applicable. The empirical study comprises 12 primary benchmarks and five partial reproductions. In the released HDFI core, mismatched tags triggered a diagnostic flag but the tested loads still wrote their results. CHERI-Crypt completed encrypted execution in Verilator and in zero-initialized VCS, but timed out under default VCS initialization. The standalone DASICS checker passed all 1,100 directed permission checks in both simulators. RVDFI and Raft passed component tests for redundant load detection and taint propagation, respectively. These tests leave compiler-generated instrumentation unverified. The results illustrate why a security evaluation must check both the architectural effect of a violation and the assumptions made at reset.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -106,7 +106,7 @@ A common run means applying a shared RTL simulation and synthesis flow across de
 
 \subsection{Key Contributions}
 \begin{itemize}
-    \item \textbf{Protection mechanisms.} We classify 17 open-source RISC-V designs under five pillars and use 12 attributes to compare the 12 primary designs, linking the asset and threat model to the enforcement point and software dependencies (Table~\ref{tab:master_comparison}).
+    \item \textbf{Protection mechanisms.} We classify 17 open-source RISC-V designs under five pillars and use 12 attributes to compare the 12 primary designs, linking the asset and threat model to the enforcement point and software dependencies (Table~\ref{tab:master_comparison}). We also compare six stages of the data lifecycle across all 17 designs (Tables~\ref{tab:life_in} and~\ref{tab:life_out}).
     \item \textbf{Hardware evidence.} Our \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite}{public verification suite} pairs directed VCS and Verilator tests with expected outcomes. We separate 12 primary benchmarks from five partial reproductions and document which results depend on simulator initialization or cover only an extracted component.
     \item \textbf{Interpreting cost.} We distinguish published FPGA and ASIC measurements from our Yosys cell counts and Design Compiler results using a common SAED 14~nm library. We identify the baseline and measured block so that readers can distinguish a standalone component cost from incremental processor overhead.
 \end{itemize}
@@ -147,6 +147,9 @@ We selected designs by mechanism and implementation availability without fixing 
 
 \subsection{Twelve-Dimensional Extraction Framework}
 For each primary architecture, we extracted twelve technical attributes: (1) \emph{protection target}, (2) \emph{threat model}, (3) \emph{microarchitectural location} (cache, TLB/MMU, pipeline, memory controller, interconnect, DMA, or standalone RoT), (4) \emph{enforcement mechanism}, (5) \emph{granularity} (register, word, cache block, page, or subsystem), (6) \emph{security property} (confidentiality, integrity, isolation, information-flow control, authenticity), (7) \emph{architectural/hardware changes}, (8) \emph{software changes}, (9) \emph{OS or compiler role}, (10) \emph{PPA overheads} (performance, power/energy, area), (11) \emph{deployment suitability} (edge, IoT, or embedded tiers), and (12) \emph{open-source reproducibility} (RTL availability, upstream DV availability vs. custom testbench construction, and synthesis/simulation verification).
+
+\subsection{Lifecycle Assessment}
+For each design we ask who selects sensitive information, how the design represents that choice, and how it follows a value or checks an access. We then examine the enforcement action, the recipient of any authorized transfer, and the state that remains after use. We record the source of evidence separately for each stage. An unresolved assessment indicates a gap in the available evidence. A stage is outside scope only when the mechanism has no such function, as with runtime access grants in a design-time analysis tool.
 
 %==============================================================================
 \section{Background and Threat Landscape}
@@ -633,6 +636,99 @@ In architectures enforcing bus-level filtering (such as Protego), authors claim 
 \subsubsection{The Open-Source Hardware Security Reproducibility Gap}
 Our master evaluation verified active, synthesizable SystemVerilog/Verilog/VHDL RTL for all 12 primary architectures. Across the 12 RTL repositories, our 1-to-1 campaign uncovered concrete upstream integration issues including port-width mismatches (\texttt{wt\_dcache\_mem.sv} in Servas!, \texttt{Challenge\_Seed} \texttt{LINK-3} in FTR-SE), dual-driver bugs (\texttt{load\_store\_unit.sv} in D-RI5CY), post-Vivado netlist-only distribution (JARVIS), and missing custom compiler toolchains (\texttt{cheriot-llvm} for CoreMark in CHERIoT-Ibex). This underscores the vital importance of ready-to-use, verified open-source simulation harnesses (such as our companion \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1}{REPO}) to ensure that security claims can be independently validated and integrated into production edge silicon.
 
+\subsection{Sensitive-Data Lifecycle Across the Five Pillars}
+\label{sec:lifecycle}
+Tables~\ref{tab:life_in} and~\ref{tab:life_out} follow the same 17 designs from selection to disposal. The unit of protection matters. A capability conveys authority over an object, a page tag associates memory with an enclave, and a taint bit records a dependency. A positive test for one of these properties cannot establish the others.
+
+\subsubsection{Identification, Marking, and Tracking}
+In D-RI5CY, software marks selected input words~\cite{palmiero2018design}. Our test starts with tagged input and follows the result of an arithmetic operation. It therefore tests propagation while leaving the choice of sensitive inputs to software. Similarly, the RVDFI test supplies identifiers directly to the pruning buffer. It does not check whether static analysis found every permitted writer. Across the 17 designs, none of our tests independently validates the initial selection of sensitive data.
+
+\begin{table*}[t]
+\centering
+\caption{Sensitive-Data Lifecycle Across 17 Designs: Identification, Marking, and Tracking}
+\label{tab:life_in}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.157\textwidth}*{3}{>{\raggedright\arraybackslash}p{\dimexpr.281\textwidth-8\tabcolsep/3\relax}}@{}}
+\toprule
+\textbf{Design} & \textbf{Identification} & \textbf{Marking or configuration} & \textbf{Tracking or access checks} \\ \midrule
+Servas!~\cite{steinegger2021servas} & Enclave and monitor select private or shared regions\textsuperscript{P} & Range and session settings shape the tweak\textsuperscript{E+R} & AXI user fields carry load and store tweaks\textsuperscript{E} \\
+SPEAR-V~\cite{schrammel2023spear} & Monitor assigns physical pages to an enclave\textsuperscript{P} & Page tags record ownership. Tests set tag mode and base\textsuperscript{E+P} & Page walks locate tags for cached translation checks\textsuperscript{R+P} \\
+Cheshire~\cite{cheshire2023pulp} & \textbf{NR} Sensitive-object selection & Configuration selects the PMP entry count\textsuperscript{R} & \textbf{NA} Per-value tracking \\
+DASICS~\cite{jin2025dasics} & Trusted caller selects library buffers\textsuperscript{P} & Valid bits, address bounds and read/write rights\textsuperscript{E} & Program counter and address select permissions\textsuperscript{E+R} \\
+\midrule
+CHERIoT-Ibex~\cite{amar2023cheriot} & Allocation and capability derivation delimit objects\textsuperscript{P} & Capability tag and object bounds\textsuperscript{E} & Load filter strips a revoked capability tag\textsuperscript{E} \\
+Donky~\cite{schilling2020donky} & Library assigns allocations to domains\textsuperscript{P} & Page key and loaded key slots\textsuperscript{E+R} & MMU compares the page key with active slots\textsuperscript{R} \\
+Protego~\cite{wistoff2023protego} & Software selects peripheral address windows\textsuperscript{P} & IOPMP entries specify ranges and rights\textsuperscript{E} & AXI checks cover addresses and burst limits\textsuperscript{E} \\
+CHERI-Crypt~\cite{jackson2025chericrypt} & Software bounds code and data regions\textsuperscript{P} & Encryption permission on both capabilities\textsuperscript{E+P} & Invocation supplies context to both caches\textsuperscript{R} \\
+\midrule
+D-RI5CY~\cite{palmiero2018design} & Software selects untrusted input words\textsuperscript{P} & Special stores initialize byte tags\textsuperscript{P} & Arithmetic propagates a supplied taint tag\textsuperscript{E} \\
+CellIFT~\cite{solt2022cellift} & Analyst selects source signals\textsuperscript{P} & RTL instrumentation adds shadow signals\textsuperscript{R+P} & Tests follow carry and address dependencies\textsuperscript{E} \\
+HDFI~\cite{song2016hdfi} & Compiler or programmer selects protected words\textsuperscript{P} & Tagged store sets a bit per word\textsuperscript{P} & Checked load compares expected and supplied tags\textsuperscript{E} \\
+RVDFI~\cite{feng2022rvdfi} & Static analysis finds permitted writers for each load\textsuperscript{P} & Instrumentation assigns operation IDs and permitted definitions\textsuperscript{P} & Buffer compares load IDs and addresses\textsuperscript{E} \\
+Raft~\cite{wang2023raft} & Compiler and policy select sources and sinks\textsuperscript{P} & Custom instruction marks input in shadow state\textsuperscript{R+P} & Shadow taint bit follows copy and OR operations\textsuperscript{E} \\
+\midrule
+JARVIS~\cite{zoniJarvis2024} & Application selects operations on keys\textsuperscript{P} & \textbf{NA} Data sensitivity labels & \textbf{NA} Value propagation \\
+\midrule
+OpenTitan~\cite{otkeymgr} & Key manager handles identity and root keys\textsuperscript{P} & Slot policy controls generation and export\textsuperscript{R} & Validity and destination signals govern delivery\textsuperscript{R} \\
+Caliptra~\cite{caliptrahwspec} & Client selects a Key Vault entry\textsuperscript{R} & Entry records permitted destinations\textsuperscript{R} & Read request selects an entry and client\textsuperscript{R} \\
+FTR-SE~\cite{mohammad2021ftrse} & A PUF can supply device identity\textsuperscript{P} & Challenge seed and operation select the response, not secrecy\textsuperscript{R} & Enrollment matched. Decode timing and low bits differed\textsuperscript{E} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+E = existing experiment (including failed or conditional outcomes), R = implementation inspection, P = publication, NR = insufficient evidence, NA = outside the mechanism. Combined codes identify complementary sources. Horizontal rules separate the five pillars.
+\end{minipage}
+\end{table*}
+
+\subsubsection{Protection and Sharing}
+A successful permission check establishes only the decision made at that interface. For instance, the DASICS checker evaluates a library's access to a buffer, whereas a complete delegation test would also observe what the library can read after the caller withdraws access. Servas! and SPEAR-V describe shared memory, while OpenTitan and Caliptra can deliver keys to designated hardware consumers. None of our directed tests follows a complete authorized handoff between distinct principals.
+
+\subsubsection{Clearing and Residual Data}
+Withdrawing authority, clearing metadata, and overwriting payload bytes have different effects. SPEAR-V describes zeroing removed pages~\cite{schrammel2023spear}. In CHERIoT, the load-filter test checks the loss of capability authority. The allocator's clearing of freed storage is a separate operation~\cite{amar2023cheriot}. In Caliptra, we observed a zero digest at the SHA core and a zero first digest word through the wrapper. These observations do not establish erasure of Key Vault entries or copies held by other engines.
+
+\begin{table*}[t]
+\centering
+\caption{Sensitive-Data Lifecycle Across 17 Designs: Protection, Sharing, and Clearing}
+\label{tab:life_out}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.157\textwidth}*{3}{>{\raggedright\arraybackslash}p{\dimexpr.281\textwidth-8\tabcolsep/3\relax}}@{}}
+\toprule
+\textbf{Design} & \textbf{Protection and enforcement} & \textbf{Sharing or delivery} & \textbf{Clearing or revocation} \\ \midrule
+Servas!~\cite{steinegger2021servas} & Memory shield binds contents to access context\textsuperscript{P} & Enclaves agree on a shared segment and memory color\textsuperscript{P} & Monitor invalidates page integrity on release. No byte wipe shown\textsuperscript{P} \\
+SPEAR-V~\cite{schrammel2023spear} & Ownership or explicit permission governs access\textsuperscript{P} & The host sets rights for each shared region\textsuperscript{P} & Removed pages are zeroed before reuse\textsuperscript{P} \\
+Cheshire~\cite{cheshire2023pulp} & Configurable CVA6 PMP. Tests cover boot only\textsuperscript{R} & \textbf{NR} Controlled DMA handoff & \textbf{NR} Buffer erasure on reset \\
+DASICS~\cite{jin2025dasics} & Checker denies disallowed accesses. Pipeline effects untested\textsuperscript{E} & Caller grants bounded access for a call\textsuperscript{P} & Return releases boundary registers. Buffer contents may remain\textsuperscript{P} \\
+\midrule
+CHERIoT-Ibex~\cite{amar2023cheriot} & Forged authority and out-of-bounds accesses fault\textsuperscript{E} & Local capabilities support delegation scoped to a call\textsuperscript{P} & Tag removal tested. Paper describes heap and stack zeroing\textsuperscript{E+P} \\
+Donky~\cite{schilling2020donky} & Mismatched page key raises a fault\textsuperscript{E} & Domains can hold the same key with different rights\textsuperscript{P} & Unmap memory or release unused keys. Payload wipe unverified\textsuperscript{P} \\
+Protego~\cite{wistoff2023protego} & Filter blocks boundary violations and applies rule priority\textsuperscript{E} & A master can access selected regions\textsuperscript{P} & \textbf{NA} Target memory belongs to the buffer owner \\
+CHERI-Crypt~\cite{jackson2025chericrypt} & Encrypted run completed in Verilator and zero-initialized VCS. Default VCS timed out\textsuperscript{E} & \textbf{NR} Cross-enclave delegation of encrypted data & Exit flushes caches and clears key and register state\textsuperscript{P} \\
+\midrule
+D-RI5CY~\cite{palmiero2018design} & Tainted-pointer store traps without completing\textsuperscript{E} & \textbf{NR} Authorized cross-domain transfer & \textbf{NR} End-of-use tag and data cleanup \\
+CellIFT~\cite{solt2022cellift} & \textbf{NA} Runtime access control & \textbf{NA} Granting access to a recipient & AND with zero removes an output dependency only\textsuperscript{E} \\
+HDFI~\cite{song2016hdfi} & Both mismatches raised alarms but still wrote results\textsuperscript{E} & \textbf{NR} Explicit grants between principals & Ordinary store resets the tag without guaranteeing data erasure\textsuperscript{P} \\
+RVDFI~\cite{feng2022rvdfi} & Coprocessor checks the writer. Test covers pruning only\textsuperscript{P} & \textbf{NA} Delegation between principals & Reset and invalidation removed tested buffer entries only\textsuperscript{E} \\
+Raft~\cite{wang2023raft} & Monitor checks policy sinks. Extracted logic omits them\textsuperscript{P} & \textbf{NR} Tag handoff across compartments & Reset cleared wrapper taint bits only\textsuperscript{E} \\
+\midrule
+JARVIS~\cite{zoniJarvis2024} & Clock variation and scheduled chaff target leakage. Boot tests alone cannot measure it\textsuperscript{P} & \textbf{NR} Key handoff & \textbf{NR} Key and temporary storage wipe \\
+\midrule
+OpenTitan~\cite{otkeymgr} & Hardware-only output avoids a software key copy\textsuperscript{R} & Sideload interface supplies selected engines\textsuperscript{R} & Separate clear and wipe controls. Wipe disables sideload until reboot\textsuperscript{R} \\
+Caliptra~\cite{caliptrahwspec} & Use locks and destination bits gate reads\textsuperscript{R} & Authorized hardware client receives the selected value\textsuperscript{R} & SHA digest clearing tested. Vault clear controls inspected only\textsuperscript{E+R} \\
+FTR-SE~\cite{mohammad2021ftrse} & \textbf{NR} Response confidentiality & AXI maps response words for readout. Recipient checks unverified\textsuperscript{R} & \textbf{NR} Response erasure on reset \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+E = existing experiment (including failed or conditional outcomes), R = implementation inspection, P = publication, NR = insufficient evidence, NA = outside the mechanism. Combined codes identify complementary sources. Horizontal rules separate the five pillars.
+\end{minipage}
+\end{table*}
+
+Of the 102 design--stage assessments, 29 include a simulation observation, 54 rely on publications or implementation inspection alone, 12 remain unresolved, and seven fall outside the selected mechanism. These counts describe evidence coverage. In particular, the five clearing assessments with experimental evidence include metadata changes and local resets. None demonstrates erasure of all copies of a sensitive value.
+
 %==============================================================================
 \section{Open Challenges and Future Directions}
 \label{sec:open_challenges}
@@ -662,7 +758,7 @@ With the standardization of NIST Post-Quantum Cryptography algorithms (ML-KEM, M
 
 Protecting sensitive data requires checking both the decision to allow an operation and the path that the data follows. The five pillars distinguish mechanisms that isolate code, constrain memory accesses, track information flow, limit physical leakage, and protect keys.
 
-We surveyed 17 open-source RISC-V designs, with 12 primary hardware evaluations and five partial reproductions. HDFI illustrates why a test must follow a mismatch through writeback. CHERI-Crypt shows how initialization choices can change the outcome of an encrypted execution test. DASICS illustrates the distinction between checking a permission and enforcing it in the pipeline. For RVDFI and Raft, a remaining question is whether the compiler emits the expected operations on every relevant program path. The supporting MEMSEC experiment left replay handling unresolved. For hardware roots of trust, future evaluations should trace a key from its source to its authorized consumer and verify which copies remain after use.
+We surveyed 17 open-source RISC-V designs, with 12 primary hardware evaluations and five partial reproductions. HDFI illustrates why a test must follow a mismatch through writeback. CHERI-Crypt shows how initialization choices can change the outcome of an encrypted execution test. DASICS illustrates the distinction between checking a permission and enforcing it in the pipeline. For RVDFI and Raft, a remaining question is whether the compiler emits the expected operations on every relevant program path. The lifecycle comparison exposes two gaps in the test suite. It does not follow a complete transfer of authority between principals or verify erasure of every copy after use. The supporting MEMSEC experiment left replay handling unresolved. For hardware roots of trust, future evaluations should trace a key from its source to its authorized consumer and verify which copies remain after use.
 
 %==============================================================================
 \section*{Acknowledgment}

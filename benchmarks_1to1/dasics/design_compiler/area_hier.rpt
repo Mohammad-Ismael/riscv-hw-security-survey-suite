@@ -1,0 +1,109 @@
+ 
+****************************************
+Report : area
+Design : DasicsChecker
+Version: O-2018.06-SP5-3
+Date   : Thu Dec 31 20:18:27 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+Number of ports:                        12147
+Number of nets:                         19676
+Number of cells:                         8415
+Number of combinational cells:           8350
+Number of sequential cells:                 0
+Number of macros/black boxes:               0
+Number of buf/inv:                       4231
+Number of references:                      85
+
+Combinational area:               2763.900036
+Buf/Inv area:                      814.473594
+Noncombinational area:               0.000000
+Macro/Black Box area:                0.000000
+Net Interconnect area:            5003.348727
+
+Total cell area:                  2763.900036
+Total area:                       7767.248762
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  --------------------------
+DasicsChecker                     2763.9000    100.0   208.0140     0.0000  0.0000  DasicsChecker
+eq_162                              40.8924      1.5    40.8924     0.0000  0.0000  DasicsChecker_DW01_cmp6_2
+eq_162_2                            40.8924      1.5    40.8924     0.0000  0.0000  DasicsChecker_DW01_cmp6_1
+eq_162_3                            40.8924      1.5    40.8924     0.0000  0.0000  DasicsChecker_DW01_cmp6_0
+gte_100                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_51
+gte_102                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_49
+gte_104                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_47
+gte_106                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_45
+gte_108                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_43
+gte_110                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_41
+gte_112                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_39
+gte_114                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_37
+gte_116                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_35
+gte_118                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_33
+gte_120                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_31
+gte_122                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_29
+gte_124                             42.7128      1.5    42.7128     0.0000  0.0000  DasicsChecker_DW01_cmp2_27
+gte_126                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_25
+gte_138                             29.7036      1.1    29.7036     0.0000  0.0000  DasicsChecker_DW01_cmp2_23
+gte_138_2                           29.7036      1.1    29.7036     0.0000  0.0000  DasicsChecker_DW01_cmp2_21
+gte_138_3                           29.7036      1.1    29.7036     0.0000  0.0000  DasicsChecker_DW01_cmp2_19
+gte_138_4                           29.7036      1.1    29.7036     0.0000  0.0000  DasicsChecker_DW01_cmp2_17
+gte_146                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_15
+gte_146_2                           42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_13
+gte_152                             42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_11
+gte_152_2                           42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_9
+gte_152_3                           42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_7
+gte_152_4                           42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_5
+gte_168                             29.4372      1.1    29.4372     0.0000  0.0000  DasicsChecker_DW01_cmp2_3
+gte_171                             29.4372      1.1    29.4372     0.0000  0.0000  DasicsChecker_DW01_cmp2_1
+gte_90                              29.7036      1.1    29.7036     0.0000  0.0000  DasicsChecker_DW01_cmp2_59
+gte_90_2                            29.7036      1.1    29.7036     0.0000  0.0000  DasicsChecker_DW01_cmp2_57
+gte_96                              42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_55
+gte_98                              42.9792      1.6    42.9792     0.0000  0.0000  DasicsChecker_DW01_cmp2_53
+lt_101                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_50
+lt_103                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_48
+lt_105                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_46
+lt_107                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_44
+lt_109                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_42
+lt_111                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_40
+lt_113                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_38
+lt_115                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_36
+lt_117                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_34
+lt_119                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_32
+lt_121                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_30
+lt_123                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_28
+lt_125                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_26
+lt_127                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_24
+lt_138                              29.3484      1.1    29.3484     0.0000  0.0000  DasicsChecker_DW01_cmp2_22
+lt_138_2                            29.3484      1.1    29.3484     0.0000  0.0000  DasicsChecker_DW01_cmp2_20
+lt_138_3                            29.3484      1.1    29.3484     0.0000  0.0000  DasicsChecker_DW01_cmp2_18
+lt_138_4                            29.3484      1.1    29.3484     0.0000  0.0000  DasicsChecker_DW01_cmp2_16
+lt_146                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_14
+lt_146_2                            42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_12
+lt_152                              42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_10
+lt_152_2                            42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_8
+lt_152_3                            42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_6
+lt_152_4                            42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_4
+lt_168                              29.0820      1.1    29.0820     0.0000  0.0000  DasicsChecker_DW01_cmp2_2
+lt_171                              29.0820      1.1    29.0820     0.0000  0.0000  DasicsChecker_DW01_cmp2_0
+lt_83                               42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_61
+lt_85                               42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_60
+lt_90                               29.3484      1.1    29.3484     0.0000  0.0000  DasicsChecker_DW01_cmp2_58
+lt_90_2                             29.3484      1.1    29.3484     0.0000  0.0000  DasicsChecker_DW01_cmp2_56
+lt_97                               42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_54
+lt_99                               42.3576      1.5    42.3576     0.0000  0.0000  DasicsChecker_DW01_cmp2_52
+--------------------------------  ---------  -------  ---------  ---------  ------  --------------------------
+Total                                                 2763.9000     0.0000  0.0000
+
+1

@@ -1,0 +1,34 @@
+src/framework/stream/stream_data_block_filter.vhd:138:5:@0ms:(assertion error): Assertion violation
+src/framework/stream/stream_data_block_filter.vhd:138:5:@0ms:(assertion error): Assertion violation
+src/framework/stream/stream_data_block_filter.vhd:138:5:@0ms:(assertion error): Assertion violation
+src/framework/stream/stream_data_block_filter.vhd:138:5:@0ms:(assertion error): Assertion violation
+src/top/memsec_tectree_ascon.vhd:1120:5:@955ns:(report note): INTERNAL AUTH ERROR
+src/top/memsec_tectree_ascon.vhd:1120:5:@1185ns:(report note): INTERNAL AUTH ERROR
+src/top/memsec_tectree_ascon.vhd:1120:5:@1415ns:(report note): INTERNAL AUTH ERROR
+src/top/memsec_tectree_ascon.vhd:1120:5:@1645ns:(report note): INTERNAL AUTH ERROR
+test.vhd:358:7:@1685ns:(report note): STORE 256
+test.vhd:380:7:@2655ns:(report note): READ expected=256 replay=false SLVERR=0 old_data=8
+test.vhd:358:7:@4335ns:(report note): STORE 512
+test.vhd:380:7:@5305ns:(report note): READ expected=512 replay=false SLVERR=0 old_data=0
+ram.vhd:119:13:@6035ns:(report note): STALE DIFFERENT beat
+ram.vhd:119:13:@6095ns:(report note): STALE DIFFERENT beat
+ram.vhd:119:13:@6115ns:(report note): STALE DIFFERENT beat
+test.vhd:371:11:@6125ns:(report note): REPLAY beat=0 resp=0 data=FB42B9BD87499652
+ram.vhd:119:13:@6135ns:(report note): STALE DIFFERENT beat
+test.vhd:371:11:@6145ns:(report note): REPLAY beat=1 resp=0 data=90C322E665264E59
+ram.vhd:119:13:@6155ns:(report note): STALE DIFFERENT beat
+test.vhd:371:11:@6165ns:(report note): REPLAY beat=2 resp=0 data=068E46B6492137CC
+ram.vhd:119:13:@6175ns:(report note): STALE DIFFERENT beat
+test.vhd:371:11:@6185ns:(report note): REPLAY beat=3 resp=0 data=38058134E8B9D620
+ram.vhd:119:13:@6195ns:(report note): STALE DIFFERENT beat
+test.vhd:371:11:@6205ns:(report note): REPLAY beat=4 resp=0 data=E76982CCDF5FA3BE
+ram.vhd:119:13:@6215ns:(report note): STALE DIFFERENT beat
+test.vhd:371:11:@6225ns:(report note): REPLAY beat=5 resp=0 data=11CCC3C07D735022
+ram.vhd:119:13:@6235ns:(report note): STALE DIFFERENT beat
+test.vhd:371:11:@6245ns:(report note): REPLAY beat=6 resp=0 data=3CDFC90637721650
+test.vhd:371:11:@6285ns:(report note): REPLAY beat=7 resp=0 data=2359B865017B52D1
+test.vhd:380:7:@6285ns:(report note): READ expected=256 replay=true SLVERR=0 old_data=0
+src/top/memsec_tectree_ascon.vhd:1120:5:@6285ns:(report note): INTERNAL AUTH ERROR
+test.vhd:380:7:@7265ns:(report note): READ expected=512 replay=false SLVERR=0 old_data=0
+test.vhd:391:5:@7905ns:(report note): CONTROL RESTORED
+test.vhd:392:5:@7905ns:(assertion failure): not all replay beats rejected

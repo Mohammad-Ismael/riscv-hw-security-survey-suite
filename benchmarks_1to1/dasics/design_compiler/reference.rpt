@@ -1,0 +1,136 @@
+ 
+****************************************
+Report : reference
+Design : DasicsChecker
+Version: O-2018.06-SP5-3
+Date   : Thu Dec 31 20:18:30 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+DasicsChecker_DW01_cmp2_0        29.082000       1     29.082000  h
+DasicsChecker_DW01_cmp2_1        29.437200       1     29.437200  h
+DasicsChecker_DW01_cmp2_2        29.082000       1     29.082000  h
+DasicsChecker_DW01_cmp2_3        29.437200       1     29.437200  h
+DasicsChecker_DW01_cmp2_4        42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_5        42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_6        42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_7        42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_8        42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_9        42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_10       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_11       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_12       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_13       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_14       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_15       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_16       29.348400       1     29.348400  h
+DasicsChecker_DW01_cmp2_17       29.703600       1     29.703600  h
+DasicsChecker_DW01_cmp2_18       29.348400       1     29.348400  h
+DasicsChecker_DW01_cmp2_19       29.703600       1     29.703600  h
+DasicsChecker_DW01_cmp2_20       29.348400       1     29.348400  h
+DasicsChecker_DW01_cmp2_21       29.703600       1     29.703600  h
+DasicsChecker_DW01_cmp2_22       29.348400       1     29.348400  h
+DasicsChecker_DW01_cmp2_23       29.703600       1     29.703600  h
+DasicsChecker_DW01_cmp2_24       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_25       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_26       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_27       42.712800       1     42.712800  h
+DasicsChecker_DW01_cmp2_28       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_29       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_30       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_31       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_32       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_33       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_34       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_35       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_36       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_37       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_38       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_39       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_40       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_41       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_42       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_43       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_44       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_45       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_46       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_47       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_48       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_49       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_50       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_51       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_52       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_53       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_54       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_55       42.979200       1     42.979200  h
+DasicsChecker_DW01_cmp2_56       29.348400       1     29.348400  h
+DasicsChecker_DW01_cmp2_57       29.703600       1     29.703600  h
+DasicsChecker_DW01_cmp2_58       29.348400       1     29.348400  h
+DasicsChecker_DW01_cmp2_59       29.703600       1     29.703600  h
+DasicsChecker_DW01_cmp2_60       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp2_61       42.357601       1     42.357601  h
+DasicsChecker_DW01_cmp6_0        40.892401       1     40.892401  h
+DasicsChecker_DW01_cmp6_1        40.892401       1     40.892401  h
+DasicsChecker_DW01_cmp6_2        40.892401       1     40.892401  h
+SAEDRVT14_AN2B_MM_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.399600       1      0.399600  
+SAEDRVT14_AN3_1    saed14rvt_base_tt0p8v25c
+                                  0.355200      19      6.748800  
+SAEDRVT14_AO21_1   saed14rvt_base_tt0p8v25c
+                                  0.355200       2      0.710400  
+SAEDRVT14_AO22_0P5 saed14rvt_base_tt0p8v25c
+                                  0.532800       8      4.262400  
+SAEDRVT14_AO33_1   saed14rvt_base_tt0p8v25c
+                                  0.532800       6      3.196800  
+SAEDRVT14_AO221_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       9      4.395600  
+SAEDRVT14_AOI21_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.266400       1      0.266400  
+SAEDRVT14_BUF_S_1  saed14rvt_base_tt0p8v25c
+                                  0.266400     674    179.553606  
+SAEDRVT14_INV_S_1  saed14rvt_base_tt0p8v25c
+                                  0.177600       8      1.420800  
+SAEDRVT14_ND2B_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800       2      0.621600  
+SAEDRVT14_ND2_CDC_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.222000       2      0.444000  
+SAEDRVT14_NR2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.222000       6      1.332000  
+SAEDRVT14_NR4_0P75 saed14rvt_base_tt0p8v25c
+                                  0.488400       1      0.488400  
+SAEDRVT14_OA21B_1  saed14rvt_base_tt0p8v25c
+                                  0.355200       3      1.065600  
+SAEDRVT14_OA22_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.399600       1      0.399600  
+SAEDRVT14_OR2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.310800       1      0.310800  
+SAEDRVT14_OR3_1    saed14rvt_base_tt0p8v25c
+                                  0.355200       2      0.710400  
+SAEDRVT14_OR4_1    saed14rvt_base_tt0p8v25c
+                                  0.399600       2      0.799200  
+SAEDRVT14_TIE0_V1_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       1      0.488400  
+SAEDRVT14_TIE1_4   saed14rvt_base_tt0p8v25c
+                                  0.399600       1      0.399600  
+-----------------------------------------------------------------------------
+Total 85 references                                  2763.900036
+1

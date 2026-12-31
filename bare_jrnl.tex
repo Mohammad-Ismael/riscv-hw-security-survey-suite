@@ -480,26 +480,50 @@ Table~\ref{tab:master_comparison} serves as the structural and implementation bl
 \centering
 \caption{Comprehensive Architectural Extraction Matrix Across Reviewed Open-Source RISC-V Security Architectures}
 \label{tab:master_comparison}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llllllllllll@{}}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr.15\textwidth-3.0pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.14\textwidth-2.8pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.16\textwidth-3.2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.17\textwidth-3.4pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.17\textwidth-3.4pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.21\textwidth-4.2pt\relax}@{}}
 \toprule
-\textbf{Architecture} & \textbf{Target Core} & \textbf{Protection Target} & \textbf{Threat Model} & \textbf{Arch. Location} & \textbf{Mechanism} & \textbf{Granularity} & \textbf{Hardware Changes} & \textbf{Compiler / Software Role} & \textbf{Cost or scope (source)} & \textbf{Target Deployment} & \textbf{Verified Open-Source Repository} \\ \midrule
-\textbf{CHERIoT}~\cite{amar2023cheriot} & Ibex (RV32E) & Pointers, heap, stack & $T_{\text{soft}}$, UAF, ROP & Core pipeline, LSU & 64-bit caps + 1-bit tag (33-bit bus) & Exact byte bounds & Capability ALU, tag checks, revoker & LLVM bounds, CHERIoT RTOS & P: 61.42 kGE (2.28$\times$ Ibex), 13.18--21.28\% CoreMark & High (RV32E MCU) & \url{https://github.com/microsoft/cheriot-ibex} \\
-\textbf{Donky}~\cite{schilling2020donky} & Ariane/CVA6 (RV64) & In-process domains, keys & $T_{\text{soft}}$ (cross-domain access) & LSU, page table, DKRU & Hardware Domain Keys, domain tagging & Memory domain / page & DKRU register, check logic, call gate & DonkyLib runtime, Linux hooks & P: $+1.85\%$ LUTs, $+0.94\%$ FFs; 4\% mbedTLS (0.1\% SPEC on x86) & Edge gateway (MMU) & \url{https://github.com/IAIK/Donky} \\
-\textbf{Servas!}~\cite{steinegger2021servas} & CVA6 / SoC & Enclave DRAM pages & $T_{\text{priv}}$, $T_{\text{phys}}$ (bus snooping) & Interconnect / memory bus & Authenticryption (ASCON/AES) & 64B cache line & RVAS authenticryption shield unit & M-mode monitor, zero-copy ABI & P: $3.5\times$ \texttt{getpid} (enter+exit), $+20.27\%$ LUTs & Moderate (DRAM-backed edge) & \url{https://github.com/isec-tugraz/servas} \\
-\textbf{Protego}~\cite{wistoff2023protego} & PULP / AXI & Main memory, MMIO & $T_{\text{DMA}}$ (rogue bus masters) & AXI4 master interface & Dual IOPMP checking units, error slave & OFF / TOR / NA4 (4 B) / NAPOT & Dual AXI IOPMP filters, MMIO config regs & M-mode rule setup & P: 36--42 kGE, E: blocked AXI request & High (AXI edge SoCs) & \url{https://github.com/pulp-platform/axi-io-pmp} \\
-\textbf{D-RI5CY}~\cite{palmiero2018design} & RI5CY / PULPino & Registers, memory & $T_{\text{soft}}$ (buffer overflow, format) & Decode, Execute, WB, SRAM & 1-bit hardware taint propagation & 1-bit per reg / byte & Shadow regfile, parallel taint ALUs & ISA support, explicit tag setup & P: 0\% CPU latency, +0.82\% LUTs, +12.5\% RAM & High (RV32 MCU) & \url{https://github.com/sld-columbia/riscv-dift} \\
-\textbf{OpenTitan}~\cite{otkeymgr,ciani2025unleashing} & Dual-Ibex & Derived keys & Unauthorized key export & SoC core, crypto, buses & Key manager and sideload interface & Key & Key manager, crypto engine & Key manager driver & P: $1.7~\text{mm}^2$ (22nm FDX, Ciani et al.) & High (embedded RoT) & \url{https://github.com/lowRISC/opentitan} \\
-\textbf{CellIFT}~\cite{solt2022cellift} & Ibex, CVA6, Rocket, BOOM, PULPissimo & RTL signal paths & Information-flow analysis & RTL macrocell abstraction & Automated shadow cell logic synthesis & Bit-level RTL signal & Shadow cell instrumentation in Yosys & Yosys RTL instrumentation & P: $21\times$--$61\times$ faster simulation & Pre-silicon verification & \url{https://github.com/comsec-group/cellift-yosys} \\
-\textbf{JARVIS}~\cite{zoniJarvis2024} & Artix-7 SoC & Cryptographic keys & Power leakage & Clock generator, core datapath & Dual-MMCM rDVFS + TRNG modulation & Clock domain / loop & Dual-MMCM clock actuator, TRNG unit & FreeRTOS scheduler & R: 11,544 LUTs, 7,484 FFs (repo netlist) & High (FPGA edge SoC) & \url{https://github.com/hardware-fab/JARVIS} \\
-\textbf{SPEAR-V}~\cite{schrammel2023spear} & OpenHW CVA6 (RV64) & Enclave DRAM pages & $T_{\text{priv}}$ (compromised OS, controlled-ch.) & MMU (extended PTW), TLB & Page-granular memory tagging, SATP monitor & 4KB / 2MB / 1GB page & Hardware PTW tag fetcher, TLB tag cache & M-mode Security Monitor, Linux driver & P: +1.01\% LUTs, +0.72\% FFs, $\sim 1.1$--1.5\% runtime & Edge gateway (MMU) & \url{https://github.com/IAIK/spearv} \\
-\textbf{Cheshire}~\cite{cheshire2023pulp} & CVA6 (RV64) & BootROM, SoC memory map & CPU accesses under PMP & Core PMP, BootROM, AXI4 crossbar & Configurable CVA6 PMP (0 or 8 entries tested), BootROM & NAPOT / TOR / 4KB page & CVA6 PMP units, AXI4 crossbar, BootROM & Linux SDK, OpenSBI / BootROM & E/D: $+2.54\%$ Yosys cells (PMP) & Edge gateway (Linux SoC) & \url{https://github.com/pulp-platform/cheshire} \\
-\textbf{Caliptra}~\cite{caliptrahwspec} & RoT Core (RV32) & Stored keys & Unauthorized key use & Dedicated RoT subsystem & Key Vault destination controls & Word / key slot & Standalone RoT microcontroller, crypto & Key Vault configuration & NR for Key Vault & High (embedded/SoC RoT) & \url{https://github.com/chipsalliance/caliptra-rtl} \\
-\textbf{FTR-SE}~\cite{ftrRTL} & Security Engine (RoT) & Device identity & Device impersonation & Dedicated RoT subsystem & PUF response generation & PUF response & PUF/ECC core, AXI4-Lite wrapper & Enrollment and readout & R: PUF and wrapper & High (low-cost IoT RoT) & \url{https://github.com/mashahedurrahman/Security-Engine} \\ \bottomrule
-\end{tabular}%
-}
+\textbf{Architecture} & \textbf{Target Core} & \textbf{Protection Target} & \textbf{Threat Model} & \textbf{Arch. Location} & \textbf{Mechanism} \\ \midrule
+\textbf{CHERIoT}~\cite{amar2023cheriot} & Ibex (RV32E) & Pointers, heap, stack & $T_{\text{soft}}$, UAF, ROP & Core pipeline, LSU & 64-bit caps + 1-bit tag (33-bit bus) \\
+\textbf{Donky}~\cite{schilling2020donky} & Ariane/CVA6 (RV64) & In-process domains, keys & $T_{\text{soft}}$ (cross-domain access) & LSU, page table, DKRU & Hardware Domain Keys, domain tagging \\
+\textbf{Servas!}~\cite{steinegger2021servas} & CVA6 / SoC & Enclave DRAM pages & $T_{\text{priv}}$, $T_{\text{phys}}$ (bus snooping) & Interconnect / memory bus & Authenticryption (ASCON/AES) \\
+\textbf{Protego}~\cite{wistoff2023protego} & PULP / AXI & Main memory, MMIO & $T_{\text{DMA}}$ (rogue bus masters) & AXI4 master interface & Dual IOPMP checking units, error slave \\
+\textbf{D-RI5CY}~\cite{palmiero2018design} & RI5CY / PULPino & Registers, memory & $T_{\text{soft}}$ (buffer overflow, format) & Decode, Execute, WB, SRAM & 1-bit hardware taint propagation \\
+\textbf{OpenTitan}~\cite{otkeymgr,ciani2025unleashing} & Dual-Ibex & Derived keys & Unauthorized key export & SoC core, crypto, buses & Key manager and sideload interface \\
+\textbf{CellIFT}~\cite{solt2022cellift} & Ibex, CVA6, Rocket, BOOM, PULPissimo & RTL signal paths & Information-flow analysis & RTL macrocell abstraction & Automated shadow cell logic synthesis \\
+\textbf{JARVIS}~\cite{zoniJarvis2024} & Artix-7 SoC & Cryptographic keys & Power leakage & Clock generator, core datapath & Dual-MMCM rDVFS + TRNG modulation \\
+\textbf{SPEAR-V}~\cite{schrammel2023spear} & OpenHW CVA6 (RV64) & Enclave DRAM pages & $T_{\text{priv}}$ (compromised OS, controlled-ch.) & MMU (extended PTW), TLB & Page-granular memory tagging, SATP monitor \\
+\textbf{Cheshire}~\cite{cheshire2023pulp} & CVA6 (RV64) & BootROM, SoC memory map & CPU accesses under PMP & Core PMP, BootROM, AXI4 crossbar & Configurable CVA6 PMP (0 or 8 entries tested), BootROM \\
+\textbf{Caliptra}~\cite{caliptrahwspec} & RoT Core (RV32) & Stored keys & Unauthorized key use & Dedicated RoT subsystem & Key Vault destination controls \\
+\textbf{FTR-SE}~\cite{ftrRTL} & Security Engine (RoT) & Device identity & Device impersonation & Dedicated RoT subsystem & PUF response generation \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+{\footnotesize TABLE~\ref{tab:master_comparison} (continued)\par}
+\smallskip
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr.12\textwidth-2.88pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.11\textwidth-2.64pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.14\textwidth-3.36pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.14\textwidth-3.36pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.18\textwidth-4.32pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.12\textwidth-2.88pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.19\textwidth-4.56pt\relax}@{}}
+\toprule
+\textbf{Architecture} & \textbf{Granularity} & \textbf{Hardware Changes} & \textbf{Compiler / Software Role} & \textbf{Cost or scope (source)} & \textbf{Target Deployment} & \textbf{Verified Open-Source Repository} \\ \midrule
+\textbf{CHERIoT} & Exact byte bounds & Capability ALU, tag checks, revoker & LLVM bounds, CHERIoT RTOS & P: 61.42 kGE (2.28$\times$ Ibex), 13.18--21.28\% CoreMark & High (RV32E MCU) & \url{https://github.com/microsoft/cheriot-ibex} \\
+\textbf{Donky} & Memory domain / page & DKRU register, check logic, call gate & DonkyLib runtime, Linux hooks & P: $+1.85\%$ LUTs, $+0.94\%$ FFs; 4\% mbedTLS (0.1\% SPEC on x86) & Edge gateway (MMU) & \url{https://github.com/IAIK/Donky} \\
+\textbf{Servas!} & 64B cache line & RVAS authenticryption shield unit & M-mode monitor, zero-copy ABI & P: $3.5\times$ \texttt{getpid} (enter+exit), $+20.27\%$ LUTs & Moderate (DRAM-backed edge) & \url{https://github.com/isec-tugraz/servas} \\
+\textbf{Protego} & OFF / TOR / NA4 (4 B) / NAPOT & Dual AXI IOPMP filters, MMIO config regs & M-mode rule setup & P: 36--42 kGE, E: blocked AXI request & High (AXI edge SoCs) & \url{https://github.com/pulp-platform/axi-io-pmp} \\
+\textbf{D-RI5CY} & 1-bit per reg / byte & Shadow regfile, parallel taint ALUs & ISA support, explicit tag setup & P: 0\% CPU latency, +0.82\% LUTs, +12.5\% RAM & High (RV32 MCU) & \url{https://github.com/sld-columbia/riscv-dift} \\
+\textbf{OpenTitan} & Key & Key manager, crypto engine & Key manager driver & P: $1.7~\text{mm}^2$ (22nm FDX, Ciani et al.) & High (embedded RoT) & \url{https://github.com/lowRISC/opentitan} \\
+\textbf{CellIFT} & Bit-level RTL signal & Shadow cell instrumentation in Yosys & Yosys RTL instrumentation & P: $21\times$--$61\times$ faster simulation & Pre-silicon verification & \url{https://github.com/comsec-group/cellift-yosys} \\
+\textbf{JARVIS} & Clock domain / loop & Dual-MMCM clock actuator, TRNG unit & FreeRTOS scheduler & R: 11,544 LUTs, 7,484 FFs (repo netlist) & High (FPGA edge SoC) & \url{https://github.com/hardware-fab/JARVIS} \\
+\textbf{SPEAR-V} & 4KB / 2MB / 1GB page & Hardware PTW tag fetcher, TLB tag cache & M-mode Security Monitor, Linux driver & P: +1.01\% LUTs, +0.72\% FFs, $\sim 1.1$--1.5\% runtime & Edge gateway (MMU) & \url{https://github.com/IAIK/spearv} \\
+\textbf{Cheshire} & NAPOT / TOR / 4KB page & CVA6 PMP units, AXI4 crossbar, BootROM & Linux SDK, OpenSBI / BootROM & E/D: $+2.54\%$ Yosys cells (PMP) & Edge gateway (Linux SoC) & \url{https://github.com/pulp-platform/cheshire} \\
+\textbf{Caliptra} & Word / key slot & Standalone RoT microcontroller, crypto & Key Vault configuration & NR for Key Vault & High (embedded/SoC RoT) & \url{https://github.com/chipsalliance/caliptra-rtl} \\
+\textbf{FTR-SE} & PUF response & PUF/ECC core, AXI4-Lite wrapper & Enrollment and readout & R: PUF and wrapper & High (low-cost IoT RoT) & \url{https://github.com/mashahedurrahman/Security-Engine} \\
+\bottomrule
+\end{tabular}
 \begin{flushleft}
-\scriptsize{\textbf{Threat Model Legend:} $T_{\text{soft}}$ = Software-level vulnerabilities (buffer overflows, UAF, control-flow hijacking [ROP/JOP], arbitrary memory corruption); $T_{\text{priv}}$ = Privileged software adversaries (compromised OS/hypervisor, unauthorized page-table manipulation, controlled-channel attacks); $T_{\text{phys}}$ = Physical hardware tampering (memory bus snooping, cold-boot probing, non-invasive power/EM side-channel analysis); $T_{\text{DMA}}$ = Malicious or compromised Direct Memory Access peripherals and unauthorized interconnect masters; SCA = Microarchitectural side-channel attacks (cache timing, transient execution remnants, interconnect contention); Fault = Physical fault injection attacks (voltage/clock glitching, laser manipulation).}
+\footnotesize{\textbf{Threat Model Legend:} $T_{\text{soft}}$ = Software-level vulnerabilities (buffer overflows, UAF, control-flow hijacking [ROP/JOP], arbitrary memory corruption); $T_{\text{priv}}$ = Privileged software adversaries (compromised OS/hypervisor, unauthorized page-table manipulation, controlled-channel attacks); $T_{\text{phys}}$ = Physical hardware tampering (memory bus snooping, cold-boot probing, non-invasive power/EM side-channel analysis); $T_{\text{DMA}}$ = Malicious or compromised Direct Memory Access peripherals and unauthorized interconnect masters; SCA = Microarchitectural side-channel attacks (cache timing, transient execution remnants, interconnect contention); Fault = Physical fault injection attacks (voltage/clock glitching, laser manipulation).}
 \end{flushleft}
 \end{table*}
 
@@ -510,8 +534,8 @@ Table~\ref{tab:ppa_comparison} gives published results unless marked R for a rep
 \centering
 \caption{Published Costs and Repository Observations for the 12 Primary Designs}
 \label{tab:ppa_comparison}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lllllll@{}}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr.14\textwidth-3.36pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.15\textwidth-3.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.14\textwidth-3.36pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.14\textwidth-3.36pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.12\textwidth-2.88pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.15\textwidth-3.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.16\textwidth-3.84pt\relax}@{}}
 \toprule
 \textbf{Architecture} & \textbf{Target Implementation} & \textbf{Baseline Compared Against} & \textbf{Area or resource use} & \textbf{Clock or frequency change} & \textbf{Runtime or simulation result} & \textbf{Memory / Storage Overhead} \\ \midrule
 \textbf{CHERIoT}~\cite{amar2023cheriot} & TSMC 28nm HPC+ / Ibex & Unmodified Ibex (RV32E) & 61.42 kGE (2.28$\times$ core) & 300 MHz (330 MHz $F_{\max}$) & 13.18\%--21.28\% (Ibex) / 5.73\% (Flute) & 1 tag bit / 32b word (+3.1\% SRAM); 64b cap \\
@@ -526,8 +550,7 @@ Table~\ref{tab:ppa_comparison} gives published results unless marked R for a rep
 \textbf{Cheshire}~\cite{cheshire2023pulp} & TSMC 65nm (\emph{Neo}) / CVA6 & 0--8 accelerator port pairs & Crossbar share $3.6$--$10.6\%$ & 200 MHz (up to 325 MHz) & NR & Configurable PMP (R) \\
 \textbf{Caliptra}~\cite{caliptrahwspec} & Caliptra RTL (R) & NA & NR & NR & NR & Key slots (R) \\
 \textbf{FTR-SE}~\cite{ftrRTL} & FTR-SE RTL (R) & NA & NR & NR & NR & PUF response (R) \\ \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table*}
 
 \subsection{Threat Defense Coverage Synthesis}
@@ -537,8 +560,8 @@ Table~\ref{tab:threat_coverage} classifies mechanisms by the asset and path they
 \centering
  \caption{Threat Coverage and Analysis Capabilities of the 12 Primary Designs}
 \label{tab:threat_coverage}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}l*{11}{c}@{}}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l*{11}{c}@{}}
 \toprule
 Design & Spatial & Temporal & ROP & JOP & Domain & DMA & Bus & Cache/ & Power & Fault & Key \\
  & bounds & safety & & & isolation & access & snooping & timing & leakage & injection & use \\ \midrule
@@ -554,8 +577,7 @@ Design & Spatial & Temporal & ROP & JOP & Domain & DMA & Bus & Cache/ & Power & 
 \textbf{Cheshire}~\cite{cheshire2023pulp} & -- & -- & -- & -- & C & -- & -- & -- & -- & -- & -- \\
 \textbf{Caliptra}~\cite{caliptrahwspec} & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & D \\
 \textbf{FTR-SE}~\cite{ftrRTL} & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\ \bottomrule
-\end{tabular}%
-}
+\end{tabular*}
 \begin{flushleft}
 \footnotesize D = direct check on the specified path. C = conditional on policy, runtime support or auxiliary mitigation. A = analysis only. -- = no protection credited here, including unestablished claims. ROP and JOP denote return- and jump-oriented programming. The FTR-SE identity response is outside these columns.
 \end{flushleft}
@@ -601,8 +623,8 @@ Table~\ref{tab:synth_comparison} separates external figures from our tool output
 \centering
 \caption{Our Directed Simulation Results and Limits of the Tested Behaviors}
 \label{tab:sim_parity}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llllll@{}}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr.16\textwidth-3.2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.13\textwidth-2.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.22\textwidth-4.4pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.13\textwidth-2.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.13\textwidth-2.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.23\textwidth-4.6pt\relax}@{}}
 \toprule
 \textbf{Architecture} & \textbf{Test basis} & \textbf{Behavior checked} & \textbf{Our Synopsys VCS} & \textbf{Our Verilator} & \textbf{Scope or exception} \\ \midrule
 \textbf{Protego}~\cite{wistoff2023protego} & Upstream + adapted & Forwarding, priority and denial & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/protego/vcs}{6/6 PASS (0 err)} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/protego/verilator}{6/6 PASS (0 err)} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/protego/result.md}{Blocked request returned SLVERR} \\
@@ -617,16 +639,15 @@ Table~\ref{tab:synth_comparison} separates external figures from our tool output
 \textbf{Cheshire}~\cite{cheshire2023pulp} & Two SoC builds & PMP off/on, 200 post-reset cycles & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheshire/vcs}{2/2 SoC PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheshire/verilator}{2/2 SoC PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/cheshire/result.md}{Reset window only} \\
 \textbf{Caliptra}~\cite{caliptrahwspec} & SHA RTL & SHA-256 \texttt{abc} (66 cycles), AHB and clearing & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/caliptra/vcs}{3/3 PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/caliptra/verilator}{3/3 PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/caliptra/result.md}{SHA only} \\
 \textbf{FTR-SE}~\cite{ftrRTL} & PUF RTL & PUF enrollment and decode completion & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/ftr_se/vcs}{2/2 completed, decode 30 cycles} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/ftr_se/verilator}{2/2 completed, decode 286 cycles} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/ftr_se/result.md}{Decode outputs differ} \\ \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table*}
 
 \begin{table*}[t]
 \centering
 \caption{Published or Repository Figures Compared with Our Yosys Counts and SAED 14 nm Synthesis Estimates}
 \label{tab:synth_comparison}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llllll@{}}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr.16\textwidth-3.2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.14\textwidth-2.8pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.18\textwidth-3.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.13\textwidth-2.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.19\textwidth-3.8pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.20\textwidth-4.0pt\relax}@{}}
 \toprule
 \textbf{Design} & \textbf{Reference platform} & \textbf{External result (P or R)} & \textbf{Our Yosys counts} & \textbf{Our DC area / slack / target} & \textbf{Comparison scope} \\ \midrule
 \textbf{Protego}~\cite{wistoff2023protego} & ASIC (GF 22FDX) & $\sim$38 kGE @ 1.4 GHz (36--42 kGE) & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/protego/yosys}{36,006 cells} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/protego/design_compiler}{62.04 kGE / $-0.11$ ns @ 1.4 GHz} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/protego/result.md\#5-detailed-synthesis-breakdown-yosys--design-compiler-saed-14-nm}{7,736 buffers/inverters in mapped design} \\
@@ -641,8 +662,7 @@ Table~\ref{tab:synth_comparison} separates external figures from our tool output
 \textbf{Cheshire}~\cite{cheshire2023pulp} & DC 2019.03 (TSMC 65 nm) & Crossbar $3.6$--$10.6\%$, 200 MHz target & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheshire/yosys}{180,821 vs. 176,334 ($+2.54\%$)} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheshire/design_compiler}{2,246.32 / 2,110.85 kGE, $-0.04$ / $0.00$ ns at 200 MHz} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/cheshire/result.md\#5-detailed-synthesis-breakdown-yosys--design-compiler-saed-14-nm}{PMP vs. base: $+6.42\%$ area} \\
 \textbf{Caliptra}~\cite{caliptrahwspec} & Caliptra RTL (R) & NR for matched SHA block & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/caliptra/yosys}{2,317 vs. 1,224 ($+89.30\%$)} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/caliptra/design_compiler}{18.86 vs. 9.82 kGE ($+92.16\%$) / $0.00$ ns @ 200 MHz} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/caliptra/result.md\#5-detailed-synthesis-breakdown-yosys--design-compiler-saed-14-nm}{SHA controller vs. core} \\
 \textbf{FTR-SE}~\cite{ftrRTL} & RTL (\texttt{PUF\_final}) & NR for matched PUF block & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/ftr_se/yosys}{191 + 399 wrapper cells} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/ftr_se/design_compiler}{3.82 + 3.48 kGE / MET @ 100 MHz} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/ftr_se/result.md\#5-detailed-synthesis-breakdown-yosys--design-compiler-saed-14-nm}{Separate maps, seed width warning} \\ \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table*}
 
 \subsection{Partial Reproductions}

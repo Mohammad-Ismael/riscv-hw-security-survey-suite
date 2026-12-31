@@ -2,7 +2,7 @@
 
 *Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation*
 
-**18 of 18 complete locally** | **Ready for supervisor review** | Comment 18 publication pending
+**18 of 18 complete** | **Ready for supervisor review**
 
 Work through the open comments in numerical order. After each approved revision, check the manuscript and run draft-mode TeX and BibTeX checks without generating PDFs. Record the change and verification, update the count and mark the comment complete. Record the commit once published. Keep partial work unchecked.
 
@@ -39,11 +39,11 @@ Work through the open comments in numerical order. After each approved revision,
 
 ## Supervisor review readiness
 
-Reviewed the local Comment 18 revision against all 18 requests using published revision `df634ce` as the baseline.
+Reviewed the Comment 18 revision against all 18 requests using published revision `df634ce` as the baseline.
 
 - **1 through 6 and 16.** Checked the title, technical survey scope, custom verification option, selection of 12 primary designs and five partial reproductions, supporting MEMSEC experiment, five pillars, compiler assistance and limits on CFI and root-of-trust coverage.
 - **7 through 12.** Checked lifecycle, trust and scenario coverage for all 17 designs, three architectural figures, nine related surveys, evidence attribution and the three additional RTL observations.
 - **13 through 15.** Checked power and energy coverage, six trade-off dimensions and guidance for seven application needs.
 - **17 and 18.** Tables II through VI retain unscaled type. Draft-mode TeX and BibTeX passed with all 13 tables numbered, no unresolved references and no overfull boxes. No PDF was generated.
 
-After approval, record the published revision and verify all nine Overleaf files against GitHub.
+Published Comment 18 in `007a2a8`. All nine Overleaf files matched the GitHub manuscript at verification.

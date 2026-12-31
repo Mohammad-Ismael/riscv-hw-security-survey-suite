@@ -107,7 +107,7 @@ A common run means applying a shared RTL simulation and synthesis flow across de
 \subsection{Key Contributions}
 \begin{itemize}
     \item \textbf{Protection mechanisms.} We classify 17 open-source RISC-V designs under five pillars and use 12 attributes to compare the 12 primary designs, linking the asset and threat model to the enforcement point and software dependencies (Table~\ref{tab:master_comparison}). We also compare six stages of the data lifecycle across all 17 designs (Tables~\ref{tab:life_in} and~\ref{tab:life_out}). Table~\ref{tab:trust} identifies whose correct behavior each guarantee depends on and where it ends.
-    \item \textbf{Hardware evidence.} Our \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite}{public verification suite} separates reported claims from our observations and pairs directed VCS and Verilator tests with expected outcomes. We separate 12 primary benchmarks from five partial reproductions and document which results depend on simulator initialization or cover only an extracted component.
+    \item \textbf{Hardware evidence.} Our \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite}{public verification suite} separates reported claims from our observations and pairs directed VCS and Verilator tests with expected outcomes. We separate 12 primary benchmarks from five partial reproductions and document which results depend on simulator initialization or cover only an extracted component. Table~\ref{tab:scenarios} compares one threat scenario per design with the evidence for its expected response.
     \item \textbf{Interpreting cost.} We distinguish published FPGA and ASIC measurements from our Yosys cell counts and Design Compiler results using a common SAED 14~nm library. We identify the baseline and measured block so that readers can distinguish a standalone component cost from incremental processor overhead.
 \end{itemize}
 
@@ -458,10 +458,10 @@ Power analysis attacks (Differential Power Analysis (DPA), Correlation Power Ana
 A key can be exposed when software copies it into a general-purpose buffer, when an unauthorized engine requests it, or when intermediate state persists after use. We examine which component handles the secret and what the available experiment establishes.
 
 \subsection{OpenTitan: Delivering a Key to an Engine}
-OpenTitan's key manager supports hardware sideloading~\cite{otkeymgr}. Software requests a key for a hardware destination such as the AES engine. The key manager supplies the derived key through a dedicated interface, so software need not copy its value through general-purpose registers. This distinction matters when interpreting cryptographic offload results. For example, the HMAC procedure described by Ciani et al.~\cite{ciani2025unleashing} includes loading a secret key. Measuring accelerator throughput alone cannot establish how the key reached the engine. Our OpenTitan benchmark exercises the hardened Ibex core and does not test the sideload interface. Entering the Disabled state preserves previously generated key slots. Explicit sideload clearing targets those slots, whereas entry into Invalid wipes the internal key and both software and sideload slots~\cite{otkeymgr}.
+OpenTitan's key manager supports hardware sideloading~\cite{otkeymgr}. Software requests a key for a hardware destination such as the AES engine. The key manager supplies the derived key through a dedicated interface, so software need not copy its value through general-purpose registers. This distinction matters when interpreting cryptographic offload results. For example, the HMAC procedure described by Ciani et al.~\cite{ciani2025unleashing} includes loading a secret key. Measuring accelerator throughput alone cannot establish how the key reached the engine. Our primary benchmark exercises Ibex. Section~\ref{sec:scenarios} separately tests the DPE sideload controller. Entering the Disabled state preserves previously generated key slots. Explicit sideload clearing targets those slots, whereas entry into Invalid wipes the internal key and both software and sideload slots~\cite{otkeymgr}.
 
 \subsection{Caliptra: Restricting Key Use}
-Caliptra's Key Vault associates a stored value with permitted destinations. For example, the hardware distinguishes use as an HMAC key from use as an elliptic-curve private key~\cite{caliptrahwspec}. This lets a policy constrain the operation that consumes a secret. Our SHA-256 wrapper test checks the clearing of local state through \texttt{ZEROIZE}. It does not establish that Key Vault destination restrictions are enforced or that all copies of a secret are cleared.
+Caliptra's Key Vault associates a stored value with permitted destinations. For example, the hardware distinguishes use as an HMAC key from use as an elliptic-curve private key~\cite{caliptrahwspec}. This lets a policy constrain the operation that consumes a secret. Our SHA-256 wrapper test checks the clearing of local state through \texttt{ZEROIZE}. A separate test checks Key Vault destinations (Section~\ref{sec:scenarios}). Neither test establishes erasure of every copy.
 
 \subsection{FTR-SE: Device Identity and Key Material}
 The security-engine policies describe a physically unclonable function (PUF) as one possible source of a device-specific identity~\cite{mohammad2021ftrse}. The distinction between an identifier and a secret key matters here. A repeatable device response can support identification, but its repeatability alone says nothing about who can read it. Both simulators agreed on the enrollment response in our tests of the FTR-SE implementation~\cite{ftrRTL}, but the decode results differed in timing and in the low 12 bits. Establishing key confidentiality would also require checking how derived material is stored and which consumers can obtain it.
@@ -603,12 +603,12 @@ Table~\ref{tab:synth_comparison} separates external figures from our tool output
 \textbf{Donky}~\cite{schilling2020donky} & CVA6 RTL & \texttt{CSR\_MPK} (\texttt{0x046} / DKRU), \texttt{utvec} gate, Sv39 cause 14 & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/donky/vcs}{3/3 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/donky/verilator}{3/3 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/donky/result.md}{No Linux workload} \\
 \textbf{Servas!}~\cite{steinegger2021servas} & CVA6 RTL & \texttt{CSR\_E\_MSID\_0}, \texttt{aw/ar.user} tweak on MRange & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/servas/vcs}{4/4 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/servas/verilator}{4/4 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/servas/result.md}{No full encryption path} \\
 \textbf{D-RI5CY}~\cite{palmiero2018design} & RI5CY RTL & \texttt{TPR}/\texttt{TCR} CSRs, ALU taint prop, pointer trap & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/d_ri5cy/vcs}{4/4 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/d_ri5cy/verilator}{4/4 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/d_ri5cy/result.md}{No SoC workload} \\
-\textbf{OpenTitan}~\cite{opentitan2024} & Ibex RTL & Dual-lockstep, 16-PMP (\texttt{mcause=7}), SECDED & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/opentitan/vcs}{3/3 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/opentitan/verilator}{3/3 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/opentitan/result.md}{No key sideload test} \\
+\textbf{OpenTitan}~\cite{opentitan2024} & Ibex RTL & Dual-lockstep, 16-PMP (\texttt{mcause=7}), SECDED & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/opentitan/vcs}{3/3 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/opentitan/verilator}{3/3 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/opentitan/result.md}{Ibex only} \\
 \textbf{CellIFT}~\cite{solt2022cellift} & Instrumented RTL & Carry, masking and address dependencies & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cellift/vcs}{4/4 precision PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cellift/verilator}{4/4 precision PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/cellift/result.md}{Four directed flows only} \\
 \textbf{JARVIS}~\cite{zoniJarvis2024} & FPGA netlist & Clean 50 MHz reset (\texttt{sysUartTx=1}), no spurious trig & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/jarvis/vcs}{2/2 netlist PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/jarvis/verilator}{2/2 netlist PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/jarvis/result.md}{Reset and idle only} \\
 \textbf{SPEAR-V}~\cite{schrammel2023spear} & CVA6 RTL & \texttt{CSR\_U\_TAG\_MODE/SIZE} (\texttt{MTAG128}), AXI store & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/spearv/vcs}{3/3 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/spearv/verilator}{3/3 HW PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/spearv/result.md}{No enclave workload} \\
 \textbf{Cheshire}~\cite{cheshire2023pulp} & Two SoC builds & PMP off/on, 200 post-reset cycles & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheshire/vcs}{2/2 SoC PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheshire/verilator}{2/2 SoC PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/cheshire/result.md}{Reset window only} \\
-\textbf{Caliptra}~\cite{caliptrahwspec} & SHA RTL & SHA-256 \texttt{abc} (66 cycles), AHB and clearing & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/caliptra/vcs}{3/3 PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/caliptra/verilator}{3/3 PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/caliptra/result.md}{SHA only, no Key Vault} \\
+\textbf{Caliptra}~\cite{caliptrahwspec} & SHA RTL & SHA-256 \texttt{abc} (66 cycles), AHB and clearing & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/caliptra/vcs}{3/3 PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/caliptra/verilator}{3/3 PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/caliptra/result.md}{SHA only} \\
 \textbf{FTR-SE}~\cite{ftrRTL} & PUF RTL & PUF enrollment and decode completion & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/ftr_se/vcs}{2/2 completed, decode 30 cycles} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/ftr_se/verilator}{2/2 completed, decode 286 cycles} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/ftr_se/result.md}{Decode outputs differ} \\ \bottomrule
 \end{tabular}%
 }
@@ -726,7 +726,7 @@ In D-RI5CY, software marks selected input words~\cite{palmiero2018design}. Our t
 \textbf{Design} & \textbf{Identification} & \textbf{Marking or configuration} & \textbf{Tracking or access checks} \\ \midrule
 Servas!~\cite{steinegger2021servas} & Enclave and monitor select private or shared regions\textsuperscript{P} & Range and session settings shape the tweak\textsuperscript{E+R} & AXI user fields carry load and store tweaks\textsuperscript{E} \\
 SPEAR-V~\cite{schrammel2023spear} & Monitor assigns physical pages to an enclave\textsuperscript{P} & Page tags record ownership. Tests set tag mode and base\textsuperscript{E+P} & Page walks locate tags for cached translation checks\textsuperscript{R+P} \\
-Cheshire~\cite{cheshire2023pulp} & \textbf{NR} Sensitive-object selection & Configuration selects the PMP entry count\textsuperscript{R} & \textbf{NA} Per-value tracking \\
+Cheshire~\cite{cheshire2023pulp} & \textbf{NR} Sensitive-object selection & Zero or eight PMP entries configured\textsuperscript{E+R} & \textbf{NA} Per-value tracking \\
 DASICS~\cite{jin2025dasics} & Trusted caller selects library buffers\textsuperscript{P} & Valid bits, address bounds and read/write rights\textsuperscript{E} & Program counter and address select permissions\textsuperscript{E+R} \\
 \midrule
 CHERIoT-Ibex~\cite{amar2023cheriot} & Allocation and capability derivation delimit objects\textsuperscript{P} & Capability tag and object bounds\textsuperscript{E} & Load filter strips a revoked capability tag\textsuperscript{E} \\
@@ -742,8 +742,8 @@ Raft~\cite{wang2023raft} & Compiler and policy select sources and sinks\textsupe
 \midrule
 JARVIS~\cite{zoniJarvis2024} & Application selects operations on keys\textsuperscript{P} & \textbf{NA} Data sensitivity labels & \textbf{NA} Value propagation \\
 \midrule
-OpenTitan~\cite{otkeymgr} & Key manager handles identity and root keys\textsuperscript{P} & Slot policy controls generation and export\textsuperscript{R} & Validity and destination signals govern delivery\textsuperscript{R} \\
-Caliptra~\cite{caliptrahwspec} & Client selects a Key Vault entry\textsuperscript{R} & Entry records permitted destinations\textsuperscript{R} & Read request selects an entry and client\textsuperscript{R} \\
+OpenTitan~\cite{otkeymgr} & Key manager handles identity and root keys\textsuperscript{P} & Slot policy controls generation and export\textsuperscript{R} & Validity and destination signals govern delivery\textsuperscript{E+R} \\
+Caliptra~\cite{caliptrahwspec} & Client selects a Key Vault entry\textsuperscript{E+R} & Entry records permitted destinations\textsuperscript{E+R} & Read request selects an entry and client\textsuperscript{E+R} \\
 FTR-SE~\cite{mohammad2021ftrse} & A PUF can supply device identity\textsuperscript{P} & Challenge seed and operation select the response, not secrecy\textsuperscript{R} & Enrollment matched. Decode timing and low bits differed\textsuperscript{E} \\
 \bottomrule
 \end{tabular}
@@ -771,7 +771,7 @@ Withdrawing authority, clearing metadata, and overwriting payload bytes have dif
 \textbf{Design} & \textbf{Protection and enforcement} & \textbf{Sharing or delivery} & \textbf{Clearing or revocation} \\ \midrule
 Servas!~\cite{steinegger2021servas} & Memory shield binds contents to access context\textsuperscript{P} & Enclaves agree on a shared segment and memory color\textsuperscript{P} & Monitor invalidates page integrity on release. No byte wipe shown\textsuperscript{P} \\
 SPEAR-V~\cite{schrammel2023spear} & Ownership or explicit permission governs access\textsuperscript{P} & The host sets rights for each shared region\textsuperscript{P} & Removed pages are zeroed before reuse\textsuperscript{P} \\
-Cheshire~\cite{cheshire2023pulp} & Configurable CVA6 PMP. Tests cover boot only\textsuperscript{R} & \textbf{NR} Controlled DMA handoff & \textbf{NR} Buffer erasure on reset \\
+Cheshire~\cite{cheshire2023pulp} & CVA6 PMP denied nine requests\textsuperscript{E+R} & \textbf{NR} Controlled DMA handoff & \textbf{NR} Buffer erasure on reset \\
 DASICS~\cite{jin2025dasics} & Checker denies disallowed accesses. Pipeline effects untested\textsuperscript{E} & Caller grants bounded access for a call\textsuperscript{P} & Return releases boundary registers. Buffer contents may remain\textsuperscript{P} \\
 \midrule
 CHERIoT-Ibex~\cite{amar2023cheriot} & Forged authority and out-of-bounds accesses fault\textsuperscript{E} & Local capabilities support delegation scoped to a call\textsuperscript{P} & Tag removal tested. Paper describes heap and stack zeroing\textsuperscript{E+P} \\
@@ -787,8 +787,8 @@ Raft~\cite{wang2023raft} & Monitor checks policy sinks. Extracted logic omits th
 \midrule
 JARVIS~\cite{zoniJarvis2024} & Clock variation and scheduled chaff target leakage. Boot tests alone cannot measure it\textsuperscript{P} & \textbf{NR} Key handoff & \textbf{NR} Key and temporary storage wipe \\
 \midrule
-OpenTitan~\cite{otkeymgr} & Hardware-only output avoids a software key copy\textsuperscript{R} & Sideload interface supplies selected engines\textsuperscript{R} & Disabled preserves slots. Invalid wipes them\textsuperscript{R} \\
-Caliptra~\cite{caliptrahwspec} & Use locks and destination bits gate reads\textsuperscript{R} & Authorized hardware client receives the selected value\textsuperscript{R} & SHA digest clearing tested. Vault clear controls inspected only\textsuperscript{E+R} \\
+OpenTitan~\cite{otkeymgr} & Hardware-only output avoids a software key copy\textsuperscript{R} & DPE routes shares to selected slots\textsuperscript{E+R} & DPE selective clear and wipe tested\textsuperscript{E+R} \\
+Caliptra~\cite{caliptrahwspec} & Use locks and destination bits gate reads\textsuperscript{E+R} & Authorized hardware client receives the selected value\textsuperscript{E+R} & SHA digest clearing tested. Vault clear controls inspected only\textsuperscript{E+R} \\
 FTR-SE~\cite{mohammad2021ftrse} & \textbf{NR} Response confidentiality & AXI maps response words for readout. Recipient checks unverified\textsuperscript{R} & \textbf{NR} Response erasure on reset \\
 \bottomrule
 \end{tabular}
@@ -833,14 +833,64 @@ Raft~\cite{wang2023raft} & Compiler, instruction interface, coprocessor and shad
 \midrule
 JARVIS~\cite{zoniJarvis2024} & FPGA platform, workload and acquisition setup & Activate countermeasures and collect representative traces. & Idle tests cannot establish resistance to key recovery. \\
 \midrule
-OpenTitan~\cite{otkeymgr} & Key manager, lifecycle logic, entropy source and recipient & Provision roots, select the intended engine and clear slots explicitly. & A recipient can misuse a key. Our core tests omit sideloading. \\
-Caliptra~\cite{caliptrahwspec} & Key Vault, boot firmware and hardware clients & Set destinations and locks before exposing a slot. & Local SHA clearing establishes neither vault isolation nor physical resistance. \\
+OpenTitan~\cite{otkeymgr} & Key manager, lifecycle logic, entropy source and recipient & Provision roots, select the intended engine and clear slots explicitly. & A recipient can misuse a key. DPE tests stop at the output ports. \\
+Caliptra~\cite{caliptrahwspec} & Key Vault, boot firmware and hardware clients & Set destinations and locks before exposing a slot. & Vault tests cover one slot and omit physical attacks. \\
 FTR-SE~\cite{ftrRTL} & PUF, enrollment and reconstruction logic, readout controls & Protect enrollment and obtain stable device responses. & RTL cannot verify physical uniqueness, unclonability or environmental stability. \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Of the 102 design--stage assessments, 29 include a simulation observation, 54 rely on publications or implementation inspection alone, 12 remain unresolved, and seven fall outside the selected mechanism. These counts describe evidence coverage. In particular, the five clearing assessments with experimental evidence include metadata changes and local resets. None demonstrates erasure of all copies of a sensitive value.
+Of the 102 design--stage assessments, 39 include a simulation observation, 44 rely on publications or implementation inspection alone, 12 remain unresolved, and seven fall outside the selected mechanism. These counts describe evidence coverage. In particular, the six clearing assessments with experimental evidence include metadata changes and local resets. None demonstrates erasure of all copies of a sensitive value.
+
+\subsection{Security Scenarios and Observed Responses}
+\label{sec:scenarios}
+Table~\ref{tab:scenarios} pairs each threat model in Table~\ref{tab:trust} with a concrete scenario. We distinguish a policy decision, a reported violation and suppression of its effect. For example, HDFI signaled both mismatches but wrote the destination register, whereas the D-RI5CY trap coincided with suppression of the prohibited store. For analysis platforms we ask what was observed. An untested response remains an open question.
+
+\begin{table*}[t]
+\centering
+\caption{Threat Scenarios, Expected Responses and Limits of Our RTL Evidence}
+\label{tab:scenarios}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.157\textwidth}*{3}{>{\raggedright\arraybackslash}p{\dimexpr.281\textwidth-8\tabcolsep/3\relax}}@{}}
+\toprule
+\textbf{Design} & \textbf{Scenario} & \textbf{Expected response or goal} & \textbf{Our observation and scope} \\ \midrule
+Servas!~\cite{steinegger2021servas} & A hostile OS remaps a protected page. & The memory engine should reject a mismatched context. & AXI tweaks observed. Remapping and rejection untested. \\
+SPEAR-V~\cite{schrammel2023spear} & The OS maps an enclave page into an unauthorized context. & Page tags should prevent access. & Tag configuration verified. No adversarial page walk. \\
+Cheshire~\cite{cheshire2023pulp} & A user store targets a read-only range. & PMP should deny the store and permit a read. & PMP decisions matched. No bus or retirement trace. \\
+DASICS~\cite{jin2025dasics} & A library accesses a buffer outside its bounds. & The checker should deny access. & 1,100 permission vectors passed. Pipeline effects untested. \\
+\midrule
+CHERIoT-Ibex~\cite{amar2023cheriot} & A store uses a forged capability or a load exceeds bounds. & No prohibited transfer should reach memory. & No forged store or out-of-bounds read observed. \\
+Donky~\cite{schilling2020donky} & A domain uses a mismatched page key. & Fault before the unauthorized write. & Cause 14 observed with no bypass write. \\
+Protego~\cite{wistoff2023protego} & A DMA master reads a forbidden region. & Return an error without forwarding. & AXI error observed. No downstream read request. \\
+CHERI-Crypt~\cite{jackson2025chericrypt} & An observer reads off-chip enclave data. & Protected contents should remain confidential. & Encrypted execution depended on initialization. Disclosure untested. \\
+\midrule
+D-RI5CY~\cite{palmiero2018design} & A tainted pointer drives a forbidden store. & Trap and suppress the store. & Trap observed with no bypass store. \\
+CellIFT~\cite{solt2022cellift} & A marked input influences an address. & Analysis should expose the dependency. & Address taint observed. No blocking policy tested. \\
+HDFI~\cite{song2016hdfi} & A checked load receives the wrong tag. & Raise an exception and prevent writeback. & Both mismatches flagged. Both loads committed. \\
+RVDFI~\cite{feng2022rvdfi} & A load consumes an unapproved definition. & Reject the writer under the DFI policy. & 262 pruning comparisons passed. Writer authorization untested. \\
+Raft~\cite{wang2023raft} & Tainted input reaches a restricted sink. & The monitor should report the policy violation. & 256 register updates passed. Sink checks untested. \\
+\midrule
+JARVIS~\cite{zoniJarvis2024} & An observer correlates power traces with secret data. & Evaluate leakage under countermeasures. & Reset and idle only. No leakage traces. \\
+\midrule
+OpenTitan~\cite{otkeymgr} & A request lacks hardware selection or targets another slot. & No new key should be delivered to an unselected slot. & DPE output validity matched all nine checkpoints. \\
+Caliptra~\cite{caliptrahwspec} & A client reads a slot outside its destination mask. & Return zero and signal an error. & Eight unauthorized clients denied. One permitted read succeeded. \\
+FTR-SE~\cite{ftrRTL} & An unauthorized reader requests an identity response. & A deployment requiring secrecy needs a readout policy. & No recipient check established. Decode results differed. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+We supplemented the primary tests in Table~\ref{tab:sim_parity} with three isolated RTL experiments. VCS and Verilator agreed on the following observations. Counts are per simulator. We used synthetic data and checked permitted operations alongside denials.
+
+\subsubsection{Cheshire: processor access decisions}
+We instantiated the CVA6 PMP block from Cheshire's dependency tree (revision \texttt{4c02b24}) with zero and eight entries. A read-only top-of-range rule covered $[\texttt{0x1000},\texttt{0x2000})$. We checked user and supervisor reads at and around the boundaries, writes and instruction fetches inside the range, and machine-mode behavior before and after locking. With eight entries, seven decisions allowed access and nine denied it. The zero-entry control allowed all 16. For VCS we replaced a port-width helper with its equivalent conditional expression in a private copy. Verilator used the original RTL. We observed the permission output only.
+
+\subsubsection{Caliptra: Key Vault destination and use controls}
+At revision \texttt{39751d4}, we wrote a known word to slot 3 and enabled client 0 alone. That client read the word. Each of the other eight clients received zero and an error. The firmware-update window temporarily denied the permitted client, and closing it restored access. Setting the use lock through the bus then blocked that client's read and produced an error on a write attempt. These checks concern the vault interface, independently of SHA digest clearing.
+
+\subsubsection{OpenTitan: DPE sideload routing and clearing}
+We exercised the DPE sideload controller at revision \texttt{269ce1b} with deterministic entropy inputs. Nine checks covered initialization, inactive hardware selection, AES and HMAC routing, selective AES clearing, reloading, wipe, attempted reuse and restart. Clearing AES replaced its shares with the supplied pattern while retaining HMAC data. Wipe invalidated the outputs and replaced both tested payloads. A subsequent request did not restore validity until reset and initialization. We connected the controller's FSM error assertion at the block boundary. The experiment excludes top-level alert delivery, entropy quality and copies inside consumers.
 
 %==============================================================================
 \section{Open Challenges and Future Directions}

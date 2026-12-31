@@ -112,7 +112,7 @@ A common run means applying a shared RTL simulation and synthesis flow across de
 \end{itemize}
 
 \subsection{Paper Organization}
-The remainder of this survey is structured as follows: Section~\ref{sec:methodology} details our literature selection scope, evaluation criteria, and twelve-dimensional analysis framework. Section~\ref{sec:background} establishes the background on edge computing constraints, the RISC-V privileged architecture, control-flow integrity, and the adversary threat model. Section~\ref{sec:taxonomy} presents our architectural classification across the five pillars and analyzes the pipeline dataflow mechanics and microarchitectural security interception points across RISC-V edge processors. Section~\ref{sec:isolation} investigates Execution Isolation and TEE architectures. Section~\ref{sec:memory_protection} analyzes Capability-Based Memory Safety, PMP, and Memory Tagging. Section~\ref{sec:ift} evaluates Dynamic Information-Flow Tracking and Data-Flow Integrity. Section~\ref{sec:side_channel} discusses microarchitectural side-channel and speculative execution countermeasures. Section~\ref{sec:root_of_trust} reviews hardware roots of trust (RoTs) and key protection. Section~\ref{sec:comparative_analysis} presents the master comparative tables and quantitative PPA trade-off synthesis. Section~\ref{sec:replication_study} presents our empirical hardware simulation replication study and discrepancy analysis. Section~\ref{sec:open_challenges} outlines open challenges and future research directions. Finally, Section~\ref{sec:conclusion} concludes the paper.
+The remainder of this survey is structured as follows: Section~\ref{sec:methodology} details our literature selection scope, evaluation criteria, and twelve-dimensional analysis framework. Section~\ref{sec:background} establishes the background on edge computing constraints, the RISC-V privileged architecture, control-flow integrity, and the adversary threat model. Section~\ref{sec:taxonomy} presents our architectural classification across the five pillars and analyzes the pipeline dataflow mechanics and microarchitectural security interception points across RISC-V edge processors. Section~\ref{sec:isolation} investigates Execution Isolation and TEE architectures. Section~\ref{sec:memory_protection} analyzes Capability-Based Memory Safety, PMP, and Memory Tagging. Section~\ref{sec:ift} evaluates Dynamic Information-Flow Tracking and Data-Flow Integrity. Section~\ref{sec:side_channel} discusses microarchitectural side-channel and speculative execution countermeasures. Section~\ref{sec:root_of_trust} reviews hardware roots of trust (RoTs) and key protection. Section~\ref{sec:comparative_analysis} presents the master comparative tables and quantitative PPA trade-off synthesis. Section~\ref{sec:replication_study} presents our empirical hardware simulation replication study and discrepancy analysis. Section~\ref{sec:selection} translates the evidence into application-specific selection guidelines. Section~\ref{sec:open_challenges} outlines open challenges and future research directions. Finally, Section~\ref{sec:conclusion} concludes the paper.
 
 %==============================================================================
 \section{Survey Scope and Evaluation Methodology}
@@ -950,6 +950,40 @@ The eight-entry Cheshire build missed its 200~MHz timing target by 0.04~ns. Its 
 
 \subsubsection{Energy per unit of work}
 The Cheshire authors divide interface power by throughput to obtain energy per transferred byte~\cite{cheshire2023pulp}. That value does not isolate PMP energy. For a fixed workload, energy per completed operation is average power multiplied by elapsed time and divided by the number of completed operations over the same interval. Our stored synthesis estimates and directed simulation cycle counts lack a common activity trace and measurement interval. Combining them would give an unsupported energy figure.
+
+\section{Practical Selection Guidelines for RISC-V Applications}
+\label{sec:selection}
+Start with a specific asset and an operation that must be denied. Identify every agent that can reach the asset, including peripherals and privileged software. Table~\ref{tab:selection} maps seven application needs to candidate mechanisms and a check to perform before deployment. The checks are recommendations. Table~\ref{tab:scenarios} records which behaviors we actually observed.
+
+\begin{table*}[t]
+\centering
+\caption{Selecting Sensitive Data Protection by Application and Threat}
+\label{tab:selection}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}>{\raggedright\arraybackslash}p{\dimexpr.34\textwidth-6\tabcolsep\relax}@{}}
+\toprule
+\textbf{Application} & \textbf{Protection need} & \textbf{Candidate and selection criterion} & \textbf{Check before deployment} \\ \midrule
+Constrained IoT node & Bound object access or track untrusted input & Use CHERIoT for object bounds and revocation, or D-RI5CY for a defined taint policy. & Budget pointer and tag storage. Test stale references or a prohibited use of marked input, as applicable. \\ \midrule
+Real-time controller & Isolate tasks or library buffers within a deadline & Use PMP for stable task regions. Consider DASICS when library calls need narrower permissions. & Bound worst-case execution time including policy changes, interrupt handling and denied accesses. \\ \midrule
+Linux gateway & Isolate sensitive services & Consider Donky with a trusted OS, SPEAR-V for a hostile OS, or Servas! for hostile external memory. CHERI-Crypt supports selective encryption. & Verify monitor boot and page ownership where applicable. For CHERI-Crypt, resolve initialization sensitivity and account for the exclusion of full memory replay. \\ \midrule
+DMA-based accelerator & Confine device traffic to assigned buffers & Pair CPU protection such as Cheshire's CVA6 PMP with an independent I/O filter such as Protego. & Check every master route and burst boundary. Drain pending transfers before reassigning buffers. \\ \midrule
+Cryptographic service & Restrict key use or establish device identity & Consider OpenTitan for sideloading, Caliptra for client permissions and FTR-SE for identity. & Check unauthorized recipients and residual copies after clearing. Assess identity stability separately from response secrecy. \\ \midrule
+Instrumented software & Restrict writers or track flows to sensitive sinks & Consider RVDFI for writer policies and Raft for taint tracking. HDFI needs verified exception handling. & Inspect the emitted binary and library coverage. Check that a denied load cannot update its destination. \\ \midrule
+Leakage-sensitive design & Assess signal dependencies and physical leakage & Use CellIFT for RTL flow analysis and JARVIS for complementary FPGA leakage experiments. & Exercise relevant input paths and measure traces on the target platform. Neither tool alone establishes leakage resistance. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Match the mechanism to the trust boundary}
+For a gateway receiving sensor data through DMA, apply both the gateway and accelerator rows. A trusted driver can assign a buffer to a device, restrict its address range and withdraw access before another service reuses the buffer. If the OS is outside the trusted base, the design must also protect the filter configuration from that OS. A CPU enclave alone leaves this configuration question open (Table~\ref{tab:trust}).
+
+\subsection{Check feasibility on the target}
+Compare candidate builds at the same clock target, workload and memory configuration. For example, our eight-entry Cheshire PMP build increased estimated power by only $0.44\%$ but missed the 200~MHz constraint (Table~\ref{tab:power_energy}). A controller with a fixed deadline needs both timing closure and a bound on execution time. For a battery-powered node, compare energy per completed operation using activity from the intended workload.
+
+\subsection{Verify the final effect}
+Pair an allowed operation with a denied one and observe the destination in both cases. For a key service, confirm that the intended engine receives the key and unauthorized clients do not. For a checked load, inspect register writeback as well as the alarm. Our HDFI observations show why an alarm alone is insufficient. Repeat the checks after revocation or reset if the asset outlives the original caller.
 
 %==============================================================================
 \section{Open Challenges and Future Directions}

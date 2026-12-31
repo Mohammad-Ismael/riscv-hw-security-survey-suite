@@ -2,7 +2,7 @@
 
 *Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation*
 
-**15 of 18 complete** · 3 open · Next comment **15** · **Not yet ready for supervisor review**
+**16 of 18 complete** · 2 open · Next comment **17** · **Not yet ready for supervisor review**
 
 Work through the open comments in numerical order. After each approved revision, check the manuscript and run draft-mode TeX and BibTeX checks without generating PDFs. Record the change and verification, update the count and mark the comment complete. Record the commit once published. Keep partial work unchecked.
 
@@ -29,7 +29,8 @@ Work through the open comments in numerical order. After each approved revision,
   - **Verified locally.** Table XII separates published evidence from archived synthesis estimates for 17 designs. Checked seven paired changes, documented conflicting JARVIS totals and limited energy reporting to supported evidence. Draft-mode TeX and BibTeX passed without PDF generation.
 - [x] **14.** Strengthen the existing architectural trade-off analysis by discussing the implications of selective versus region-based protection, protection granularity, metadata overhead, security coverage, and hardware/software complexity.
   - **Verified locally.** Rewrote the analysis around six dimensions with examples from all 17 designs, including paired area and power estimates and timing limitations. Draft-mode TeX and BibTeX passed without PDF output.
-- [ ] **15.** Derive practical design guidelines and recommendations for architects selecting sensitive data protection mechanisms for different RISC-V applications.
+- [x] **15.** Derive practical design guidelines and recommendations for architects selecting sensitive data protection mechanisms for different RISC-V applications.
+  - **Verified locally.** Table XIII maps seven application needs to candidate mechanisms and deployment checks. Added guidance on trust boundaries, target feasibility and enforcement outcomes. Draft-mode TeX and BibTeX passed without PDF generation.
 - [x] **16.** Consider compiler-assisted protection mechanisms. Added RVDFI and Raft as partial reproductions under Pillar 3. The survey covers 17 designs and distinguishes compiler instrumentation from runtime support and RTL verification. The two new tests cover hardware components only. `48e6b76`
 - [ ] **17.** Fix small text in Tables II–VI.
 - [ ] **18.** Remove repetitive content.

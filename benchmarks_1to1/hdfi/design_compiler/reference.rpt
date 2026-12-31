@@ -1,0 +1,164 @@
+ 
+****************************************
+Report : reference
+Design : Rocket
+Version: O-2018.06-SP5-3
+Date   : Thu Dec 31 19:34:38 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+ALU                             611.654398       1    611.654398  h
+CSRFile                        4661.156367       1   4661.156367  h, n
+MulDiv                         1927.359568       1   1927.359568  h, n
+Rocket_DW01_add_0                39.604798       1     39.604798  h
+Rocket_DW01_add_1                39.604798       1     39.604798  h
+Rocket_DW01_ash_0                20.423999       1     20.423999  h
+Rocket_DW01_ash_1                20.068799       1     20.068799  h
+Rocket_DW01_ash_2                19.358400       1     19.358400  h
+Rocket_DW01_ash_3                20.690399       1     20.690399  h
+Rocket_DW01_cmp6_5               25.308001       1     25.308001  h
+SAEDRVT14_AN2B_MM_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.399600       4      1.598400  
+SAEDRVT14_AN2_1    saed14rvt_base_tt0p8v25c
+                                  0.310800      15      4.662000  
+SAEDRVT14_AN2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.310800      44     13.675199  
+SAEDRVT14_AN3_0P5  saed14rvt_base_tt0p8v25c
+                                  0.355200       1      0.355200  
+SAEDRVT14_AN3_1    saed14rvt_base_tt0p8v25c
+                                  0.355200      29     10.300800  
+SAEDRVT14_AN4_1    saed14rvt_base_tt0p8v25c
+                                  0.399600      38     15.184800  
+SAEDRVT14_AO2BB2_V1_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600       1      0.621600  
+SAEDRVT14_AO21B_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.355200      41     14.563200  
+SAEDRVT14_AO21_1   saed14rvt_base_tt0p8v25c
+                                  0.355200       6      2.131200  
+SAEDRVT14_AO22_0P5 saed14rvt_base_tt0p8v25c
+                                  0.532800     953    507.758418  
+SAEDRVT14_AO32_1   saed14rvt_base_tt0p8v25c
+                                  0.444000      45     19.980000  
+SAEDRVT14_AO33_1   saed14rvt_base_tt0p8v25c
+                                  0.532800       2      1.065600  
+SAEDRVT14_AO221_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400    1216    593.894415  
+SAEDRVT14_AO221_2  saed14rvt_base_tt0p8v25c
+                                  0.577200       1      0.577200  
+SAEDRVT14_AO222_1  saed14rvt_base_tt0p8v25c
+                                  0.754800     128     96.614403  
+SAEDRVT14_AOI21_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.266400      61     16.250401  
+SAEDRVT14_AOI22_1P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400      45     21.978001  
+SAEDRVT14_AOI311_1 saed14rvt_base_tt0p8v25c
+                                  0.577200       2      1.154400  
+SAEDRVT14_BUF_S_1  saed14rvt_base_tt0p8v25c
+                                  0.266400    3305    880.452031  
+SAEDRVT14_EN2_1    saed14rvt_base_tt0p8v25c
+                                  0.532800      14      7.459200  
+SAEDRVT14_EO2_0P5  saed14rvt_base_tt0p8v25c
+                                  0.488400      32     15.628800  
+SAEDRVT14_FDPCBQ_V2LP_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.976800       8      7.814400  n
+SAEDRVT14_FDPQB_V2_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.843600     260    219.335994  n
+SAEDRVT14_FDP_V2_1 saed14rvt_base_tt0p8v25c
+                                  0.932400    2875   2680.649966  n
+SAEDRVT14_INV_S_1  saed14rvt_base_tt0p8v25c
+                                  0.177600     984    174.758396  
+SAEDRVT14_MUX2_MM_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.444000       7      3.108000  
+SAEDRVT14_MUX4_V1M_1
+                   saed14rvt_base_tt0p8v25c
+                                  1.065600      14     14.918401  
+SAEDRVT14_ND2B_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600       1      0.621600  
+SAEDRVT14_ND2B_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800       3      0.932400  
+SAEDRVT14_ND2_CDC_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.222000     369     81.918001  
+SAEDRVT14_ND3_0P5  saed14rvt_base_tt0p8v25c
+                                  0.444000       4      1.776000  
+SAEDRVT14_NR2_1    saed14rvt_base_tt0p8v25c
+                                  0.222000      46     10.212000  
+SAEDRVT14_NR2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.222000     212     47.064001  
+SAEDRVT14_NR3_1    saed14rvt_base_tt0p8v25c
+                                  0.444000       5      2.220000  
+SAEDRVT14_NR4_0P75 saed14rvt_base_tt0p8v25c
+                                  0.488400     258    126.007203  
+SAEDRVT14_OA2BB2_V1_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.444000     165     73.260001  
+SAEDRVT14_OA21B_1  saed14rvt_base_tt0p8v25c
+                                  0.355200       2      0.710400  
+SAEDRVT14_OA21_1   saed14rvt_base_tt0p8v25c
+                                  0.355200       2      0.710400  
+SAEDRVT14_OA22_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.399600     106     42.357600  
+SAEDRVT14_OA31_1   saed14rvt_base_tt0p8v25c
+                                  0.399600       9      3.596400  
+SAEDRVT14_OA32_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800       3      1.598400  
+SAEDRVT14_OA33_1   saed14rvt_base_tt0p8v25c
+                                  0.532800       2      1.065600  
+SAEDRVT14_OA221_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400      70     34.188001  
+SAEDRVT14_OAI21_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.266400     639    170.229606  
+SAEDRVT14_OAI22_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800     164     50.971198  
+SAEDRVT14_OAI22_1  saed14rvt_base_tt0p8v25c
+                                  0.310800    2789    866.821161  
+SAEDRVT14_OAI32_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.577200       2      1.154400  
+SAEDRVT14_OAI33_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.666000       1      0.666000  
+SAEDRVT14_OAI311_1 saed14rvt_base_tt0p8v25c
+                                  0.577200       4      2.308800  
+SAEDRVT14_OR2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.310800       9      2.797200  
+SAEDRVT14_OR3_1    saed14rvt_base_tt0p8v25c
+                                  0.355200      24      8.524800  
+SAEDRVT14_OR4_1    saed14rvt_base_tt0p8v25c
+                                  0.399600      24      9.590400  
+SAEDRVT14_TIE0_V1_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       1      0.488400  
+SAEDRVT14_TIE1_4   saed14rvt_base_tt0p8v25c
+                                  0.399600       1      0.399600  
+-----------------------------------------------------------------------------
+Total 64 references                                 14253.909522
+1

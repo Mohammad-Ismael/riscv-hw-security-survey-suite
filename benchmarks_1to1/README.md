@@ -38,3 +38,14 @@ Each architecture folder (`benchmarks_1to1/<arch>/`) contains:
 | [x] | 10 | **Cheshire** | Unprotected CVA6 SoC | [x] | [x] | [x] | [x] | **2/2 SoC parity PASS** (`200` cyc `PMP=0` vs `PMP=8`, `dbg=0`, `uart=1`, `0` errors) in **Our VCS** (`3.510 s` CPU, `1.048 us`) & **Our Verilator** (`459.836 s` bld, `0.075 s` sim); Yosys `176,334` vs `180,821` cells (`+2.54%`); DC SAED14 RVT (`200 MHz`, Base): **2,110.85 kGE** (`WNS 0.00 ns`). See [`cheshire/result.md`](cheshire/result.md) |
 | [x] | 11 | **Caliptra** | Standalone RoT Subsystem (`sha256_core` vs `sha256_ctrl`) | [x] | [x] | [x] | [x] | **3/3 NIST/RoT parity PASS** (`sha256_core` `"abc"` `66` cyc + `zeroize`, `sha256_ctrl` AHB `23` polls + `ZEROIZE`, `0` errors) in **Our VCS** (`0.340 s` CPU, `1.153 us`) & **Our Verilator** (`11.220 s` bld, `0.001 s` sim); Yosys `1,224` vs `2,317` cells; DC SAED14 RVT (`200 MHz`): **9.82 kGE** vs **18.86 kGE** (**+92.16%**, WNS `+0.01 ns`). See [`caliptra/result.md`](caliptra/result.md) |
 | [x] | 12 | **FTR-SE** | Standalone RoT (`PUF_Top` vs `PUF_wrapper`) | [x] | [x] | [x] | [x] | **2/2 PUF parity PASS** (`Enroll` `260` cyc `0x395720baf8ddec05` exact; `ECC Decode` `30` cyc VCS / `286` cyc Verilator, `0` errors) in **Our VCS** (`0.330 s` CPU, `3.045 us`) & **Our Verilator** (`11.737 s` bld, `0.001 s` sim); Yosys `191` vs `590` cells; DC SAED14 RVT (`100 MHz`): `PUF_Top` **3.82 kGE** + `PUF_wrapper` **3.48 kGE** (`LINK-3` documented). See [`ftr_se/result.md`](ftr_se/result.md) |
+
+## Partial reproductions
+
+These two experiments are separate from the 12 primary benchmarks. A completed build or a zero simulator exit code alone does not establish functional parity. Run each candidate's `generate.sh` before its tool scripts.
+
+| # | Design and report | VCS | Verilator | Yosys generic cells | DC SAED 14 nm |
+|---|---|---|---|---|---|
+| 13 | [HDFI](hdfi/result.md) | 4/4 tag comparisons correct, 0/2 mismatches trapped | Same as VCS | 32,381 | Rocket core only, 45.86 kGE, +9.14 ns at 50 MHz |
+| 14 | [CHERI-Crypt](cheri-crypt/result.md) | Control 91 cycles. Encrypted timeout by default, 557 cycles with zero initialization | Control 91 cycles, encrypted 557 cycles | 240,302 vs. 87,497 for CHERI-Proteus | Pending verification |
+
+MEMSEC is a supporting framework in the Servas! evaluation and is counted within that integration.

@@ -1,0 +1,87 @@
+ 
+****************************************
+Report : area
+Design : Rocket
+Version: O-2018.06-SP5-3
+Date   : Thu Dec 31 19:34:32 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'Rocket' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+Number of ports:                         9140
+Number of nets:                         44591
+Number of cells:                        33281
+Number of combinational cells:          27889
+Number of sequential cells:              5351
+Number of macros/black boxes:               0
+Number of buf/inv:                       9022
+Number of references:                      64
+
+Combinational area:               9428.206809
+Buf/Inv area:                     2047.550432
+Noncombinational area:            4825.702713
+Macro/Black Box area:                0.000000
+Net Interconnect area:           21782.202792
+
+Total cell area:                 14253.909522
+Total area:                      36036.112314
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area           Local cell area
+                                  -------------------  ---------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-     Noncombi-  Black-
+                                  Total       Total    national   national   boxes   Design
+--------------------------------  ----------  -------  ---------  ---------  ------  -------------------
+Rocket                            14253.9095    100.0  3960.8796  2907.8004  0.0000  Rocket
+add_64842                            39.6048      0.3    39.6048     0.0000  0.0000  Rocket_DW01_add_1
+add_65964                            39.6048      0.3    39.6048     0.0000  0.0000  Rocket_DW01_add_0
+alu                                 611.6544      4.3   282.0288     0.0000  0.0000  ALU
+alu/add_61328                        65.1348      0.5    65.1348     0.0000  0.0000  ALU_DW01_add_0
+alu/sra_61408                       202.7748      1.4   202.7748     0.0000  0.0000  ALU_DW_rash_0
+alu/sub_61330                        61.7160      0.4    61.7160     0.0000  0.0000  ALU_DW01_sub_0
+csr                                4661.1564     32.7  2210.8092  1724.3184  0.0000  CSRFile
+csr/add_60013                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_34
+csr/add_60162                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_32
+csr/add_60176                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_30
+csr/add_60190                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_28
+csr/add_60204                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_26
+csr/add_60218                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_24
+csr/add_60232                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_22
+csr/add_60246                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_20
+csr/add_60260                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_18
+csr/add_60274                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_16
+csr/add_60288                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_14
+csr/add_60302                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_12
+csr/add_60316                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_10
+csr/add_60330                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_8
+csr/add_60344                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_6
+csr/add_60358                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_4
+csr/add_60372                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_2
+csr/add_60640                        37.9620      0.3    37.9620     0.0000  0.0000  CSRFile_DW01_inc_0
+csr/lte_59973                        42.7128      0.3    42.7128     0.0000  0.0000  CSRFile_DW01_cmp2_1
+div                                1927.3596     13.5   469.5300   193.5840  0.0000  MulDiv
+div/add_0_root_sub_0_root_sub_62085
+                                      5.9052      0.0     5.9052     0.0000  0.0000  MulDiv_DW01_add_2
+div/add_62402                        74.3256      0.5    74.3256     0.0000  0.0000  MulDiv_DW01_add_0
+div/mult_62408                      636.1632      4.5   624.5304     0.0000  0.0000  MulDiv_DW02_mult_0
+div/mult_62408/FS_1                  11.6328      0.1    11.6328     0.0000  0.0000  MulDiv_DW01_add_1
+div/r262                              3.9960      0.0     3.9960     0.0000  0.0000  MulDiv_DW01_inc_0
+div/sll_62433                       230.0808      1.6   230.0808     0.0000  0.0000  MulDiv_DW01_ash_0
+div/srl_62413                       174.3144      1.2   174.3144     0.0000  0.0000  MulDiv_DW_rash_0
+div/sub_62011                        61.7160      0.4    61.7160     0.0000  0.0000  MulDiv_DW01_sub_2
+div/sub_62049                        77.7444      0.5    77.7444     0.0000  0.0000  MulDiv_DW01_sub_1
+ne_64946                             25.3080      0.2    25.3080     0.0000  0.0000  Rocket_DW01_cmp6_5
+r363                                 20.6904      0.1    20.6904     0.0000  0.0000  Rocket_DW01_ash_3
+sll_65253                            19.3584      0.1    19.3584     0.0000  0.0000  Rocket_DW01_ash_2
+sll_65264                            20.0688      0.1    20.0688     0.0000  0.0000  Rocket_DW01_ash_1
+sll_65304                            20.4240      0.1    20.4240     0.0000  0.0000  Rocket_DW01_ash_0
+--------------------------------  ----------  -------  ---------  ---------  ------  -------------------
+Total                                                  9428.2068  4825.7027  0.0000
+
+1

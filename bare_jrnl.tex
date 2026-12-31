@@ -62,9 +62,9 @@ Edge microcontrollers operate under tight power and area budgets. Software instr
 
 To achieve robust, deterministic, and lightweight security, modern computer architects have turned to hardware-assisted security mechanisms. By embedding security semantics directly into the processor core pipeline, registers, bus interfaces, and memory controllers, security invariant checks can execute in parallel with standard instruction decoding and memory access, eliminating software execution bottlenecks. In this context, the open, modular, and royalty-free RISC-V Instruction Set Architecture (ISA) has sparked an unprecedented paradigm shift~\cite{zaruba2019cost}. Unlike proprietary, closed-source commercial architectures (e.g., ARM TrustZone \cite{alves2004trustzone} or Intel SGX \cite{mckeen2013innovative}) where microarchitectural details and hardware implementations are ambiguous proprietary trade secrets, RISC-V provides an open platform with standardized privileged architecture levels~\cite{riscv_priv_spec}. Crucially, RISC-V allows architects to define custom instructions, dedicated Control and Status Registers (CSRs), microarchitectural pipeline hooks, and dedicated coprocessors via standardized interfaces (such as Rocket Custom Coprocessor (RoCC) \cite{asanovic2016rocket} and Advanced eXtensible Interface (AXI4) \cite{ARM_IHI0022H}). Furthermore, the vibrant open-source hardware community has produced silicon-proven, open-source RTL cores across the performance spectrum, ranging from ultra-low-power in-order microcontrollers (e.g., lowRISC Ibex \cite{lowrisc_ibex}, OpenHW Group CV32E40P \cite{openhw_cv32e40p}) to Linux-capable application cores (e.g., OpenHW CVA6 \cite{openhw_cva6}, Berkeley Rocket \cite{asanovic2016rocket}, and BOOM\cite{celio2015boom}).
 
-Despite the rapid emergence of numerous hardware-assisted security proposals for RISC-V, the research landscape remains fragmented and difficult to navigate for edge silicon designers and security practitioners. Specifically, this survey is guided by the following primary research question: How do hardware-assisted mechanisms protect sensitive data in RISC-V edge, IoT, and embedded processors, where are these mechanisms implemented in the processor/SoC architecture, how do they operate, and what architectural and implementation trade-offs arise when balancing security against PPA? Addressing this question requires clarifying where protection units are instantiated, at what granularity they enforce invariants, what hardware/software/OS modifications and PPA costs they incur, and which designs provide verifiable open-source RTL (either with existing design verification artifacts or amenable to custom verification testbenches) for resource-constrained deployment.
+Where do open-source RISC-V processors enforce sensitive-data protection, at what granularity, and at what cost in power, performance, and area (PPA)? We examine these choices under the resource constraints of edge, IoT, and embedded systems.
 
-Surveys of edge computing security~\cite{edge_security_survey2022} and integrated-circuit threats~\cite{akter2023survey} provide context for a processor-level question. When hardware detects a prohibited access, does it prevent the instruction from delivering sensitive data? Answering this question requires tracing the decision to its architectural effect. We examine that link in open-source RISC-V designs for edge, IoT, and embedded systems.
+Surveys of edge computing security~\cite{edge_security_survey2022} and integrated-circuit threats~\cite{akter2023survey} provide context for a processor-level question. When hardware detects a prohibited access, does it prevent the instruction from delivering sensitive data?
 
 \subsection{Related Work}
 \label{sec:related_surveys}
@@ -74,7 +74,7 @@ Brohet and Regazzoni~\cite{brohet2024memory} provide the closest comparison for 
 
 Boubakri and Zouari~\cite{boubakri2025enclaves} compare isolation mechanisms and validation platforms for RISC-V TEEs. C.~Wang et al.~\cite{wang2026accelerators} examine accelerator memory protection and inspect driver code. Kia et al.~\cite{kia2026embedded} compare resource costs on constrained devices, while J.~Wang et al.~\cite{wang2026sca} relate side-channel defenses to reported implementation costs on open RISC-V platforms.
 
-Our contribution is to connect each protection claim to an observable hardware behavior and to identify the limits of each test. For example, the HDFI experiment follows a tag mismatch through register writeback. The DASICS experiment ends at the permission output, leaving pipeline enforcement unresolved. We report these as partial reproductions and identify the hardware boundary used for each cost estimate (Section~\ref{sec:partial_reproductions}).
+We compare what each study claims with the hardware behavior a test can establish. Section~\ref{sec:partial_reproductions} explains where component tests leave system behavior unresolved.
 
 \begin{table*}[t]
 \centering
@@ -112,14 +112,14 @@ A common run means applying a shared RTL simulation and synthesis flow across de
 \end{itemize}
 
 \subsection{Paper Organization}
-The remainder of this survey is structured as follows: Section~\ref{sec:methodology} details our literature selection scope, evaluation criteria, and twelve-dimensional analysis framework. Section~\ref{sec:background} establishes the background on edge computing constraints, the RISC-V privileged architecture, control-flow integrity, and the adversary threat model. Section~\ref{sec:taxonomy} presents our architectural classification across the five pillars and analyzes the pipeline dataflow mechanics and microarchitectural security interception points across RISC-V edge processors. Section~\ref{sec:isolation} investigates Execution Isolation and TEE architectures. Section~\ref{sec:memory_protection} analyzes Capability-Based Memory Safety, PMP, and Memory Tagging. Section~\ref{sec:ift} evaluates Dynamic Information-Flow Tracking and Data-Flow Integrity. Section~\ref{sec:side_channel} discusses microarchitectural side-channel and speculative execution countermeasures. Section~\ref{sec:root_of_trust} reviews hardware roots of trust (RoTs) and key protection. Section~\ref{sec:comparative_analysis} presents the master comparative tables and quantitative PPA trade-off synthesis. Section~\ref{sec:replication_study} presents our empirical hardware simulation replication study and discrepancy analysis. Section~\ref{sec:selection} translates the evidence into application-specific selection guidelines. Section~\ref{sec:open_challenges} outlines open challenges and future research directions. Finally, Section~\ref{sec:conclusion} concludes the paper.
+Sections~\ref{sec:methodology}--\ref{sec:taxonomy} describe the survey method, threat landscape, and classification. Sections~\ref{sec:isolation}--\ref{sec:root_of_trust} examine the five pillars. Sections~\ref{sec:comparative_analysis} and~\ref{sec:replication_study} compare design trade-offs and experimental evidence. Section~\ref{sec:selection} gives selection guidelines, followed by open challenges and conclusions in Sections~\ref{sec:open_challenges} and~\ref{sec:conclusion}.
 
 %==============================================================================
 \section{Survey Scope and Evaluation Methodology}
 \label{sec:methodology}
 %==============================================================================
 
-To ensure accuracy, transparency, and reproducibility, we established a structured literature selection and technical evaluation methodology guided by the primary research question stated in Section~\ref{sec:introduction}.
+To answer the question in Section~\ref{sec:introduction}, we screened designs and assessed the evidence for each protection claim.
 
 \subsection{Digital Libraries and Search Strategy}
 We queried seven major peer-reviewed digital libraries and systems venues: IEEE Xplore, ACM Digital Library, Scopus, Web of Science, ScienceDirect, SpringerLink, and USENIX \cite{ieeexplore, acmdl, scopus, wos, sciencedirect, springerlink, usenix}. Because open-source RISC-V edge hardware security is a rapidly evolving field, we imposed no publication-year restriction, welcoming every qualifying study regardless of publication date. 
@@ -132,7 +132,7 @@ We queried seven major peer-reviewed digital libraries and systems venues: IEEE 
 % \end{quote}
 
 \subsection{Inclusion and Exclusion Criteria}
-Every candidate paper retrieved from the search was screened against five mandatory inclusion criteria; a paper was retained only if \emph{all five} conditions were satisfied:
+We required each candidate to meet all five criteria.
 \begin{enumerate}
     \item \textbf{RISC-V Based:} The proposed architecture targets or extends the RISC-V ISA.
     \item \textbf{Edge, IoT, and Embedded Processors:} The design targets edge, IoT, or embedded RISC-V processors (from bare-metal/RTOS microcontrollers to Linux-capable embedded SoCs).
@@ -141,7 +141,7 @@ Every candidate paper retrieved from the search was screened against five mandat
     \item \textbf{Open-Source Synthesizable Hardware Code:} The work provides publicly accessible open-source hardware code (RTL); pre-existing design verification (DV) collateral is preferred but not mandatory provided the RTL is sufficiently documented to develop custom verification testbenches.
 \end{enumerate}
 
-Conversely, papers were discarded if they met any of the following exclusion criteria: (1) non-RISC-V architectures. (2) purely software-based security mechanisms without a hardware implementation. (3) security mechanisms that do not address sensitive-data protection. (4) conceptual architectures lacking a hardware implementation. (5) implementations targeting exclusively datacenter or cloud servers without applicability to edge, IoT, or embedded processors. (6) attack-only analyses without implementing or evaluating a hardware defense. (7) papers without publicly accessible RTL code (designs lacking upstream DV collateral are retained if custom verification testbenches can be constructed). (8) works whose available implementation is insufficient to understand or evaluate the proposed hardware mechanism. (9) duplicate publications. and (10) extended versions of the same architecture (carefully deduplicated so each architecture is counted once).
+These criteria exclude software-only proposals, conceptual designs, attack-only studies without a hardware defense, and server-only implementations with no embedded application. We excluded releases with insufficient implementation detail for evaluation and counted duplicate or extended publications of the same architecture only once.
 
 We selected designs by mechanism and implementation availability without fixing the sample size. Seventeen designs met the scope criteria. We retain the original 12 as the primary comparison set and report HDFI~\cite{song2016hdfi}, CHERI-Crypt~\cite{jackson2025chericrypt}, DASICS~\cite{jin2025dasics}, RVDFI~\cite{feng2022rvdfi}, and Raft~\cite{wang2023raft} separately in Table~\ref{tab:partial_reproductions}. We classify a reproduction as partial when a directed test exercises the mechanism but the test covers only a component, a required behavior fails, or the outcome depends on simulator settings. MEMSEC~\cite{werner2017memsec} supplies a memory encryption framework used in the Servas! evaluation~\cite{steinegger2021servas}. Our separate MEMSEC experiment does not increase the RISC-V design count. The original MEMSEC evaluation used an ARM-based Zynq platform.
 
@@ -187,7 +187,7 @@ To enforce spatial memory isolation in systems lacking virtual memory MMUs, the 
 Standard PMP suffers from a critical architectural limitation: M-mode possesses default ambient authority over all memory unless explicitly locked, and locked entries apply identically to both M-mode and lower modes. This prevents M-mode from enforcing execute-only or read-only boundaries between itself and untrusted software contexts. To address this, RISC-V International standardized \emph{Enhanced PMP (Smepmp)}, introducing rule inversion and dedicated M-mode execute-never ($MX$) permissions, enabling formal privilege separation between the security monitor and operating systems.
 
 \subsection{Compiler-Assisted Protection}
-A compiler can identify operations that need protection and emit instructions that convey a policy to hardware. For example, in HDFI a compiler can select a checked load and encode the expected tag~\cite{song2016hdfi}. In CHERIoT, the compiler can derive a capability with bounds for a particular object~\cite{amar2023cheriot}. Both approaches depend on the compiler preserving the intended checks through optimization and code generation.
+In HDFI a compiler can select a checked load and encode the expected tag~\cite{song2016hdfi}. In CHERIoT, the compiler can derive a capability with bounds for a particular object~\cite{amar2023cheriot}. Both approaches depend on the compiler preserving the intended checks through optimization and code generation.
 
 Other designs place this responsibility elsewhere. DonkyLib can isolate precompiled code~\cite{schilling2020donky}, and DASICS can confine a library without rebuilding it~\cite{jin2025dasics}. CellIFT instruments the hardware description during design verification~\cite{solt2022cellift}. We distinguish these roles from compiler instrumentation of the application.
 
@@ -270,11 +270,9 @@ Figure~\ref{fig:soc_architecture} traces three independent routes. A CPU checks 
 \label{sec:taxonomy}
 %==============================================================================
 
-To evaluate how open-source RISC-V edge, IoT, and embedded processors defend sensitive data against software exploits, physical tampering, and microarchitectural side channels, this section establishes our architectural classification and analyzes the hardware dataflow mechanics through which protection mechanisms intercept execution across the core pipeline and SoC interconnect.
-
 \subsection{Classification of Hardware Security Pillars}
 \label{sec:pillars_taxonomy}
-Figure~\ref{fig:taxonomy_tree} assigns each design to one pillar according to the protection mechanism examined in this survey. A design can also implement mechanisms from other pillars. A column groups related functions. For example, Caliptra restricts key use, whereas FTR-SE can supply a device identity~\cite{caliptrahwspec,ftrRTL}.
+Figure~\ref{fig:taxonomy_tree} assigns each design to one pillar according to the protection mechanism examined in this survey. A design can also implement mechanisms from other pillars. For example, Caliptra restricts key use, whereas FTR-SE can supply a device identity~\cite{caliptrahwspec,ftrRTL}.
 \begin{enumerate}
     \item \textbf{Execution isolation and compartmentalization.} Which code may access a protected region? Enclave boundaries and library compartments separate principals that share a processor (Section~\ref{sec:isolation}).
     \item \textbf{Memory protection, capabilities, and tagging.} Which addresses may a pointer, protection domain, or peripheral access? Capabilities, domain tags, and I/O filters enforce these limits (Section~\ref{sec:memory_protection}).
@@ -474,7 +472,7 @@ The security-engine policies describe a physically unclonable function (PUF) as 
 Tables~\ref{tab:master_comparison} and~\ref{tab:ppa_comparison} compare the architecture and costs of the 12 primary designs. Table~\ref{tab:threat_coverage} distinguishes enforcement from observation across eleven threat categories. Table~\ref{tab:trust} extends the trust analysis to the five partial reproductions.
 
 \subsection{Master Architectural Comparison Matrix}
-Table~\ref{tab:master_comparison} serves as the structural and implementation blueprint across the 12 primary designs, detailing each design's target core, protection target, threat model, microarchitectural location, enforcement mechanism, granularity, hardware modifications, software/OS roles, PPA overhead, deployment suitability, and verified repository. A processor can check individual operands, while a key manager can restrict where a derived key goes. These controls address different questions. A peripheral authorized to use a key may still need a separate memory access policy for its input and output buffers.
+A key manager may restrict which peripheral receives a key, yet the peripheral may still need a separate access policy for its input and output buffers. Table~\ref{tab:master_comparison} identifies where each design enforces its policy and what software must configure.
 
 \begin{table*}[t]
 \centering
@@ -617,7 +615,7 @@ The companion repository contains our testbenches, scripts and benchmark reports
 \subsection{Cross-Architectural Simulation and Synthesis Verification Results}
 Table~\ref{tab:sim_parity} reports our checks. We adapted upstream cases where available and constructed directed stimuli for specific behaviors. For example, Protego includes upstream AXI cases and a reconstructed DMA example. The counts refer to local test groups. CellIFT required generating the instrumented RTL before rerunning both simulators. For FTR-SE, both simulators completed enrollment in 260 cycles. Decode took 30 cycles in VCS and 286 in Verilator. The low 12 bits were \texttt{0x503} and \texttt{0x000}, respectively. Both completion checks passed because the harness did not require a common reference response.
 
-Table~\ref{tab:synth_comparison} separates external figures from our tool outputs. Our kGE and relative changes are derived from the reported cell areas or counts. Clock rates in the DC column are constraints. Negative slack means the target was missed. We use the minimum slack among reported paths. Linked reports provide the original run context. Where summaries differ, we use the raw tool output.
+For Table~\ref{tab:synth_comparison}, we use the minimum reported path slack. Negative slack indicates a missed clock target. The linked reports document the run conditions, and raw tool output takes precedence over conflicting summaries.
 
 \begin{table*}[t]
 \centering
@@ -667,7 +665,7 @@ Table~\ref{tab:synth_comparison} separates external figures from our tool output
 
 \subsection{Partial Reproductions}
 \label{sec:partial_reproductions}
-We generated Verilog from the released Chisel and SpinalHDL sources and used the same directed testbench in both simulators for each design. Table~\ref{tab:partial_reproductions} reports these experiments separately from the primary suite. For RVDFI and Raft, we inspected the instrumentation sources and supplied inputs directly to extracted logic. Neither experiment compiled an application with the modified toolchain.
+For the experiments in Table~\ref{tab:partial_reproductions}, we generated Verilog from the released Chisel and SpinalHDL sources and used the same directed testbench in both simulators for each design. For RVDFI and Raft, we inspected the instrumentation sources and supplied inputs directly to extracted logic. Neither experiment compiled an application with the modified toolchain.
 
 \begin{table*}[t]
 \centering
@@ -715,8 +713,6 @@ Werner et al.~\cite{werner2017memsec} describe replay protection using an Ascon 
 An internal error signal asserted on the final beat of the replay read. All eight AXI responses indicated \texttt{OKAY}, and none of the returned words matched the corresponding earlier plaintext. The testbench expected \texttt{SLVERR} on every beat, an assumption we could not validate against the interface specification. Four assertions at time zero and four internal error events before the first write completed further limit interpretation. The experiment is inconclusive about end-to-end replay protection.
 
 \subsection{Empirical Discrepancy Analysis and Toolchain Realities}
-Our empirical simulation campaign reveals three critical insights concerning the gap between published hardware security metrics and open-source verification realities:
-
 \subsubsection{ASIC Standard Cell Libraries vs. Open-Source FPGA/Generic Synthesis}
 A common library reduces one source of variation. The paired DC estimates compare different changes: D-RI5CY adds $3.18\%$ core area, SPEAR-V adds $1.89\%$, and the instrumented CellIFT and hardened OpenTitan cores occupy $3.19\times$ and $4.20\times$ their respective baselines. These ratios do not rank complete systems.
 \begin{itemize}
@@ -1010,8 +1006,6 @@ Pair an allowed operation with a denied one and observe the destination in both 
 \label{sec:open_challenges}
 %==============================================================================
 
-Despite tremendous recent advancements, several pivotal architectural and verification challenges must be resolved to mature hardware-assisted security for mass commercial edge deployment.
-
 \subsection{Bridging Core Capabilities to System Interconnects}
 While core-level capability models like CHERIoT successfully protect registers and L1 cache transactions, capability security properties dissolve once memory requests traverse standard system interconnects (AXI4, TileLink, Wishbone). Current SoCs strip capability tags when interacting with standard DMA engines, external DDR controllers, and peripheral bridges. Establishing standardized, bus-level capability propagation protocols (CHERI-enabled AXI extensions) is a vital open research priority.
 
@@ -1032,9 +1026,9 @@ With the standardization of NIST Post-Quantum Cryptography algorithms (ML-KEM, M
 \label{sec:conclusion}
 %==============================================================================
 
-Protecting sensitive data requires checking both the decision to allow an operation and the path that the data follows. The five pillars distinguish mechanisms that isolate code, constrain memory accesses, track information flow, limit physical leakage, and protect keys.
+A violation signal alone cannot establish that sensitive data stayed protected. In our HDFI tests, a tag mismatch raised a flag while the load still updated its destination register. This distinction matters when selecting a design and when deciding where to observe the result of a test.
 
-We surveyed 17 open-source RISC-V designs, with 12 primary hardware evaluations and five partial reproductions. The papers describe intended protection. Our HDFI test illustrates why a test must follow a mismatch through writeback. CHERI-Crypt shows how initialization choices can change the outcome of an encrypted execution test. DASICS illustrates the distinction between checking a permission and enforcing it in the pipeline. For RVDFI and Raft, a remaining question is whether the compiler emits the expected operations on every relevant program path. The lifecycle comparison exposes two gaps in the test suite. It does not follow a complete transfer of authority between principals or verify erasure of every copy after use. The supporting MEMSEC experiment left replay handling unresolved. For hardware roots of trust, future evaluations should trace a key from its source to its authorized consumer and verify which copies remain after use.
+Across the 17 designs, two gaps remain in our lifecycle tests. We have yet to trace a complete transfer of authority between principals or verify erasure of every copy after use. Key delivery offers a concrete test for both questions. An evaluation could follow a key from its source to the authorized consumer, then check which copies remain accessible after revocation. Other unresolved questions concern reset-dependent behavior in CHERI-Crypt, pipeline enforcement in DASICS, compiler coverage in RVDFI and Raft, and replay handling in the supporting MEMSEC experiment.
 
 %==============================================================================
 \section*{Acknowledgment}

@@ -14,6 +14,12 @@ The primary evaluation uses four tools. Archived VCS results cover the original 
 
 ---
 
+## Licensing and redistribution
+
+See [third-party notices and the 17-case licensing inventory](THIRD_PARTY_NOTICES.md) for pinned sources, component licenses, attribution and unresolved permissions. The [upstream license copies](LICENSES/) apply to their respective components. No blanket license is granted for the survey repository. Check permissions before distributing source, generated builds, figures or archived reports.
+
+The [remaining verification checklist](VCS_DC_CHECKLIST.md) separates the 17 pending simulator work items, including six paired comparisons, from four synthesis follow-ups. The fresh Linux audit below covers Verilator and Yosys.
+
 ## Run all 17 designs
 
 From the repository root on x86-64 Linux, install the dependencies in the [suite guide](repositories/README.md). Then run

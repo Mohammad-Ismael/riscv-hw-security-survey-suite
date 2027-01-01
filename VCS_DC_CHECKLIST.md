@@ -1,6 +1,8 @@
 # Remaining VCS and Design Compiler checks
 
-Baseline [322836a](https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/322836a) · 17 designs · 17 VCS work items · 3 DC follow-ups. Numbers follow the [benchmark tracker](benchmarks_1to1/README.md). Each design links to its evidence and setup.
+Baseline [09d99b4](https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/09d99b4c474cdab164f923ae6f929a20ef55e611) · 17 designs · 17 VCS work items · 4 DC follow-ups. Numbers follow the [benchmark tracker](benchmarks_1to1/README.md). Each design links to its evidence and setup.
+
+The [fresh Linux audit](README.md#fresh-linux-audit) reproduced 17/17 evidence records using open-source tools. Those runs do not complete the pending items below. The six comparisons are subchecks of the 17 designs. Keep original and experimental builds separate. Do not publish new vendor logs without [clearance](THIRD_PARTY_NOTICES.md).
 
 ## Before running
 
@@ -29,7 +31,18 @@ Counts below are prior observations for comparison. Check a box after recording 
 - [ ] 16 [RVDFI](benchmarks_1to1/rvdfi/result.md) — Run `tb_extended.sv` for 22,815 comparisons. Review both newest-entry invalidation discrepancies and the final assertion. Original 262 already ran.
 - [ ] 17 [Raft](benchmarks_1to1/raft/result.md) — Run `tb_extended.sv` for 258,048 operand/tag combinations plus 61 dependent updates. Check full state, idle and reset. Original 256 already ran.
 
-## DC — three unresolved items
+### Paired VCS subchecks for the six experimental findings
+
+Use the [variant definitions](repositories/variants/build.py) and [scope notes](repositories/variants/README.md) to identify changes. The Python driver runs open-source tools only. Prepare equivalent VCS file lists in isolated copies and record any adaptation. The targets below are prior Verilator observations. Preserve timeouts, unknown states and assertion failures in the results.
+
+- [ ] 04 Servas! Compare the exact baseline and variant source lists, including the mask grouping and 64-byte block indexing. Expect 0/6 versus 6/6 data-side tweaks. Fetch and memory engine behavior remain outside this test.
+- [ ] 05 D-RI5CY Compare all 32 trials. The store gate suppressed 15 writes and preserved 17 controls with an always-ready target. Check handler entry and actual bus acceptance independently.
+- [ ] 07 CellIFT Reproduce the native 87/97 exact masks first. Run the separate monitor and 559 additional reset-equivalent executions. Compare the four ordered stores per trial and retain divergence and missing-dependency checks. The refined 97/97 is offline evidence only.
+- [ ] 09 SPEAR-V Compare 57/63 versus 63/63 with separate address-space and enclave identifiers. Confirm the six restored traps and no prohibited target transfer. Do not infer cross-context sharing.
+- [ ] 13 HDFI Verify register-array identification in both elaborations. With the revised exception path, expect 186 aligned mismatches to trap without writing and all 186 matching controls to commit.
+- [ ] 16 RVDFI Compare the original 262 cases and 22,815 extended checks before and after entry-zero invalidation. Check both stale hits explicitly. Passing the buffer test cannot establish writer authorization.
+
+## DC — four unresolved items
 
 Use the design's `design_compiler/run_dc.sh` in an isolated copy. Check linking, intended hierarchy, black boxes and warnings before accepting area, timing or power.
 
@@ -39,6 +52,10 @@ Use the design's `design_compiler/run_dc.sh` in an isolated copy. Check linking,
 - [ ] 12 FTR-SE — Resolve the 32-to-8-bit Challenge_Seed connection (LINK-3) in a documented build copy. Verilator verified the low byte in both variants. Confirm this in VCS, then map the linked wrapper and core at 100 MHz. Check inclusion of the core before comparing area or power. Do not sum the old separate reports.
 
 No other DC rerun is currently identified for 01–03, 05–07, 09, 11 or 13–17. Preserve reported timing misses for Protego, CHERIoT-Ibex and Cheshire. A missed constraint is a measured result. MEMSEC replay is a separate supporting GHDL experiment.
+
+### Optional extensions outside the four DC follow-ups
+
+Before claiming an area or timing cost for any of the five RTL changes, map matched original and modified builds with equal boundaries and constraints. Investigate the D-RI5CY loop before interpreting its generic counts. The CellIFT replay monitor is separate from the native design. Energy per operation needs workload activity, elapsed time and completed operations for the same interval.
 
 ## Closeout
 

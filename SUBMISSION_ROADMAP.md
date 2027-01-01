@@ -148,6 +148,13 @@ An isolated LaTeX build produced 16 pages including references. The repository t
 
 **Reviewer finding.** The source meets the tested length and structure checks. Author declarations and publisher proofs remain open. These three passes are self-reviews, not independent external peer reviews.
 
+## Repository release gates
+
+- [x] Record the [17-case licensing inventory](THIRD_PARTY_NOTICES.md), attribution notices and component license copies. Preserve the existing evidence.
+- [x] Reconcile the [experiment checklist](VCS_DC_CHECKLIST.md) with the six variant comparisons and four DC follow-ups. These are pending experiments.
+- [ ] Authors and institution resolve the inventory's ownership, third-party and report permissions before a public release archive.
+- [ ] Repository owner confirms credential rotation and authenticated access before publishing. Never include credentials in the remote URL, scripts or release files.
+
 ## Repeat before release
 
 Read the question again. For each changed claim identify the asset, actor, check, observable effect, baseline and evidence. If any of these are missing, qualify the claim or withhold it. Recheck the linked records, all 18 comments, references, page count and journal instructions. Compare the shared files against the published Git commit and Overleaf after each sync. Keep this roadmap and benchmark data on GitHub only.

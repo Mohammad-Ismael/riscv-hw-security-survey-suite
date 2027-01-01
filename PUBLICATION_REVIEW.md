@@ -41,6 +41,10 @@ History cleanup cannot recall prior clones or cached copies. Check applicable te
 
 Local upstream checkouts contain different licenses, including Apache 2.0, Solderpad, MIT, MulanPSL, ISC and GPL notices. These licenses do not apply uniformly to all submodules or grant rights to unrelated papers, design libraries or vendor outputs. No blanket repository license was established. Check copied and adapted files individually before offering a source distribution. No new license was applied on behalf of the authors.
 
+## Repository release review
+
+See the [17-case inventory and attribution notices](THIRD_PARTY_NOTICES.md) for the audited revisions and the 97 archived reports. The upstream evidence does not resolve ownership of survey-authored work or grant blanket permission for public distribution. Keep the release on hold pending the approvals listed there.
+
 ## Author decisions
 
 Confirm author details, funding, coauthor approval, exclusivity, originality and any necessary permissions. Confirm approval for page charges and the publishing agreement. These are author or institutional decisions. No declaration was signed and no submission was made.

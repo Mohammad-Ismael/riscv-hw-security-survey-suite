@@ -1,5 +1,7 @@
 # Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation
 
+Use the current LaTeX and bibliography to build the survey. The tracked PDF is an earlier version. See [publication and reuse notes](PUBLICATION_REVIEW.md) before redistributing any repository material.
+
 This repository supports a technical survey of **17 cases** (15 processor or subsystem designs and two evaluation platforms) for embedded, IoT and edge systems. The [benchmark tracker](benchmarks_1to1/README.md) separates 12 primary benchmarks from five partial reproductions. Each report distinguishes published results from local observations and describes the tested hardware boundary. A passing component test alone does not establish system-level enforcement.
 
 See the [evidence matrix and archived measurements](EVIDENCE.md) and [submission roadmap](SUBMISSION_ROADMAP.md).

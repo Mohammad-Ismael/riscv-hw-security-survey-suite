@@ -20,7 +20,7 @@ The supervisor's revised requirements govern eligibility. The scope includes emb
 - [x] **4. Comparison.** Recompute the seven paired changes, separate power from energy and retain unresolved or provisional results. See the second review pass below.
 - [x] **5. Writing.** The abstract names the tested components and the missing timing margin. The introduction connects the data lifecycle to the observation point. The conclusion identifies remaining authority-transfer and erasure gaps.
 - [x] **6. Critical review.** Apply the five simulated perspectives below. These are separate readings by one assistant. No external votes or acceptance decisions were obtained.
-- [x] **7. Manuscript checks.** Inspect the rendered 16-page article and the journal instructions. Author declarations, originality screening and administrative checks are separate open items below.
+- [x] **7. Manuscript checks.** Inspect the rendered 16-page article and the journal instructions. Author declarations, publisher screening and administrative checks are separate open items below.
 - [ ] **8. Licensed follow-up.** Await license availability and permission to run the tools. Follow [the saved list](VCS_DC_CHECKLIST.md) in isolated workspaces. No new Synopsys run informed this revision.
 
 ### Eligibility and exclusions by case
@@ -102,7 +102,8 @@ The local Overleaf installation produced 16 pages including references. The revi
 - [x] Check draft-mode pagination including references, table order, three figures, citation resolution, local paths and overflow warnings. Current build uses 16 pages. This is the authors' ceiling, not the journal's free allowance.
 - [x] Inspect all 16 rendered pages, including 13 tables and three figures. Recheck affected pages after layout changes.
 - [ ] Authors confirm current affiliation, membership grades, corresponding author and contact, author order, funding, disclosure completeness and approval of claims. Verify identifiers and declarations in the submission portal.
-- [ ] Check originality, overlap with the authors' previous publications and thesis, third-party rights (including repository copies), and absence of simultaneous submission. No independent similarity report was obtained.
+- [x] Complete the [local overlap and publication rights review](PUBLICATION_REVIEW.md) for the manuscript and inventory repository material separately.
+- [ ] Authors confirm originality and exclusive submission. Obtain institutional clearance for repository copies and tool outputs or limit distribution to authorized material.
 - [ ] Confirm budget for mandatory overlength charges. The posted rate is USD 175 per published page beyond eight, or USD 1,400 if the published version has 16 pages. Recheck the rate and final typeset count.
 
 **Reviewer finding.** The source meets the tested length and structure checks. Author declarations and final visual quality remain open. These three passes are self-reviews, not independent external peer reviews.

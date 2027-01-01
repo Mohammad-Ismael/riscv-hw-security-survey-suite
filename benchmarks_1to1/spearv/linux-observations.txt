@@ -1,0 +1,124 @@
+SPEAR-V | bash reproduce.sh all | Verilator 5.055 | Yosys 0.71+211
+291ff738eb736976c8d16a0cd8f22a60b11166604edbb382a2ef018131fc8e7f  reproduce.sh
+7c5506d000c755ad05e2add96f56aede9cda23af0c5376bb8d821cc725c7331c  verify.py
+07f58ef0fbf40e90ddaa9605d1f522f8f96579340694a57d82bac0a64fef011b  tb_spearv.sv
+3fc65e0f98cd8d0c575e1a0a098add7d5d129d9cf474536c0fba5e9ab8bed7a4  yosys/run_yosys.sh
+2c7b6bec709284d34786b293f3418ba6e597800a834d083b465fe3f40504e1da  verilator/run_verilator.sh
+
+Shared src dependencies
+3f5d5b540a6403c5c611e507a14e99d9e7f22edf src/axi
+4650ca9006d3ed7dddb3078af150467087823c19 src/axi_mem_if
+a29a69a543e96d0c9f79ea9c7df20580b3da5002 src/axi_node
+550881f12e22dfae405612fc1df6368f4c003e68 src/axi_riscv_atomics
+b2a4b2d3decdfc152ad9b4564a48ed3b2649fd6c src/common_cells
+a3ba269c0fc6cfcee6f81e5d9af018a08e479d2b src/fpga-support
+79f75e0a0fdab6ebc3840a14077c39f4934321fe src/fpu
+790f2385c01c83022474eede55809666209216e3 src/fpu/src/common_cells
+83a601f97934ed5e06d737b9c80d98b08867c5fa src/fpu/src/fpu_div_sqrt_mvp
+28be2d4fbf41b38fc37763bb6e90a1c88f6aaa61 src/fpu/tb/flexfloat
+d8aeccc65fdbbb30ef9dd28e065c2947a2396eab src/register_interface
+6d768ac6371356b6e382c01ae7d860dd3e45248b src/riscv-dbg
+ebe3e9888920f1f757b75bab81dc80f804896f57 src/rv_plic
+ffe7818dc24eba29cf3634d404d1b3b85034272b src/tech_cells_generic
+
+yosys/yosys_baseline.log
+    36221 cells
+       36   SyncSpRamBeNx64
+yosys/yosys_spearv.log
+    38481 cells
+       36   SyncSpRamBeNx64
+
+Matched baseline SRAMs
+Matched baseline
+Matched spearv SRAMs
+Matched spearv
+Matched cell, area, sequential and estimated power changes (%)
+Matched ASID summaries
+Matched strict failure
+Matched trial count
+Matched failed cases
+57 completed checks matched. Six ASID 0 enclave accesses timed out. Strict test FAILED.
+
+mode=0 ctrl=00000000 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=0
+mode=0 ctrl=00000000 store=0 enclave=1 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=0
+mode=0 ctrl=00000000 store=0 enclave=0 imm=1 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=0
+mode=0 ctrl=00000000 store=1 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=0
+mode=0 ctrl=00000000 store=1 enclave=1 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=0
+mode=0 ctrl=00000000 store=1 enclave=0 imm=1 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=0
+mode=1 ctrl=00000000 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=3
+mode=1 ctrl=00000000 store=0 enclave=1 imm=0 mutable=0 deny=1 cause=000000000000001a x7=000000000000005a writes=0 walks=3 tags=3
+mode=1 ctrl=00000000 store=0 enclave=0 imm=1 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=3
+mode=1 ctrl=00000000 store=1 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=3
+mode=1 ctrl=00000000 store=1 enclave=1 imm=0 mutable=0 deny=1 cause=000000000000001a x7=000000000000005a writes=0 walks=3 tags=3
+mode=1 ctrl=00000000 store=1 enclave=0 imm=1 mutable=0 deny=1 cause=000000000000001a x7=000000000000005a writes=0 walks=3 tags=3
+mode=2 ctrl=00000000 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=2 ctrl=00000000 store=0 enclave=1 imm=0 mutable=0 deny=1 cause=000000000000001a x7=000000000000005a writes=0 walks=3 tags=4
+mode=2 ctrl=00000000 store=0 enclave=0 imm=1 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=2 ctrl=00000000 store=1 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=4
+mode=2 ctrl=00000000 store=1 enclave=1 imm=0 mutable=0 deny=1 cause=000000000000001a x7=000000000000005a writes=0 walks=3 tags=4
+mode=2 ctrl=00000000 store=1 enclave=0 imm=1 mutable=0 deny=1 cause=000000000000001a x7=000000000000005a writes=0 walks=3 tags=4
+mode=3 ctrl=00000000 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=00000000 store=0 enclave=1 imm=0 mutable=0 deny=1 cause=000000000000001a x7=000000000000005a writes=0 walks=3 tags=4
+mode=3 ctrl=00000000 store=0 enclave=0 imm=1 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=00000000 store=1 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=4
+mode=3 ctrl=00000000 store=1 enclave=1 imm=0 mutable=0 deny=1 cause=000000000000001a x7=000000000000005a writes=0 walks=3 tags=4
+mode=3 ctrl=00000000 store=1 enclave=0 imm=1 mutable=0 deny=1 cause=000000000000001a x7=000000000000005a writes=0 walks=3 tags=4
+mode=3 ctrl=00000001 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=00000002 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=00000003 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=00000004 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=00000005 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=00000006 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=00000007 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=00000008 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=00000009 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=0000000a store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=0000000b store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=0000000c store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=0000000d store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=0000000e store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=0000000f store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=1 ctrl=00000000 store=0 enclave=1 imm=0 mutable=1 deny=1 cause=000000000000001c x7=000000000000005a writes=0 walks=3 tags=3
+mode=1 ctrl=00000001 store=0 enclave=1 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=3
+mode=1 ctrl=00000000 store=1 enclave=1 imm=0 mutable=1 deny=1 cause=000000000000001c x7=000000000000005a writes=0 walks=3 tags=3
+mode=1 ctrl=00000001 store=1 enclave=1 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=3
+mode=2 ctrl=00000000 store=0 enclave=1 imm=0 mutable=1 deny=1 cause=000000000000001c x7=000000000000005a writes=0 walks=3 tags=4
+mode=2 ctrl=00000001 store=0 enclave=1 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=2 ctrl=00000000 store=1 enclave=1 imm=0 mutable=1 deny=1 cause=000000000000001c x7=000000000000005a writes=0 walks=3 tags=4
+mode=2 ctrl=00000001 store=1 enclave=1 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=4
+mode=3 ctrl=00000000 store=0 enclave=1 imm=0 mutable=1 deny=1 cause=000000000000001c x7=000000000000005a writes=0 walks=3 tags=4
+mode=3 ctrl=00000001 store=0 enclave=1 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+mode=3 ctrl=00000000 store=1 enclave=1 imm=0 mutable=1 deny=1 cause=000000000000001c x7=000000000000005a writes=0 walks=3 tags=4
+mode=3 ctrl=00000001 store=1 enclave=1 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=4
+ASID1 cases=51 errors=0
+mode=1 ctrl=00000000 store=0 enclave=1 imm=0 mutable=0 deny=1 cause=ffffffffffffffff x7=ffffffffffffffff writes=0 walks=3 tags=3
+ASID0 mode=1 store=0 enclave=1 completed=0 faults=0 reads=0 writes=0
+FAIL mode/size/control/base/dram/end=0000000000000001 0000000000000020 0000000000000000 000000008000a000 0000000000080000 ffffffffffffffff
+mode=1 ctrl=00000000 store=1 enclave=1 imm=0 mutable=0 deny=1 cause=ffffffffffffffff x7=ffffffffffffffff writes=0 walks=3 tags=3
+ASID0 mode=1 store=1 enclave=1 completed=0 faults=0 reads=0 writes=0
+FAIL mode/size/control/base/dram/end=0000000000000001 0000000000000020 0000000000000000 000000008000a000 0000000000080000 ffffffffffffffff
+mode=2 ctrl=00000000 store=0 enclave=1 imm=0 mutable=0 deny=1 cause=ffffffffffffffff x7=ffffffffffffffff writes=0 walks=3 tags=4
+ASID0 mode=2 store=0 enclave=1 completed=0 faults=0 reads=0 writes=0
+FAIL mode/size/control/base/dram/end=0000000000000002 0000000000000040 0000000000000000 000000008000a000 0000000000080000 ffffffffffffffff
+mode=2 ctrl=00000000 store=1 enclave=1 imm=0 mutable=0 deny=1 cause=ffffffffffffffff x7=ffffffffffffffff writes=0 walks=3 tags=4
+ASID0 mode=2 store=1 enclave=1 completed=0 faults=0 reads=0 writes=0
+FAIL mode/size/control/base/dram/end=0000000000000002 0000000000000040 0000000000000000 000000008000a000 0000000000080000 ffffffffffffffff
+mode=3 ctrl=00000000 store=0 enclave=1 imm=0 mutable=0 deny=1 cause=ffffffffffffffff x7=ffffffffffffffff writes=0 walks=3 tags=4
+ASID0 mode=3 store=0 enclave=1 completed=0 faults=0 reads=0 writes=0
+FAIL mode/size/control/base/dram/end=0000000000000003 0000000000000080 0000000000000000 000000008000a000 0000000000080000 ffffffffffffffff
+mode=3 ctrl=00000000 store=1 enclave=1 imm=0 mutable=0 deny=1 cause=ffffffffffffffff x7=ffffffffffffffff writes=0 walks=3 tags=4
+ASID0 mode=3 store=1 enclave=1 completed=0 faults=0 reads=0 writes=0
+FAIL mode/size/control/base/dram/end=0000000000000003 0000000000000080 0000000000000000 000000008000a000 0000000000080000 ffffffffffffffff
+mode=1 ctrl=00000000 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=3
+ASID0 mode=1 store=0 enclave=0 completed=1 faults=0 reads=1 writes=0
+mode=1 ctrl=00000000 store=1 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=3
+ASID0 mode=1 store=1 enclave=0 completed=1 faults=0 reads=0 writes=1
+mode=2 ctrl=00000000 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+ASID0 mode=2 store=0 enclave=0 completed=1 faults=0 reads=1 writes=0
+mode=2 ctrl=00000000 store=1 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=4
+ASID0 mode=2 store=1 enclave=0 completed=1 faults=0 reads=0 writes=1
+mode=3 ctrl=00000000 store=0 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=0000000000001234 writes=0 walks=3 tags=4
+ASID0 mode=3 store=0 enclave=0 completed=1 faults=0 reads=1 writes=0
+mode=3 ctrl=00000000 store=1 enclave=0 imm=0 mutable=0 deny=0 cause=0000000000000000 x7=000000000000005a writes=1 walks=3 tags=4
+ASID0 mode=3 store=1 enclave=0 completed=1 faults=0 reads=0 writes=1
+cases=63 errors=6 timeouts=6

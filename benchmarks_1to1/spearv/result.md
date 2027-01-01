@@ -2,7 +2,7 @@
 
 ## 1. Paper results
 
-[Schrammel et al., ASIA CCS 2023](https://doi.org/10.1145/3579856.3595784) report a 50 MHz FPGA implementation. The design needs 24 bits of tag information per page. The optimized configuration adds four bits per TLB entry. The 104 additional bits in the 128-bit format are reserved for future use.
+[Schrammel et al., ASIA CCS 2023](https://doi.org/10.1145/3579856.3595784) report a 50 MHz FPGA implementation. The design needs 24 bits of tag information per page. The optimized configuration adds four bits per TLB entry. The paper describes tag lookup on pp. 5-6 and reports the hardware costs on p. 10. The 104 additional bits in the 128-bit format are reserved for future use.
 
 | Published FPGA configuration | LUTs | Flip-flops |
 | --- | ---: | ---: |
@@ -15,7 +15,7 @@ The LUT counts give 1.019% (1.02% rounded). We retain the authors' 1.01% as a re
 
 ## 2. Reproduction and scope
 
-Run `bash repositories/run_spearv.sh` from the survey root. The [Verilator launcher](verilator/run_verilator.sh) uses [modified CVA6](https://github.com/davidschrammel/cva6/tree/19eaf312051db59453a0b30df04504cfab820ba3) and WT_DCACHE. The [testbench](tb_spearv.sv) supplies 64 KiB of modeled AXI memory at 0x80000000. Machine-mode code sets MPRV with MPP=S for the target load or store. The host has no active enclave ID. Three Sv39 levels map virtual 0x4000 to physical 0x80008000 with PTE read/write permissions, A and D set and permissive PMP. A separate tag store begins at 0x8000A000. Each trial resets the core and memory.
+Use the [Linux guide](LINUX.md) to run `bash reproduce.sh all` here and check both cores with [verify.py](verify.py). The older `bash repositories/run_spearv.sh` from the survey root runs only the strict simulation. The [Verilator launcher](verilator/run_verilator.sh) uses [modified CVA6](https://github.com/davidschrammel/cva6/tree/19eaf312051db59453a0b30df04504cfab820ba3) and WT_DCACHE. The [testbench](tb_spearv.sv) supplies 64 KiB of modeled AXI memory at 0x80000000. Machine-mode code sets MPRV with MPP=S for the target load or store. The host has no active enclave ID. Three Sv39 levels map virtual 0x4000 to physical 0x80008000 with PTE read/write permissions, A and D set and permissive PMP. A separate tag store begins at 0x8000A000. Each trial resets the core and memory.
 
 ## 3. What the checks establish
 
@@ -24,6 +24,8 @@ The program reads back mode, size, control, tag storage base and DRAM base. It c
 The earlier VCS and Verilator programs completed in 303 and 302 cycles, respectively. Both observed size 128, mode 3, base 0x10010000 and marker 0x5a. Neither read back control. Writing 1 sets disable_tag_compare_checks in [riscv_pkg.sv](https://github.com/davidschrammel/cva6/blob/19eaf312051db59453a0b30df04504cfab820ba3/include/riscv_pkg.sv). The earlier run provides no translated-access enforcement evidence.
 
 ## 4. Revised Verilator results
+
+[Linux run and all 63 cases](linux-observations.txt). Verilator reported latch warnings in the PMP logic. We have not established a connection to the timeouts.
 
 **57/63 passed.** The strict test exits nonzero for six missing traps. Tag modes 0 through 3 correspond to 0, 32, 64 and 128 bits. The enclave page carries EID 1. All tagged trials use even physical page numbers. Odd 32-bit tag positions are outside this sweep.
 
@@ -61,11 +63,11 @@ cases=63 errors=6 timeouts=6
 
 | Metric | Baseline | SPEAR-V |
 | --- | ---: | ---: |
-| Yosys hierarchical cells before technology mapping | 36,221 | 38,481 |
+| Yosys cells before mapping, including 36 SRAM placeholders | 36,221 | 38,481 |
 | Cell area in square micrometers | 74,521.537495 | 75,930.971090 |
 | kGE at 310.8 square micrometers per kGE | 239.77 | 244.31 |
 | Sequential cells | 23,602 | 24,006 |
 | Worst slack (ns) | +1.75 | +2.37 |
 | Grouped estimated power (mW) | 2.6087 | 2.6524 |
 
-The changes are +6.24% in Yosys cell count, +1.89% in mapped area, +1.71% in sequential cells and +1.68% in estimated power.
+The two revisions have matching src submodule commits but differ across multiple core files. These are whole-core differences. They cannot isolate the cost of one tag check. The changes are +6.24% in Yosys cell count, +1.89% in mapped area, +1.71% in sequential cells and +1.68% in estimated power.

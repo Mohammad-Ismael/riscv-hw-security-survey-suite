@@ -2,7 +2,7 @@
 # ==============================================================================
 # Author      : mismael
 # What It Does: Elaborates and synthesizes both SPEAR-V CVA6 (ariane) and
-#               Baseline CVA6 (master) with Yosys 0.71+211 + slang.
+#               pinned baseline CVA6 with Yosys 0.71+211 + slang.
 # The Test    : Reads SystemVerilog RTL with SyncSpRamBeNx64 black-boxed (fair
 #               SRAM macro boundary) and collects cell/FF statistics.
 # What Results Indicate:
@@ -53,7 +53,7 @@ run_one() {
     | sed "s|^|${REPO}/|" | tr '\n' ' ')
 
   yosys -m slang -l "${LOG}" -p "
-    read_slang --top ariane --ignore-assertions -DWT_DCACHE -I${REPO}/src/common_cells/include -I${REPO}/src/util $SCRIPT_DIR/work/bb_sram.v ${FILES} ${REPO}/src/pmp/src/pmp_entry.sv ${REPO}/src/pmp/src/pmp.sv ${REPO}/src/axi_shim.sv ${REPO}/src/cache_subsystem/wt_axi_adapter.sv;
+    read_slang --top ariane --relax-enum-conversions --ignore-assertions -DWT_DCACHE -I${REPO}/src/common_cells/include -I${REPO}/src/util $SCRIPT_DIR/work/bb_sram.v ${FILES} ${REPO}/src/pmp/src/pmp_entry.sv ${REPO}/src/pmp/src/pmp.sv ${REPO}/src/axi_shim.sv ${REPO}/src/cache_subsystem/wt_axi_adapter.sv;
     hierarchy -check -top ariane;
     proc;
     opt_expr;

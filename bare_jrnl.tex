@@ -349,7 +349,7 @@ DonkyLib reserves a 64~KiB exception stack per thread and a separate stack for e
 \textbf{JARVIS}~\cite{zoniJarvis2025} & Artix-7 (CW305) & Whole SoC & P: 10,667 LUTs, 7,563 FFs & CPU 100 MHz, other logic 50 MHz (targets) & NR & 66 RAM blocks, 4 digital signal processing blocks (P) \\
 \textbf{OpenTitan}~\cite{opentitan2024,ciani2025unleashing} & GlobalFoundries (GF) 22FDX / extended Earl Grey & Baseline Earl Grey datapath & 1.7~mm$^2$ (secure element) & 500 MHz target & L1 speedups up to $2.7\times$ SHA-256/HMAC, $1.6\times$ AES & Ibex bus with 7 check bits per 32 data bits \\
 \textbf{CellIFT}~\cite{solt2022cellift} & Ibex, CVA6, Rocket, BOOM, PULPissimo & Gate-level tracking (speed) & NR for matched ASIC area & Up to $+39\%$ FPGA frequency & $21\times$--$61\times$ faster simulation & 1-bit shadow per state bit \\
-\textbf{SPEAR-V}~\cite{schrammel2023spear} & Xilinx FPGA (repo: Genesys 2) / CVA6 & Unmodified Ariane/CVA6 (RV64) & $+1.01\%$ LUTs, $+0.72\%$ FFs & 50 MHz (paper) & $1.1\%$ tagging on Embench, up to $1.5\%$ memory latency & 24 bits per page required \\
+\textbf{SPEAR-V}~\cite{schrammel2023spear} & Xilinx FPGA (repo: Genesys 2) / CVA6 & Unmodified Ariane/CVA6 (RV64) & $+1.01\%$ LUTs, $+0.72\%$ FFs & 50 MHz (paper) & $1.1\%$ tagging on Embench, up to $1.5\%$ higher LMbench latency & 24 bits per page required \\
 \textbf{Cheshire}~\cite{cheshire2023pulp} & TSMC 65~nm (\emph{Neo}) / CVA6 & 0--8 accelerator port pairs & Crossbar share $3.6$--$10.6\%$ & 200 MHz (325 MHz at 1.2 V) & NR & Configurable PMP (R) \\
 \textbf{Caliptra}~\cite{caliptrahwspec} & Caliptra RTL (R) & NA & NR & NR & NR & Key slots (R) \\
 \textbf{FTR-SE}~\cite{ftrRTL} & FTR-SE RTL (R) & NA & NR & NR & NR & PUF response (R) \\ \bottomrule

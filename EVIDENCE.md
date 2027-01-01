@@ -69,7 +69,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## SPEAR-V
 
-[Upstream implementation](https://github.com/davidschrammel/cva6/tree/spearv). Source locator - p. 10, optimized and full tag configurations. The reported 1.01% LUT increase rounds to 1.02% from the raw counts.
+[Upstream implementation](https://github.com/davidschrammel/cva6/tree/19eaf312051db59453a0b30df04504cfab820ba3). See pp. 5-6 for tag lookup, pp. 9-10 for configurations and counts, and p. 11 for page clearing and clock frequency. [Reproduction](benchmarks_1to1/spearv/LINUX.md). The reported 1.01% LUT increase rounds to 1.02% from the raw counts.
 
 | Attribute | Evidence or deployment judgment |
 |---|---|

@@ -50,7 +50,7 @@ bash run_all_simulations.sh
 | 3 | **D-RI5CY** | RI5CY core | bash run_d_ri5cy.sh | Verilator 5.055 | The raw test fails because all 15 checked tainted stores reach the interface. [Reproduce the failure and Yosys statistics](../benchmarks_1to1/d_ri5cy/LINUX.md). |
 | 4 | **CellIFT** | OpenTitan Ibex | [Linux setup](../benchmarks_1to1/cellift/LINUX.md) | CellIFT-Yosys 0.48+77 and Yosys 0.71+211 | Tracks signal dependencies. Ten of 97 indexed address masks contain extra bits. |
 | 5 | **Servas!** | CVA6 (RV64) | bash run_servas.sh | Verilator 5.055 and Yosys 0.71+211 | [Reproduce both AXI outcomes and core statistics](../benchmarks_1to1/servas/LINUX.md). No MEE in simulation. |
-| 6 | **SPEAR-V** | OpenHW CVA6 (RV64) | `bash run_spearv.sh` | RTL Inspector | Validates page-granular memory tagging in CVA6 PTW/TLB and SATP monitor. |
+| 6 | **SPEAR-V** | CVA6 (RV64) | [Linux walkthrough](../benchmarks_1to1/spearv/LINUX.md) | Verilator and Yosys | Directed CSR and Sv39 tests with six unresolved timeouts. Both cores use the same SRAM boundary. |
 | 7 | **JARVIS** | RV32IM / Artix-7 | [Linux walkthrough](../benchmarks_1to1/jarvis/LINUX.md) | Verilator and Yosys | Modeled reset and idle checks. Netlist declarations and final hierarchy are counted separately. |
 | 8 | **Donky** | Ariane/CVA6 (RV64) | bash run_donky.sh | Verilator 5.055 | [CSR readback, delegated call and three store cases](../benchmarks_1to1/donky/LINUX.md) |
 | 9 | **OpenTitan** | Ibex and DPE | bash run_opentitan.sh | Verilator 5.055 | [Lockstep alert, PMP, bus integrity and sideload checks](../benchmarks_1to1/opentitan/LINUX.md). No full-chip test. |

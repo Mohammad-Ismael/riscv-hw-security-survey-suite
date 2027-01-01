@@ -1,85 +1,47 @@
-# Cheshire (PULP Platform Linux-Capable RV64GC SoC) — 1-to-1 Author-Parity & ASIC Evaluation
+# Cheshire verification
 
-**Repository:** [`repositories/cheshire/repo`](../../repositories/cheshire/repo) (`pulp-platform/cheshire`, `cheshire_soc`: RV64GC CVA6 + AXI4 crossbar + LLC + BootROM + UART + JTAG + I2C + VGA + USB)
-**Architecture:** Dual-configuration comparison of `BaseCfg` (`Cva6NrPMPEntries = 0`, `cheshire_top_base`) vs. `PmpCfg` (`Cva6NrPMPEntries = 8`, `cheshire_top_pmp`)
+## 1. Published scope
 
----
+[Ottaviano et al.](../../Papers/Cheshire%20A%20Lightweight,%20Linux-Capable%20RISC-V%20Host%20Platform%20for%20Domain-Specific%20Accelerator%20Plug-In.pdf) studied accelerator integration in TSMC 65 nm. The crossbar share grew from 3.6% to 10.6% with zero to eight accelerator port pairs. The 200 MHz design target and measured Neo operation up to 325 MHz at 1.2 V are separate results. Neo stayed within 300 mW in the reported experiments. Approximately 250 pJ/B applies to the RPC DRAM interface. None of these figures measures PMP overhead.
 
-## 1. Authors' Experimental Setup & Published Claims
+## 2. SoC configuration and historical checks
 
-| Attribute | Authors' Setup (`pulp-platform/cheshire`) |
-|---|---|
-| **Simulators / Evaluators** | QuestaSim / Synopsys VCS / Verilator SoC BootROM & Linux simulation |
-| **Target Technology & Clock** | **200 MHz** (`5.0 ns` period) full-SoC evaluation (ASIC / FPGA) |
-| **Core & SoC Configuration** | RV64GC CVA6 (`WT_DCACHE`) + AXI4 interconnect + AXI LLC + BootROM + UART + JTAG, evaluated with `Cva6NrPMPEntries = 0` vs. `Cva6NrPMPEntries = 8` |
-| **Published Security Feature** | Hardware Physical Memory Protection (`8`-entry PMP inside CVA6) integrated across the full Cheshire SoC |
+[Cheshire 6c6dd5e](https://github.com/pulp-platform/cheshire/tree/6c6dd5e834347f72c7be31cd6c41021ec293c5b9) defaults to zero CVA6 PMP entries. Our second build sets Cva6NrPMPEntries to eight while retaining the port configuration. This sets capacity only. The [Verilator harness](tb_cheshire.sv) uses SystemVerilog and the [VCS harness](vcs/tb_cheshire_vcs.sv) uses lowered wrappers and behavioral SRAM.
 
----
+Both archived runs sampled 200 post-reset cycles with zero reported errors. Both builds ended with debug inactive and UART TX high. The checks sample debug and test for unknown LLC address-valid and UART signals. Two-state Verilator cannot establish four-state X behavior. Neither bench requires instruction retirement, a BootROM fetch, a completed AXI transfer or a configured protection policy.
 
-## 2. Authors' Simulation & Benchmark Workload
+## 3. Reproducing the isolated permission checks
 
-The Cheshire repository verifies full-SoC reset, BootROM fetch, AXI4 Last-Level Cache (`LLC`) traffic, debug quiescence, and UART behavior across `BaseCfg` and `PmpCfg`:
+Run `bash repositories/run_cheshire.sh` with Git, Bender and Verilator. With the prepared checkout, `bash benchmarks_1to1/cheshire/pmp/run_verilator.sh` runs both suites. The [runner](pmp/run_verilator.sh) checks the Cheshire, CVA6 and common_cells revisions and resolves the [input list](pmp/inputs.f). It uses the CV64A6 IMAFDC Sv39 configuration with a 56-bit physical address and two instances of [CVA6 PMP](https://github.com/openhwgroup/cva6/blob/4c02b24fe7c04690f626776a92274da24f80d1da/core/pmp/src/pmp.sv). No boot software is involved.
 
-| Test ID | Test / Mechanism Name | Upstream Provenance | Scope & Expected Behavior |
-|---|---|---|---|
-| **T1** | Dual-SoC Reset & BootROM Init (`PMP=0` vs. `PMP=8`) | [`pulp-platform/cheshire/hw/cheshire_soc.sv`](https://github.com/pulp-platform/cheshire/blob/main/hw/cheshire_soc.sv) | Both `dut_base` (`Cva6NrPMPEntries=0`) and `dut_pmp` (`Cva6NrPMPEntries=8`) exit reset cleanly at `200 MHz` with `dbg_active_o == 0` and UART idle (`uart_tx_o == 1`). |
-| **T2** | 200-Cycle X-Free AXI4 LLC & UART Co-Execution | [`pulp-platform/cheshire/hw/cheshire_soc.sv`](https://github.com/pulp-platform/cheshire/blob/main/hw/cheshire_soc.sv) | Across `200` post-reset cycles at `200 MHz` (`5.0 ns`), `llc_aw_valid`, `llc_ar_valid`, `uart_tx_o`, and `dbg_active_o` exhibit `0` X-propagation or unexpected debug assertions. |
-| **T3** | Full Linux / BootROM ELF Execution | `sw/` (Cheshire SDK + `riscv64-unknown-elf-gcc`) | Full Linux boot & SoC peripheral DMA workloads (requires external SDK boot images). |
+The [original test](pmp/original.sv) sets a read-only TOR range [0x1000, 0x2000). [Archived observations](pmp/archived.txt) agree in both simulators. The historical VCS run used this [port-width substitution](pmp/vcs_width.patch). Verilator uses unmodified PMP sources.
 
----
+## 4. Verilator 5.055 observations
 
-## 3. Our Experimental Setup
+| [Test output](pmp/observed.txt) | Cases | Eight entries | Zero entries |
+| --- | ---: | --- | --- |
+| Original TOR replay | 16 | 7 allowed, 9 denied | 16 allowed |
+| [Expanded sweep](pmp/expanded.sv) | 3,672 | 1,800 allowed, 1,872 denied | 3,672 allowed |
 
-| Attribute | Our Simulation & Synthesis Setup (`BZU_Account`) |
-|---|---|
-| **HDL Simulators** | **Our Synopsys VCS** `T-2022.06-SP2` (`-full64 -sverilog` on `slang`-lowered `cheshire_base_vcs.v` + `cheshire_pmp_vcs.v` + `tc_sram_bb_behav.sv`) and **Our Verilator** `5.055 devel` (`--binary --timing` on raw `flist_rtl.f`) |
-| **Testbench** | Our identical 200 MHz dual-SoC SystemVerilog testbenches [`tb_cheshire.sv`](tb_cheshire.sv) (Verilator) and [`vcs/tb_cheshire_vcs.sv`](vcs/tb_cheshire_vcs.sv) (VCS) instantiating `dut_base` (`PMP=0`) and `dut_pmp` (`PMP=8`) |
-| **RTL Synthesis & Timing** | **Yosys** `0.71+211` (`read_slang --allow-use-before-declare --ignore-assertions`, `tc_sram_blackbox.sv`) and **Synopsys Design Compiler** `O-2018.06-SP5-3` (`compile -map_effort medium`) |
-| **Target Technology / PDK** | **SAED 14 nm RVT** (`saed14rvt_base_tt0p8v25c.db`, `0.8 V`, `25 C`, `ND2_1` = `0.3108 um^2`) with `tc_sram` black-boxed |
-| **Baseline Reference** | `cheshire_top_base` (`Cva6NrPMPEntries = 0`) vs. `cheshire_top_pmp` (`Cva6NrPMPEntries = 8`) |
+All decisions matched the expected output. The original replay is separate from the expanded total. Revised VCS verification is pending.
 
----
+- 2,160 interval checks cover a 4 KiB TOR range and 8-byte, 64-byte and 4 KiB NAPOT ranges, including a high physical address. Each tests five byte addresses, six permission masks excluding reserved write-without-read combinations, both lock states, three privilege levels and read, write and execute requests.
+- 1,512 overlap checks exercise all 28 ordered-by-index slot pairs, reversing allow and deny permissions. Both entries are locked. The lower-index 64-byte range takes priority over the 4 KiB range at both endpoints. The following byte uses the broader rule.
 
-## 4. Detailed Simulation Breakdown (VCS & Verilator vs. Authors)
-
-Both **Our Synopsys VCS** and **Our Verilator** verified `200` post-reset clock cycles at `200 MHz` (`0` errors):
-
-| Test ID | Benchmark / Scenario | Expected Author Behavior | Observed Result (**Our Synopsys VCS**) | Observed Result (**Our Verilator**) | Verdict | 100% Match (Authors vs. Our VCS/Verilator)? / Issues |
-|---|---|---|---|---|---|---|
-| **T1** | [Dual-SoC Reset & BootROM Init (`PMP=0` vs. `PMP=8`)](tb_cheshire.sv#L215-L238) | `base_dbg=0`, `pmp_dbg=0`, `base_uart=1`, `pmp_uart=1` | `base_dbg=0`, `pmp_dbg=0`, `base_uart=1`, `pmp_uart=1` (`0` errors; `3.510 s` CPU, `1,047,500 ps`) | `base_dbg=0`, `pmp_dbg=0`, `base_uart=1`, `pmp_uart=1` (`0` errors; `459.836 s` bld, `0.075 s` sim) | **PASS** | **Yes (100% match).** Identical post-reset state across both SoC instances in VCS and Verilator. |
-| **T2** | [200-Cycle X-Free AXI4 LLC & UART Execution](vcs/tb_cheshire_vcs.sv#L69-L88) | Zero X-states on `llc_aw_valid`, `llc_ar_valid`, `uart_tx_o` | `Completed 200 post-reset cycles: errors=0` | `Completed 200 post-reset cycles: errors=0` | **PASS** | **Yes (100% match).** Zero X-propagation across 200 cycles in both simulators. |
-| **T3** | Full Linux / BootROM ELF Execution | Full Linux OS + peripheral DMA workloads | **N/A** (Bare-metal BootROM reset parity) | **N/A** (Bare-metal BootROM reset parity) | **N/A** | **No (OS/SDK scope gap).** Full Cheshire Linux SDK image execution is outside bare-metal RTL parity. |
-
----
+These are single-address permission decisions. They do not test multi-byte crossing behavior, CSR lock programming, downstream transfers, retirement or DMA.
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
 
-### 5.1 Yosys Generic RTL Synthesis (`cheshire_top_base` vs. `cheshire_top_pmp`, `tc_sram` black-boxed)
-- **`cheshire_top_base` (`PMP=0`):** `176,334` RTL cells
-- **`cheshire_top_pmp` (`PMP=8`):** `180,821` RTL cells $\rightarrow$ **`+4,487` cells (`+2.54%`)**
+All synthesis data below are archived. The mapped builds use SAED 14 nm RVT, a 5 ns constraint and black-boxed SRAMs. The [preparation script](design_compiler/prep_dc_verilog.py) documents lowering. Area in kGE is cell area divided by 310.8 square micrometers.
 
-### 5.2 ASIC Physical Synthesis (`Design Compiler O-2018.06-SP5-3`, SAED 14 nm RVT @ 200 MHz)
-- **`cheshire_top_base` (`PMP=0`):**
-  - **Total Cell Area:** `656,051.34 um^2` (**`2,110.85 kGE`** at `ND2_1 = 0.3108 um^2`)
-  - **Mapped Cells:** `1,527,922` (`1,416,061` combinational / `110,914` sequential / `683,052` buffers & inverters)
-  - **Worst Negative Slack (WNS @ `200 MHz` / `5.0 ns`):** **`0.00 ns` (`MET`)**
-  - **Power:** `48.3150 mW` dynamic + `285.05 uW` leakage = **`48.5943 mW` total**
+| Metric | Zero PMP entries | Eight PMP entries |
+| --- | ---: | ---: |
+| Yosys RTL cells | 176,334 | 180,821 |
+| Cell area in square micrometers | [656,051.342159](design_compiler/area_base_hier.rpt) | [698,156.481741](design_compiler/area_pmp_hier.rpt) |
+| kGE | 2,110.85 | 2,246.32 |
+| Worst slack in ns | [0.00 met](design_compiler/timing_base.rpt) | [-0.04 violated](design_compiler/timing_pmp.rpt) |
+| Grouped power in mW | [48.5943](design_compiler/power_base.rpt) | [48.8067](design_compiler/power_pmp.rpt) |
+| Dynamic plus leakage in mW | 48.3150 + 0.2850482 = 48.6000482 | 48.4989 + 0.3134436 = 48.8123436 |
+| Cell references | [Base](design_compiler/reference_base.rpt) | [PMP](design_compiler/reference_pmp.rpt) |
 
-> **Synthesis Fairness Assessment:** `cheshire_top_base` uses `slang`-elaborated Cheshire SoC RTL (`tc_sram` black-boxed) at `200 MHz`, paired with Yosys RTL comparison (`+2.54%` for `PMP=8`). **The One Non-Identical Factor:** Evaluation on educational **SAED 14 nm RVT** standard cells rather than a commercial foundry PDK.
-
----
-
-## 6. Issues We Faced
-
-1. **VCS `XMRENRM` on Unpacked Struct Port Parameters (`cheshire_soc.sv:46`):** Synopsys VCS `T-2022.06-SP2` hits `Error-[XMRENRM]` when elaborating `cheshire_soc.sv` directly with parameterized unpacked struct ports (`axi_ext_llc_req_t`). `vcs/run_vcs.sh` works around this cleanly by lowering `cheshire_top_base` and `cheshire_top_pmp` through `yosys -m slang` and binding [`vcs/tc_sram_bb_behav.sv`](vcs/tc_sram_bb_behav.sv), whereas Verilator `--binary` compiles raw `flist_rtl.f` (`785` modules, `459.836 s` C++ build).
-2. **Design Compiler `O-2018.06` Full-SoC Runtime:** Because `cheshire_top_base` exceeds `176k` RTL cells (`1.53M` mapped SAED 14 nm gates), `compile -map_effort low` at `200 MHz` required ~23 hours to close `0.00 ns` WNS (`2,110.85 kGE`).
-
----
-
-## 7. Exact Scripts Used
-
-- **SystemVerilog Testbenches:** [`tb_cheshire.sv`](tb_cheshire.sv) (Verilator) & [`vcs/tb_cheshire_vcs.sv`](vcs/tb_cheshire_vcs.sv) (VCS)
-- **Synopsys VCS:** [`vcs/run_vcs.sh`](vcs/run_vcs.sh) (`vcs -full64 -sverilog -top tb_cheshire_vcs`)
-- **Verilator (`5.055 devel`):** [`verilator/run_verilator.sh`](verilator/run_verilator.sh) (`verilator --binary --timing -j 4 --top-module tb_cheshire`)
-- **Yosys + `slang`:** [`yosys/run_yosys.sh`](yosys/run_yosys.sh)
-- **Design Compiler (`O-2018.06-SP5-3`):** [`design_compiler/run_dc.sh`](design_compiler/run_dc.sh), [`design_compiler/synth_base.tcl`](design_compiler/synth_base.tcl), & [`design_compiler/synth_pmp.tcl`](design_compiler/synth_pmp.tcl)
+The comparison gives +2.54% RTL cells, +6.42% mapped area and +0.44% grouped power. Separately printed components exceed grouped totals by about 0.006 mW in each report. We use the grouped totals consistently. The eight-entry timing miss precludes a claim of equal demonstrated throughput or energy efficiency.

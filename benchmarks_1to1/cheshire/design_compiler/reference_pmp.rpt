@@ -1,0 +1,2011 @@
+ 
+****************************************
+Report : reference
+Design : cheshire_top_pmp
+Version: O-2018.06-SP5-3
+Date   : Fri Dec 11 11:44:39 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+SAEDRVT14_ADDF_V1_1
+                   saed14rvt_base_tt0p8v25c
+                                  1.021200     232    236.918386  r
+SAEDRVT14_ADDF_V1_2
+                   saed14rvt_base_tt0p8v25c
+                                  1.065600       1      1.065600  r
+SAEDRVT14_ADDF_V2_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  1.243200       2      2.486400  r
+SAEDRVT14_ADDF_V2_2
+                   saed14rvt_base_tt0p8v25c
+                                  1.332000       6      7.992000  r
+SAEDRVT14_ADDH_0P5 saed14rvt_base_tt0p8v25c
+                                  0.666000     383    255.078003  r
+SAEDRVT14_AN2B_MM_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.399600     613    244.954800  
+SAEDRVT14_AN2B_MM_4
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800      14      7.459200  
+SAEDRVT14_AN2B_MM_6
+                   saed14rvt_base_tt0p8v25c
+                                  0.710400       4      2.841600  
+SAEDRVT14_AN2B_MM_8
+                   saed14rvt_base_tt0p8v25c
+                                  0.888000      14     12.432000  
+SAEDRVT14_AN2B_MM_12
+                   saed14rvt_base_tt0p8v25c
+                                  1.154400       2      2.308800  
+SAEDRVT14_AN2B_MM_16
+                   saed14rvt_base_tt0p8v25c
+                                  1.420800       2      2.841600  
+SAEDRVT14_AN2B_MM_20
+                   saed14rvt_base_tt0p8v25c
+                                  1.687200       1      1.687200  
+SAEDRVT14_AN2_0P5  saed14rvt_base_tt0p8v25c
+                                  0.399600       8      3.196800  
+SAEDRVT14_AN2_1    saed14rvt_base_tt0p8v25c
+                                  0.310800    1469    456.565180  
+SAEDRVT14_AN2_2    saed14rvt_base_tt0p8v25c
+                                  0.355200      16      5.683200  
+SAEDRVT14_AN2_4    saed14rvt_base_tt0p8v25c
+                                  0.532800     395    210.456007  
+SAEDRVT14_AN2_8    saed14rvt_base_tt0p8v25c
+                                  0.888000      15     13.320000  
+SAEDRVT14_AN2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.310800    5291   1644.442727  
+SAEDRVT14_AN2_MM_2 saed14rvt_base_tt0p8v25c
+                                  0.355200     269     95.548798  
+SAEDRVT14_AN2_MM_3 saed14rvt_base_tt0p8v25c
+                                  0.399600       7      2.797200  
+SAEDRVT14_AN2_MM_4 saed14rvt_base_tt0p8v25c
+                                  0.532800       3      1.598400  
+SAEDRVT14_AN2_MM_8 saed14rvt_base_tt0p8v25c
+                                  0.799200      31     24.775200  
+SAEDRVT14_AN2_MM_12
+                   saed14rvt_base_tt0p8v25c
+                                  1.065600      14     14.918401  
+SAEDRVT14_AN2_MM_20
+                   saed14rvt_base_tt0p8v25c
+                                  1.509600       2      3.019200  
+SAEDRVT14_AN3_0P5  saed14rvt_base_tt0p8v25c
+                                  0.355200     137     48.662399  
+SAEDRVT14_AN3_0P75 saed14rvt_base_tt0p8v25c
+                                  0.355200       2      0.710400  
+SAEDRVT14_AN3_1    saed14rvt_base_tt0p8v25c
+                                  0.355200    2663    945.897580  
+SAEDRVT14_AN3_2    saed14rvt_base_tt0p8v25c
+                                  0.399600      91     36.363600  
+SAEDRVT14_AN3_4    saed14rvt_base_tt0p8v25c
+                                  0.621600      39     24.242399  
+SAEDRVT14_AN3_8    saed14rvt_base_tt0p8v25c
+                                  1.065600     103    109.756804  
+SAEDRVT14_AN3_ECO_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600       2      1.243200  
+SAEDRVT14_AN4_1    saed14rvt_base_tt0p8v25c
+                                  0.399600    2480    991.007998  
+SAEDRVT14_AN4_4    saed14rvt_base_tt0p8v25c
+                                  0.754800      28     21.134401  
+SAEDRVT14_AN4_8    saed14rvt_base_tt0p8v25c
+                                  1.287600     173    222.754807  
+SAEDRVT14_AO2BB2_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600      20     12.431999  
+SAEDRVT14_AO2BB2_4 saed14rvt_base_tt0p8v25c
+                                  0.710400       1      0.710400  
+SAEDRVT14_AO2BB2_V1_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600      61     37.917598  
+SAEDRVT14_AO21B_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.355200   14917   5298.518290  
+SAEDRVT14_AO21B_1  saed14rvt_base_tt0p8v25c
+                                  0.532800     142     75.657603  
+SAEDRVT14_AO21B_2  saed14rvt_base_tt0p8v25c
+                                  0.621600    1524    947.318358  
+SAEDRVT14_AO21B_4  saed14rvt_base_tt0p8v25c
+                                  0.799200     529    422.776799  
+SAEDRVT14_AO21_1   saed14rvt_base_tt0p8v25c
+                                  0.355200    1724    612.364787  
+SAEDRVT14_AO21_2   saed14rvt_base_tt0p8v25c
+                                  0.399600      24      9.590400  
+SAEDRVT14_AO21_4   saed14rvt_base_tt0p8v25c
+                                  0.621600      55     34.187998  
+SAEDRVT14_AO22_0P5 saed14rvt_base_tt0p8v25c
+                                  0.532800    9168   4884.710572  
+SAEDRVT14_AO22_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800      25     13.320000  
+SAEDRVT14_AO22_1   saed14rvt_base_tt0p8v25c
+                                  0.532800       1      0.532800  
+SAEDRVT14_AO22_2   saed14rvt_base_tt0p8v25c
+                                  0.754800       3      2.264400  
+SAEDRVT14_AO22_4   saed14rvt_base_tt0p8v25c
+                                  1.198800      77     92.307598  
+SAEDRVT14_AO31_1   saed14rvt_base_tt0p8v25c
+                                  0.621600      73     45.376798  
+SAEDRVT14_AO31_2   saed14rvt_base_tt0p8v25c
+                                  1.110000       1      1.110000  
+SAEDRVT14_AO32_1   saed14rvt_base_tt0p8v25c
+                                  0.444000    1886    837.384011  
+SAEDRVT14_AO32_2   saed14rvt_base_tt0p8v25c
+                                  0.488400     164     80.097602  
+SAEDRVT14_AO32_4   saed14rvt_base_tt0p8v25c
+                                  0.710400       3      2.131200  
+SAEDRVT14_AO32_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.444000     110     48.840001  
+SAEDRVT14_AO33_1   saed14rvt_base_tt0p8v25c
+                                  0.532800     697    371.361613  
+SAEDRVT14_AO33_2   saed14rvt_base_tt0p8v25c
+                                  0.577200      61     35.209200  
+SAEDRVT14_AO33_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800       1      0.532800  
+SAEDRVT14_AO211_1  saed14rvt_base_tt0p8v25c
+                                  0.710400       2      1.420800  
+SAEDRVT14_AO221_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400   15146   7397.306586  
+SAEDRVT14_AO221_1  saed14rvt_base_tt0p8v25c
+                                  0.488400      55     26.862001  
+SAEDRVT14_AO221_2  saed14rvt_base_tt0p8v25c
+                                  0.577200     660    380.951997  
+SAEDRVT14_AO221_4  saed14rvt_base_tt0p8v25c
+                                  0.932400   10580   9864.791875  
+SAEDRVT14_AO222_1  saed14rvt_base_tt0p8v25c
+                                  0.754800    8123   6131.240576  
+SAEDRVT14_AO222_2  saed14rvt_base_tt0p8v25c
+                                  1.021200      52     53.102397  
+SAEDRVT14_AO222_4  saed14rvt_base_tt0p8v25c
+                                  1.687200    6108  10305.417296  
+SAEDRVT14_AOI21_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.266400    7709   2053.677672  
+SAEDRVT14_AOI21_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.266400      79     21.045601  
+SAEDRVT14_AOI21_1  saed14rvt_base_tt0p8v25c
+                                  0.310800      26      8.080800  
+SAEDRVT14_AOI21_1P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.444000      35     15.540000  
+SAEDRVT14_AOI21_3  saed14rvt_base_tt0p8v25c
+                                  0.621600      23     14.296799  
+SAEDRVT14_AOI21_4  saed14rvt_base_tt0p8v25c
+                                  0.754800       5      3.774000  
+SAEDRVT14_AOI21_6  saed14rvt_base_tt0p8v25c
+                                  1.021200      12     12.254399  
+SAEDRVT14_AOI21_8  saed14rvt_base_tt0p8v25c
+                                  1.287600     272    350.227211  
+SAEDRVT14_AOI21_V1_4
+                   saed14rvt_base_tt0p8v25c
+                                  0.710400      48     34.099199  
+SAEDRVT14_AOI21_V1_6
+                   saed14rvt_base_tt0p8v25c
+                                  0.976800      23     22.466401  
+SAEDRVT14_AOI21_V1_8
+                   saed14rvt_base_tt0p8v25c
+                                  1.243200     129    160.372793  
+SAEDRVT14_AOI22_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400      61     29.792401  
+SAEDRVT14_AOI22_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       5      2.442000  
+SAEDRVT14_AOI22_1  saed14rvt_base_tt0p8v25c
+                                  0.488400      55     26.862001  
+SAEDRVT14_AOI22_1P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400    4597   2245.174856  
+SAEDRVT14_AOI22_2  saed14rvt_base_tt0p8v25c
+                                  0.577200      44     25.396800  
+SAEDRVT14_AOI22_3  saed14rvt_base_tt0p8v25c
+                                  0.621600      44     27.350399  
+SAEDRVT14_AOI22_4  saed14rvt_base_tt0p8v25c
+                                  0.621600    8534   5304.734163  
+SAEDRVT14_AOI22_6  saed14rvt_base_tt0p8v25c
+                                  0.710400    1089    773.625584  
+SAEDRVT14_AOI31_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400      13      6.349200  
+SAEDRVT14_AOI31_1  saed14rvt_base_tt0p8v25c
+                                  0.488400      70     34.188001  
+SAEDRVT14_AOI31_2  saed14rvt_base_tt0p8v25c
+                                  0.532800       8      4.262400  
+SAEDRVT14_AOI32_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  1.065600      19     20.246401  
+SAEDRVT14_AOI221_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.976800     209    204.151205  
+SAEDRVT14_AOI221_1 saed14rvt_base_tt0p8v25c
+                                  1.021200       1      1.021200  
+SAEDRVT14_AOI222_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.710400      12      8.524800  
+SAEDRVT14_AOI222_1 saed14rvt_base_tt0p8v25c
+                                  0.710400    4458   3166.963135  
+SAEDRVT14_AOI222_2 saed14rvt_base_tt0p8v25c
+                                  0.843600       1      0.843600  
+SAEDRVT14_AOI222_4 saed14rvt_base_tt0p8v25c
+                                  0.888000       8      7.104000  
+SAEDRVT14_AOI311_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.577200       4      2.308800  
+SAEDRVT14_AOI311_1 saed14rvt_base_tt0p8v25c
+                                  0.577200     129     74.458799  
+SAEDRVT14_AOI311_2 saed14rvt_base_tt0p8v25c
+                                  0.621600       2      1.243200  
+SAEDRVT14_AOI311_4 saed14rvt_base_tt0p8v25c
+                                  0.710400      36     25.574399  
+SAEDRVT14_BUF_1    saed14rvt_base_tt0p8v25c
+                                  0.266400     248     66.067202  
+SAEDRVT14_BUF_1P5  saed14rvt_base_tt0p8v25c
+                                  0.310800     107     33.255599  
+SAEDRVT14_BUF_3    saed14rvt_base_tt0p8v25c
+                                  0.355200     314    111.532798  
+SAEDRVT14_BUF_4    saed14rvt_base_tt0p8v25c
+                                  0.399600     107     42.757200  
+SAEDRVT14_BUF_6    saed14rvt_base_tt0p8v25c
+                                  0.488400      39     19.047600  
+SAEDRVT14_BUF_8    saed14rvt_base_tt0p8v25c
+                                  0.621600     374    232.478390  
+SAEDRVT14_BUF_10   saed14rvt_base_tt0p8v25c
+                                  0.710400     360    255.743995  
+SAEDRVT14_BUF_12   saed14rvt_base_tt0p8v25c
+                                  0.843600     240    202.463994  
+SAEDRVT14_BUF_16   saed14rvt_base_tt0p8v25c
+                                  1.065600    2211   2356.041683  
+SAEDRVT14_BUF_20   saed14rvt_base_tt0p8v25c
+                                  1.287600     484    623.198420  
+SAEDRVT14_BUF_CDC_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800     459    142.657194  
+SAEDRVT14_BUF_CDC_4
+                   saed14rvt_base_tt0p8v25c
+                                  0.399600       2      0.799200  
+SAEDRVT14_BUF_ECO_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       5      2.442000  
+SAEDRVT14_BUF_ECO_3
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600       2      1.243200  
+SAEDRVT14_BUF_ECO_6
+                   saed14rvt_base_tt0p8v25c
+                                  1.154400      10     11.544000  
+SAEDRVT14_BUF_ECO_7
+                   saed14rvt_base_tt0p8v25c
+                                  1.287600      16     20.601601  
+SAEDRVT14_BUF_ECO_8
+                   saed14rvt_base_tt0p8v25c
+                                  1.420800      65     92.351998  
+SAEDRVT14_BUF_S_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.266400     127     33.832801  
+SAEDRVT14_BUF_S_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.266400      58     15.451201  
+SAEDRVT14_BUF_S_1  saed14rvt_base_tt0p8v25c
+                                  0.266400  166463  44345.744764  
+SAEDRVT14_BUF_S_2  saed14rvt_base_tt0p8v25c
+                                  0.310800     116     36.052798  
+SAEDRVT14_BUF_S_3  saed14rvt_base_tt0p8v25c
+                                  0.399600      26     10.389600  
+SAEDRVT14_BUF_S_4  saed14rvt_base_tt0p8v25c
+                                  0.399600     243     97.102800  
+SAEDRVT14_BUF_S_6  saed14rvt_base_tt0p8v25c
+                                  0.488400     516    252.014406  
+SAEDRVT14_BUF_S_8  saed14rvt_base_tt0p8v25c
+                                  0.666000     282    187.812002  
+SAEDRVT14_BUF_S_12 saed14rvt_base_tt0p8v25c
+                                  0.843600      63     53.146798  
+SAEDRVT14_BUF_S_16 saed14rvt_base_tt0p8v25c
+                                  1.110000      12     13.320000  
+SAEDRVT14_BUF_S_20 saed14rvt_base_tt0p8v25c
+                                  1.287600     120    154.512005  
+SAEDRVT14_BUF_UCDC_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.266400     519    138.261605  
+SAEDRVT14_BUF_UCDC_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.266400      73     19.447201  
+SAEDRVT14_CLKSPLT_1
+                   saed14rvt_base_tt0p8v25c
+                                  1.154400    2118   2445.019181  
+SAEDRVT14_CLKSPLT_8
+                   saed14rvt_base_tt0p8v25c
+                                  1.642800     115    188.921997  
+SAEDRVT14_DEL_L4D100_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       8      3.907200  
+SAEDRVT14_DEL_L4D100_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800    3257   1735.329661  
+SAEDRVT14_DEL_R2V1_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800      12      3.729600  
+SAEDRVT14_DEL_R2V1_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.355200       2      0.710400  
+SAEDRVT14_EN2_0P5  saed14rvt_base_tt0p8v25c
+                                  0.577200      26     15.007200  
+SAEDRVT14_EN2_1    saed14rvt_base_tt0p8v25c
+                                  0.532800    1596    850.348830  
+SAEDRVT14_EN2_1P5  saed14rvt_base_tt0p8v25c
+                                  0.666000     122     81.252001  
+SAEDRVT14_EN2_3    saed14rvt_base_tt0p8v25c
+                                  0.710400      63     44.755199  
+SAEDRVT14_EN2_4    saed14rvt_base_tt0p8v25c
+                                  0.888000     103     91.464001  
+SAEDRVT14_EN3_1    saed14rvt_base_tt0p8v25c
+                                  0.843600     105     88.577997  
+SAEDRVT14_EN3_3    saed14rvt_base_tt0p8v25c
+                                  1.243200       1      1.243200  
+SAEDRVT14_EO2_0P5  saed14rvt_base_tt0p8v25c
+                                  0.488400    4549   2221.731656  
+SAEDRVT14_EO2_1    saed14rvt_base_tt0p8v25c
+                                  0.488400    2630   1284.492032  
+SAEDRVT14_EO2_2    saed14rvt_base_tt0p8v25c
+                                  0.666000     257    171.162002  
+SAEDRVT14_EO2_3    saed14rvt_base_tt0p8v25c
+                                  0.710400      10      7.104000  
+SAEDRVT14_EO2_4    saed14rvt_base_tt0p8v25c
+                                  0.843600       8      6.748800  
+SAEDRVT14_EO2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.888000       4      3.552000  
+SAEDRVT14_EO2_V1_1P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800      24     12.787200  
+SAEDRVT14_EO3_1    saed14rvt_base_tt0p8v25c
+                                  1.021200      14     14.296799  
+SAEDRVT14_EO4_1    saed14rvt_base_tt0p8v25c
+                                  1.243200       7      8.702400  
+SAEDRVT14_FDPCBQ_V2LP_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.976800     256    250.060806  n
+SAEDRVT14_FDPMQ_1  saed14rvt_base_tt0p8v25c
+                                  1.110000      97    107.670001  n
+SAEDRVT14_FDPQB_V2_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.843600   16317  13765.020794  n
+SAEDRVT14_FDPQB_V3_4
+                   saed14rvt_base_tt0p8v25c
+                                  1.465200       3      4.395600  n
+SAEDRVT14_FDPRBQ_V2LP_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  1.065600      37     39.427201  n
+SAEDRVT14_FDPRBQ_V2LP_1
+                   saed14rvt_base_tt0p8v25c
+                                  1.065600     122    130.003205  n
+SAEDRVT14_FDPRBQ_V2LP_2
+                   saed14rvt_base_tt0p8v25c
+                                  1.110000       1      1.110000  n
+SAEDRVT14_FDPRBQ_V2_1
+                   saed14rvt_base_tt0p8v25c
+                                  1.065600   89688  95571.536170  n
+SAEDRVT14_FDPRBQ_V2_2
+                   saed14rvt_base_tt0p8v25c
+                                  1.110000     308    341.880004  n
+SAEDRVT14_FDPRBQ_V2_4
+                   saed14rvt_base_tt0p8v25c
+                                  1.198800     588    704.894381  n
+SAEDRVT14_FDPRB_V3_2
+                   saed14rvt_base_tt0p8v25c
+                                  1.598400    2358   3769.027192  n
+SAEDRVT14_FDPSBQ_1 saed14rvt_base_tt0p8v25c
+                                  1.110000     413    458.430006  n
+SAEDRVT14_FDPSBQ_4 saed14rvt_base_tt0p8v25c
+                                  1.243200      12     14.918399  n
+SAEDRVT14_FDPSYNSBQ_V2_1
+                   saed14rvt_base_tt0p8v25c
+                                  1.065600       1      1.065600  n
+SAEDRVT14_FDP_V2LP_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.932400       2      1.864800  n
+SAEDRVT14_FDP_V2_1 saed14rvt_base_tt0p8v25c
+                                  0.932400    1150   1072.259986  n
+SAEDRVT14_INV_0P5  saed14rvt_base_tt0p8v25c
+                                  0.177600       6      1.065600  
+SAEDRVT14_INV_0P75 saed14rvt_base_tt0p8v25c
+                                  0.177600      50      8.880000  
+SAEDRVT14_INV_1    saed14rvt_base_tt0p8v25c
+                                  0.177600       1      0.177600  
+SAEDRVT14_INV_2    saed14rvt_base_tt0p8v25c
+                                  0.222000     623    138.306002  
+SAEDRVT14_INV_3    saed14rvt_base_tt0p8v25c
+                                  0.266400    1492    397.468814  
+SAEDRVT14_INV_4    saed14rvt_base_tt0p8v25c
+                                  0.310800     254     78.943196  
+SAEDRVT14_INV_6    saed14rvt_base_tt0p8v25c
+                                  0.399600   10915   4361.633991  
+SAEDRVT14_INV_8    saed14rvt_base_tt0p8v25c
+                                  0.488400      73     35.653201  
+SAEDRVT14_INV_10   saed14rvt_base_tt0p8v25c
+                                  0.577200      53     30.591600  
+SAEDRVT14_INV_12   saed14rvt_base_tt0p8v25c
+                                  0.666000     329    219.114003  
+SAEDRVT14_INV_16   saed14rvt_base_tt0p8v25c
+                                  0.843600      39     32.900399  
+SAEDRVT14_INV_20   saed14rvt_base_tt0p8v25c
+                                  1.021200       5      5.106000  
+SAEDRVT14_INV_ECO_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.222000      34      7.548000  
+SAEDRVT14_INV_ECO_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.355200     133     47.241599  
+SAEDRVT14_INV_ECO_3
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400      20      9.768000  
+SAEDRVT14_INV_ECO_4
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600       4      2.486400  
+SAEDRVT14_INV_ECO_8
+                   saed14rvt_base_tt0p8v25c
+                                  1.154400       1      1.154400  
+SAEDRVT14_INV_S_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.177600     656    116.505598  
+SAEDRVT14_INV_S_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.177600       1      0.177600  
+SAEDRVT14_INV_S_1  saed14rvt_base_tt0p8v25c
+                                  0.177600  136051  24162.657100  
+SAEDRVT14_INV_S_1P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.222000     109     24.198000  
+SAEDRVT14_INV_S_2  saed14rvt_base_tt0p8v25c
+                                  0.222000      40      8.880000  
+SAEDRVT14_INV_S_3  saed14rvt_base_tt0p8v25c
+                                  0.310800      97     30.147599  
+SAEDRVT14_INV_S_4  saed14rvt_base_tt0p8v25c
+                                  0.310800      72     22.377599  
+SAEDRVT14_INV_S_5  saed14rvt_base_tt0p8v25c
+                                  0.399600      66     26.373600  
+SAEDRVT14_INV_S_6  saed14rvt_base_tt0p8v25c
+                                  0.399600       8      3.196800  
+SAEDRVT14_INV_S_7  saed14rvt_base_tt0p8v25c
+                                  0.488400      66     32.234401  
+SAEDRVT14_INV_S_8  saed14rvt_base_tt0p8v25c
+                                  0.488400     297    145.054804  
+SAEDRVT14_INV_S_9  saed14rvt_base_tt0p8v25c
+                                  0.577200      14      8.080800  
+SAEDRVT14_INV_S_10 saed14rvt_base_tt0p8v25c
+                                  0.577200     238    137.373599  
+SAEDRVT14_INV_S_12 saed14rvt_base_tt0p8v25c
+                                  0.666000      41     27.306000  
+SAEDRVT14_INV_S_16 saed14rvt_base_tt0p8v25c
+                                  0.843600     176    148.473596  
+SAEDRVT14_INV_S_20 saed14rvt_base_tt0p8v25c
+                                  1.021200     652    665.822362  
+SAEDRVT14_MUX2_MM_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.444000    2074    920.856012  
+SAEDRVT14_MUX2_MM_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       1      0.488400  
+SAEDRVT14_MUX2_MM_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600       3      1.864800  
+SAEDRVT14_MUXI2_1  saed14rvt_base_tt0p8v25c
+                                  0.532800       1      0.532800  
+SAEDRVT14_MUXI2_4  saed14rvt_base_tt0p8v25c
+                                  0.710400      11      7.814400  
+SAEDRVT14_MUXI2_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.399600     402    160.639200  
+SAEDRVT14_ND2B_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600       5      3.108000  
+SAEDRVT14_ND2B_1P5 saed14rvt_base_tt0p8v25c
+                                  0.888000       7      6.216000  
+SAEDRVT14_ND2B_4   saed14rvt_base_tt0p8v25c
+                                  1.420800      61     86.668798  
+SAEDRVT14_ND2B_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800    4432   1377.465539  
+SAEDRVT14_ND2_0P5  saed14rvt_base_tt0p8v25c
+                                  0.310800      25      7.770000  
+SAEDRVT14_ND2_1    saed14rvt_base_tt0p8v25c
+                                  0.310800      61     18.958799  
+SAEDRVT14_ND2_1P5  saed14rvt_base_tt0p8v25c
+                                  0.399600      29     11.588400  
+SAEDRVT14_ND2_2    saed14rvt_base_tt0p8v25c
+                                  0.399600     179     71.528400  
+SAEDRVT14_ND2_3    saed14rvt_base_tt0p8v25c
+                                  0.488400      46     22.466401  
+SAEDRVT14_ND2_4    saed14rvt_base_tt0p8v25c
+                                  0.577200     775    447.329997  
+SAEDRVT14_ND2_5    saed14rvt_base_tt0p8v25c
+                                  0.666000     589    392.274005  
+SAEDRVT14_ND2_6    saed14rvt_base_tt0p8v25c
+                                  0.754800    6986   5273.032951  
+SAEDRVT14_ND2_8    saed14rvt_base_tt0p8v25c
+                                  0.932400      43     40.093199  
+SAEDRVT14_ND2_16   saed14rvt_base_tt0p8v25c
+                                  1.554000      25     38.850001  
+SAEDRVT14_ND2_CDC_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.222000   66816  14833.152191  
+SAEDRVT14_ND2_CDC_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.222000     104     23.088000  
+SAEDRVT14_ND2_CDC_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800     807    250.815589  
+SAEDRVT14_ND2_CDC_4
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400    4342   2120.632853  
+SAEDRVT14_ND2_ECO_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.355200      35     12.432000  
+SAEDRVT14_ND2_ECO_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600       5      3.108000  
+SAEDRVT14_ND2_MM_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800       4      1.243200  
+SAEDRVT14_ND2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.310800     443    137.684394  
+SAEDRVT14_ND2_MM_2 saed14rvt_base_tt0p8v25c
+                                  0.488400     341    166.544404  
+SAEDRVT14_ND2_MM_3 saed14rvt_base_tt0p8v25c
+                                  0.488400      23     11.233200  
+SAEDRVT14_ND2_MM_4 saed14rvt_base_tt0p8v25c
+                                  0.666000    1044    695.304009  
+SAEDRVT14_ND2_MM_6 saed14rvt_base_tt0p8v25c
+                                  0.843600     128    107.980797  
+SAEDRVT14_ND2_MM_8 saed14rvt_base_tt0p8v25c
+                                  1.021200       7      7.148400  
+SAEDRVT14_ND2_MM_10
+                   saed14rvt_base_tt0p8v25c
+                                  1.198800      16     19.180799  
+SAEDRVT14_ND2_MM_12
+                   saed14rvt_base_tt0p8v25c
+                                  1.465200       6      8.791200  
+SAEDRVT14_ND2_MM_16
+                   saed14rvt_base_tt0p8v25c
+                                  1.864800      13     24.242400  
+SAEDRVT14_ND3B_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800     111     59.140802  
+SAEDRVT14_ND3B_4   saed14rvt_base_tt0p8v25c
+                                  1.287600       5      6.438000  
+SAEDRVT14_ND3_0P5  saed14rvt_base_tt0p8v25c
+                                  0.444000     109     48.396001  
+SAEDRVT14_ND3_2    saed14rvt_base_tt0p8v25c
+                                  0.710400       2      1.420800  
+SAEDRVT14_ND3_4    saed14rvt_base_tt0p8v25c
+                                  1.154400       3      3.463200  
+SAEDRVT14_ND3_8    saed14rvt_base_tt0p8v25c
+                                  1.998000       1      1.998000  
+SAEDRVT14_ND4_0P5  saed14rvt_base_tt0p8v25c
+                                  0.843600     111     93.639597  
+SAEDRVT14_ND4_2    saed14rvt_base_tt0p8v25c
+                                  1.420800       1      1.420800  
+SAEDRVT14_ND4_4    saed14rvt_base_tt0p8v25c
+                                  2.353200       2      4.706400  
+SAEDRVT14_NR2_0P5  saed14rvt_base_tt0p8v25c
+                                  0.266400       1      0.266400  
+SAEDRVT14_NR2_1    saed14rvt_base_tt0p8v25c
+                                  0.222000    1864    413.808005  
+SAEDRVT14_NR2_1P5  saed14rvt_base_tt0p8v25c
+                                  0.310800     119     36.985198  
+SAEDRVT14_NR2_2    saed14rvt_base_tt0p8v25c
+                                  0.310800      16      4.972800  
+SAEDRVT14_NR2_4    saed14rvt_base_tt0p8v25c
+                                  0.488400      25     12.210000  
+SAEDRVT14_NR2_5    saed14rvt_base_tt0p8v25c
+                                  0.754800      90     67.932002  
+SAEDRVT14_NR2_6    saed14rvt_base_tt0p8v25c
+                                  0.710400       4      2.841600  
+SAEDRVT14_NR2_ECO_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600       2      1.243200  
+SAEDRVT14_NR2_ECO_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.754800     102     76.989602  
+SAEDRVT14_NR2_MM_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.222000     330     73.260001  
+SAEDRVT14_NR2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.222000   13251   2941.722038  
+SAEDRVT14_NR2_MM_3 saed14rvt_base_tt0p8v25c
+                                  0.399600     267    106.693200  
+SAEDRVT14_NR2_MM_4 saed14rvt_base_tt0p8v25c
+                                  0.488400    3277   1600.486840  
+SAEDRVT14_NR2_MM_6 saed14rvt_base_tt0p8v25c
+                                  0.666000     175    116.550002  
+SAEDRVT14_NR2_MM_8 saed14rvt_base_tt0p8v25c
+                                  0.843600    1528   1289.020762  
+SAEDRVT14_NR2_MM_10
+                   saed14rvt_base_tt0p8v25c
+                                  1.021200      20     20.423999  
+SAEDRVT14_NR2_MM_12
+                   saed14rvt_base_tt0p8v25c
+                                  1.198800      19     22.777199  
+SAEDRVT14_NR2_MM_16
+                   saed14rvt_base_tt0p8v25c
+                                  1.554000      42     65.268001  
+SAEDRVT14_NR3B_2   saed14rvt_base_tt0p8v25c
+                                  0.754800       1      0.754800  
+SAEDRVT14_NR3B_4   saed14rvt_base_tt0p8v25c
+                                  1.065600       4      4.262400  
+SAEDRVT14_NR3B_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800      72     38.361601  
+SAEDRVT14_NR3_0P5  saed14rvt_base_tt0p8v25c
+                                  0.444000      57     25.308000  
+SAEDRVT14_NR3_1    saed14rvt_base_tt0p8v25c
+                                  0.444000     424    188.256002  
+SAEDRVT14_NR3_2    saed14rvt_base_tt0p8v25c
+                                  0.488400       1      0.488400  
+SAEDRVT14_NR3_3    saed14rvt_base_tt0p8v25c
+                                  0.577200      20     11.544000  
+SAEDRVT14_NR3_8    saed14rvt_base_tt0p8v25c
+                                  1.021200       1      1.021200  
+SAEDRVT14_NR4_0P75 saed14rvt_base_tt0p8v25c
+                                  0.488400    2658   1298.167233  
+SAEDRVT14_NR4_2    saed14rvt_base_tt0p8v25c
+                                  0.710400      36     25.574399  
+SAEDRVT14_OA2BB2_1 saed14rvt_base_tt0p8v25c
+                                  0.799200       1      0.799200  
+SAEDRVT14_OA2BB2_2 saed14rvt_base_tt0p8v25c
+                                  1.154400       1      1.154400  
+SAEDRVT14_OA2BB2_V1_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400      49     23.931601  
+SAEDRVT14_OA2BB2_V1_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.577200       1      0.577200  
+SAEDRVT14_OA2BB2_V1_1
+                   saed14rvt_base_tt0p8v25c
+                                  0.444000    3062   1359.528018  
+SAEDRVT14_OA2BB2_V1_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.888000    1808   1605.504021  
+SAEDRVT14_OA2BB2_V1_4
+                   saed14rvt_base_tt0p8v25c
+                                  1.198800     284    340.459191  
+SAEDRVT14_OA21B_1  saed14rvt_base_tt0p8v25c
+                                  0.355200     481    170.851196  
+SAEDRVT14_OA21B_2  saed14rvt_base_tt0p8v25c
+                                  0.621600      13      8.080800  
+SAEDRVT14_OA21B_4  saed14rvt_base_tt0p8v25c
+                                  0.843600       9      7.592400  
+SAEDRVT14_OA21B_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800       1      0.532800  
+SAEDRVT14_OA21_1   saed14rvt_base_tt0p8v25c
+                                  0.355200     574    203.884796  
+SAEDRVT14_OA21_4   saed14rvt_base_tt0p8v25c
+                                  0.621600      39     24.242399  
+SAEDRVT14_OA21_MM_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.444000       1      0.444000  
+SAEDRVT14_OA22_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.399600   14232   5687.107188  
+SAEDRVT14_OA22_2   saed14rvt_base_tt0p8v25c
+                                  0.444000     121     53.724001  
+SAEDRVT14_OA22_4   saed14rvt_base_tt0p8v25c
+                                  0.532800      29     15.451201  
+SAEDRVT14_OA22_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.399600     174     69.530400  
+SAEDRVT14_OA31_1   saed14rvt_base_tt0p8v25c
+                                  0.399600    1191    475.923599  
+SAEDRVT14_OA31_2   saed14rvt_base_tt0p8v25c
+                                  0.444000       5      2.220000  
+SAEDRVT14_OA31_4   saed14rvt_base_tt0p8v25c
+                                  0.754800      67     50.571601  
+SAEDRVT14_OA31_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.621600      11      6.837600  
+SAEDRVT14_OA32_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.666000       3      1.998000  
+SAEDRVT14_OA32_2   saed14rvt_base_tt0p8v25c
+                                  0.888000       4      3.552000  
+SAEDRVT14_OA32_4   saed14rvt_base_tt0p8v25c
+                                  1.465200      27     39.560399  
+SAEDRVT14_OA32_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800     400    213.120008  
+SAEDRVT14_OA33_1   saed14rvt_base_tt0p8v25c
+                                  0.532800     448    238.694408  
+SAEDRVT14_OA33_2   saed14rvt_base_tt0p8v25c
+                                  0.577200      59     34.054800  
+SAEDRVT14_OA33_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.532800      59     31.435201  
+SAEDRVT14_OA221_1  saed14rvt_base_tt0p8v25c
+                                  0.710400       8      5.683200  
+SAEDRVT14_OA221_2  saed14rvt_base_tt0p8v25c
+                                  0.843600      64     53.990398  
+SAEDRVT14_OA221_4  saed14rvt_base_tt0p8v25c
+                                  1.065600       3      3.196800  
+SAEDRVT14_OA221_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400    1744    851.769621  
+SAEDRVT14_OAI21_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.266400   68976  18375.207048  
+SAEDRVT14_OAI21_1  saed14rvt_base_tt0p8v25c
+                                  0.355200     158     56.121599  
+SAEDRVT14_OAI21_1P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.444000     241    107.004001  
+SAEDRVT14_OAI21_2  saed14rvt_base_tt0p8v25c
+                                  0.444000     306    135.864002  
+SAEDRVT14_OAI21_3  saed14rvt_base_tt0p8v25c
+                                  0.621600     336    208.857591  
+SAEDRVT14_OAI21_4  saed14rvt_base_tt0p8v25c
+                                  0.754800     191    144.166804  
+SAEDRVT14_OAI21_V1_4
+                   saed14rvt_base_tt0p8v25c
+                                  0.710400     455    323.231993  
+SAEDRVT14_OAI21_V1_8
+                   saed14rvt_base_tt0p8v25c
+                                  1.243200    9053  11254.689098  
+SAEDRVT14_OAI22_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800    2445    759.905966  
+SAEDRVT14_OAI22_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800     117     36.363598  
+SAEDRVT14_OAI22_1  saed14rvt_base_tt0p8v25c
+                                  0.310800   79611  24743.097695  
+SAEDRVT14_OAI22_1P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.577200     133     76.767599  
+SAEDRVT14_OAI22_2  saed14rvt_base_tt0p8v25c
+                                  0.577200      63     36.363600  
+SAEDRVT14_OAI22_3  saed14rvt_base_tt0p8v25c
+                                  0.754800     245    184.926005  
+SAEDRVT14_OAI22_4  saed14rvt_base_tt0p8v25c
+                                  0.888000     633    562.104007  
+SAEDRVT14_OAI31_1  saed14rvt_base_tt0p8v25c
+                                  0.488400     166     81.074402  
+SAEDRVT14_OAI31_2  saed14rvt_base_tt0p8v25c
+                                  0.532800       2      1.065600  
+SAEDRVT14_OAI31_4  saed14rvt_base_tt0p8v25c
+                                  0.577200      21     12.121200  
+SAEDRVT14_OAI32_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.577200       1      0.577200  
+SAEDRVT14_OAI32_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.577200      56     32.323200  
+SAEDRVT14_OAI32_4  saed14rvt_base_tt0p8v25c
+                                  0.666000       2      1.332000  
+SAEDRVT14_OAI33_1  saed14rvt_base_tt0p8v25c
+                                  0.666000      31     20.646000  
+SAEDRVT14_OAI221_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  1.021200      94     95.992795  
+SAEDRVT14_OAI221_1 saed14rvt_base_tt0p8v25c
+                                  1.021200       8      8.169600  
+SAEDRVT14_OAI311_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.577200       3      1.731600  
+SAEDRVT14_OAI311_1 saed14rvt_base_tt0p8v25c
+                                  0.577200     163     94.083599  
+SAEDRVT14_OAI311_2 saed14rvt_base_tt0p8v25c
+                                  0.621600      38     23.620799  
+SAEDRVT14_OAI311_4 saed14rvt_base_tt0p8v25c
+                                  0.710400       5      3.552000  
+SAEDRVT14_OR2_0P5  saed14rvt_base_tt0p8v25c
+                                  0.310800    1063    330.380385  
+SAEDRVT14_OR2_2    saed14rvt_base_tt0p8v25c
+                                  0.355200       2      0.710400  
+SAEDRVT14_OR2_4    saed14rvt_base_tt0p8v25c
+                                  0.532800      27     14.385601  
+SAEDRVT14_OR2_MM_0P75
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800       1      0.310800  
+SAEDRVT14_OR2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.310800     339    105.361195  
+SAEDRVT14_OR2_MM_2 saed14rvt_base_tt0p8v25c
+                                  0.355200       3      1.065600  
+SAEDRVT14_OR2_MM_3 saed14rvt_base_tt0p8v25c
+                                  0.399600       2      0.799200  
+SAEDRVT14_OR2_MM_6 saed14rvt_base_tt0p8v25c
+                                  0.621600       4      2.486400  
+SAEDRVT14_OR2_MM_8 saed14rvt_base_tt0p8v25c
+                                  0.799200       5      3.996000  
+SAEDRVT14_OR2_MM_12
+                   saed14rvt_base_tt0p8v25c
+                                  1.065600      11     11.721600  
+SAEDRVT14_OR2_MM_16
+                   saed14rvt_base_tt0p8v25c
+                                  1.243200       1      1.243200  
+SAEDRVT14_OR2_MM_20
+                   saed14rvt_base_tt0p8v25c
+                                  1.509600       7     10.567200  
+SAEDRVT14_OR3_0P5  saed14rvt_base_tt0p8v25c
+                                  0.355200     476    169.075197  
+SAEDRVT14_OR3_0P75 saed14rvt_base_tt0p8v25c
+                                  0.355200       2      0.710400  
+SAEDRVT14_OR3_1    saed14rvt_base_tt0p8v25c
+                                  0.355200    2435    864.911982  
+SAEDRVT14_OR3_2    saed14rvt_base_tt0p8v25c
+                                  0.399600       8      3.196800  
+SAEDRVT14_OR3_4    saed14rvt_base_tt0p8v25c
+                                  0.621600     207    128.671194  
+SAEDRVT14_OR4_1    saed14rvt_base_tt0p8v25c
+                                  0.399600   12121   4843.551590  
+SAEDRVT14_OR4_2    saed14rvt_base_tt0p8v25c
+                                  0.444000     659    292.596004  
+SAEDRVT14_TIE0_V1_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       1      0.488400  
+SAEDRVT14_TIE1_4   saed14rvt_base_tt0p8v25c
+                                  0.399600       1      0.399600  
+cheshire_bwmux_00000a20        2531.865664       1   2531.865664  h
+cheshire_bwmux_00000d80        3375.820885       1   3375.820885  h
+cheshire_bwmux_00000dc8_0      5432.606347       1   5432.606347  h
+cheshire_bwmux_00000dc8_1      4094.923171       1   4094.923171  h
+cheshire_bwmux_00000dc8_2      5291.147879       1   5291.147879  h
+cheshire_bwmux_00000dc8_3      5283.377879       1   5283.377879  h
+cheshire_bwmux_00000dc8_4      5133.350278       1   5133.350278  h
+cheshire_bwmux_00000dc8_5      5627.167083       1   5627.167083  h
+cheshire_bwmux_00000dc8_6      5293.811879       1   5293.811879  h
+cheshire_bwmux_00000dc8_7      5287.240679       1   5287.240679  h
+cheshire_bwmux_00000dc8_8      5006.543878       1   5006.543878  h
+cheshire_bwmux_00000dc8_9      2938.924869       1   2938.924869  h
+cheshire_bwmux_00000dc8_10     4863.087475       1   4863.087475  h
+cheshire_bwmux_00000dc8_11     2516.947254       1   2516.947254  h
+cheshire_bwmux_00000dc8_12     5479.448284       1   5479.448284  h
+cheshire_bwmux_00000dc8_13     5657.447867       1   5657.447867  h
+cheshire_bwmux_00000dc8_14     4819.575476       1   4819.575476  h
+cheshire_bwmux_00000dc8_15     4825.969076       1   4825.969076  h
+cheshire_bwmux_00000dc8_16     4854.163073       1   4854.163073  h
+cheshire_bwmux_00000dc8_17     5185.031878       1   5185.031878  h
+cheshire_bwmux_00000dc8_18     5172.111477       1   5172.111477  h
+cheshire_bwmux_00000dc8_19     5277.694690       1   5277.694690  h
+cheshire_bwmux_00000dc8_20     4806.743879       1   4806.743879  h
+cheshire_bwmux_00000dc8_21     2516.947254       1   2516.947254  h
+cheshire_bwmux_00000dc8_22     4577.950758       1   4577.950758  h
+cheshire_bwmux_00000dc8_23     4089.550773       1   4089.550773  h
+cheshire_bwmux_00000dc8_24     3100.052413       1   3100.052413  h
+cheshire_bwmux_00000dc8_25     3084.512413       1   3084.512413  h
+cheshire_bwmux_00000dc8_26     3371.247588       1   3371.247588  h
+cheshire_bwmux_00000dc8_27     3389.051993       1   3389.051993  h
+cheshire_bwmux_00000dc8_28     3573.400790       1   3573.400790  h
+cheshire_bwmux_00000dc8_29     5169.314322       1   5169.314322  h
+cheshire_bwmux_00000dc8_30     3572.290776       1   3572.290776  h
+cheshire_bwmux_00000dc8_31     2516.947254       1   2516.947254  h
+cheshire_bwmux_00000dc8_32     4124.671183       1   4124.671183  h
+cheshire_bwmux_00000dc8_33     3899.341183       1   3899.341183  h
+cheshire_bwmux_00000dc8_34     2898.476432       1   2898.476432  h
+cheshire_bwmux_00000dc8_35     2765.054449       1   2765.054449  h
+cheshire_bwmux_00000dc8_36     3205.369201       1   3205.369201  h
+cheshire_bwmux_00000dc8_37     4182.790739       1   4182.790739  h
+cheshire_bwmux_00000dc8_38     3985.699161       1   3985.699161  h
+cheshire_bwmux_00000dc8_39     2938.924869       1   2938.924869  h
+cheshire_bwmux_00000dc8_40     2656.141243       1   2656.141243  h
+cheshire_bwmux_00000dc8_41     2516.947254       1   2516.947254  h
+cheshire_bwmux_00000dc8_42     2927.869245       1   2927.869245  h
+cheshire_bwmux_00000dc8_43     2944.874440       1   2944.874440  h
+cheshire_bwmux_00000dc8_44     2592.338447       1   2592.338447  h
+cheshire_bwmux_00000dc8_45     2585.234448       1   2585.234448  h
+cheshire_bwmux_00000dc8_46     2621.553645       1   2621.553645  h
+cheshire_bwmux_00000dc8_47     2594.913648       1   2594.913648  h
+cheshire_bwmux_000000b0         125.030403       1    125.030403  h
+cheshire_bwmux_000000b4_0       175.824004       1    175.824004  h
+cheshire_bwmux_000000b4_1       175.824004       1    175.824004  h
+cheshire_bwmux_000000bc         183.638405       1    183.638405  h
+cheshire_bwmux_000000c4_0       191.452805       1    191.452805  h
+cheshire_bwmux_000000c4_1       191.452805       1    191.452805  h
+cheshire_bwmux_000000c4_2       139.238403       1    139.238403  h
+cheshire_bwmux_000000c4_3       191.452805       1    191.452805  h
+cheshire_bwmux_000000c4_4       139.238403       1    139.238403  h
+cheshire_bwmux_000000c4_5       191.452805       1    191.452805  h
+cheshire_bwmux_000000c4_6       191.452805       1    191.452805  h
+cheshire_bwmux_000000c4_7       191.452805       1    191.452805  h
+cheshire_bwmux_000000c4_8       191.452805       1    191.452805  h
+cheshire_bwmux_000000c4_9       191.452805       1    191.452805  h
+cheshire_bwmux_000000c4_10      139.238403       1    139.238403  h
+cheshire_bwmux_000000c4_11      191.452805       1    191.452805  h
+cheshire_bwmux_000000c4_12      139.238403       1    139.238403  h
+cheshire_bwmux_000000c4_13      191.452805       1    191.452805  h
+cheshire_bwmux_000000c4_14      191.452805       1    191.452805  h
+cheshire_bwmux_000000c4_15      191.452805       1    191.452805  h
+cheshire_bwmux_000000d0_0       203.174405       1    203.174405  h
+cheshire_bwmux_000000d0_1       203.174405       1    203.174405  h
+cheshire_bwmux_000000d0_2       203.174405       1    203.174405  h
+cheshire_bwmux_000000d0_3       203.174405       1    203.174405  h
+cheshire_bwmux_000000d8_0       210.988805       1    210.988805  h
+cheshire_bwmux_000000d8_1       210.988805       1    210.988805  h
+cheshire_bwmux_000000e0_0       218.803205       1    218.803205  h
+cheshire_bwmux_000000e0_1       159.129603       1    159.129603  h
+cheshire_bwmux_000000e0_2       159.129603       1    159.129603  h
+cheshire_bwmux_000000e0_3       214.540805       1    214.540805  h
+cheshire_bwmux_000000e0_4       218.803205       1    218.803205  h
+cheshire_bwmux_000000e0_5       218.803205       1    218.803205  h
+cheshire_bwmux_000000e0_6       218.803205       1    218.803205  h
+cheshire_bwmux_000000e0_7       176.179204       1    176.179204  h
+cheshire_bwmux_000000e0_8       159.129603       1    159.129603  h
+cheshire_bwmux_000000e0_9       159.129603       1    159.129603  h
+cheshire_bwmux_000000e0_10      214.540805       1    214.540805  h
+cheshire_bwmux_000000e0_11      218.803205       1    218.803205  h
+cheshire_bwmux_000000e0_12      218.803205       1    218.803205  h
+cheshire_bwmux_000000e0_13      218.803205       1    218.803205  h
+cheshire_bwmux_000000e0_14      176.179204       1    176.179204  h
+cheshire_bwmux_000000e0_15      159.129603       1    159.129603  h
+cheshire_bwmux_000000e0_16      159.129603       1    159.129603  h
+cheshire_bwmux_000000e0_17      214.807205       1    214.807205  h
+cheshire_bwmux_000000e0_18      218.803205       1    218.803205  h
+cheshire_bwmux_000000e0_19      218.803205       1    218.803205  h
+cheshire_bwmux_000000e0_20      218.803205       1    218.803205  h
+cheshire_bwmux_000000e0_21      184.171204       1    184.171204  h
+cheshire_bwmux_000000f8         242.246406       1    242.246406  h
+cheshire_bwmux_0000000a_0         7.104000       1      7.104000  h
+cheshire_bwmux_0000000a_1         7.104000       1      7.104000  h
+cheshire_bwmux_0000000a_2         7.104000       1      7.104000  h
+cheshire_bwmux_0000000a_3         7.104000       1      7.104000  h
+cheshire_bwmux_0000000a_4         7.104000       1      7.104000  h
+cheshire_bwmux_000001a0_0       406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_1       406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_2       406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_3       406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_4       406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_5       406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_6       406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_7       406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_8       406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_9       406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_10      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_11      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_12      406.570810       1    406.570810  h
+cheshire_bwmux_000001a0_13      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_14      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_15      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_16      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_17      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_18      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_19      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_20      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_21      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_22      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_23      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_24      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_25      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_26      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_27      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_28      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_29      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_30      406.348810       1    406.348810  h
+cheshire_bwmux_000001a0_31      406.348810       1    406.348810  h
+cheshire_bwmux_000001bd_0       434.676011       1    434.676011  h
+cheshire_bwmux_000001bd_1       434.676011       1    434.676011  h
+cheshire_bwmux_000001c2         439.560011       1    439.560011  h
+cheshire_bwmux_000001f0_0       484.492812       1    484.492812  h
+cheshire_bwmux_000001f0_1       484.492812       1    484.492812  h
+cheshire_bwmux_0000001c_0        19.891200       1     19.891200  h
+cheshire_bwmux_0000001c_1        29.792401       1     29.792401  h
+cheshire_bwmux_0000001c_2        19.891200       1     19.891200  h
+cheshire_bwmux_0000001e          21.312000       1     21.312000  h
+cheshire_bwmux_000002bc_0       683.760017       1    683.760017  h
+cheshire_bwmux_000002bc_1       683.760017       1    683.760017  h
+cheshire_bwmux_00000002_0         1.420800       1      1.420800  h
+cheshire_bwmux_00000002_1         1.420800       1      1.420800  h
+cheshire_bwmux_00000003_0         2.930400       1      2.930400  h
+cheshire_bwmux_00000003_1         2.131200       1      2.131200  h
+cheshire_bwmux_00000003_2         2.131200       1      2.131200  h
+cheshire_bwmux_00000003_3         2.930400       1      2.930400  h
+cheshire_bwmux_00000003_4         2.131200       1      2.131200  h
+cheshire_bwmux_00000003_5         2.131200       1      2.131200  h
+cheshire_bwmux_00000003_6         2.930400       1      2.930400  h
+cheshire_bwmux_00000003_7         2.930400       1      2.930400  h
+cheshire_bwmux_000004b7        1178.997630       1   1178.997630  h
+cheshire_bwmux_00000004_0         2.841600       1      2.841600  h
+cheshire_bwmux_00000004_1         2.841600       1      2.841600  h
+cheshire_bwmux_00000004_2         2.841600       1      2.841600  h
+cheshire_bwmux_00000004_3         2.841600       1      2.841600  h
+cheshire_bwmux_00000004_4         2.841600       1      2.841600  h
+cheshire_bwmux_00000004_5         2.841600       1      2.841600  h
+cheshire_bwmux_00000004_6         2.841600       1      2.841600  h
+cheshire_bwmux_00000004_7         2.841600       1      2.841600  h
+cheshire_bwmux_00000004_8         2.841600       1      2.841600  h
+cheshire_bwmux_00000004_9         2.841600       1      2.841600  h
+cheshire_bwmux_00000004_10        2.841600       1      2.841600  h
+cheshire_bwmux_00000005_0         3.552000       1      3.552000  h
+cheshire_bwmux_00000005_1         3.552000       1      3.552000  h
+cheshire_bwmux_00000005_2         3.552000       1      3.552000  h
+cheshire_bwmux_00000005_3         3.552000       1      3.552000  h
+cheshire_bwmux_00000005_4         3.552000       1      3.552000  h
+cheshire_bwmux_00000005_5         3.552000       1      3.552000  h
+cheshire_bwmux_00000005_6         3.552000       1      3.552000  h
+cheshire_bwmux_00000005_7         3.552000       1      3.552000  h
+cheshire_bwmux_0000007e          89.510402       1     89.510402  h
+cheshire_bwmux_00000008_0         5.683200       1      5.683200  h
+cheshire_bwmux_00000008_1         5.683200       1      5.683200  h
+cheshire_bwmux_00000008_2         5.683200       1      5.683200  h
+cheshire_bwmux_00000008_3         5.683200       1      5.683200  h
+cheshire_bwmux_00000008_4         5.683200       1      5.683200  h
+cheshire_bwmux_00000008_5         5.683200       1      5.683200  h
+cheshire_bwmux_00000008_6         5.683200       1      5.683200  h
+cheshire_bwmux_00000008_7         5.683200       1      5.683200  h
+cheshire_bwmux_00000008_8         5.683200       1      5.683200  h
+cheshire_bwmux_00000010_0        11.366400       1     11.366400  h
+cheshire_bwmux_00000010_1        11.366400       1     11.366400  h
+cheshire_bwmux_00000010_2        11.366400       1     11.366400  h
+cheshire_bwmux_00000010_3        11.366400       1     11.366400  h
+cheshire_bwmux_00000010_4        15.628800       1     15.628800  h
+cheshire_bwmux_00000010_5        11.366400       1     11.366400  h
+cheshire_bwmux_00000010_6        11.366400       1     11.366400  h
+cheshire_bwmux_00000010_7        15.628800       1     15.628800  h
+cheshire_bwmux_00000010_8        15.628800       1     15.628800  h
+cheshire_bwmux_00000010_9        15.628800       1     15.628800  h
+cheshire_bwmux_00000010_10       11.366400       1     11.366400  h
+cheshire_bwmux_00000010_11       11.366400       1     11.366400  h
+cheshire_bwmux_00000010_12       15.628800       1     15.628800  h
+cheshire_bwmux_00000010_13       11.366400       1     11.366400  h
+cheshire_bwmux_00000010_14       11.366400       1     11.366400  h
+cheshire_bwmux_00000010_15       15.628800       1     15.628800  h
+cheshire_bwmux_00000010_16       15.628800       1     15.628800  h
+cheshire_bwmux_00000010_17       15.628800       1     15.628800  h
+cheshire_bwmux_00000010_18       11.366400       1     11.366400  h
+cheshire_bwmux_00000010_19       11.366400       1     11.366400  h
+cheshire_bwmux_00000010_20       11.366400       1     11.366400  h
+cheshire_bwmux_00000010_21       11.366400       1     11.366400  h
+cheshire_bwmux_00000010_22       11.366400       1     11.366400  h
+cheshire_bwmux_00000010_23       11.366400       1     11.366400  h
+cheshire_bwmux_00000010_24       11.366400       1     11.366400  h
+cheshire_bwmux_0000014a_0       235.764005       1    235.764005  h
+cheshire_bwmux_0000014a_1       237.096005       1    237.096005  h
+cheshire_bwmux_0000014a_2       235.764005       1    235.764005  h
+cheshire_bwmux_00000014_0        19.536000       1     19.536000  h
+cheshire_bwmux_00000014_1        14.208000       1     14.208000  h
+cheshire_bwmux_00000014_2        14.208000       1     14.208000  h
+cheshire_bwmux_00000014_3        19.536000       1     19.536000  h
+cheshire_bwmux_00000014_4        14.208000       1     14.208000  h
+cheshire_bwmux_00000014_5        14.208000       1     14.208000  h
+cheshire_bwmux_00000014_6        19.536000       1     19.536000  h
+cheshire_bwmux_00000014_7        19.536000       1     19.536000  h
+cheshire_bwmux_00000014_8        19.536000       1     19.536000  h
+cheshire_bwmux_00000014_9        14.208000       1     14.208000  h
+cheshire_bwmux_00000014_10       14.208000       1     14.208000  h
+cheshire_bwmux_00000014_11       19.536000       1     19.536000  h
+cheshire_bwmux_00000014_12       14.208000       1     14.208000  h
+cheshire_bwmux_00000014_13       14.208000       1     14.208000  h
+cheshire_bwmux_00000014_14       19.536000       1     19.536000  h
+cheshire_bwmux_00000014_15       19.536000       1     19.536000  h
+cheshire_bwmux_00000018_0        17.049600       1     17.049600  h
+cheshire_bwmux_00000018_1        17.049600       1     17.049600  h
+cheshire_bwmux_00000018_2        17.049600       1     17.049600  h
+cheshire_bwmux_00000018_3        17.049600       1     17.049600  h
+cheshire_bwmux_00000018_4        17.049600       1     17.049600  h
+cheshire_bwmux_00000018_5        17.049600       1     17.049600  h
+cheshire_bwmux_00000018_6        17.049600       1     17.049600  h
+cheshire_bwmux_00000018_7        17.049600       1     17.049600  h
+cheshire_bwmux_00000018_8        17.049600       1     17.049600  h
+cheshire_bwmux_0000020c_0       431.923210       1    431.923210  h
+cheshire_bwmux_0000020c_1      1207.591164       1   1207.591164  h
+cheshire_bwmux_0000020c_2       704.361590       1    704.361590  h
+cheshire_bwmux_0000020c_3       372.782408       1    372.782408  h
+cheshire_bwmux_0000020c_4       373.315208       1    373.315208  h
+cheshire_bwmux_0000020c_5       374.380808       1    374.380808  h
+cheshire_bwmux_0000020c_6       380.774408       1    380.774408  h
+cheshire_bwmux_0000020c_7       440.448010       1    440.448010  h
+cheshire_bwmux_00000020_0        22.732800       1     22.732800  h
+cheshire_bwmux_00000020_1        31.257601       1     31.257601  h
+cheshire_bwmux_00000020_2        31.257601       1     31.257601  h
+cheshire_bwmux_00000020_3        22.732800       1     22.732800  h
+cheshire_bwmux_00000020_4        24.864001       1     24.864001  h
+cheshire_bwmux_00000020_5        22.732800       1     22.732800  h
+cheshire_bwmux_00000020_6        24.864001       1     24.864001  h
+cheshire_bwmux_00000020_7        22.732800       1     22.732800  h
+cheshire_bwmux_00000020_8        24.864001       1     24.864001  h
+cheshire_bwmux_00000020_9        24.864001       1     24.864001  h
+cheshire_bwmux_00000020_10       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_11       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_12       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_13       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_14       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_15       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_16       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_17       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_18       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_19       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_20       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_21       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_22       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_23       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_24       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_25       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_26       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_27       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_28       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_29       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_30       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_31       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_32       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_33       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_34       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_35       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_36       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_37       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_38       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_39       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_40       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_41       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_42       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_43       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_44       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_45       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_46       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_47       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_48       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_49       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_50       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_51       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_52       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_53       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_54       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_55       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_56       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_57       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_58       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_59       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_60       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_61       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_62       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_63       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_64       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_65       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_66       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_67       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_68       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_69       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_70       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_71       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_72       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_73       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_74       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_75       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_76       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_77       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_78       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_79       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_80       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_81       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_82       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_83       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_84       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_85       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_86       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_87       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_88       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_89       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_90       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_91       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_92       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_93       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_94       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_95       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_96       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_97       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_98       22.732800       1     22.732800  h
+cheshire_bwmux_00000020_99       24.864001       1     24.864001  h
+cheshire_bwmux_00000020_100      24.864001       1     24.864001  h
+cheshire_bwmux_00000020_101      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_102      24.864001       1     24.864001  h
+cheshire_bwmux_00000020_103      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_104      24.864001       1     24.864001  h
+cheshire_bwmux_00000020_105      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_106      24.864001       1     24.864001  h
+cheshire_bwmux_00000020_107      24.864001       1     24.864001  h
+cheshire_bwmux_00000020_108      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_109      24.864001       1     24.864001  h
+cheshire_bwmux_00000020_110      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_111      24.864001       1     24.864001  h
+cheshire_bwmux_00000020_112      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_113      24.864001       1     24.864001  h
+cheshire_bwmux_00000020_114      24.864001       1     24.864001  h
+cheshire_bwmux_00000020_115      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_116      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_117      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_118      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_119      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_120      22.732800       1     22.732800  h
+cheshire_bwmux_00000020_121      22.732800       1     22.732800  h
+cheshire_bwmux_00000022_0        24.153601       1     24.153601  h
+cheshire_bwmux_00000022_1        24.153601       1     24.153601  h
+cheshire_bwmux_00000022_2        24.153601       1     24.153601  h
+cheshire_bwmux_00000022_3        24.153601       1     24.153601  h
+cheshire_bwmux_00000028_0        30.547201       1     30.547201  h
+cheshire_bwmux_00000028_1        28.416001       1     28.416001  h
+cheshire_bwmux_00000028_2        28.416001       1     28.416001  h
+cheshire_bwmux_00000028_3        28.416001       1     28.416001  h
+cheshire_bwmux_00000028_4        28.416001       1     28.416001  h
+cheshire_bwmux_00000028_5        28.416001       1     28.416001  h
+cheshire_bwmux_00000028_6        39.072001       1     39.072001  h
+cheshire_bwmux_00000028_7        28.416001       1     28.416001  h
+cheshire_bwmux_00000028_8        28.416001       1     28.416001  h
+cheshire_bwmux_00000028_9        39.072001       1     39.072001  h
+cheshire_bwmux_00000028_10       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_11       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_12       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_13       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_14       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_15       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_16       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_17       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_18       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_19       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_20       30.547201       1     30.547201  h
+cheshire_bwmux_00000028_21       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_22       29.082001       1     29.082001  h
+cheshire_bwmux_00000028_23       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_24       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_25       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_26       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_27       30.547201       1     30.547201  h
+cheshire_bwmux_00000028_28       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_29       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_30       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_31       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_32       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_33       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_34       30.547201       1     30.547201  h
+cheshire_bwmux_00000028_35       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_36       29.082001       1     29.082001  h
+cheshire_bwmux_00000028_37       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_38       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_39       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_40       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_41       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_42       30.547201       1     30.547201  h
+cheshire_bwmux_00000028_43       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_44       29.082001       1     29.082001  h
+cheshire_bwmux_00000028_45       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_46       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_47       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_48       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_49       30.547201       1     30.547201  h
+cheshire_bwmux_00000028_50       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_51       28.416001       1     28.416001  h
+cheshire_bwmux_00000028_52       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_53       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_54       39.072001       1     39.072001  h
+cheshire_bwmux_00000028_55       39.072001       1     39.072001  h
+cheshire_bwmux_00000030_0        46.886401       1     46.886401  h
+cheshire_bwmux_00000030_1        46.886401       1     46.886401  h
+cheshire_bwmux_00000030_2        34.099201       1     34.099201  h
+cheshire_bwmux_00000030_3        46.886401       1     46.886401  h
+cheshire_bwmux_00000030_4        34.099201       1     34.099201  h
+cheshire_bwmux_00000030_5        46.886401       1     46.886401  h
+cheshire_bwmux_00000030_6        46.886401       1     46.886401  h
+cheshire_bwmux_00000030_7        46.886401       1     46.886401  h
+cheshire_bwmux_00000034_0        42.268801       1     42.268801  h
+cheshire_bwmux_00000034_1        39.604801       1     39.604801  h
+cheshire_bwmux_00000034_2        39.604801       1     39.604801  h
+cheshire_bwmux_00000034_3        50.793601       1     50.793601  h
+cheshire_bwmux_00000034_4        50.793601       1     50.793601  h
+cheshire_bwmux_00000034_5        50.793601       1     50.793601  h
+cheshire_bwmux_00000034_6        50.793601       1     50.793601  h
+cheshire_bwmux_00000036          38.361601       1     38.361601  h
+cheshire_bwmux_00000038          39.782401       1     39.782401  h
+cheshire_bwmux_00000040_0        62.515202       1     62.515202  h
+cheshire_bwmux_00000040_1        62.248802       1     62.248802  h
+cheshire_bwmux_00000040_2        45.465601       1     45.465601  h
+cheshire_bwmux_00000044          66.422402       1     66.422402  h
+cheshire_bwmux_00000048_0        51.148801       1     51.148801  h
+cheshire_bwmux_00000048_1        51.148801       1     51.148801  h
+cheshire_bwmux_00000048_2        51.148801       1     51.148801  h
+cheshire_bwmux_00000048_3        51.148801       1     51.148801  h
+cheshire_bwmux_00000048_4        51.148801       1     51.148801  h
+cheshire_bwmux_00000048_5        51.148801       1     51.148801  h
+cheshire_bwmux_00000048_6        51.148801       1     51.148801  h
+cheshire_bwmux_00000051          57.542401       1     57.542401  h
+cheshire_bwmux_00000059_0        63.225601       1     63.225601  h
+cheshire_bwmux_00000059_1        63.225601       1     63.225601  h
+cheshire_bwmux_00000059_2        63.225601       1     63.225601  h
+cheshire_bwmux_00000059_3        63.225601       1     63.225601  h
+cheshire_bwmux_00000060_0        74.592002       1     74.592002  h
+cheshire_bwmux_00000060_1        93.772802       1     93.772802  h
+cheshire_bwmux_00000060_2        68.198401       1     68.198401  h
+cheshire_bwmux_00000060_3        93.772802       1     93.772802  h
+cheshire_bwmux_00000060_4        68.198401       1     68.198401  h
+cheshire_bwmux_00000060_5        93.772802       1     93.772802  h
+cheshire_bwmux_00000060_6        93.772802       1     93.772802  h
+cheshire_bwmux_00000060_7        93.772802       1     93.772802  h
+cheshire_bwmux_00000060_8        93.772802       1     93.772802  h
+cheshire_bwmux_00000060_9        68.198401       1     68.198401  h
+cheshire_bwmux_00000060_10       68.198401       1     68.198401  h
+cheshire_bwmux_00000060_11       93.772802       1     93.772802  h
+cheshire_bwmux_00000060_12       93.772802       1     93.772802  h
+cheshire_bwmux_00000060_13       93.772802       1     93.772802  h
+cheshire_bwmux_00000060_14       93.772802       1     93.772802  h
+cheshire_bwmux_00000060_15       74.592002       1     74.592002  h
+cheshire_bwmux_00000060_16       68.198401       1     68.198401  h
+cheshire_bwmux_00000060_17       68.198401       1     68.198401  h
+cheshire_bwmux_00000060_18       93.772802       1     93.772802  h
+cheshire_bwmux_00000060_19       93.772802       1     93.772802  h
+cheshire_bwmux_00000060_20       93.772802       1     93.772802  h
+cheshire_bwmux_00000060_21       93.772802       1     93.772802  h
+cheshire_bwmux_00000060_22       74.592002       1     74.592002  h
+cheshire_bwmux_00000060_23       68.198401       1     68.198401  h
+cheshire_bwmux_00000060_24       68.198401       1     68.198401  h
+cheshire_bwmux_00000060_25       93.772802       1     93.772802  h
+cheshire_bwmux_00000060_26       93.772802       1     93.772802  h
+cheshire_bwmux_00000060_27       93.772802       1     93.772802  h
+cheshire_bwmux_00000060_28       93.772802       1     93.772802  h
+cheshire_bwmux_00000070_0       109.401603       1    109.401603  h
+cheshire_bwmux_00000070_1        79.564802       1     79.564802  h
+cheshire_bwmux_00000070_2       109.401603       1    109.401603  h
+cheshire_bwmux_00000070_3        79.742402       1     79.742402  h
+cheshire_bwmux_00000070_4       109.401603       1    109.401603  h
+cheshire_bwmux_00000070_5        79.698002       1     79.698002  h
+cheshire_bwmux_00000070_6       109.401603       1    109.401603  h
+cheshire_bwmux_00000070_7       109.401603       1    109.401603  h
+cheshire_bwmux_00000070_8       109.401603       1    109.401603  h
+cheshire_bwmux_00000072_0        80.985602       1     80.985602  h
+cheshire_bwmux_00000072_1        80.985602       1     80.985602  h
+cheshire_bwmux_00000072_2        80.985602       1     80.985602  h
+cheshire_bwmux_00000072_3        80.985602       1     80.985602  h
+cheshire_bwmux_00000080_0        90.931202       1     90.931202  h
+cheshire_bwmux_00000080_1       124.764003       1    124.764003  h
+cheshire_bwmux_00000080_2        95.193602       1     95.193602  h
+cheshire_bwmux_00000080_3        95.193602       1     95.193602  h
+cheshire_bwmux_00000080_4        95.193602       1     95.193602  h
+cheshire_bwmux_00000080_5        95.193602       1     95.193602  h
+cheshire_bwmux_00000080_6        95.193602       1     95.193602  h
+cheshire_bwmux_00000080_7        95.193602       1     95.193602  h
+cheshire_bwmux_00000080_8        95.193602       1     95.193602  h
+cheshire_bwmux_00000080_9        95.193602       1     95.193602  h
+cheshire_bwmux_00000080_10      124.764003       1    124.764003  h
+cheshire_bwmux_00000080_11       90.931202       1     90.931202  h
+cheshire_bwmux_00000095_0       105.849602       1    105.849602  h
+cheshire_bwmux_00000095_1       105.849602       1    105.849602  h
+cheshire_bwmux_00000100         250.060806       1    250.060806  h
+cheshire_bwmux_00000108_0       257.875206       1    257.875206  h
+cheshire_bwmux_00000108_1       257.875206       1    257.875206  h
+cheshire_bwmux_00000108_2       187.545604       1    187.545604  h
+cheshire_bwmux_00000108_3       257.875206       1    257.875206  h
+cheshire_bwmux_00000108_4       187.545604       1    187.545604  h
+cheshire_bwmux_00000108_5       257.875206       1    257.875206  h
+cheshire_bwmux_00000108_6       257.875206       1    257.875206  h
+cheshire_bwmux_00000108_7       257.875206       1    257.875206  h
+cheshire_bwmux_00000108_8       257.875206       1    257.875206  h
+cheshire_bwmux_00000108_9       257.875206       1    257.875206  h
+cheshire_bwmux_00000150         328.204808       1    328.204808  h
+cheshire_bwmux_00000178_0       367.276809       1    367.276809  h
+cheshire_bwmux_00000178_1       288.644404       1    288.644404  h
+cheshire_bwmux_00000178_2       279.764405       1    279.764405  h
+cheshire_bwmux_00000180_0       272.793606       1    272.793606  h
+cheshire_bwmux_00000180_1       373.492809       1    373.492809  h
+cheshire_bwmux_00000180_2       272.793606       1    272.793606  h
+cheshire_bwmux_00000180_3       272.793606       1    272.793606  h
+cheshire_bwmux_00000180_4       272.793606       1    272.793606  h
+cheshire_bwmux_00000180_5       272.793606       1    272.793606  h
+cheshire_bwmux_00000190_0       390.720010       1    390.720010  h
+cheshire_bwmux_00000190_1       388.588810       1    388.588810  h
+cheshire_bwmux_00000190_2       284.160006       1    284.160006  h
+cheshire_bwmux_00000190_3       390.720010       1    390.720010  h
+cheshire_bwmux_00000190_4       284.160006       1    284.160006  h
+cheshire_bwmux_00000190_5       390.720010       1    390.720010  h
+cheshire_bwmux_00000190_6       390.720010       1    390.720010  h
+cheshire_bwmux_00000190_7       390.720010       1    390.720010  h
+cheshire_bwmux_00000190_8       390.720010       1    390.720010  h
+cheshire_bwmux_00000190_9       390.720010       1    390.720010  h
+cheshire_bwmux_00000190_10      390.720010       1    390.720010  h
+cheshire_bwmux_00000190_11      390.720010       1    390.720010  h
+cheshire_bwmux_00000190_12      390.720010       1    390.720010  h
+cheshire_bwmux_00000190_13      390.720010       1    390.720010  h
+cheshire_bwmux_00000190_14      390.720010       1    390.720010  h
+cheshire_bwmux_00000190_15      390.720010       1    390.720010  h
+cheshire_bwmux_00000200_0       363.724808       1    363.724808  h
+cheshire_bwmux_00000200_1       363.724808       1    363.724808  h
+cheshire_bwmux_00000200_2       363.724808       1    363.724808  h
+cheshire_bwmux_00000200_3       363.724808       1    363.724808  h
+cheshire_bwmux_00000200_4       363.724808       1    363.724808  h
+cheshire_bwmux_00000200_5       363.724808       1    363.724808  h
+cheshire_bwmux_00000200_6       363.724808       1    363.724808  h
+cheshire_bwmux_00000200_7       363.724808       1    363.724808  h
+cheshire_bwmux_00000200_8       363.724808       1    363.724808  h
+cheshire_bwmux_00000200_9       868.463986       1    868.463986  h
+cheshire_bwmux_00000200_10      500.121613       1    500.121613  h
+cheshire_bwmux_00000200_11      500.121613       1    500.121613  h
+cheshire_bwmux_00000200_12      500.121613       1    500.121613  h
+cheshire_bwmux_00000200_13      497.990412       1    497.990412  h
+cheshire_bwmux_00000200_14      363.724808       1    363.724808  h
+cheshire_bwmux_00000250         578.265615       1    578.265615  h
+cheshire_bwmux_00000280         454.656010       1    454.656010  h
+cheshire_bwmux_00000330_0       797.068820       1    797.068820  h
+cheshire_bwmux_00000330_1       797.068820       1    797.068820  h
+cheshire_bwmux_00000330_2       579.686412       1    579.686412  h
+cheshire_bwmux_00000330_3       797.068820       1    797.068820  h
+cheshire_bwmux_00000330_4       579.686412       1    579.686412  h
+cheshire_bwmux_00000330_5       797.068820       1    797.068820  h
+cheshire_bwmux_00000330_6       797.068820       1    797.068820  h
+cheshire_bwmux_00000330_7       797.068820       1    797.068820  h
+cheshire_bwmux_00000340         812.697620       1    812.697620  h
+cheshire_bwmux_00000380         875.212822       1    875.212822  h
+cheshire_bwmux_00000384_0       879.120022       1    879.120022  h
+cheshire_bwmux_00000384_1       879.120022       1    879.120022  h
+cheshire_bwmux_00000384_2       879.120022       1    879.120022  h
+cheshire_bwmux_00000384_3       879.120022       1    879.120022  h
+cheshire_bwmux_00000384_4       879.120022       1    879.120022  h
+cheshire_bwmux_00000384_5       879.120022       1    879.120022  h
+cheshire_bwmux_00000384_6       879.120022       1    879.120022  h
+cheshire_bwmux_00000384_7       879.120022       1    879.120022  h
+cheshire_bwmux_00000570        1359.705634       1   1359.705634  h
+cheshire_bwmux_00000800        2000.486450       1   2000.486450  h
+cheshire_bwmux_00000820_0      1486.156832       1   1486.156832  h
+cheshire_bwmux_00000820_1      2023.219251       1   2023.219251  h
+cheshire_top_pmp_DW01_add_4      48.573600       1     48.573600  h
+cheshire_top_pmp_DW01_add_5      50.216400       1     50.216400  h
+cheshire_top_pmp_DW01_add_56     76.723201       1     76.723201  h
+cheshire_top_pmp_DW01_add_57     76.723201       1     76.723201  h
+cheshire_top_pmp_DW01_add_58     77.256001       1     77.256001  h
+cheshire_top_pmp_DW01_add_59     73.970401       1     73.970401  h
+cheshire_top_pmp_DW01_add_64     75.746399       1     75.746399  h
+cheshire_top_pmp_DW01_add_69     32.234400       1     32.234400  h
+cheshire_top_pmp_DW01_add_72     95.060400       1     95.060400  h
+cheshire_top_pmp_DW01_add_73     50.216400       1     50.216400  h
+cheshire_top_pmp_DW01_add_82     84.670801       1     84.670801  h
+cheshire_top_pmp_DW01_add_83     52.125600       1     52.125600  h
+cheshire_top_pmp_DW01_add_84     84.138001       1     84.138001  h
+cheshire_top_pmp_DW01_add_85     49.195200       1     49.195200  h
+cheshire_top_pmp_DW01_add_86     78.854400       1     78.854400  h
+cheshire_top_pmp_DW01_add_87     50.216400       1     50.216400  h
+cheshire_top_pmp_DW01_add_88     67.221597       1     67.221597  h
+cheshire_top_pmp_DW01_add_89     49.594800       1     49.594800  h
+cheshire_top_pmp_DW01_add_94     39.915600       1     39.915600  h
+cheshire_top_pmp_DW01_add_95     39.915600       1     39.915600  h
+cheshire_top_pmp_DW01_add_136    66.466796       1     66.466796  h
+cheshire_top_pmp_DW01_add_137    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_138    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_140    71.617198       1     71.617198  h
+cheshire_top_pmp_DW01_add_141    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_142    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_149    25.441200       1     25.441200  h
+cheshire_top_pmp_DW01_add_154    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_155    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_156    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_157    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_158    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_159    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_160    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_161    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_162    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_163    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_164    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_165    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_166    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_167    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_168    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_169    27.261600       1     27.261600  h
+cheshire_top_pmp_DW01_add_174    38.672400       1     38.672400  h
+cheshire_top_pmp_DW01_add_175    34.809600       1     34.809600  h
+cheshire_top_pmp_DW01_add_179    40.448399       1     40.448399  h
+cheshire_top_pmp_DW01_add_180    40.892399       1     40.892399  h
+cheshire_top_pmp_DW01_add_184    71.750398       1     71.750398  h
+cheshire_top_pmp_DW01_add_185    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_186    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_192    16.117199       1     16.117199  h
+cheshire_top_pmp_DW01_add_193    16.117199       1     16.117199  h
+cheshire_top_pmp_DW01_add_194    16.117199       1     16.117199  h
+cheshire_top_pmp_DW01_add_195    16.117199       1     16.117199  h
+cheshire_top_pmp_DW01_add_196    16.117199       1     16.117199  h
+cheshire_top_pmp_DW01_add_201    52.347600       1     52.347600  h
+cheshire_top_pmp_DW01_add_203    70.196397       1     70.196397  h
+cheshire_top_pmp_DW01_add_205    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_206    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_210    88.045201       1     88.045201  h
+cheshire_top_pmp_DW01_add_213    32.589600       1     32.589600  h
+cheshire_top_pmp_DW01_add_214    32.589600       1     32.589600  h
+cheshire_top_pmp_DW01_add_215    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_216    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_224    45.598800       1     45.598800  h
+cheshire_top_pmp_DW01_add_226    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_227    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_228    37.207200       1     37.207200  h
+cheshire_top_pmp_DW01_add_229    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_230    37.207200       1     37.207200  h
+cheshire_top_pmp_DW01_add_231    39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_add_235     6.615600       1      6.615600  h
+cheshire_top_pmp_DW01_add_237     0.000000       1      0.000000  h
+cheshire_top_pmp_DW01_add_304    16.916399       1     16.916399  h
+cheshire_top_pmp_DW01_add_305    16.117199       1     16.117199  h
+cheshire_top_pmp_DW01_add_306    17.360399       1     17.360399  h
+cheshire_top_pmp_DW01_add_307    17.360399       1     17.360399  h
+cheshire_top_pmp_DW01_add_308    48.795597       1     48.795597  h
+cheshire_top_pmp_DW01_add_309    37.606800       1     37.606800  h
+cheshire_top_pmp_DW01_add_310    36.985200       1     36.985200  h
+cheshire_top_pmp_DW01_add_311    32.456398       1     32.456398  h
+cheshire_top_pmp_DW01_add_312    13.053599       1     13.053599  h
+cheshire_top_pmp_DW01_add_314    44.888398       1     44.888398  h
+cheshire_top_pmp_DW01_add_315    44.888398       1     44.888398  h
+cheshire_top_pmp_DW01_add_316    13.763999       1     13.763999  h
+cheshire_top_pmp_DW01_add_321     9.102000       1      9.102000  h
+cheshire_top_pmp_DW01_add_323    18.648000       1     18.648000  h
+cheshire_top_pmp_DW01_add_326    13.053599       1     13.053599  h
+cheshire_top_pmp_DW01_add_327     6.349200       1      6.349200  h
+cheshire_top_pmp_DW01_add_332    55.855201       1     55.855201  h
+cheshire_top_pmp_DW01_add_333    88.089600       1     88.089600  h
+cheshire_top_pmp_DW01_add_335   218.181603       1    218.181603  h
+cheshire_top_pmp_DW01_add_339    12.032399       1     12.032399  h
+cheshire_top_pmp_DW01_ash_39     72.238800       1     72.238800  h
+cheshire_top_pmp_DW01_ash_40     73.082400       1     73.082400  h
+cheshire_top_pmp_DW01_ash_41     72.949200       1     72.949200  h
+cheshire_top_pmp_DW01_ash_42     67.932000       1     67.932000  h
+cheshire_top_pmp_DW01_ash_43     67.798800       1     67.798800  h
+cheshire_top_pmp_DW01_ash_44     77.744400       1     77.744400  h
+cheshire_top_pmp_DW01_ash_45     77.833200       1     77.833200  h
+cheshire_top_pmp_DW01_ash_46     73.171200       1     73.171200  h
+cheshire_top_pmp_DW01_ash_47     50.615999       1     50.615999  h
+cheshire_top_pmp_DW01_ash_48     50.615999       1     50.615999  h
+cheshire_top_pmp_DW01_ash_49     50.615999       1     50.615999  h
+cheshire_top_pmp_DW01_ash_50     50.615999       1     50.615999  h
+cheshire_top_pmp_DW01_ash_51     50.349599       1     50.349599  h
+cheshire_top_pmp_DW01_ash_52     50.349599       1     50.349599  h
+cheshire_top_pmp_DW01_ash_53     50.349599       1     50.349599  h
+cheshire_top_pmp_DW01_ash_54     50.349599       1     50.349599  h
+cheshire_top_pmp_DW01_ash_56    182.617202       1    182.617202  h
+cheshire_top_pmp_DW01_ash_58    156.154801       1    156.154801  h
+cheshire_top_pmp_DW01_ash_59    154.822801       1    154.822801  h
+cheshire_top_pmp_DW01_ash_60    653.301602       1    653.301602  h
+cheshire_top_pmp_DW01_ash_61    196.558801       1    196.558801  h
+cheshire_top_pmp_DW01_ash_62    282.872400       1    282.872400  h
+cheshire_top_pmp_DW01_ash_64     14.385600       1     14.385600  h
+cheshire_top_pmp_DW01_ash_65     50.171999       1     50.171999  h
+cheshire_top_pmp_DW01_ash_66     50.438399       1     50.438399  h
+cheshire_top_pmp_DW01_ash_67     50.438399       1     50.438399  h
+cheshire_top_pmp_DW01_ash_68     50.438399       1     50.438399  h
+cheshire_top_pmp_DW01_ash_69     50.438399       1     50.438399  h
+cheshire_top_pmp_DW01_ash_70     50.438399       1     50.438399  h
+cheshire_top_pmp_DW01_ash_71     50.438399       1     50.438399  h
+cheshire_top_pmp_DW01_ash_72     50.438399       1     50.438399  h
+cheshire_top_pmp_DW01_ash_78     43.600799       1     43.600799  h
+cheshire_top_pmp_DW01_ash_79     43.112399       1     43.112399  h
+cheshire_top_pmp_DW01_ash_80     43.867199       1     43.867199  h
+cheshire_top_pmp_DW01_ash_81     44.888399       1     44.888399  h
+cheshire_top_pmp_DW01_ash_82     45.421199       1     45.421199  h
+cheshire_top_pmp_DW01_ash_83     44.266799       1     44.266799  h
+cheshire_top_pmp_DW01_ash_84     41.691599       1     41.691599  h
+cheshire_top_pmp_DW01_ash_85     42.046799       1     42.046799  h
+cheshire_top_pmp_DW01_ash_86     44.089199       1     44.089199  h
+cheshire_top_pmp_DW01_ash_146     5.106000       1      5.106000  h
+cheshire_top_pmp_DW01_cmp2_49    56.343599       1     56.343599  h
+cheshire_top_pmp_DW01_cmp2_51    35.786400       1     35.786400  h
+cheshire_top_pmp_DW01_cmp2_166
+                                 36.141600       1     36.141600  h
+cheshire_top_pmp_DW01_cmp2_186
+                                 72.238799       1     72.238799  h
+cheshire_top_pmp_DW01_cmp2_228
+                                 31.701600       1     31.701600  h
+cheshire_top_pmp_DW01_cmp2_229
+                                 31.701600       1     31.701600  h
+cheshire_top_pmp_DW01_cmp2_236
+                                 31.701600       1     31.701600  h
+cheshire_top_pmp_DW01_cmp2_237
+                                 31.701600       1     31.701600  h
+cheshire_top_pmp_DW01_cmp2_517
+                                 32.056800       1     32.056800  h
+cheshire_top_pmp_DW01_cmp2_527
+                                 31.701600       1     31.701600  h
+cheshire_top_pmp_DW01_cmp2_528
+                                 31.701600       1     31.701600  h
+cheshire_top_pmp_DW01_cmp2_545
+                                 42.712800       1     42.712800  h
+cheshire_top_pmp_DW01_cmp2_572
+                                 31.701600       1     31.701600  h
+cheshire_top_pmp_DW01_cmp2_573
+                                 31.701600       1     31.701600  h
+cheshire_top_pmp_DW01_cmp2_603
+                                 56.965199       1     56.965199  h
+cheshire_top_pmp_DW01_cmp2_604
+                                 59.762399       1     59.762399  h
+cheshire_top_pmp_DW01_cmp2_605
+                                 57.897599       1     57.897599  h
+cheshire_top_pmp_DW01_cmp2_606
+                                 57.808799       1     57.808799  h
+cheshire_top_pmp_DW01_cmp2_607
+                                 60.872399       1     60.872399  h
+cheshire_top_pmp_DW01_cmp2_608
+                                 63.669599       1     63.669599  h
+cheshire_top_pmp_DW01_cmp2_609
+                                 62.026799       1     62.026799  h
+cheshire_top_pmp_DW01_cmp2_610
+                                 40.048800       1     40.048800  h
+cheshire_top_pmp_DW01_cmp2_611
+                                 42.979200       1     42.979200  h
+cheshire_top_pmp_DW01_cmp2_612
+                                 42.268800       1     42.268800  h
+cheshire_top_pmp_DW01_cmp2_613
+                                 39.560400       1     39.560400  h
+cheshire_top_pmp_DW01_cmp2_614
+                                 46.886400       1     46.886400  h
+cheshire_top_pmp_DW01_cmp2_615
+                                 44.577600       1     44.577600  h
+cheshire_top_pmp_DW01_cmp2_616
+                                 40.315200       1     40.315200  h
+cheshire_top_pmp_DW01_cmp2_618
+                                 35.964000       1     35.964000  h
+cheshire_top_pmp_DW01_cmp2_619
+                                 35.964000       1     35.964000  h
+cheshire_top_pmp_DW01_cmp2_620
+                                 35.964000       1     35.964000  h
+cheshire_top_pmp_DW01_cmp2_621
+                                 35.964000       1     35.964000  h
+cheshire_top_pmp_DW01_cmp2_622
+                                 35.964000       1     35.964000  h
+cheshire_top_pmp_DW01_cmp2_623
+                                 35.964000       1     35.964000  h
+cheshire_top_pmp_DW01_cmp2_624
+                                 35.964000       1     35.964000  h
+cheshire_top_pmp_DW01_cmp6_528
+                                 33.522001       1     33.522001  h
+cheshire_top_pmp_DW01_cmp6_530
+                                 33.522001       1     33.522001  h
+cheshire_top_pmp_DW01_cmp6_531
+                                 33.522001       1     33.522001  h
+cheshire_top_pmp_DW01_cmp6_534
+                                 24.997200       1     24.997200  h
+cheshire_top_pmp_DW01_cmp6_536
+                                 24.997200       1     24.997200  h
+cheshire_top_pmp_DW01_cmp6_547
+                                 24.997200       1     24.997200  h
+cheshire_top_pmp_DW01_cmp6_548
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_549
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_550
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_551
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_552
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_553
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_554
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_555
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_556
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_557
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_558
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_559
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_560
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_561
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_562
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_563
+                                 33.788401       1     33.788401  h
+cheshire_top_pmp_DW01_cmp6_755
+                                 34.587601       1     34.587601  h
+cheshire_top_pmp_DW01_cmp6_756
+                                 34.587601       1     34.587601  h
+cheshire_top_pmp_DW01_cmp6_757
+                                 34.587601       1     34.587601  h
+cheshire_top_pmp_DW01_cmp6_758
+                                 34.587601       1     34.587601  h
+cheshire_top_pmp_DW01_cmp6_759
+                                 34.587601       1     34.587601  h
+cheshire_top_pmp_DW01_cmp6_760
+                                 34.587601       1     34.587601  h
+cheshire_top_pmp_DW01_cmp6_761
+                                 34.587601       1     34.587601  h
+cheshire_top_pmp_DW01_cmp6_762
+                                 34.587601       1     34.587601  h
+cheshire_top_pmp_DW01_cmp6_763
+                                 40.537201       1     40.537201  h
+cheshire_top_pmp_DW01_cmp6_765
+                                 39.072001       1     39.072001  h
+cheshire_top_pmp_DW01_cmp6_769
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_770
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_771
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_772
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_790
+                                 29.881200       1     29.881200  h
+cheshire_top_pmp_DW01_cmp6_808
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_874
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_877
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_878
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_879
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_880
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_890
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_900
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_934
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_970
+                                 19.669200       1     19.669200  h
+cheshire_top_pmp_DW01_cmp6_971
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_972
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_973
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_974
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_975
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_976
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_977
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_978
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_979
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_980
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_981
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_982
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_983
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_984
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_985
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_986
+                                 18.692400       1     18.692400  h
+cheshire_top_pmp_DW01_cmp6_998
+                                 20.646000       1     20.646000  h
+cheshire_top_pmp_DW01_cmp6_999
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1000
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1001
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1002
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1008
+                                 29.881200       1     29.881200  h
+cheshire_top_pmp_DW01_cmp6_1014
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1032
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1053
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1054
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1055
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1056
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1062
+                                 30.103200       1     30.103200  h
+cheshire_top_pmp_DW01_cmp6_1068
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1086
+                                 29.437200       1     29.437200  h
+cheshire_top_pmp_DW01_cmp6_1217
+                                 74.725200       1     74.725200  h
+cheshire_top_pmp_DW01_cmp6_1218
+                                 33.300000       1     33.300000  h
+cheshire_top_pmp_DW01_cmp6_1219
+                                 65.712000       1     65.712000  h
+cheshire_top_pmp_DW01_cmp6_1223
+                                 23.532000       1     23.532000  h
+cheshire_top_pmp_DW01_cmp6_1224
+                                 23.532000       1     23.532000  h
+cheshire_top_pmp_DW01_dec_1      21.223199       1     21.223199  h
+cheshire_top_pmp_DW01_dec_11     12.210000       1     12.210000  h
+cheshire_top_pmp_DW01_dec_14     24.775200       1     24.775200  h
+cheshire_top_pmp_DW01_dec_60      9.235200       1      9.235200  h
+cheshire_top_pmp_DW01_dec_61      8.702400       1      8.702400  h
+cheshire_top_pmp_DW01_dec_114    15.362400       1     15.362400  h
+cheshire_top_pmp_DW01_dec_115    15.362400       1     15.362400  h
+cheshire_top_pmp_DW01_dec_140    10.034400       1     10.034400  h
+cheshire_top_pmp_DW01_dec_142    12.698400       1     12.698400  h
+cheshire_top_pmp_DW01_dec_146    10.034400       1     10.034400  h
+cheshire_top_pmp_DW01_dec_169     7.459200       1      7.459200  h
+cheshire_top_pmp_DW01_inc_1       4.484400       1      4.484400  h
+cheshire_top_pmp_DW01_inc_4      41.958001       1     41.958001  h
+cheshire_top_pmp_DW01_inc_5      41.958001       1     41.958001  h
+cheshire_top_pmp_DW01_inc_6      41.958001       1     41.958001  h
+cheshire_top_pmp_DW01_inc_7      41.958001       1     41.958001  h
+cheshire_top_pmp_DW01_inc_8      41.958001       1     41.958001  h
+cheshire_top_pmp_DW01_inc_9      41.958001       1     41.958001  h
+cheshire_top_pmp_DW01_inc_12     41.958001       1     41.958001  h
+cheshire_top_pmp_DW01_inc_13     49.950000       1     49.950000  h
+cheshire_top_pmp_DW01_inc_14     41.958001       1     41.958001  h
+cheshire_top_pmp_DW01_inc_17      7.992000       1      7.992000  h
+cheshire_top_pmp_DW01_inc_18      7.992000       1      7.992000  h
+cheshire_top_pmp_DW01_inc_20      5.994000       1      5.994000  h
+cheshire_top_pmp_DW01_inc_22      5.816400       1      5.816400  h
+cheshire_top_pmp_DW01_inc_23     51.281999       1     51.281999  h
+cheshire_top_pmp_DW01_inc_28      4.662000       1      4.662000  h
+cheshire_top_pmp_DW01_inc_45      5.328000       1      5.328000  h
+cheshire_top_pmp_DW01_inc_51      5.328000       1      5.328000  h
+cheshire_top_pmp_DW01_inc_52     29.304000       1     29.304000  h
+cheshire_top_pmp_DW01_inc_53     29.304000       1     29.304000  h
+cheshire_top_pmp_DW01_inc_59     29.304000       1     29.304000  h
+cheshire_top_pmp_DW01_inc_60     29.304000       1     29.304000  h
+cheshire_top_pmp_DW01_inc_70     15.318000       1     15.318000  h
+cheshire_top_pmp_DW01_inc_71      7.326000       1      7.326000  h
+cheshire_top_pmp_DW01_inc_72     15.318000       1     15.318000  h
+cheshire_top_pmp_DW01_inc_73      7.326000       1      7.326000  h
+cheshire_top_pmp_DW01_inc_74     15.318000       1     15.318000  h
+cheshire_top_pmp_DW01_inc_75      7.326000       1      7.326000  h
+cheshire_top_pmp_DW01_inc_76     15.318000       1     15.318000  h
+cheshire_top_pmp_DW01_inc_77      7.326000       1      7.326000  h
+cheshire_top_pmp_DW01_inc_78     12.654000       1     12.654000  h
+cheshire_top_pmp_DW01_inc_80      5.328000       1      5.328000  h
+cheshire_top_pmp_DW01_inc_81      5.994000       1      5.994000  h
+cheshire_top_pmp_DW01_inc_86      7.992000       1      7.992000  h
+cheshire_top_pmp_DW01_inc_87      4.484400       1      4.484400  h
+cheshire_top_pmp_DW01_inc_89      8.658000       1      8.658000  h
+cheshire_top_pmp_DW01_inc_90      9.812400       1      9.812400  h
+cheshire_top_pmp_DW01_inc_91      5.328000       1      5.328000  h
+cheshire_top_pmp_DW01_inc_92      5.328000       1      5.328000  h
+cheshire_top_pmp_DW01_inc_108     4.662000       1      4.662000  h
+cheshire_top_pmp_DW01_inc_111     6.660000       1      6.660000  h
+cheshire_top_pmp_DW01_inc_113     3.996000       1      3.996000  h
+cheshire_top_pmp_DW01_inc_146    20.468400       1     20.468400  h
+cheshire_top_pmp_DW01_inc_147    20.646000       1     20.646000  h
+cheshire_top_pmp_DW01_inc_148    20.646000       1     20.646000  h
+cheshire_top_pmp_DW01_inc_149    29.304000       1     29.304000  h
+cheshire_top_pmp_DW01_inc_150    29.304000       1     29.304000  h
+cheshire_top_pmp_DW01_inc_151     3.818400       1      3.818400  h
+cheshire_top_pmp_DW01_inc_152     3.818400       1      3.818400  h
+cheshire_top_pmp_DW01_inc_153     4.484400       1      4.484400  h
+cheshire_top_pmp_DW01_inc_154     4.484400       1      4.484400  h
+cheshire_top_pmp_DW01_inc_155     3.996000       1      3.996000  h
+cheshire_top_pmp_DW01_inc_156     3.996000       1      3.996000  h
+cheshire_top_pmp_DW01_inc_157     3.818400       1      3.818400  h
+cheshire_top_pmp_DW01_inc_158     3.818400       1      3.818400  h
+cheshire_top_pmp_DW01_inc_159     3.818400       1      3.818400  h
+cheshire_top_pmp_DW01_inc_160     3.996000       1      3.996000  h
+cheshire_top_pmp_DW01_inc_161     3.818400       1      3.818400  h
+cheshire_top_pmp_DW01_inc_168    10.656000       1     10.656000  h
+cheshire_top_pmp_DW01_inc_169    41.958001       1     41.958001  h
+cheshire_top_pmp_DW01_inc_170    29.304000       1     29.304000  h
+cheshire_top_pmp_DW01_inc_171    29.304000       1     29.304000  h
+cheshire_top_pmp_DW01_inc_173     4.662000       1      4.662000  h
+cheshire_top_pmp_DW01_inc_174     4.662000       1      4.662000  h
+cheshire_top_pmp_DW01_inc_175     4.839600       1      4.839600  h
+cheshire_top_pmp_DW01_inc_176     4.839600       1      4.839600  h
+cheshire_top_pmp_DW01_inc_177     8.658000       1      8.658000  h
+cheshire_top_pmp_DW01_inc_178     4.839600       1      4.839600  h
+cheshire_top_pmp_DW01_inc_179     4.839600       1      4.839600  h
+cheshire_top_pmp_DW01_inc_180    20.646000       1     20.646000  h
+cheshire_top_pmp_DW01_inc_181     4.839600       1      4.839600  h
+cheshire_top_pmp_DW01_inc_185     4.839600       1      4.839600  h
+cheshire_top_pmp_DW01_inc_186     4.839600       1      4.839600  h
+cheshire_top_pmp_DW01_inc_188     3.996000       1      3.996000  h
+cheshire_top_pmp_DW01_inc_189     7.326000       1      7.326000  h
+cheshire_top_pmp_DW01_sub_6      38.183998       1     38.183998  h
+cheshire_top_pmp_DW01_sub_46     61.360800       1     61.360800  h
+cheshire_top_pmp_DW01_sub_47    243.889203       1    243.889203  h
+cheshire_top_pmp_DW01_sub_49     21.400800       1     21.400800  h
+cheshire_top_pmp_DW01_sub_50     90.709200       1     90.709200  h
+cheshire_top_pmp_DW01_sub_52     13.986000       1     13.986000  h
+cheshire_top_pmp_DW01_sub_53     85.381198       1     85.381198  h
+cheshire_top_pmp_DW01_sub_54     67.221600       1     67.221600  h
+cheshire_top_pmp_DW01_sub_55      7.903200       1      7.903200  h
+cheshire_top_pmp_DW01_sub_60    111.133201       1    111.133201  h
+cheshire_top_pmp_DW01_sub_71      9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_72      9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_119     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_124    14.207999       1     14.207999  h
+cheshire_top_pmp_DW01_sub_125     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_126     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_127     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_128     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_129     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_130     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_131     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_132     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_133     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_134     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_135     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_136     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_137     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_138     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_139     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_140     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_141     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_142     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_143     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_144     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_145     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_146     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_147     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_148     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_149     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_150     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_151     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_152     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_153     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_154     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_155     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_156     9.412800       1      9.412800  h
+cheshire_top_pmp_DW01_sub_174    30.769199       1     30.769199  h
+cheshire_top_pmp_DW01_sub_175    30.769199       1     30.769199  h
+cheshire_top_pmp_DW01_sub_181     7.192800       1      7.192800  h
+cheshire_top_pmp_DW01_sub_182     8.214000       1      8.214000  h
+cheshire_top_pmp_DW01_sub_186    19.180799       1     19.180799  h
+cheshire_top_pmp_DW01_sub_187     7.192800       1      7.192800  h
+cheshire_top_pmp_DW01_sub_188     0.000000       1      0.000000  h
+cheshire_top_pmp_DW01_sub_189     7.192800       1      7.192800  h
+cheshire_top_pmp_DW01_sub_190     7.192800       1      7.192800  h
+cheshire_top_pmp_DW01_sub_219    13.941600       1     13.941600  h
+cheshire_top_pmp_DW01_sub_220    14.696399       1     14.696399  h
+cheshire_top_pmp_DW01_sub_221    10.655999       1     10.655999  h
+cheshire_top_pmp_DW01_sub_222    10.655999       1     10.655999  h
+cheshire_top_pmp_DW01_sub_223    61.627200       1     61.627200  h
+cheshire_top_pmp_DW01_sub_224    62.160000       1     62.160000  h
+cheshire_top_pmp_DW01_sub_225    61.627200       1     61.627200  h
+cheshire_top_pmp_DW01_sub_226    62.160000       1     62.160000  h
+cheshire_top_pmp_DW01_sub_227    19.003199       1     19.003199  h
+cheshire_top_pmp_DW01_sub_228    16.294799       1     16.294799  h
+cheshire_top_pmp_DW01_sub_229    61.627200       1     61.627200  h
+cheshire_top_pmp_DW01_sub_230    62.160000       1     62.160000  h
+cheshire_top_pmp_DW01_sub_234    61.627200       1     61.627200  h
+cheshire_top_pmp_DW01_sub_235    62.160000       1     62.160000  h
+cheshire_top_pmp_DW01_sub_237     8.214000       1      8.214000  h
+cheshire_top_pmp_DW01_sub_239     7.015200       1      7.015200  h
+cheshire_top_pmp_DW01_sub_241     7.015200       1      7.015200  h
+cheshire_top_pmp_DW01_sub_290     7.015200       1      7.015200  h
+cheshire_top_pmp_DW01_sub_307    19.180799       1     19.180799  h
+cheshire_top_pmp_DW01_sub_308    19.180799       1     19.180799  h
+cheshire_top_pmp_DW01_sub_311    27.661200       1     27.661200  h
+cheshire_top_pmp_DW01_sub_313    39.027598       1     39.027598  h
+cheshire_top_pmp_DW01_sub_316     8.214000       1      8.214000  h
+cheshire_top_pmp_DW01_sub_320    14.207999       1     14.207999  h
+cheshire_top_pmp_DW02_mult_1     11.544000       1     11.544000  h
+cheshire_top_pmp_DW02_mult_2     11.544000       1     11.544000  h
+cheshire_top_pmp_DW02_mult_4     13.408800       1     13.408800  h
+cheshire_top_pmp_DW02_mult_5   7091.124051       1   7091.124051  h
+cheshire_top_pmp_DW02_mult_7    858.518393       1    858.518393  h
+cheshire_top_pmp_DW02_mult_8   5130.109262       1   5130.109262  h
+cheshire_top_pmp_DW_rash_23      15.806400       1     15.806400  h
+cheshire_top_pmp_DW_rash_45     247.396800       1    247.396800  h
+cheshire_top_pmp_DW_rash_46     836.629199       1    836.629199  h
+cheshire_top_pmp_DW_rash_47     135.242400       1    135.242400  h
+cheshire_top_pmp_DW_rash_48      84.049201       1     84.049201  h
+cheshire_top_pmp_DW_rash_49     203.307600       1    203.307600  h
+cheshire_top_pmp_DW_rash_95      63.048000       1     63.048000  h
+tc_sram_bb_w256_d36_a8_b1_r36     0.000000       8      0.000000  b, d
+tc_sram_bb_w256_d44_a8_b1_r36     0.000000       8      0.000000  b, d
+tc_sram_bb_w256_d45_a8_b1_r36     0.000000       4      0.000000  b, d
+tc_sram_bb_w256_d128_a8_b1_r36
+                                  0.000000      12      0.000000  b, d
+tc_sram_bb_w256_d136_a8_b1_r36
+                                  0.000000       1      0.000000  b, d
+tc_sram_bb_w2048_d64_a8_b1_r36
+                                  0.000000       8      0.000000  b, d
+-----------------------------------------------------------------------------
+Total 1386 references                               698156.481741
+1

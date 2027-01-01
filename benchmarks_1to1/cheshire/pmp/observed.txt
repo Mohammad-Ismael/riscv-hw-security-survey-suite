@@ -1,0 +1,4 @@
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+PASS PMP cases=16 allowed=7 denied=9 baseline_all_allowed PLEN=56
+PASS interval and permission cases=2160
+PASS expanded cases=3672 permitted=1800 denied=1872 zero-entry allowed all

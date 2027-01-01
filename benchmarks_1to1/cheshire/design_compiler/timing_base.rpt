@@ -1,0 +1,1042 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : cheshire_top_base
+Version: O-2018.06-SP5-3
+Date   : Wed Dec  9 05:52:44 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_issue_read_operands.lsu_valid_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_scoreboard.mem_q_reg[113]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  cheshire_top_base  1000000               saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_issue_read_operands.lsu_valid_q_reg/CK (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.00 #     0.00 r
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_issue_read_operands.lsu_valid_q_reg/Q (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.04       0.04 f
+  U565862/X (SAEDRVT14_BUF_16)                            0.02       0.06 f
+  U565900/X (SAEDRVT14_INV_S_8)                           0.01       0.07 r
+  U1230586/X (SAEDRVT14_BUF_20)                           0.01       0.08 r
+  U617099/X (SAEDRVT14_BUF_16)                            0.01       0.09 r
+  U564260/X (SAEDRVT14_BUF_16)                            0.01       0.11 r
+  U563062/X (SAEDRVT14_NR2_MM_12)                         0.01       0.12 f
+  add_230145/B[0] (cheshire_top_base_DW01_add_29)         0.00       0.12 f
+  add_230145/U1/X (SAEDRVT14_AN2_8)                       0.01       0.13 f
+  add_230145/U1_1/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.15 f
+  add_230145/U1_2/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.17 f
+  add_230145/U1_3/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.20 f
+  add_230145/U1_4/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.22 f
+  add_230145/U1_5/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.24 f
+  add_230145/U1_6/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.27 f
+  add_230145/U1_7/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.29 f
+  add_230145/U1_8/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.31 f
+  add_230145/U1_9/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.34 f
+  add_230145/U1_10/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.36 f
+  add_230145/U1_11/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.38 f
+  add_230145/U1_12/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.41 f
+  add_230145/U1_13/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.43 f
+  add_230145/U1_14/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.45 f
+  add_230145/U1_15/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.48 f
+  add_230145/U1_16/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.50 f
+  add_230145/U1_17/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.52 f
+  add_230145/U1_18/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.55 f
+  add_230145/U1_19/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.57 f
+  add_230145/U1_20/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.59 f
+  add_230145/U1_21/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.61 f
+  add_230145/U1_22/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.64 f
+  add_230145/U1_23/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.66 f
+  add_230145/U1_24/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.68 f
+  add_230145/U1_25/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.71 f
+  add_230145/U1_26/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.73 f
+  add_230145/U1_27/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.75 f
+  add_230145/U1_28/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.78 f
+  add_230145/U1_29/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.80 f
+  add_230145/U1_30/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.82 f
+  add_230145/U1_31/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.85 f
+  add_230145/U1_32/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.87 f
+  add_230145/U1_33/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.89 f
+  add_230145/U1_34/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.92 f
+  add_230145/U1_35/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.94 f
+  add_230145/U1_36/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.96 f
+  add_230145/U1_37/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.99 f
+  add_230145/U1_38/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.01 f
+  add_230145/U1_39/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.03 f
+  add_230145/U1_40/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.06 f
+  add_230145/U1_41/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.08 f
+  add_230145/U1_42/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.10 f
+  add_230145/U1_43/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.13 f
+  add_230145/U1_44/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.15 f
+  add_230145/U1_45/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.17 f
+  add_230145/U1_46/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.20 f
+  add_230145/U1_47/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.22 f
+  add_230145/U1_48/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.24 f
+  add_230145/U1_49/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.27 f
+  add_230145/U1_50/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.29 f
+  add_230145/U1_51/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.31 f
+  add_230145/U1_52/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.34 f
+  add_230145/U1_53/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.36 f
+  add_230145/U1_54/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.38 f
+  add_230145/U1_55/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.41 f
+  add_230145/U1_56/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.43 f
+  add_230145/U1_57/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.45 f
+  add_230145/U1_58/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.48 f
+  add_230145/U1_59/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.50 f
+  add_230145/U1_60/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.52 f
+  add_230145/U1_61/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.55 f
+  add_230145/U1_62/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.57 f
+  add_230145/U1_63/S (SAEDRVT14_ADDF_V2_2)                0.04       1.61 r
+  add_230145/SUM[63] (cheshire_top_base_DW01_add_29)      0.00       1.61 r
+  U526997/X (SAEDRVT14_AOI21_8)                           0.03       1.64 f
+  U564693/X (SAEDRVT14_NR2_MM_16)                         0.02       1.66 r
+  U565694/X (SAEDRVT14_INV_12)                            0.01       1.67 f
+  U526846/X (SAEDRVT14_AN4_8)                             0.02       1.69 f
+  U526845/X (SAEDRVT14_AN4_8)                             0.01       1.71 f
+  U526844/X (SAEDRVT14_AN4_8)                             0.01       1.72 f
+  U526843/X (SAEDRVT14_OR3_4)                             0.02       1.74 f
+  U526767/X (SAEDRVT14_AN4_8)                             0.02       1.77 f
+  U565073/X (SAEDRVT14_NR2_MM_16)                         0.01       1.78 r
+  U1231000/X (SAEDRVT14_AOI21_V1_8)                       0.02       1.80 f
+  U563055/X (SAEDRVT14_AN2_8)                             0.02       1.82 f
+  U566730/X (SAEDRVT14_AOI21_8)                           0.01       1.83 r
+  U566573/X (SAEDRVT14_ND2_MM_10)                         0.01       1.85 f
+  U526738/X (SAEDRVT14_ND2B_4)                            0.04       1.88 r
+  U551243/X (SAEDRVT14_AN2B_MM_12)                        0.03       1.92 f
+  U559647/X (SAEDRVT14_BUF_S_20)                          0.02       1.94 f
+  U559048/X (SAEDRVT14_INV_12)                            0.01       1.95 r
+  U559050/X (SAEDRVT14_BUF_S_20)                          0.02       1.97 r
+  U566109/X (SAEDRVT14_BUF_16)                            0.02       1.98 r
+  U573262/X (SAEDRVT14_BUF_8)                             0.02       2.00 r
+  U1230603/X (SAEDRVT14_INV_S_10)                         0.01       2.01 f
+  U526563/X (SAEDRVT14_AO221_4)                           0.03       2.04 f
+  U526562/X (SAEDRVT14_AO221_4)                           0.04       2.07 f
+  U559080/X (SAEDRVT14_INV_S_10)                          0.01       2.08 r
+  U526372/X (SAEDRVT14_OAI22_4)                           0.01       2.10 f
+  U526371/X (SAEDRVT14_AO221_4)                           0.04       2.14 f
+  U558957/X (SAEDRVT14_OAI21_V1_8)                        0.02       2.15 r
+  U558999/X (SAEDRVT14_AOI21_8)                           0.02       2.17 f
+  U562678/X (SAEDRVT14_ND2_MM_10)                         0.02       2.19 r
+  U559020/X (SAEDRVT14_ND2_6)                             0.01       2.20 f
+  U559035/X (SAEDRVT14_ND3_8)                             0.03       2.22 r
+  U562732/X (SAEDRVT14_NR2_MM_8)                          0.01       2.24 f
+  U562731/X (SAEDRVT14_BUF_16)                            0.01       2.25 f
+  U562729/X (SAEDRVT14_BUF_20)                            0.02       2.27 f
+  U564170/X (SAEDRVT14_INV_S_10)                          0.01       2.28 r
+  U566526/X (SAEDRVT14_BUF_16)                            0.01       2.29 r
+  U564761/X (SAEDRVT14_BUF_16)                            0.01       2.31 r
+  U567569/X (SAEDRVT14_BUF_20)                            0.03       2.34 r
+  U1230981/X (SAEDRVT14_INV_S_20)                         0.04       2.37 f
+  U564960/X (SAEDRVT14_ND2_8)                             0.02       2.39 r
+  U399522/X (SAEDRVT14_OAI21_V1_8)                        0.03       2.42 f
+  _173326_/A[1691] (cheshire_bwmux_00000dc8_45)           0.00       2.42 f
+  _173326_/U22/X (SAEDRVT14_AO22_0P75)                    0.05       2.47 f
+  _173326_/Y[1691] (cheshire_bwmux_00000dc8_45)           0.00       2.47 f
+  U153870/X (SAEDRVT14_AO222_4)                           0.04       2.51 f
+  _173328_/A[1691] (cheshire_bwmux_00000dc8_43)           0.00       2.51 f
+  _173328_/U2761/X (SAEDRVT14_AO22_4)                     0.02       2.53 f
+  _173328_/Y[1691] (cheshire_bwmux_00000dc8_43)           0.00       2.53 f
+  _173329_/A[1691] (cheshire_bwmux_00000dc8_42)           0.00       2.53 f
+  _173329_/U2761/X (SAEDRVT14_AO22_4)                     0.04       2.56 f
+  _173329_/Y[1691] (cheshire_bwmux_00000dc8_42)           0.00       2.56 f
+  U1230733/X (SAEDRVT14_INV_S_8)                          0.02       2.58 r
+  U525396/X (SAEDRVT14_AN4_8)                             0.02       2.60 r
+  U525392/X (SAEDRVT14_OAI22_4)                           0.02       2.62 f
+  U525370/X (SAEDRVT14_OR4_2)                             0.03       2.66 f
+  U1228291/X (SAEDRVT14_BUF_16)                           0.02       2.68 f
+  U1230531/X (SAEDRVT14_INV_12)                           0.01       2.69 r
+  U1229511/X (SAEDRVT14_BUF_16)                           0.01       2.70 r
+  U563570/X (SAEDRVT14_BUF_16)                            0.01       2.72 r
+  U563571/X (SAEDRVT14_BUF_20)                            0.02       2.73 r
+  U563574/X (SAEDRVT14_BUF_S_16)                          0.02       2.76 r
+  U564644/X (SAEDRVT14_BUF_16)                            0.02       2.78 r
+  U626650/X (SAEDRVT14_BUF_S_1)                           0.11       2.89 r
+  U689145/X (SAEDRVT14_BUF_S_1)                           0.07       2.96 r
+  U755790/X (SAEDRVT14_AOI22_1P5)                         0.05       3.01 f
+  U915368/X (SAEDRVT14_INV_S_1)                           0.04       3.05 r
+  _173337_/A[113] (cheshire_bwmux_00000dc8_38)            0.00       3.05 r
+  _173337_/U1434/X (SAEDRVT14_AO22_0P5)                   0.04       3.09 r
+  _173337_/Y[113] (cheshire_bwmux_00000dc8_38)            0.00       3.09 r
+  U690853/X (SAEDRVT14_OA2BB2_V1_1)                       0.03       3.12 f
+  U551409/X (SAEDRVT14_AO21B_2)                           0.14       3.27 r
+  _173340_/A[113] (cheshire_bwmux_00000dc8_37)            0.00       3.27 r
+  _173340_/U3373/X (SAEDRVT14_AO22_4)                     0.04       3.30 r
+  _173340_/Y[113] (cheshire_bwmux_00000dc8_37)            0.00       3.30 r
+  _173344_/A[113] (cheshire_bwmux_00000dc8_36)            0.00       3.30 r
+  _173344_/U3765/X (SAEDRVT14_AO22_0P5)                   0.03       3.34 r
+  _173344_/Y[113] (cheshire_bwmux_00000dc8_36)            0.00       3.34 r
+  U759141/X (SAEDRVT14_AO222_1)                           0.04       3.37 r
+  _173348_/A[113] (cheshire_bwmux_00000dc8_33)            0.00       3.37 r
+  _173348_/U1421/X (SAEDRVT14_AO22_0P5)                   0.05       3.42 r
+  _173348_/Y[113] (cheshire_bwmux_00000dc8_33)            0.00       3.42 r
+  _173349_/A[113] (cheshire_bwmux_00000dc8_32)            0.00       3.42 r
+  _173349_/U562/X (SAEDRVT14_AO22_4)                      0.04       3.46 r
+  _173349_/Y[113] (cheshire_bwmux_00000dc8_32)            0.00       3.46 r
+  _173353_/A[113] (cheshire_bwmux_00000dc8_30)            0.00       3.46 r
+  _173353_/U520/X (SAEDRVT14_AO22_0P5)                    0.04       3.50 r
+  _173353_/Y[113] (cheshire_bwmux_00000dc8_30)            0.00       3.50 r
+  U629687/X (SAEDRVT14_AOI22_1P5)                         0.05       3.55 f
+  U629690/X (SAEDRVT14_INV_S_1)                           0.05       3.59 r
+  _173358_/A[113] (cheshire_bwmux_00000dc8_28)            0.00       3.59 r
+  _173358_/U459/X (SAEDRVT14_AO22_0P5)                    0.04       3.64 r
+  _173358_/Y[113] (cheshire_bwmux_00000dc8_28)            0.00       3.64 r
+  U629688/X (SAEDRVT14_ND2_CDC_0P5)                       0.03       3.67 f
+  U570535/X (SAEDRVT14_OAI21_V1_4)                        0.03       3.70 r
+  U381748/X (SAEDRVT14_AO221_4)                           0.04       3.74 r
+  _173361_/A[113] (cheshire_bwmux_00000dc8_27)            0.00       3.74 r
+  _173361_/U574/X (SAEDRVT14_AO22_0P5)                    0.04       3.78 r
+  _173361_/Y[113] (cheshire_bwmux_00000dc8_27)            0.00       3.78 r
+  _173365_/A[113] (cheshire_bwmux_00000dc8_26)            0.00       3.78 r
+  _173365_/U3826/X (SAEDRVT14_AO22_0P5)                   0.04       3.82 r
+  _173365_/Y[113] (cheshire_bwmux_00000dc8_26)            0.00       3.82 r
+  U762929/X (SAEDRVT14_AO222_1)                           0.04       3.86 r
+  _173369_/A[113] (cheshire_bwmux_00000dc8_23)            0.00       3.86 r
+  _173369_/U1417/X (SAEDRVT14_AO22_0P5)                   0.05       3.90 r
+  _173369_/Y[113] (cheshire_bwmux_00000dc8_23)            0.00       3.90 r
+  _173370_/A[113] (cheshire_bwmux_00000dc8_22)            0.00       3.90 r
+  _173370_/U2189/X (SAEDRVT14_AO22_4)                     0.04       3.94 r
+  _173370_/Y[113] (cheshire_bwmux_00000dc8_22)            0.00       3.94 r
+  _173373_/A[113] (cheshire_bwmux_00000dc8_20)            0.00       3.94 r
+  _173373_/U3547/X (SAEDRVT14_AO22_0P5)                   0.04       3.98 r
+  _173373_/Y[113] (cheshire_bwmux_00000dc8_20)            0.00       3.98 r
+  U641741/X (SAEDRVT14_AOI22_1P5)                         0.05       4.03 f
+  U641744/X (SAEDRVT14_INV_S_1)                           0.04       4.07 r
+  _173379_/A[113] (cheshire_bwmux_00000dc8_18)            0.00       4.07 r
+  _173379_/U3362/X (SAEDRVT14_AO22_0P5)                   0.04       4.11 r
+  _173379_/Y[113] (cheshire_bwmux_00000dc8_18)            0.00       4.11 r
+  U641742/X (SAEDRVT14_ND2_CDC_0P5)                       0.03       4.14 f
+  U699041/X (SAEDRVT14_OAI21_0P5)                         0.05       4.19 r
+  U699040/X (SAEDRVT14_AO221_2)                           0.08       4.27 r
+  _173382_/A[113] (cheshire_bwmux_00000dc8_17)            0.00       4.27 r
+  _173382_/U3472/X (SAEDRVT14_AO22_0P5)                   0.05       4.32 r
+  _173382_/Y[113] (cheshire_bwmux_00000dc8_17)            0.00       4.32 r
+  _173386_/A[113] (cheshire_bwmux_00000dc8_16)            0.00       4.32 r
+  _173386_/U5747/X (SAEDRVT14_AO22_0P5)                   0.04       4.36 r
+  _173386_/Y[113] (cheshire_bwmux_00000dc8_16)            0.00       4.36 r
+  U766541/X (SAEDRVT14_AO222_1)                           0.04       4.40 r
+  _173390_/A[113] (cheshire_bwmux_00000dc8_13)            0.00       4.40 r
+  _173390_/U2796/X (SAEDRVT14_AO22_0P5)                   0.04       4.44 r
+  _173390_/Y[113] (cheshire_bwmux_00000dc8_13)            0.00       4.44 r
+  _173391_/A[113] (cheshire_bwmux_00000dc8_12)            0.00       4.44 r
+  _173391_/U1274/X (SAEDRVT14_AO22_0P5)                   0.10       4.53 r
+  _173391_/Y[113] (cheshire_bwmux_00000dc8_12)            0.00       4.53 r
+  _173395_/A[113] (cheshire_bwmux_00000dc8_10)            0.00       4.53 r
+  _173395_/U3818/X (SAEDRVT14_AO22_0P5)                   0.05       4.58 r
+  _173395_/Y[113] (cheshire_bwmux_00000dc8_10)            0.00       4.58 r
+  U353874/X (SAEDRVT14_AOI22_4)                           0.04       4.63 f
+  U1251375/X (SAEDRVT14_INV_6)                            0.01       4.64 r
+  _173401_/A[113] (cheshire_bwmux_00000dc8_8)             0.00       4.64 r
+  _173401_/U3373/X (SAEDRVT14_AO22_4)                     0.02       4.66 r
+  _173401_/Y[113] (cheshire_bwmux_00000dc8_8)             0.00       4.66 r
+  U353872/X (SAEDRVT14_AO221_4)                           0.03       4.69 r
+  _173402_/A[113] (cheshire_bwmux_00000dc8_7)             0.00       4.69 r
+  _173402_/U3373/X (SAEDRVT14_AO22_4)                     0.02       4.71 r
+  _173402_/Y[113] (cheshire_bwmux_00000dc8_7)             0.00       4.71 r
+  _173403_/A[113] (cheshire_bwmux_00000dc8_6)             0.00       4.71 r
+  _173403_/U3373/X (SAEDRVT14_AO22_4)                     0.02       4.74 r
+  _173403_/Y[113] (cheshire_bwmux_00000dc8_6)             0.00       4.74 r
+  _173404_/A[113] (cheshire_bwmux_00000dc8_5)             0.00       4.74 r
+  _173404_/U3373/X (SAEDRVT14_AO22_4)                     0.02       4.76 r
+  _173404_/Y[113] (cheshire_bwmux_00000dc8_5)             0.00       4.76 r
+  U343533/X (SAEDRVT14_ND2_6)                             0.01       4.77 f
+  U343532/X (SAEDRVT14_AO21B_0P5)                         0.07       4.84 r
+  _173405_/A[113] (cheshire_bwmux_00000dc8_4)             0.00       4.84 r
+  _173405_/U3373/X (SAEDRVT14_AO22_4)                     0.03       4.87 r
+  _173405_/Y[113] (cheshire_bwmux_00000dc8_4)             0.00       4.87 r
+  _173406_/A[113] (cheshire_bwmux_00000dc8_3)             0.00       4.87 r
+  _173406_/U3373/X (SAEDRVT14_AO22_4)                     0.02       4.89 r
+  _173406_/Y[113] (cheshire_bwmux_00000dc8_3)             0.00       4.89 r
+  _173407_/A[113] (cheshire_bwmux_00000dc8_2)             0.00       4.89 r
+  _173407_/U3373/X (SAEDRVT14_AO22_4)                     0.02       4.91 r
+  _173407_/Y[113] (cheshire_bwmux_00000dc8_2)             0.00       4.91 r
+  U84133/X (SAEDRVT14_ND2_6)                              0.01       4.92 f
+  U84132/X (SAEDRVT14_AO21B_0P5)                          0.04       4.97 r
+  _173419_/A[113] (cheshire_bwmux_00000dc8_1)             0.00       4.97 r
+  _173419_/U3373/X (SAEDRVT14_AO22_4)                     0.02       4.99 r
+  _173419_/Y[113] (cheshire_bwmux_00000dc8_1)             0.00       4.99 r
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_scoreboard.mem_q_reg[113]/D (SAEDRVT14_FDPRB_V3_2)
+                                                          0.00       4.99 r
+  data arrival time                                                  4.99
+
+  clock clk (rise edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_scoreboard.mem_q_reg[113]/CK (SAEDRVT14_FDPRB_V3_2)
+                                                          0.00       5.00 r
+  library setup time                                     -0.01       4.99
+  data required time                                                 4.99
+  --------------------------------------------------------------------------
+  data required time                                                 4.99
+  data arrival time                                                 -4.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_issue_read_operands.lsu_valid_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_scoreboard.mem_q_reg[1148]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  cheshire_top_base  1000000               saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_issue_read_operands.lsu_valid_q_reg/CK (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.00 #     0.00 r
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_issue_read_operands.lsu_valid_q_reg/Q (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.04       0.04 f
+  U565862/X (SAEDRVT14_BUF_16)                            0.02       0.06 f
+  U565900/X (SAEDRVT14_INV_S_8)                           0.01       0.07 r
+  U1230586/X (SAEDRVT14_BUF_20)                           0.01       0.08 r
+  U617099/X (SAEDRVT14_BUF_16)                            0.01       0.09 r
+  U564260/X (SAEDRVT14_BUF_16)                            0.01       0.11 r
+  U563062/X (SAEDRVT14_NR2_MM_12)                         0.01       0.12 f
+  add_230145/B[0] (cheshire_top_base_DW01_add_29)         0.00       0.12 f
+  add_230145/U1/X (SAEDRVT14_AN2_8)                       0.01       0.13 f
+  add_230145/U1_1/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.15 f
+  add_230145/U1_2/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.17 f
+  add_230145/U1_3/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.20 f
+  add_230145/U1_4/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.22 f
+  add_230145/U1_5/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.24 f
+  add_230145/U1_6/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.27 f
+  add_230145/U1_7/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.29 f
+  add_230145/U1_8/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.31 f
+  add_230145/U1_9/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.34 f
+  add_230145/U1_10/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.36 f
+  add_230145/U1_11/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.38 f
+  add_230145/U1_12/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.41 f
+  add_230145/U1_13/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.43 f
+  add_230145/U1_14/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.45 f
+  add_230145/U1_15/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.48 f
+  add_230145/U1_16/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.50 f
+  add_230145/U1_17/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.52 f
+  add_230145/U1_18/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.55 f
+  add_230145/U1_19/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.57 f
+  add_230145/U1_20/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.59 f
+  add_230145/U1_21/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.61 f
+  add_230145/U1_22/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.64 f
+  add_230145/U1_23/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.66 f
+  add_230145/U1_24/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.68 f
+  add_230145/U1_25/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.71 f
+  add_230145/U1_26/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.73 f
+  add_230145/U1_27/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.75 f
+  add_230145/U1_28/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.78 f
+  add_230145/U1_29/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.80 f
+  add_230145/U1_30/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.82 f
+  add_230145/U1_31/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.85 f
+  add_230145/U1_32/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.87 f
+  add_230145/U1_33/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.89 f
+  add_230145/U1_34/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.92 f
+  add_230145/U1_35/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.94 f
+  add_230145/U1_36/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.96 f
+  add_230145/U1_37/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.99 f
+  add_230145/U1_38/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.01 f
+  add_230145/U1_39/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.03 f
+  add_230145/U1_40/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.06 f
+  add_230145/U1_41/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.08 f
+  add_230145/U1_42/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.10 f
+  add_230145/U1_43/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.13 f
+  add_230145/U1_44/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.15 f
+  add_230145/U1_45/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.17 f
+  add_230145/U1_46/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.20 f
+  add_230145/U1_47/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.22 f
+  add_230145/U1_48/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.24 f
+  add_230145/U1_49/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.27 f
+  add_230145/U1_50/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.29 f
+  add_230145/U1_51/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.31 f
+  add_230145/U1_52/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.34 f
+  add_230145/U1_53/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.36 f
+  add_230145/U1_54/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.38 f
+  add_230145/U1_55/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.41 f
+  add_230145/U1_56/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.43 f
+  add_230145/U1_57/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.45 f
+  add_230145/U1_58/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.48 f
+  add_230145/U1_59/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.50 f
+  add_230145/U1_60/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.52 f
+  add_230145/U1_61/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.55 f
+  add_230145/U1_62/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.57 f
+  add_230145/U1_63/S (SAEDRVT14_ADDF_V2_2)                0.04       1.61 r
+  add_230145/SUM[63] (cheshire_top_base_DW01_add_29)      0.00       1.61 r
+  U526997/X (SAEDRVT14_AOI21_8)                           0.03       1.64 f
+  U564693/X (SAEDRVT14_NR2_MM_16)                         0.02       1.66 r
+  U565694/X (SAEDRVT14_INV_12)                            0.01       1.67 f
+  U526846/X (SAEDRVT14_AN4_8)                             0.02       1.69 f
+  U526845/X (SAEDRVT14_AN4_8)                             0.01       1.71 f
+  U526844/X (SAEDRVT14_AN4_8)                             0.01       1.72 f
+  U526843/X (SAEDRVT14_OR3_4)                             0.02       1.74 f
+  U526767/X (SAEDRVT14_AN4_8)                             0.02       1.77 f
+  U565073/X (SAEDRVT14_NR2_MM_16)                         0.01       1.78 r
+  U1231000/X (SAEDRVT14_AOI21_V1_8)                       0.02       1.80 f
+  U563055/X (SAEDRVT14_AN2_8)                             0.02       1.82 f
+  U566730/X (SAEDRVT14_AOI21_8)                           0.01       1.83 r
+  U566573/X (SAEDRVT14_ND2_MM_10)                         0.01       1.85 f
+  U526738/X (SAEDRVT14_ND2B_4)                            0.04       1.88 r
+  U551243/X (SAEDRVT14_AN2B_MM_12)                        0.03       1.92 f
+  U559647/X (SAEDRVT14_BUF_S_20)                          0.02       1.94 f
+  U559048/X (SAEDRVT14_INV_12)                            0.01       1.95 r
+  U559050/X (SAEDRVT14_BUF_S_20)                          0.02       1.97 r
+  U566109/X (SAEDRVT14_BUF_16)                            0.02       1.98 r
+  U573262/X (SAEDRVT14_BUF_8)                             0.02       2.00 r
+  U1230603/X (SAEDRVT14_INV_S_10)                         0.01       2.01 f
+  U526563/X (SAEDRVT14_AO221_4)                           0.03       2.04 f
+  U526562/X (SAEDRVT14_AO221_4)                           0.04       2.07 f
+  U559080/X (SAEDRVT14_INV_S_10)                          0.01       2.08 r
+  U526372/X (SAEDRVT14_OAI22_4)                           0.01       2.10 f
+  U526371/X (SAEDRVT14_AO221_4)                           0.04       2.14 f
+  U558957/X (SAEDRVT14_OAI21_V1_8)                        0.02       2.15 r
+  U558999/X (SAEDRVT14_AOI21_8)                           0.02       2.17 f
+  U562678/X (SAEDRVT14_ND2_MM_10)                         0.02       2.19 r
+  U559020/X (SAEDRVT14_ND2_6)                             0.01       2.20 f
+  U559035/X (SAEDRVT14_ND3_8)                             0.03       2.22 r
+  U562732/X (SAEDRVT14_NR2_MM_8)                          0.01       2.24 f
+  U562731/X (SAEDRVT14_BUF_16)                            0.01       2.25 f
+  U562729/X (SAEDRVT14_BUF_20)                            0.02       2.27 f
+  U563614/X (SAEDRVT14_BUF_12)                            0.02       2.29 f
+  U564976/X (SAEDRVT14_INV_S_20)                          0.01       2.30 r
+  U1230971/X (SAEDRVT14_BUF_20)                           0.02       2.33 r
+  U565729/X (SAEDRVT14_BUF_20)                            0.02       2.35 r
+  U589051/X (SAEDRVT14_BUF_S_1)                           0.07       2.41 r
+  U563176/X (SAEDRVT14_DEL_L4D100_2)                      0.10       2.52 r
+  U625276/X (SAEDRVT14_BUF_S_1)                           0.05       2.56 r
+  U400896/X (SAEDRVT14_AO21B_0P5)                         0.13       2.69 r
+  _173321_/A[1148] (cheshire_bwmux_00000dc8_47)           0.00       2.69 r
+  _173321_/U419/X (SAEDRVT14_AO22_0P5)                    0.06       2.75 r
+  _173321_/Y[1148] (cheshire_bwmux_00000dc8_47)           0.00       2.75 r
+  _173325_/A[1148] (cheshire_bwmux_00000dc8_46)           0.00       2.75 r
+  _173325_/U3742/X (SAEDRVT14_AO22_0P5)                   0.04       2.79 r
+  _173325_/Y[1148] (cheshire_bwmux_00000dc8_46)           0.00       2.79 r
+  U752033/X (SAEDRVT14_AO222_1)                           0.04       2.83 r
+  _173328_/A[1148] (cheshire_bwmux_00000dc8_43)           0.00       2.83 r
+  _173328_/U1426/X (SAEDRVT14_AO22_0P5)                   0.04       2.86 r
+  _173328_/Y[1148] (cheshire_bwmux_00000dc8_43)           0.00       2.86 r
+  _173329_/A[1148] (cheshire_bwmux_00000dc8_42)           0.00       2.86 r
+  _173329_/U415/X (SAEDRVT14_AO22_0P5)                    0.10       2.96 r
+  _173329_/Y[1148] (cheshire_bwmux_00000dc8_42)           0.00       2.96 r
+  _173332_/A[1148] (cheshire_bwmux_00000dc8_40)           0.00       2.96 r
+  _173332_/U405/X (SAEDRVT14_AO22_0P5)                    0.05       3.01 r
+  _173332_/Y[1148] (cheshire_bwmux_00000dc8_40)           0.00       3.01 r
+  U755797/X (SAEDRVT14_AOI22_1P5)                         0.05       3.06 f
+  U915374/X (SAEDRVT14_INV_S_1)                           0.04       3.10 r
+  _173337_/A[1148] (cheshire_bwmux_00000dc8_38)           0.00       3.10 r
+  _173337_/U1449/X (SAEDRVT14_AO22_0P5)                   0.05       3.15 r
+  _173337_/Y[1148] (cheshire_bwmux_00000dc8_38)           0.00       3.15 r
+  U565861/X (SAEDRVT14_OA2BB2_V1_4)                       0.02       3.17 f
+  U392610/X (SAEDRVT14_AO21B_0P5)                         0.14       3.31 r
+  _173340_/A[1148] (cheshire_bwmux_00000dc8_37)           0.00       3.31 r
+  _173340_/U3364/X (SAEDRVT14_AO22_4)                     0.04       3.35 r
+  _173340_/Y[1148] (cheshire_bwmux_00000dc8_37)           0.00       3.35 r
+  _173344_/A[1148] (cheshire_bwmux_00000dc8_36)           0.00       3.35 r
+  _173344_/U3774/X (SAEDRVT14_AO22_0P5)                   0.03       3.38 r
+  _173344_/Y[1148] (cheshire_bwmux_00000dc8_36)           0.00       3.38 r
+  U759150/X (SAEDRVT14_AO222_1)                           0.04       3.42 r
+  _173348_/A[1148] (cheshire_bwmux_00000dc8_33)           0.00       3.42 r
+  _173348_/U1438/X (SAEDRVT14_AO22_0P5)                   0.04       3.46 r
+  _173348_/Y[1148] (cheshire_bwmux_00000dc8_33)           0.00       3.46 r
+  _173349_/A[1148] (cheshire_bwmux_00000dc8_32)           0.00       3.46 r
+  _173349_/U1217/X (SAEDRVT14_AO22_0P5)                   0.10       3.55 r
+  _173349_/Y[1148] (cheshire_bwmux_00000dc8_32)           0.00       3.55 r
+  _173353_/A[1148] (cheshire_bwmux_00000dc8_30)           0.00       3.55 r
+  _173353_/U537/X (SAEDRVT14_AO22_0P5)                    0.05       3.61 r
+  _173353_/Y[1148] (cheshire_bwmux_00000dc8_30)           0.00       3.61 r
+  U629717/X (SAEDRVT14_AOI22_1P5)                         0.05       3.65 f
+  U629719/X (SAEDRVT14_INV_S_1)                           0.04       3.69 r
+  _173358_/A[1148] (cheshire_bwmux_00000dc8_28)           0.00       3.69 r
+  _173358_/U482/X (SAEDRVT14_AO22_0P5)                    0.04       3.73 r
+  _173358_/Y[1148] (cheshire_bwmux_00000dc8_28)           0.00       3.73 r
+  U629718/X (SAEDRVT14_ND2_CDC_0P5)                       0.03       3.76 f
+  U695560/X (SAEDRVT14_OAI21_0P5)                         0.05       3.81 r
+  U565860/X (SAEDRVT14_AO221_4)                           0.05       3.86 r
+  _173361_/A[1148] (cheshire_bwmux_00000dc8_27)           0.00       3.86 r
+  _173361_/U589/X (SAEDRVT14_AO22_0P5)                    0.04       3.91 r
+  _173361_/Y[1148] (cheshire_bwmux_00000dc8_27)           0.00       3.91 r
+  _173365_/A[1148] (cheshire_bwmux_00000dc8_26)           0.00       3.91 r
+  _173365_/U3834/X (SAEDRVT14_AO22_0P5)                   0.04       3.94 r
+  _173365_/Y[1148] (cheshire_bwmux_00000dc8_26)           0.00       3.94 r
+  U762938/X (SAEDRVT14_AO222_1)                           0.04       3.98 r
+  _173369_/A[1148] (cheshire_bwmux_00000dc8_23)           0.00       3.98 r
+  _173369_/U1433/X (SAEDRVT14_AO22_0P5)                   0.05       4.03 r
+  _173369_/Y[1148] (cheshire_bwmux_00000dc8_23)           0.00       4.03 r
+  _173370_/A[1148] (cheshire_bwmux_00000dc8_22)           0.00       4.03 r
+  _173370_/U619/X (SAEDRVT14_AO22_4)                      0.04       4.07 r
+  _173370_/Y[1148] (cheshire_bwmux_00000dc8_22)           0.00       4.07 r
+  _173373_/A[1148] (cheshire_bwmux_00000dc8_20)           0.00       4.07 r
+  _173373_/U3565/X (SAEDRVT14_AO22_0P5)                   0.04       4.11 r
+  _173373_/Y[1148] (cheshire_bwmux_00000dc8_20)           0.00       4.11 r
+  U641764/X (SAEDRVT14_AOI22_1P5)                         0.05       4.16 f
+  U641766/X (SAEDRVT14_INV_S_1)                           0.04       4.20 r
+  _173379_/A[1148] (cheshire_bwmux_00000dc8_18)           0.00       4.20 r
+  _173379_/U3385/X (SAEDRVT14_AO22_0P5)                   0.04       4.24 r
+  _173379_/Y[1148] (cheshire_bwmux_00000dc8_18)           0.00       4.24 r
+  U641765/X (SAEDRVT14_ND2_CDC_0P5)                       0.03       4.27 f
+  U565857/X (SAEDRVT14_OAI21_4)                           0.03       4.30 r
+  U565856/X (SAEDRVT14_AO221_4)                           0.04       4.34 r
+  _173382_/A[1148] (cheshire_bwmux_00000dc8_17)           0.00       4.34 r
+  _173382_/U3490/X (SAEDRVT14_AO22_0P5)                   0.04       4.39 r
+  _173382_/Y[1148] (cheshire_bwmux_00000dc8_17)           0.00       4.39 r
+  _173386_/A[1148] (cheshire_bwmux_00000dc8_16)           0.00       4.39 r
+  _173386_/U5756/X (SAEDRVT14_AO22_0P5)                   0.04       4.42 r
+  _173386_/Y[1148] (cheshire_bwmux_00000dc8_16)           0.00       4.42 r
+  U766550/X (SAEDRVT14_AO222_1)                           0.04       4.47 r
+  _173390_/A[1148] (cheshire_bwmux_00000dc8_13)           0.00       4.47 r
+  _173390_/U3364/X (SAEDRVT14_AO22_4)                     0.03       4.49 r
+  _173390_/Y[1148] (cheshire_bwmux_00000dc8_13)           0.00       4.49 r
+  _173391_/A[1148] (cheshire_bwmux_00000dc8_12)           0.00       4.49 r
+  _173391_/U3364/X (SAEDRVT14_AO22_4)                     0.03       4.53 r
+  _173391_/Y[1148] (cheshire_bwmux_00000dc8_12)           0.00       4.53 r
+  _173395_/A[1148] (cheshire_bwmux_00000dc8_10)           0.00       4.53 r
+  _173395_/U3832/X (SAEDRVT14_AO22_0P5)                   0.04       4.57 r
+  _173395_/Y[1148] (cheshire_bwmux_00000dc8_10)           0.00       4.57 r
+  U353847/X (SAEDRVT14_AOI22_4)                           0.04       4.61 f
+  U1251153/X (SAEDRVT14_INV_6)                            0.01       4.62 r
+  _173401_/A[1148] (cheshire_bwmux_00000dc8_8)            0.00       4.62 r
+  _173401_/U3364/X (SAEDRVT14_AO22_4)                     0.02       4.64 r
+  _173401_/Y[1148] (cheshire_bwmux_00000dc8_8)            0.00       4.64 r
+  U353845/X (SAEDRVT14_AO221_4)                           0.03       4.67 r
+  _173402_/A[1148] (cheshire_bwmux_00000dc8_7)            0.00       4.67 r
+  _173402_/U3364/X (SAEDRVT14_AO22_4)                     0.02       4.70 r
+  _173402_/Y[1148] (cheshire_bwmux_00000dc8_7)            0.00       4.70 r
+  _173403_/A[1148] (cheshire_bwmux_00000dc8_6)            0.00       4.70 r
+  _173403_/U3364/X (SAEDRVT14_AO22_4)                     0.02       4.72 r
+  _173403_/Y[1148] (cheshire_bwmux_00000dc8_6)            0.00       4.72 r
+  _173404_/A[1148] (cheshire_bwmux_00000dc8_5)            0.00       4.72 r
+  _173404_/U3364/X (SAEDRVT14_AO22_4)                     0.02       4.74 r
+  _173404_/Y[1148] (cheshire_bwmux_00000dc8_5)            0.00       4.74 r
+  U565858/X (SAEDRVT14_ND2_MM_4)                          0.01       4.75 f
+  U343514/X (SAEDRVT14_AO21B_0P5)                         0.07       4.82 r
+  _173405_/A[1148] (cheshire_bwmux_00000dc8_4)            0.00       4.82 r
+  _173405_/U3364/X (SAEDRVT14_AO22_4)                     0.03       4.85 r
+  _173405_/Y[1148] (cheshire_bwmux_00000dc8_4)            0.00       4.85 r
+  _173406_/A[1148] (cheshire_bwmux_00000dc8_3)            0.00       4.85 r
+  _173406_/U3364/X (SAEDRVT14_AO22_4)                     0.02       4.87 r
+  _173406_/Y[1148] (cheshire_bwmux_00000dc8_3)            0.00       4.87 r
+  _173407_/A[1148] (cheshire_bwmux_00000dc8_2)            0.00       4.87 r
+  _173407_/U3364/X (SAEDRVT14_AO22_4)                     0.02       4.89 r
+  _173407_/Y[1148] (cheshire_bwmux_00000dc8_2)            0.00       4.89 r
+  U565855/X (SAEDRVT14_ND2_5)                             0.01       4.90 f
+  U84114/X (SAEDRVT14_AO21B_0P5)                          0.04       4.94 r
+  _173419_/A[1148] (cheshire_bwmux_00000dc8_1)            0.00       4.94 r
+  _173419_/U2020/X (SAEDRVT14_AO22_0P5)                   0.04       4.98 r
+  _173419_/Y[1148] (cheshire_bwmux_00000dc8_1)            0.00       4.98 r
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_scoreboard.mem_q_reg[1148]/D (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00       4.98 r
+  data arrival time                                                  4.98
+
+  clock clk (rise edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_scoreboard.mem_q_reg[1148]/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00       5.00 r
+  library setup time                                     -0.02       4.98
+  data required time                                                 4.98
+  --------------------------------------------------------------------------
+  data required time                                                 4.98
+  data arrival time                                                 -4.98
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: i_cheshire_soc.gen_dma.i_idma.i_idma_backend.i_w_dp_req.gen_fifo.i_stream_fifo.fifo_i.read_pointer_q_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: i_cheshire_soc.gen_dma.gen_dma_bus_err.i_dma_bus_err.i_read_err_unit.i_err_unit_bare.gen_addr_fifo[1].i_addr_fifo.mem_q_reg[709]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  cheshire_top_base  1000000               saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_cheshire_soc.gen_dma.i_idma.i_idma_backend.i_w_dp_req.gen_fifo.i_stream_fifo.fifo_i.read_pointer_q_reg[0]/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00 #     0.00 r
+  i_cheshire_soc.gen_dma.i_idma.i_idma_backend.i_w_dp_req.gen_fifo.i_stream_fifo.fifo_i.read_pointer_q_reg[0]/Q (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.14       0.14 f
+  U665322/X (SAEDRVT14_INV_S_1)                           0.14       0.29 r
+  U1204053/X (SAEDRVT14_OR3_1)                            0.21       0.50 r
+  U1186183/X (SAEDRVT14_BUF_S_1)                          0.35       0.84 r
+  U665317/X (SAEDRVT14_BUF_S_1)                           0.08       0.92 r
+  U705358/X (SAEDRVT14_BUF_S_1)                           0.19       1.10 r
+  U595397/X (SAEDRVT14_OAI22_1)                           0.09       1.19 f
+  U616178/X (SAEDRVT14_NR4_0P75)                          0.04       1.24 r
+  U1203135/X (SAEDRVT14_OAI22_1)                          0.04       1.27 f
+  U1203134/CKOUTB (SAEDRVT14_CLKSPLT_1)                   0.06       1.33 r
+  U616172/X (SAEDRVT14_INV_S_1)                           0.17       1.50 f
+  U583223/X (SAEDRVT14_MUX2_MM_0P5)                       0.10       1.60 r
+  U587212/X (SAEDRVT14_MUXI2_U_0P5)                       0.10       1.70 f
+  U588426/X (SAEDRVT14_MUXI2_U_0P5)                       0.14       1.83 r
+  U1213722/X (SAEDRVT14_ND2_CDC_0P5)                      0.09       1.92 f
+  U1241190/X (SAEDRVT14_NR2_1)                            0.08       2.00 r
+  U1241191/X (SAEDRVT14_OAI22_0P5)                        0.07       2.08 f
+  U1241201/X (SAEDRVT14_AN4_1)                            0.05       2.13 f
+  U616158/X (SAEDRVT14_INV_S_1)                           0.03       2.16 r
+  U616157/X (SAEDRVT14_OA31_1)                            0.16       2.32 r
+  U616139/X (SAEDRVT14_OAI22_1)                           0.11       2.43 f
+  U665282/X (SAEDRVT14_INV_S_1)                           0.09       2.52 r
+  U1241202/X (SAEDRVT14_NR2_1)                            0.08       2.60 f
+  U1241203/X (SAEDRVT14_OAI22_0P5)                        0.07       2.67 r
+  U1241214/X (SAEDRVT14_AN4_1)                            0.04       2.71 r
+  U678126/X (SAEDRVT14_ND2_CDC_0P5)                       0.03       2.74 f
+  U678125/X (SAEDRVT14_NR3B_U_0P5)                        0.08       2.82 r
+  U1205257/X (SAEDRVT14_BUF_S_1)                          0.05       2.87 r
+  U1174544/CKOUT (SAEDRVT14_CLKSPLT_1)                    0.09       2.95 r
+  U1196534/X (SAEDRVT14_ND2_CDC_0P5)                      0.21       3.16 f
+  U900897/X (SAEDRVT14_BUF_S_1)                           0.10       3.27 f
+  U616170/X (SAEDRVT14_INV_S_1)                           0.07       3.33 r
+  U665313/X (SAEDRVT14_MUX2_MM_0P5)                       0.07       3.41 r
+  U729669/X (SAEDRVT14_MUXI2_U_0P5)                       0.10       3.50 f
+  U862876/X (SAEDRVT14_MUXI2_U_0P5)                       0.27       3.78 r
+  U565031/CKOUTB (SAEDRVT14_CLKSPLT_8)                    0.06       3.84 f
+  U565022/X (SAEDRVT14_ND3B_4)                            0.02       3.86 r
+  U665799/X (SAEDRVT14_OA33_1)                            0.03       3.90 r
+  U730616/X (SAEDRVT14_OAI311_1)                          0.04       3.94 f
+  U520461/X (SAEDRVT14_OR4_2)                             0.04       3.98 f
+  U552139/X (SAEDRVT14_INV_S_10)                          0.01       3.99 r
+  U520459/X (SAEDRVT14_OAI21_V1_8)                        0.02       4.01 f
+  U552105/X (SAEDRVT14_NR3_4)                             0.04       4.06 r
+  U520452/X (SAEDRVT14_NR3_3)                             0.04       4.09 f
+  U566404/X (SAEDRVT14_OR2_MM_8)                          0.02       4.12 f
+  U520450/X (SAEDRVT14_AOI21_8)                           0.02       4.14 r
+  U552107/X (SAEDRVT14_ND2_MM_10)                         0.02       4.15 f
+  U520447/X (SAEDRVT14_OAI21_V1_8)                        0.02       4.17 r
+  U565020/X (SAEDRVT14_BUF_8)                             0.02       4.19 r
+  U1193066/X (SAEDRVT14_BUF_3)                            0.02       4.20 r
+  U1166579/X (SAEDRVT14_INV_2)                            0.02       4.22 f
+  U564840/X (SAEDRVT14_BUF_16)                            0.02       4.24 f
+  U564839/X (SAEDRVT14_ND2_MM_16)                         0.01       4.25 r
+  U518923/X (SAEDRVT14_OR3_4)                             0.03       4.29 r
+  U1193089/X (SAEDRVT14_NR2_1P5)                          0.03       4.32 f
+  U1147399/X (SAEDRVT14_INV_4)                            0.04       4.36 r
+  U1185880/X (SAEDRVT14_BUF_S_1)                          0.04       4.40 r
+  U1157550/X (SAEDRVT14_BUF_S_1)                          0.04       4.44 r
+  U1157551/X (SAEDRVT14_BUF_S_1)                          0.05       4.50 r
+  U1211630/X (SAEDRVT14_OAI22_1)                          0.13       4.63 f
+  U1211628/X (SAEDRVT14_INV_S_1)                          0.08       4.71 r
+  U549382/X (SAEDRVT14_INV_S_1P5)                         0.13       4.85 f
+  _154265_/B[709] (cheshire_bwmux_00000384_3)             0.00       4.85 f
+  _154265_/U1296/X (SAEDRVT14_AO22_0P5)                   0.08       4.93 f
+  _154265_/Y[709] (cheshire_bwmux_00000384_3)             0.00       4.93 f
+  U550068/X (SAEDRVT14_ND2_CDC_4)                         0.01       4.94 r
+  U549176/X (SAEDRVT14_OAI21_0P5)                         0.03       4.98 f
+  i_cheshire_soc.gen_dma.gen_dma_bus_err.i_dma_bus_err.i_read_err_unit.i_err_unit_bare.gen_addr_fifo[1].i_addr_fifo.mem_q_reg[709]/D (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00       4.98 f
+  data arrival time                                                  4.98
+
+  clock clk (rise edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  i_cheshire_soc.gen_dma.gen_dma_bus_err.i_dma_bus_err.i_read_err_unit.i_err_unit_bare.gen_addr_fifo[1].i_addr_fifo.mem_q_reg[709]/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00       5.00 r
+  library setup time                                     -0.02       4.98
+  data required time                                                 4.98
+  --------------------------------------------------------------------------
+  data required time                                                 4.98
+  data arrival time                                                 -4.98
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_issue_read_operands.lsu_valid_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_scoreboard.mem_q_reg[172]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  cheshire_top_base  1000000               saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_issue_read_operands.lsu_valid_q_reg/CK (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.00 #     0.00 r
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_issue_read_operands.lsu_valid_q_reg/Q (SAEDRVT14_FDPRBQ_V2_4)
+                                                          0.04       0.04 f
+  U565862/X (SAEDRVT14_BUF_16)                            0.02       0.06 f
+  U565900/X (SAEDRVT14_INV_S_8)                           0.01       0.07 r
+  U1230586/X (SAEDRVT14_BUF_20)                           0.01       0.08 r
+  U617099/X (SAEDRVT14_BUF_16)                            0.01       0.09 r
+  U564260/X (SAEDRVT14_BUF_16)                            0.01       0.11 r
+  U563062/X (SAEDRVT14_NR2_MM_12)                         0.01       0.12 f
+  add_230145/B[0] (cheshire_top_base_DW01_add_29)         0.00       0.12 f
+  add_230145/U1/X (SAEDRVT14_AN2_8)                       0.01       0.13 f
+  add_230145/U1_1/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.15 f
+  add_230145/U1_2/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.17 f
+  add_230145/U1_3/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.20 f
+  add_230145/U1_4/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.22 f
+  add_230145/U1_5/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.24 f
+  add_230145/U1_6/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.27 f
+  add_230145/U1_7/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.29 f
+  add_230145/U1_8/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.31 f
+  add_230145/U1_9/CO (SAEDRVT14_ADDF_V2_2)                0.02       0.34 f
+  add_230145/U1_10/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.36 f
+  add_230145/U1_11/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.38 f
+  add_230145/U1_12/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.41 f
+  add_230145/U1_13/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.43 f
+  add_230145/U1_14/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.45 f
+  add_230145/U1_15/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.48 f
+  add_230145/U1_16/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.50 f
+  add_230145/U1_17/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.52 f
+  add_230145/U1_18/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.55 f
+  add_230145/U1_19/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.57 f
+  add_230145/U1_20/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.59 f
+  add_230145/U1_21/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.61 f
+  add_230145/U1_22/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.64 f
+  add_230145/U1_23/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.66 f
+  add_230145/U1_24/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.68 f
+  add_230145/U1_25/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.71 f
+  add_230145/U1_26/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.73 f
+  add_230145/U1_27/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.75 f
+  add_230145/U1_28/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.78 f
+  add_230145/U1_29/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.80 f
+  add_230145/U1_30/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.82 f
+  add_230145/U1_31/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.85 f
+  add_230145/U1_32/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.87 f
+  add_230145/U1_33/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.89 f
+  add_230145/U1_34/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.92 f
+  add_230145/U1_35/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.94 f
+  add_230145/U1_36/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.96 f
+  add_230145/U1_37/CO (SAEDRVT14_ADDF_V2_2)               0.02       0.99 f
+  add_230145/U1_38/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.01 f
+  add_230145/U1_39/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.03 f
+  add_230145/U1_40/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.06 f
+  add_230145/U1_41/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.08 f
+  add_230145/U1_42/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.10 f
+  add_230145/U1_43/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.13 f
+  add_230145/U1_44/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.15 f
+  add_230145/U1_45/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.17 f
+  add_230145/U1_46/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.20 f
+  add_230145/U1_47/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.22 f
+  add_230145/U1_48/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.24 f
+  add_230145/U1_49/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.27 f
+  add_230145/U1_50/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.29 f
+  add_230145/U1_51/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.31 f
+  add_230145/U1_52/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.34 f
+  add_230145/U1_53/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.36 f
+  add_230145/U1_54/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.38 f
+  add_230145/U1_55/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.41 f
+  add_230145/U1_56/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.43 f
+  add_230145/U1_57/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.45 f
+  add_230145/U1_58/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.48 f
+  add_230145/U1_59/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.50 f
+  add_230145/U1_60/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.52 f
+  add_230145/U1_61/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.55 f
+  add_230145/U1_62/CO (SAEDRVT14_ADDF_V2_2)               0.02       1.57 f
+  add_230145/U1_63/S (SAEDRVT14_ADDF_V2_2)                0.04       1.61 r
+  add_230145/SUM[63] (cheshire_top_base_DW01_add_29)      0.00       1.61 r
+  U526997/X (SAEDRVT14_AOI21_8)                           0.03       1.64 f
+  U564693/X (SAEDRVT14_NR2_MM_16)                         0.02       1.66 r
+  U565694/X (SAEDRVT14_INV_12)                            0.01       1.67 f
+  U526846/X (SAEDRVT14_AN4_8)                             0.02       1.69 f
+  U526845/X (SAEDRVT14_AN4_8)                             0.01       1.71 f
+  U526844/X (SAEDRVT14_AN4_8)                             0.01       1.72 f
+  U526843/X (SAEDRVT14_OR3_4)                             0.02       1.74 f
+  U526767/X (SAEDRVT14_AN4_8)                             0.02       1.77 f
+  U565073/X (SAEDRVT14_NR2_MM_16)                         0.01       1.78 r
+  U1231000/X (SAEDRVT14_AOI21_V1_8)                       0.02       1.80 f
+  U563055/X (SAEDRVT14_AN2_8)                             0.02       1.82 f
+  U566730/X (SAEDRVT14_AOI21_8)                           0.01       1.83 r
+  U566573/X (SAEDRVT14_ND2_MM_10)                         0.01       1.85 f
+  U526738/X (SAEDRVT14_ND2B_4)                            0.04       1.88 r
+  U551243/X (SAEDRVT14_AN2B_MM_12)                        0.03       1.92 f
+  U559647/X (SAEDRVT14_BUF_S_20)                          0.02       1.94 f
+  U559048/X (SAEDRVT14_INV_12)                            0.01       1.95 r
+  U559050/X (SAEDRVT14_BUF_S_20)                          0.02       1.97 r
+  U566109/X (SAEDRVT14_BUF_16)                            0.02       1.98 r
+  U573262/X (SAEDRVT14_BUF_8)                             0.02       2.00 r
+  U1230603/X (SAEDRVT14_INV_S_10)                         0.01       2.01 f
+  U526563/X (SAEDRVT14_AO221_4)                           0.03       2.04 f
+  U526562/X (SAEDRVT14_AO221_4)                           0.04       2.07 f
+  U559080/X (SAEDRVT14_INV_S_10)                          0.01       2.08 r
+  U526372/X (SAEDRVT14_OAI22_4)                           0.01       2.10 f
+  U526371/X (SAEDRVT14_AO221_4)                           0.04       2.14 f
+  U558957/X (SAEDRVT14_OAI21_V1_8)                        0.02       2.15 r
+  U558999/X (SAEDRVT14_AOI21_8)                           0.02       2.17 f
+  U562678/X (SAEDRVT14_ND2_MM_10)                         0.02       2.19 r
+  U559020/X (SAEDRVT14_ND2_6)                             0.01       2.20 f
+  U559035/X (SAEDRVT14_ND3_8)                             0.03       2.22 r
+  U562732/X (SAEDRVT14_NR2_MM_8)                          0.01       2.24 f
+  U562731/X (SAEDRVT14_BUF_16)                            0.01       2.25 f
+  U562729/X (SAEDRVT14_BUF_20)                            0.02       2.27 f
+  U564170/X (SAEDRVT14_INV_S_10)                          0.01       2.28 r
+  U566526/X (SAEDRVT14_BUF_16)                            0.01       2.29 r
+  U564761/X (SAEDRVT14_BUF_16)                            0.01       2.31 r
+  U567569/X (SAEDRVT14_BUF_20)                            0.03       2.34 r
+  U1230981/X (SAEDRVT14_INV_S_20)                         0.04       2.37 f
+  U564960/X (SAEDRVT14_ND2_8)                             0.02       2.39 r
+  U399522/X (SAEDRVT14_OAI21_V1_8)                        0.03       2.42 f
+  _173326_/A[1691] (cheshire_bwmux_00000dc8_45)           0.00       2.42 f
+  _173326_/U22/X (SAEDRVT14_AO22_0P75)                    0.05       2.47 f
+  _173326_/Y[1691] (cheshire_bwmux_00000dc8_45)           0.00       2.47 f
+  U153870/X (SAEDRVT14_AO222_4)                           0.04       2.51 f
+  _173328_/A[1691] (cheshire_bwmux_00000dc8_43)           0.00       2.51 f
+  _173328_/U2761/X (SAEDRVT14_AO22_4)                     0.02       2.53 f
+  _173328_/Y[1691] (cheshire_bwmux_00000dc8_43)           0.00       2.53 f
+  _173329_/A[1691] (cheshire_bwmux_00000dc8_42)           0.00       2.53 f
+  _173329_/U2761/X (SAEDRVT14_AO22_4)                     0.04       2.56 f
+  _173329_/Y[1691] (cheshire_bwmux_00000dc8_42)           0.00       2.56 f
+  U1230733/X (SAEDRVT14_INV_S_8)                          0.02       2.58 r
+  U525396/X (SAEDRVT14_AN4_8)                             0.02       2.60 r
+  U525392/X (SAEDRVT14_OAI22_4)                           0.02       2.62 f
+  U1228178/X (SAEDRVT14_OR4_2)                            0.04       2.66 f
+  U566872/X (SAEDRVT14_BUF_16)                            0.02       2.68 f
+  U1230566/X (SAEDRVT14_INV_12)                           0.01       2.69 r
+  U563912/X (SAEDRVT14_BUF_20)                            0.02       2.71 r
+  U562919/X (SAEDRVT14_BUF_20)                            0.02       2.73 r
+  U1230544/X (SAEDRVT14_BUF_S_6)                          0.03       2.76 r
+  U915239/X (SAEDRVT14_AN2_4)                             0.02       2.78 r
+  U1229469/X (SAEDRVT14_AO21_2)                           0.03       2.81 r
+  U563968/X (SAEDRVT14_INV_ECO_2)                         0.02       2.83 f
+  U563967/X (SAEDRVT14_OA2BB2_V1_4)                       0.03       2.86 f
+  U563971/X (SAEDRVT14_AO21B_4)                           0.04       2.89 r
+  U1230828/X (SAEDRVT14_BUF_10)                           0.03       2.92 r
+  _173340_/A[3457] (cheshire_bwmux_00000dc8_37)           0.00       2.92 r
+  _173340_/U799/X (SAEDRVT14_AO22_4)                      0.02       2.95 r
+  _173340_/Y[3457] (cheshire_bwmux_00000dc8_37)           0.00       2.95 r
+  _173344_/A[3457] (cheshire_bwmux_00000dc8_36)           0.00       2.95 r
+  _173344_/U799/X (SAEDRVT14_AO22_4)                      0.02       2.97 r
+  _173344_/Y[3457] (cheshire_bwmux_00000dc8_36)           0.00       2.97 r
+  U155453/X (SAEDRVT14_AO222_4)                           0.02       2.99 r
+  _173348_/A[3457] (cheshire_bwmux_00000dc8_33)           0.00       2.99 r
+  _173348_/U799/X (SAEDRVT14_AO22_4)                      0.02       3.01 r
+  _173348_/Y[3457] (cheshire_bwmux_00000dc8_33)           0.00       3.01 r
+  _173349_/A[3457] (cheshire_bwmux_00000dc8_32)           0.00       3.01 r
+  _173349_/U799/X (SAEDRVT14_AO22_4)                      0.05       3.06 r
+  _173349_/Y[3457] (cheshire_bwmux_00000dc8_32)           0.00       3.06 r
+  U525361/X (SAEDRVT14_AN4_8)                             0.03       3.09 r
+  U525357/X (SAEDRVT14_OAI22_4)                           0.01       3.10 f
+  U525335/X (SAEDRVT14_OR4_2)                             0.04       3.15 f
+  U589612/X (SAEDRVT14_BUF_8)                             0.02       3.17 f
+  U566039/X (SAEDRVT14_BUF_16)                            0.02       3.18 f
+  U1230923/X (SAEDRVT14_INV_12)                           0.01       3.19 r
+  U1230919/X (SAEDRVT14_BUF_12)                           0.01       3.20 r
+  U1230662/X (SAEDRVT14_BUF_20)                           0.01       3.21 r
+  U1230724/X (SAEDRVT14_BUF_16)                           0.01       3.23 r
+  U578628/X (SAEDRVT14_BUF_UCDC_0P5)                      0.06       3.29 r
+  U579495/X (SAEDRVT14_BUF_S_1)                           0.04       3.33 r
+  U553787/X (SAEDRVT14_DEL_L4D100_2)                      0.05       3.38 r
+  U548397/X (SAEDRVT14_DEL_L4D100_2)                      0.09       3.47 r
+  U548396/X (SAEDRVT14_BUF_S_1)                           0.07       3.53 r
+  U602896/X (SAEDRVT14_INV_S_1)                           0.13       3.66 f
+  U631917/X (SAEDRVT14_AOI22_1P5)                         0.07       3.74 r
+  U631919/X (SAEDRVT14_INV_S_1)                           0.05       3.78 f
+  _173358_/A[172] (cheshire_bwmux_00000dc8_28)            0.00       3.78 f
+  _173358_/U1841/X (SAEDRVT14_AO22_0P5)                   0.04       3.82 f
+  _173358_/Y[172] (cheshire_bwmux_00000dc8_28)            0.00       3.82 f
+  U631918/X (SAEDRVT14_ND2_CDC_0P5)                       0.04       3.86 r
+  U379153/X (SAEDRVT14_OAI21_V1_8)                        0.02       3.88 f
+  U379152/X (SAEDRVT14_AO221_4)                           0.05       3.93 f
+  _173361_/A[172] (cheshire_bwmux_00000dc8_27)            0.00       3.93 f
+  _173361_/U1819/X (SAEDRVT14_AO22_0P5)                   0.04       3.97 f
+  _173361_/Y[172] (cheshire_bwmux_00000dc8_27)            0.00       3.97 f
+  _173365_/A[172] (cheshire_bwmux_00000dc8_26)            0.00       3.97 f
+  _173365_/U4442/X (SAEDRVT14_AO22_0P5)                   0.04       4.01 f
+  _173365_/Y[172] (cheshire_bwmux_00000dc8_26)            0.00       4.01 f
+  U763583/X (SAEDRVT14_AO222_1)                           0.05       4.05 f
+  _173369_/A[172] (cheshire_bwmux_00000dc8_23)            0.00       4.05 f
+  _173369_/U2683/X (SAEDRVT14_AO22_0P5)                   0.04       4.09 f
+  _173369_/Y[172] (cheshire_bwmux_00000dc8_23)            0.00       4.09 f
+  _173370_/A[172] (cheshire_bwmux_00000dc8_22)            0.00       4.09 f
+  _173370_/U3650/X (SAEDRVT14_AO22_0P5)                   0.09       4.18 f
+  _173370_/Y[172] (cheshire_bwmux_00000dc8_22)            0.00       4.18 f
+  _173373_/A[172] (cheshire_bwmux_00000dc8_20)            0.00       4.18 f
+  _173373_/U2718/X (SAEDRVT14_AO22_4)                     0.04       4.22 f
+  _173373_/Y[172] (cheshire_bwmux_00000dc8_20)            0.00       4.22 f
+  U365139/X (SAEDRVT14_AOI22_4)                           0.04       4.25 r
+  U1254799/X (SAEDRVT14_INV_6)                            0.01       4.26 f
+  _173379_/A[172] (cheshire_bwmux_00000dc8_18)            0.00       4.26 f
+  _173379_/U2718/X (SAEDRVT14_AO22_4)                     0.02       4.28 f
+  _173379_/Y[172] (cheshire_bwmux_00000dc8_18)            0.00       4.28 f
+  U568286/X (SAEDRVT14_ND2_MM_2)                          0.01       4.30 r
+  U699740/X (SAEDRVT14_OAI21_0P5)                         0.04       4.34 f
+  U365136/X (SAEDRVT14_AO221_4)                           0.06       4.40 f
+  _173382_/A[172] (cheshire_bwmux_00000dc8_17)            0.00       4.40 f
+  _173382_/U2718/X (SAEDRVT14_AO22_4)                     0.03       4.42 f
+  _173382_/Y[172] (cheshire_bwmux_00000dc8_17)            0.00       4.42 f
+  _173386_/A[172] (cheshire_bwmux_00000dc8_16)            0.00       4.42 f
+  _173386_/U6155/X (SAEDRVT14_AO22_0P5)                   0.03       4.45 f
+  _173386_/Y[172] (cheshire_bwmux_00000dc8_16)            0.00       4.45 f
+  U766973/X (SAEDRVT14_AO222_1)                           0.05       4.50 f
+  _173390_/A[172] (cheshire_bwmux_00000dc8_13)            0.00       4.50 f
+  _173390_/U2718/X (SAEDRVT14_AO22_4)                     0.02       4.53 f
+  _173390_/Y[172] (cheshire_bwmux_00000dc8_13)            0.00       4.53 f
+  _173391_/A[172] (cheshire_bwmux_00000dc8_12)            0.00       4.53 f
+  _173391_/U2718/X (SAEDRVT14_AO22_4)                     0.03       4.56 f
+  _173391_/Y[172] (cheshire_bwmux_00000dc8_12)            0.00       4.56 f
+  _173395_/A[172] (cheshire_bwmux_00000dc8_10)            0.00       4.56 f
+  _173395_/U4596/X (SAEDRVT14_AO22_0P5)                   0.04       4.60 f
+  _173395_/Y[172] (cheshire_bwmux_00000dc8_10)            0.00       4.60 f
+  U1229956/X (SAEDRVT14_AOI22_6)                          0.04       4.64 r
+  U1253406/X (SAEDRVT14_INV_6)                            0.01       4.65 f
+  _173401_/A[172] (cheshire_bwmux_00000dc8_8)             0.00       4.65 f
+  _173401_/U2718/X (SAEDRVT14_AO22_4)                     0.02       4.67 f
+  _173401_/Y[172] (cheshire_bwmux_00000dc8_8)             0.00       4.67 f
+  U351929/X (SAEDRVT14_AO221_4)                           0.03       4.70 f
+  _173402_/A[172] (cheshire_bwmux_00000dc8_7)             0.00       4.70 f
+  _173402_/U2718/X (SAEDRVT14_AO22_4)                     0.02       4.73 f
+  _173402_/Y[172] (cheshire_bwmux_00000dc8_7)             0.00       4.73 f
+  _173403_/A[172] (cheshire_bwmux_00000dc8_6)             0.00       4.73 f
+  _173403_/U2718/X (SAEDRVT14_AO22_4)                     0.02       4.75 f
+  _173403_/Y[172] (cheshire_bwmux_00000dc8_6)             0.00       4.75 f
+  _173404_/A[172] (cheshire_bwmux_00000dc8_5)             0.00       4.75 f
+  _173404_/U2718/X (SAEDRVT14_AO22_4)                     0.02       4.77 f
+  _173404_/Y[172] (cheshire_bwmux_00000dc8_5)             0.00       4.77 f
+  U342243/X (SAEDRVT14_ND2_6)                             0.01       4.78 r
+  U342242/X (SAEDRVT14_AO21B_0P5)                         0.04       4.82 f
+  U1228905/X (SAEDRVT14_BUF_4)                            0.02       4.84 f
+  _173405_/A[172] (cheshire_bwmux_00000dc8_4)             0.00       4.84 f
+  _173405_/U2718/X (SAEDRVT14_AO22_4)                     0.02       4.87 f
+  _173405_/Y[172] (cheshire_bwmux_00000dc8_4)             0.00       4.87 f
+  _173406_/A[172] (cheshire_bwmux_00000dc8_3)             0.00       4.87 f
+  _173406_/U2718/X (SAEDRVT14_AO22_4)                     0.02       4.89 f
+  _173406_/Y[172] (cheshire_bwmux_00000dc8_3)             0.00       4.89 f
+  _173407_/A[172] (cheshire_bwmux_00000dc8_2)             0.00       4.89 f
+  _173407_/U2718/X (SAEDRVT14_AO22_4)                     0.02       4.91 f
+  _173407_/Y[172] (cheshire_bwmux_00000dc8_2)             0.00       4.91 f
+  U82836/X (SAEDRVT14_ND2_6)                              0.01       4.92 r
+  U82835/X (SAEDRVT14_AO21B_0P5)                          0.04       4.96 f
+  _173419_/A[172] (cheshire_bwmux_00000dc8_1)             0.00       4.96 f
+  _173419_/U4853/X (SAEDRVT14_AO22_2)                     0.03       4.99 f
+  _173419_/Y[172] (cheshire_bwmux_00000dc8_1)             0.00       4.99 f
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_scoreboard.mem_q_reg[172]/D (SAEDRVT14_FDPRB_V3_2)
+                                                          0.00       4.99 f
+  data arrival time                                                  4.99
+
+  clock clk (rise edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  i_cheshire_soc.gen_cva6_cores[0].i_core_cva6.issue_stage_i.i_scoreboard.mem_q_reg[172]/CK (SAEDRVT14_FDPRB_V3_2)
+                                                          0.00       5.00 r
+  library setup time                                     -0.01       4.99
+  data required time                                                 4.99
+  --------------------------------------------------------------------------
+  data required time                                                 4.99
+  data arrival time                                                 -4.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_hit_miss_unit.init_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_hit_miss_unit.desc_q_reg[102]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  cheshire_top_base  1000000               saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_hit_miss_unit.init_q_reg/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00 #     0.00 r
+  i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_hit_miss_unit.init_q_reg/Q (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.13       0.13 r
+  U1197606/X (SAEDRVT14_BUF_S_1)                          0.20       0.33 r
+  U896628/X (SAEDRVT14_ND2_CDC_0P5)                       0.23       0.56 f
+  U742242/X (SAEDRVT14_INV_S_1)                           0.09       0.65 r
+  U742283/X (SAEDRVT14_ND2_CDC_0P5)                       0.16       0.81 f
+  U742282/X (SAEDRVT14_INV_S_1)                           0.11       0.92 r
+  U1213293/X (SAEDRVT14_ND2_CDC_0P5)                      0.07       0.99 f
+  U1213294/X (SAEDRVT14_BUF_S_1)                          0.11       1.10 f
+  U742202/X (SAEDRVT14_NR2_MM_1)                          0.36       1.46 r
+  U896625/X (SAEDRVT14_AO32_1)                            0.08       1.53 r
+  U896624/X (SAEDRVT14_AOI21_0P5)                         0.11       1.65 f
+  U612055/X (SAEDRVT14_EO2_1)                             0.08       1.72 r
+  U1141041/X (SAEDRVT14_EN2_1)                            0.26       1.99 f
+  sll_221667/SH[5] (cheshire_top_base_DW01_ash_76)        0.00       1.99 f
+  sll_221667/U32/X (SAEDRVT14_BUF_S_1)                    0.05       2.04 f
+  sll_221667/U33/X (SAEDRVT14_BUF_S_1)                    0.08       2.12 f
+  sll_221667/U31/X (SAEDRVT14_BUF_S_1)                    0.06       2.18 f
+  sll_221667/U25/CKOUTB (SAEDRVT14_CLKSPLT_1)             0.11       2.29 r
+  sll_221667/U26/X (SAEDRVT14_BUF_S_1)                    0.10       2.40 r
+  sll_221667/U12/X (SAEDRVT14_INV_S_1)                    0.17       2.57 f
+  sll_221667/U157/X (SAEDRVT14_NR2_1)                     0.12       2.69 r
+  sll_221667/U155/X (SAEDRVT14_ND2_CDC_0P5)               0.07       2.76 f
+  sll_221667/U4/X (SAEDRVT14_INV_S_1)                     0.04       2.80 r
+  sll_221667/U63/X (SAEDRVT14_AN2_MM_1)                   0.04       2.84 r
+  sll_221667/U131/X (SAEDRVT14_ND2_CDC_0P5)               0.05       2.89 f
+  sll_221667/U17/X (SAEDRVT14_INV_S_1)                    0.03       2.93 r
+  sll_221667/U72/X (SAEDRVT14_AN2_MM_1)                   0.03       2.95 r
+  sll_221667/B[41] (cheshire_top_base_DW01_ash_76)        0.00       2.95 r
+  U581011/X (SAEDRVT14_OR3_1)                             0.04       2.99 r
+  U581010/X (SAEDRVT14_AN2_MM_1)                          0.03       3.02 r
+  eq_221975/A[41] (cheshire_top_base_DW01_cmp6_250)       0.00       3.02 r
+  eq_221975/U44/X (SAEDRVT14_EO2_0P5)                     0.04       3.07 f
+  eq_221975/U40/X (SAEDRVT14_OR4_1)                       0.03       3.10 f
+  eq_221975/U27/X (SAEDRVT14_OR4_1)                       0.03       3.13 f
+  eq_221975/U5/X (SAEDRVT14_NR4_0P75)                     0.03       3.17 r
+  eq_221975/EQ (cheshire_top_base_DW01_cmp6_250)          0.00       3.17 r
+  U597802/X (SAEDRVT14_OR3_1)                             0.02       3.19 r
+  U597800/X (SAEDRVT14_OR4_1)                             0.03       3.22 r
+  U620363/X (SAEDRVT14_OR4_1)                             0.03       3.25 r
+  U673221/X (SAEDRVT14_OR4_1)                             0.04       3.29 r
+  U673199/X (SAEDRVT14_OR4_1)                             0.03       3.32 r
+  U742206/X (SAEDRVT14_OR4_1)                             0.07       3.39 r
+  U743787/X (SAEDRVT14_OR4_1)                             0.06       3.45 r
+  U898106/X (SAEDRVT14_INV_S_1)                           0.04       3.49 f
+  U1091143/X (SAEDRVT14_AO32_1)                           0.08       3.57 f
+  U742167/X (SAEDRVT14_AOI21_0P5)                         0.12       3.69 r
+  U742211/X (SAEDRVT14_INV_S_1)                           0.07       3.76 f
+  U896630/X (SAEDRVT14_AO33_1)                            0.05       3.81 f
+  U896629/X (SAEDRVT14_INV_S_1)                           0.05       3.86 r
+  U896627/X (SAEDRVT14_AO221_0P5)                         0.11       3.97 r
+  U742248/X (SAEDRVT14_OAI31_1)                           0.09       4.06 f
+  U895778/X (SAEDRVT14_AN4_1)                             0.10       4.15 f
+  U895781/X (SAEDRVT14_ND2_CDC_0P5)                       0.13       4.28 r
+  U895762/X (SAEDRVT14_AN3_1)                             0.06       4.35 r
+  U771195/X (SAEDRVT14_OA21_1)                            0.05       4.39 r
+  U896636/X (SAEDRVT14_AOI21_0P5)                         0.09       4.48 f
+  U564126/X (SAEDRVT14_AN3_0P5)                           0.09       4.57 f
+  U564116/CKOUT (SAEDRVT14_CLKSPLT_8)                     0.04       4.61 f
+  U546403/X (SAEDRVT14_BUF_S_20)                          0.07       4.68 f
+  U566293/X (SAEDRVT14_ND2_CDC_1)                         0.13       4.81 r
+  U566281/X (SAEDRVT14_BUF_12)                            0.04       4.85 r
+  U566287/X (SAEDRVT14_BUF_10)                            0.04       4.89 r
+  U550986/X (SAEDRVT14_OA22_U_0P5)                        0.05       4.94 r
+  U960422/X (SAEDRVT14_OAI21_0P5)                         0.04       4.98 f
+  i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_hit_miss_unit.desc_q_reg[102]/D (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00       4.98 f
+  data arrival time                                                  4.98
+
+  clock clk (rise edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  i_cheshire_soc.gen_llc.i_llc.i_axi_llc_top_raw.i_hit_miss_unit.desc_q_reg[102]/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00       5.00 r
+  library setup time                                     -0.02       4.98
+  data required time                                                 4.98
+  --------------------------------------------------------------------------
+  data required time                                                 4.98
+  data arrival time                                                 -4.98
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

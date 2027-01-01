@@ -212,7 +212,7 @@ module tb_cheshire;
     rst_ni = 1'b0;
     boot_mode_i = 2'b00;
 
-    $display("[TEST] Cheshire SoC 1-to-1 Verification (BaseCfg PMP=0 vs PmpCfg PMP=8)");
+    $display("[TEST] Cheshire reset window (BaseCfg PMP=0 vs PmpCfg PMP=8)");
     repeat (10) @(posedge clk_i);
     rst_ni = 1'b1;
 
@@ -238,7 +238,7 @@ module tb_cheshire;
              base_dbg_active, pmp_dbg_active, base_uart_tx, pmp_uart_tx, errors);
 
     if (errors == 0) begin
-      $display("[VERDICT] PASS: Both Baseline (PMP=0) and PMP-enabled (PMP=8) Cheshire SoCs reset cleanly and execute deterministically without X-propagation.");
+      $display("[VERDICT] PASS: Both SoC configurations met the sampled reset-window checks.");
     end else begin
       $display("[VERDICT] FAIL: %0d errors observed.", errors);
       $fatal(1, "Cheshire verification failed");

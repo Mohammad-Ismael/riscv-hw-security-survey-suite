@@ -1,18 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Compiles and simulates Cheshire SoC (`cheshire_soc`) in
-#               Verilator (`--binary --timing`) comparing Baseline (`DefaultCfg`,
-#               PMP=0) vs. PMP-enabled (`Cva6NrPMPEntries=8`) configurations.
-# The Test    : Instantiates both `dut_base` (PMP=0) and `dut_pmp` (PMP=8) in
-#               `tb_cheshire.sv`, releases reset (`rst_ni=1`), and runs 200
-#               post-reset clock cycles at 200 MHz (`5.0 ns`) in BootROM mode.
-# What Results Indicate:
-#               - `[VERDICT] PASS`: Both Baseline and PMP-enabled Cheshire SoCs
-#                 reset cleanly, keep `dbg_active_o=0`, and drive X-free AXI LLC
-#                 and UART signals across 200 cycles.
-# Usage       : bash run_verilator.sh
-# ==============================================================================
+# SoC reset-window observations only. See ../pmp for access decisions.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/cheshire/repo" && pwd)"

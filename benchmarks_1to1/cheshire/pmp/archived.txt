@@ -1,0 +1,2 @@
+VCS and Verilator matching observations
+PASS PMP cases=16 allowed=7 denied=9 baseline_all_allowed PLEN=56

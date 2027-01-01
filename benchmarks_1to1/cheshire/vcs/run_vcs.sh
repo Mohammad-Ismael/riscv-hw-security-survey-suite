@@ -1,20 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Compiles and simulates Cheshire SoC (`cheshire_top_base` with
-#               PMP=0 vs. `cheshire_top_pmp` with PMP=8) in Synopsys VCS using
-#               slang-elaborated Verilog + behavioral `tc_sram_bb` (since VCS
-#               T-2022.06-SP2 hits XMRENRM on unpacked struct port parameters
-#               in `cheshire_soc.sv:46`).
-# The Test    : Instantiates both `dut_base` (PMP=0) and `dut_pmp` (PMP=8) in
-#               `tb_cheshire_vcs.sv`, releases reset (`rst_ni=1`), and runs 200
-#               post-reset clock cycles at 200 MHz (`5.0 ns`) in BootROM mode.
-# What Results Indicate:
-#               - `[VERDICT] PASS`: Both Baseline and PMP-enabled Cheshire SoCs
-#                 reset cleanly, keep `dbg_active_o=0`, and drive X-free AXI LLC
-#                 and UART signals across 200 cycles.
-# Usage       : bash run_vcs.sh
-# ==============================================================================
+# SoC reset-window observations only. See ../pmp for access decisions.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BASE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"

@@ -1,0 +1,10 @@
++incdir+common_cells/include
+common_cells/src/cf_math_pkg.sv
+common_cells/src/lzc.sv
+cva6/core/include/config_pkg.sv
+cva6/core/include/cv64a6_imafdc_sv39_config_pkg.sv
+cva6/core/include/build_config_pkg.sv
+cva6/core/include/riscv_pkg.sv
+cva6/core/include/ariane_pkg.sv
+cva6/core/pmp/src/pmp_entry.sv
+cva6/core/pmp/src/pmp.sv

@@ -1,0 +1,2 @@
+# Preserve generated report bytes, including alignment spaces.
+*.rpt -text -whitespace

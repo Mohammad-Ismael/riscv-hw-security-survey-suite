@@ -26,7 +26,7 @@ Full per-test breakdowns, GitHub provenance links, comparison limits, synthesis 
 | **2** | **CHERIoT-Ibex** | 64-bit capabilities over a 33-bit tagged bus + `CheriPPLBC` + `CheriTBRE` on Ibex (RV32E) | [Linux walkthrough](benchmarks_1to1/cheriot_ibex/LINUX.md) and [results](benchmarks_1to1/cheriot_ibex/result.md) |
 | **3** | **Donky** | CVA6, 10-bit Sv39 page keys, four DKRU slots with write-disable and a delegated user trap gate | [Linux walkthrough](benchmarks_1to1/donky/LINUX.md) and [results](benchmarks_1to1/donky/result.md) |
 | **4** | **Servas!** | RVAS CSRs and AXI tweak checks. Separate MEMSEC synthesis provisional. | [Linux walkthrough](benchmarks_1to1/servas/LINUX.md) and [results](benchmarks_1to1/servas/result.md) |
-| **5** | **D-RI5CY** | In-pipeline 1-bit DIFT (`TPR`/`TCR` CSRs) on RI5CY / PULPino | [`benchmarks_1to1/d_ri5cy/result.md`](benchmarks_1to1/d_ri5cy/result.md) |
+| **5** | **D-RI5CY** | In-pipeline 1-bit DIFT (`TPR`/`TCR` CSRs) on RI5CY / PULPino | [Linux walkthrough](benchmarks_1to1/d_ri5cy/LINUX.md) and [results](benchmarks_1to1/d_ri5cy/result.md) |
 | **6** | **OpenTitan** | Lockstep Ibex, SECDED, 16-entry PMP and DPE sideload controller | [`benchmarks_1to1/opentitan/result.md`](benchmarks_1to1/opentitan/result.md) |
 | **7** | **CellIFT** | Ibex RTL dependency tracking (10 of 97 address masks include extra bits) | [`benchmarks_1to1/cellift/result.md`](benchmarks_1to1/cellift/result.md) |
 | **8** | **JARVIS** | Artix-7 netlist counts and modeled reset/idle checks only | [`benchmarks_1to1/jarvis/result.md`](benchmarks_1to1/jarvis/result.md) |

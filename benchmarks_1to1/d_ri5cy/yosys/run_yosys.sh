@@ -5,12 +5,12 @@
 #               `DIFT=1`, flip-flop regfile + tag regfile) in Yosys (`0.71+211`)
 #               via `read_slang` into generic RTL/gate cells.
 # The Test    : Synthesizes `riscv_core` (with the `load_store_unit.sv`
-#               duplicate-driver fix in `/tmp/`) and reports total wires,
+#               duplicate-driver fix in the run directory) and reports total wires,
 #               ports, and generic cell counts.
 # What Results Indicate:
 #               Prints `=== riscv_core ===` statistics in `yosys_dri5cy.log`,
-#               verifying full SystemVerilog synthesizability and cross-checking
-#               Design Compiler's DIFT logic/FF counts.
+#               with one unresolved jump-target tag loop in the final check.
+#               The generic count is provisional.
 # Usage       : bash run_yosys.sh
 # ==============================================================================
 set -euo pipefail
@@ -24,7 +24,7 @@ if ! command -v yosys >/dev/null 2>&1; then
 fi
 
 cd "$REPO_DIR"
-sed '430,446{/CS[[:space:]]*<=/d}' load_store_unit.sv > /tmp/load_store_unit_dri5cy.sv
+sed '430,446{/CS[[:space:]]*<=/d}' load_store_unit.sv > "$SCRIPT_DIR/load_store_unit_dri5cy.sv"
 
 yosys -m slang -p "
 read_slang -DSYNTHESIS -DPULP_FPGA_EMUL --ignore-assertions \
@@ -50,7 +50,7 @@ read_slang -DSYNTHESIS -DPULP_FPGA_EMUL --ignore-assertions \
   if_stage.sv \
   load_propagation.sv \
   load_check.sv \
-  /tmp/load_store_unit_dri5cy.sv \
+  $SCRIPT_DIR/load_store_unit_dri5cy.sv \
   mode_tag.sv \
   mult.sv \
   prefetch_buffer.sv \

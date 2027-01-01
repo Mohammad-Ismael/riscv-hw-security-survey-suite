@@ -36,7 +36,7 @@ The order below is the reading order. Use directory names when comparing against
 - [x] 2. [Donky](benchmarks_1to1/donky/result.md) - [Linux verification](benchmarks_1to1/donky/LINUX.md). Five directed cases, Yosys statistics and archived mapping arithmetic verified. FPGA and application measurements remain published results.
 - [x] 3. [Servas!](benchmarks_1to1/servas/result.md) - [Linux verification](benchmarks_1to1/servas/LINUX.md). Reproduced 0/6 released and 6/6 adjusted cases and released RTL statistics. The separate MEE mapping remains provisional.
 - [x] 4. [Protego](benchmarks_1to1/protego/result.md) - [Linux checks](benchmarks_1to1/protego/LINUX.md). Six directed groups and generic synthesis reproduced. Archived mapping arithmetic checked. WRAP and FIXED bursts remain outside the tested scope.
-- [ ] 5. [D-RI5CY](benchmarks_1to1/d_ri5cy/result.md)
+- [x] 5. [D-RI5CY](benchmarks_1to1/d_ri5cy/result.md) - [Linux checks](benchmarks_1to1/d_ri5cy/LINUX.md). Reproduced 32 tag trials, including 15 failed denials. Generic cell count provisional due to one logic loop. Archived paired estimates checked.
 - [ ] 6. [OpenTitan](benchmarks_1to1/opentitan/result.md)
 - [ ] 7. [CellIFT](benchmarks_1to1/cellift/result.md)
 - [ ] 8. [JARVIS](benchmarks_1to1/jarvis/result.md)

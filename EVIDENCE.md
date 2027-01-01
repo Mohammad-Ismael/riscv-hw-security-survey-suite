@@ -244,7 +244,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## D-RI5CY
 
-[Upstream implementation](https://github.com/sld-columbia/riscv-dift). Source locator - p. 4, FPGA and data storage overheads.
+[Pinned implementation](https://github.com/sld-columbia/riscv-dift/tree/9c5e037716713c77beb9b4bbc3cac693bfa55c71) and [Linux checks](benchmarks_1to1/d_ri5cy/LINUX.md). The generic cell count is provisional due to a jump-target tag loop. Source locator - p. 4, FPGA and data storage overheads.
 
 | Attribute | Evidence or deployment judgment |
 |---|---|

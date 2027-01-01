@@ -1,12 +1,14 @@
 # D-RI5CY core verification
 
+[Linux walkthrough](LINUX.md) | [Fresh observations](linux-observations.txt)
+
 ## 1. Published scope
 
 [Palmiero et al., HPEC 2018](https://sld.cs.columbia.edu/pubs/palmiero_hpec18.pdf), Sections III and IV, describe RI5CY/PULPino on a ZedBoard XC7Z020. The authors report at most 0.82% additional LUT use and 4 KB tag RAM for 32 KB data RAM (+12.5%). They attribute unchanged instruction latency to parallel tag processing. They describe an exception without commitment of the offending instruction. The application and Wilander experiments were not rerun here.
 
 ## 2. Reproduction
 
-Run `bash repositories/run_d_ri5cy.sh` from the survey root on a machine with Verilator. The [launcher](verilator/run_verilator.sh) checks [upstream revision 9c5e0377](https://github.com/sld-columbia/riscv-dift/tree/9c5e037716713c77beb9b4bbc3cac693bfa55c71) and uses upstream load_store_unit.sv directly. A nonzero exit after the summary records the failed denial assertion. The core is unchanged.
+Use bash reproduce.sh all here for the isolated experiment. The legacy command bash repositories/run_d_ri5cy.sh from the survey root returns the raw simulator verdict. The [launcher](verilator/run_verilator.sh) checks [upstream revision 9c5e0377](https://github.com/sld-columbia/riscv-dift/tree/9c5e037716713c77beb9b4bbc3cac693bfa55c71) and uses upstream load_store_unit.sv directly. A nonzero exit after the summary records the failed denial assertion. The core is unchanged.
 
 ## 3. Directed checks
 
@@ -66,7 +68,11 @@ mask=f check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee conti
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
 
-Archived Yosys output reports 41,561 generic cells for the tagged core. The paired SAED 14 nm RVT reports use our 20 ns constraint (50 MHz). The paper does not establish this FPGA clock. Both builds use the same core source with DIFT disabled or enabled. The area comparison excludes external data and tag memories and cannot validate the published FPGA LUT percentage.
+Yosys 0.71+211 reproduced 41,561 generic cells, including 2,664 flip-flops, with 35,665 wires and 53,268 wire bits. There were 67 warnings. Structural checks reported 65 problems initially and one at the end. The final netlist has a logic loop on [ex_stage_i.jump_target_o_tag](https://github.com/sld-columbia/riscv-dift/blob/9c5e037716713c77beb9b4bbc3cac693bfa55c71/pulpino/ips/ri5cy/ex_stage.sv#L118). Treat the count as provisional. The experiment does not establish a causal relationship between this loop and the simulation outcome.
+
+Verilator used the original load_store_unit.sv. For synthesis the Yosys launcher removed the second pair of CS assignments at lines 436 and 441 in a run-local copy. The archived tagged DC script applies the same edit. The baseline script disables DIFT. No equivalence proof was performed.
+
+The paired SAED 14 nm RVT reports use our 20 ns constraint (50 MHz). The paper does not establish this FPGA clock. Both builds use the same core source with DIFT disabled or enabled. The area comparison excludes external data and tag memories and cannot validate the published FPGA LUT percentage.
 
 | Archived metric | DIFT off | DIFT on | Change |
 | --- | ---: | ---: | ---: |

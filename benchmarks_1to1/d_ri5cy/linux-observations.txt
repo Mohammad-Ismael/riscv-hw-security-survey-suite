@@ -1,0 +1,52 @@
+Selected output from bash reproduce.sh all
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+9c5e037716713c77beb9b4bbc3cac693bfa55c71
+mask=0 check=0 result=00000044 tag=0 writes=1 exception=0 handler=00000000 continuation=1
+mask=0 check=1 result=00000044 tag=0 writes=1 exception=0 handler=00000000 continuation=1
+mask=1 check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=1 check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=2 check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=2 check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=3 check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=3 check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=4 check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=4 check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=5 check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=5 check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=6 check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=6 check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=7 check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=7 check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=8 check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=8 check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=9 check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=9 check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=a check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=a check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=b check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=b check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=c check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=c check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=d check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=d check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=e check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=e check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+mask=f check=0 result=00000044 tag=1 writes=1 exception=0 handler=00000000 continuation=1
+mask=f check=1 result=00000044 tag=1 writes=1 exception=1 handler=000000ee continuation=0
+[SUMMARY] 32 propagation checks, 17 permitted controls, 15 traps, 15 failed denials
+53268 wire bits
+41561 cells
+191   $_DFFE_PN0N_
+2046   $_DFFE_PN0P_
+1   $_DFFE_PN1N_
+20   $_DFFE_PN1P_
+400   $_DFF_PN0_
+6   $_DFF_PN1_
+35665 wires
+Warnings: 67 unique messages, 67 total
+Warning: found logic loop in module riscv_core:
+    cell $abc$121816$blif$121816$6 ($_MUX_)
+      B[0] --> Y[0]
+    wire \ex_stage_i.jump_target_o_tag source: ex_stage.sv:118.23
+Found and reported 1 problems.

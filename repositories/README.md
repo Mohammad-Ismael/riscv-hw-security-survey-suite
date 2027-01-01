@@ -47,7 +47,7 @@ bash run_all_simulations.sh
 |---|---|---|---|---|---|
 | 1 | **Protego AXI-IOPMP** | AXI4 filter | bash run_protego.sh | Verilator 5.055 | [Six directed groups](../benchmarks_1to1/protego/LINUX.md) covering priority, boundary checks, byte lanes, bursts and modeled DMA. No latency benchmark. |
 | 2 | **CHERIoT-Ibex** | RV32E with capabilities | `bash run_cheriot.sh` | Verilator 5.055 | [Five directed groups and optional generic synthesis](../benchmarks_1to1/cheriot_ibex/LINUX.md) |
-| 3 | **D-RI5CY** | PULPino RI5CY | `bash run_d_ri5cy.sh` | **Yosys 0.52** | Synthesizes DIFT tag mux and bus wrapper logic (`ram_mux.sv`, `periph_bus_wrap.sv`) generating 142 generic logic cells, verifying $<1\%$ core overhead ($+0.82\%$ LUTs). |
+| 3 | **D-RI5CY** | RI5CY core | bash run_d_ri5cy.sh | Verilator 5.055 | The raw test fails because all 15 checked tainted stores reach the interface. [Reproduce the failure and Yosys statistics](../benchmarks_1to1/d_ri5cy/LINUX.md). |
 | 4 | **CellIFT** | CVA6 / Ibex | `bash run_cellift.sh` | **Yosys 0.52** | Macrocell-level RTL automated taint tracking synthesis pass in Yosys. Confirms word-level macrocell taint propagation eliminating netlist gate flattening. |
 | 5 | **Servas!** | CVA6 (RV64) | bash run_servas.sh | Verilator 5.055 and Yosys 0.71+211 | [Reproduce both AXI outcomes and core statistics](../benchmarks_1to1/servas/LINUX.md). No MEE in simulation. |
 | 6 | **SPEAR-V** | OpenHW CVA6 (RV64) | `bash run_spearv.sh` | RTL Inspector | Validates page-granular memory tagging in CVA6 PTW/TLB and SATP monitor. |

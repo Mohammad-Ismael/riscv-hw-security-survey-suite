@@ -1,0 +1,9 @@
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+8880dc5b5005e1008274e0fcdbffda8fb396be5b1fd2d5e7cb68dcf752dae553  ../build/dut.v
+PASS 258048 operand and tag combinations
+PASS 61 dependent propagation and clearing updates
+PASS 258109 updates, idle and reset
+- ../tb_extended.sv:49: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 3us; walltime 1.125 s; speed 2.711 us/s
+- Verilator: cpu 1.124 s on 1 threads; allocated 2 MB

@@ -49,7 +49,7 @@ These five experiments are separate from the 12 primary benchmarks. A completed 
 | 14 | [CHERI-Crypt](cheri-crypt/result.md) | Control 91 cycles. Encrypted timeout by default, 557 cycles with zero initialization | Control 91 cycles, encrypted 557 cycles. Extension 12/12 including stalls | 240,302 vs. 87,497 for CHERI-Proteus | Archived estimates at 100 MHz: 142.07 vs. 393.97 kGE (+177.31%), both 0.00 ns slack. Adapted RTL, external RAM excluded. |
 | 15 | [DASICS](dasics/result.md) | 1,100/1,100 checker vectors passed | 1,100 original and 2,496 extended checks passed | 19,130 | Standalone checker, 8,415 mapped cells, 8.89 kGE, 3.43 ns delay under a 20 ns constraint, 3.7228 mW estimated total |
 | 16 | [RVDFI](rvdfi/result.md) | 262/262 original buffer comparisons passed | 262/262 original, 22,813/22,815 extended. Two invalidation discrepancies | 21,283 | Load pruning buffer, 34.702 kGE, +6.19 ns at 100 MHz |
-| 17 | [Raft](raft/result.md) | 256/256 taint updates passed | Same as VCS | 303 | Taint logic and test wrapper, 0.344 kGE, +7.09 ns at 100 MHz |
+| 17 | [Raft](raft/result.md) | 256/256 original taint updates passed | 256 original and 258,109 extended updates passed | 303 | Taint logic and test wrapper, 0.344 kGE, +7.09 ns at 100 MHz |
 
 RVDFI and Raft use directed inputs to extracted hardware. Compiler instrumentation was inspected in source only. The tests do not establish application coverage or complete policy enforcement.
 

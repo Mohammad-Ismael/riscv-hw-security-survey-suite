@@ -1,0 +1,5 @@
+!vcs/sim.log
+!verilator/sim.log
+!verilator/extended.log
+!verilator/recheck.log
+!yosys/yosys.log

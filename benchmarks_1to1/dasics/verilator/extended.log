@@ -1,0 +1,10 @@
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+34179baab60e1d29cf1aba7081e46db7d26e1c5333a9e0ef97b878ba0212a1f8  ../build/dut.v
+PASS 2048 overlap and boundary checks
+PASS 128 privilege and independent enable checks
+PASS 320 grant, change, invalidate and restore checks
+PASS 2496 extended checker vectors
+- ../tb_extended.sv:115: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 2ns; walltime 0.001 s; speed 1.992 us/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 2 MB

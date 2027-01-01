@@ -39,7 +39,7 @@ Full per-test breakdowns, GitHub provenance links, comparison limits, synthesis 
 
 | # | Design | Tested scope and result | Report |
 |---|---|---|---|
-| 13 | HDFI | Rocket checked loads. All 186 extended mismatches raised alarms and still committed. | [HDFI](benchmarks_1to1/hdfi/result.md) |
+| 13 | [HDFI](benchmarks_1to1/hdfi/LINUX.md) | Rocket checked loads. All 186 extended mismatches raised alarms and still committed. | [HDFI](benchmarks_1to1/hdfi/result.md) |
 | 14 | CHERI-Crypt | Encrypted invocation timed out under default VCS initialization. The 12 extended Verilator cases passed. | [CHERI-Crypt](benchmarks_1to1/cheri-crypt/result.md) |
 | 15 | DASICS | Standalone permission checker. Both simulators passed 1,100 checks. Verilator passed 2,496 more. | [DASICS](benchmarks_1to1/dasics/result.md) |
 | 16 | RVDFI | Load pruning buffer. Two of 22,815 extended comparisons failed after invalidation. | [RVDFI](benchmarks_1to1/rvdfi/result.md) |

@@ -294,7 +294,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## HDFI
 
-[Upstream implementation](https://github.com/sslab-gatech/hdfi/tree/b917c9e245ad1121549b300d9cb548d926a9cdeb). Source locator - pp. 4 and 12, metadata and benchmark results.
+[Upstream implementation](https://github.com/sslab-gatech/hdfi/tree/b917c9e245ad1121549b300d9cb548d926a9cdeb). See pp. 4-5 and 8 for storage and exceptions and Table V on p. 12 for execution times. [Linux reproduction](benchmarks_1to1/hdfi/LINUX.md).
 
 | Attribute | Evidence or deployment judgment |
 |---|---|
@@ -307,7 +307,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 | Hardware path | Rocket load path / Checked load compares expected and supplied tags [E] |
 | Software action | Select checked operations |
 | OS, compiler or trusted runtime | Compiler or assembly must select checked operations |
-| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - 1.56% tag storage. Runtime change -0.11% to +1.87% on seven workloads.. Published power or energy - NR. Our mapping - 45.86 kGE core. Our power scope / A (mW) / B (mW) / change - Modified Rocket core / 0.9604 / - / - |
+| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - 1.56% tag storage. Runtime change -0.11% to +1.87% on seven workloads (reduced inputs for gzip and bzip2). Published power or energy - NR. Our mapping - 45.86 kGE core. Our power scope / A (mW) / B (mW) / change - Modified Rocket core / 0.9604 / - / - |
 | IoT relevance | Selective checks on a Rocket platform. Tested core allows writeback |
 | Reproducibility and verification | [Report and source context](benchmarks_1to1/hdfi/result.md) / [design_compiler](benchmarks_1to1/hdfi/design_compiler) / [vcs](benchmarks_1to1/hdfi/vcs) / [verilator](benchmarks_1to1/hdfi/verilator) / [yosys](benchmarks_1to1/hdfi/yosys). Verilator extension: 186/186 flagged, all committed. |
 

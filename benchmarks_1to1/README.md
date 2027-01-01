@@ -45,7 +45,7 @@ These five experiments are separate from the 12 primary benchmarks. A completed 
 
 | # | Design and report | VCS | Verilator | Yosys generic cells | DC SAED 14 nm |
 |---|---|---|---|---|---|
-| 13 | [HDFI](hdfi/result.md) | 4/4 tag comparisons correct, 0/2 mismatches trapped | Same original results. Extension: 186 controls passed, 186 mismatches flagged, 0 trapped, 186 committed (partial reproduction) | 32,381 | Rocket core only, 45.86 kGE, +9.14 ns at 50 MHz |
+| 13 | [HDFI](hdfi/result.md) / [Linux](hdfi/LINUX.md) | 4/4 tag comparisons correct, 0/2 mismatches trapped | Same original results. Extension: 186 controls passed, 186 mismatches flagged, 0 trapped, 186 committed (partial reproduction) | 32,381 | Rocket core only, 45.86 kGE, +9.14 ns at 50 MHz |
 | 14 | [CHERI-Crypt](cheri-crypt/result.md) | Control 91 cycles. Encrypted timeout by default, 557 cycles with zero initialization | Control 91 cycles, encrypted 557 cycles. Extension 12/12 including stalls | 240,302 vs. 87,497 for CHERI-Proteus | Archived estimates at 100 MHz: 142.07 vs. 393.97 kGE (+177.31%), both 0.00 ns slack. Adapted RTL, external RAM excluded. |
 | 15 | [DASICS](dasics/result.md) | 1,100/1,100 checker vectors passed | 1,100 original and 2,496 extended checks passed | 19,130 | Standalone checker, 8,415 mapped cells, 8.89 kGE, 3.43 ns delay under a 20 ns constraint, 3.7228 mW estimated total |
 | 16 | [RVDFI](rvdfi/result.md) | 262/262 original buffer comparisons passed | 262/262 original, 22,813/22,815 extended. Two invalidation discrepancies | 21,283 | Load pruning buffer, 34.702 kGE, +6.19 ns at 100 MHz |

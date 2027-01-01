@@ -10,7 +10,7 @@
 
 ## Published overheads
 
-Song et al. report 1.56% memory overhead for one tag bit per 64-bit word (PDF p. 4). The abstract reports less than 2% hardware performance overhead. Table V (PDF p. 12) gives changes from -0.11% (mcf) to +1.87% (gzip) for TVB+MTT relative to the FPGA baseline on seven SPEC CINT 2000 workloads. This range applies to that optimized configuration. We did not reproduce these workloads or measure incremental hardware overhead.
+Song et al. report 1.56% memory overhead for one tag bit per 64-bit word (PDF p. 4). The abstract reports less than 2% hardware performance overhead. Table V (PDF p. 12) gives changes from -0.11% (mcf) to +1.87% (gzip) for TVB+MTT relative to the FPGA baseline on seven SPEC CINT 2000 workloads. This range applies to that optimized configuration. The authors used reduced reference inputs for gzip and bzip2 and attributed the small mcf improvement to fluctuations. The tag cost is 100/64 percent before rounding. We did not reproduce these workloads or measure incremental hardware overhead.
 
 ## Original simulation
 
@@ -36,6 +36,8 @@ For each of x1 through x31, each expected tag and three 64-bit payloads (zero, a
 | Matching | 186 | 0 | 0 | 186 |
 | Mismatched | 186 | 186 | 0 | 186 |
 
+Here a committed write means that the harness observed register writeback and checked the resulting storage. It did not trace full-system retirement.
+
 [Transcript](verilator/extended.log). All 372 tag decisions agreed with the supplied tags. Enforcement failed in 186/186 mismatches. The final assertion intentionally returns a nonzero status on that failure. No VCS extension was run.
 
 ## Synthesis
@@ -54,7 +56,9 @@ SAED 14 nm RVT TT 0.8 V 25 °C, 50 MHz exploratory constraint, zero external del
 
 ## Reproduction on Linux
 
-From this directory, with the pinned clone at ../../repositories/hdfi/repo, run bash generate.sh under Java 8. It compiles bundled Chisel with Scala 2.11.6 and changes only two reserved identifiers in generated Verilog (union and interconnect). Run each script independently with bash, including after the expected negative tests.
+Start with the [Linux guide](LINUX.md) and `bash reproduce.sh all` in this directory. The [fresh evidence](linux-observations.txt) records the tested scripts and [verification](verify.py). The result remains partial.
+
+For manual generation, with the pinned clone at ../../repositories/hdfi/repo, run bash generate.sh under Java 8. It compiles bundled Chisel with Scala 2.11.6 and changes only two reserved identifiers in generated Verilog (union and interconnect). Run each script independently with bash, including after the expected negative tests.
 
 - vcs/run_vcs.sh (VCS T-2022.06-SP2)
 - verilator/run_verilator.sh (Verilator 5.055)

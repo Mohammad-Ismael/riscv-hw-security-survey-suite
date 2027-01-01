@@ -44,7 +44,7 @@ The order below is the reading order. Use directory names when comparing against
 - [x] 10. [Cheshire](benchmarks_1to1/cheshire/result.md) / [Linux](benchmarks_1to1/cheshire/LINUX.md). Permission and reset tests reproduced. Corrected SRAM port widths in Yosys. Historical mapping remains provisional.
 - [x] 11. [Caliptra](benchmarks_1to1/caliptra/result.md) / [Linux](benchmarks_1to1/caliptra/LINUX.md). SHA tests, slot 3 permissions and both RTL counts reproduced. Read index 7 is reserved in the integrated system.
 - [x] 12. [FTR-SE](benchmarks_1to1/ftr_se/result.md) / [Linux](benchmarks_1to1/ftr_se/LINUX.md). Reproduced digital checks and seed mapping. Historical decode discrepancy and wrapper mapping remain open.
-- [ ] 13. [HDFI](benchmarks_1to1/hdfi/result.md)
+- [x] 13. [HDFI](benchmarks_1to1/hdfi/result.md) / [Linux](benchmarks_1to1/hdfi/LINUX.md). Partial reproduction. All 186 mismatches raised alarms but still wrote back.
 - [ ] 14. [CHERI-Crypt](benchmarks_1to1/cheri-crypt/result.md)
 - [ ] 15. [DASICS](benchmarks_1to1/dasics/result.md)
 - [ ] 16. [RVDFI](benchmarks_1to1/rvdfi/result.md)

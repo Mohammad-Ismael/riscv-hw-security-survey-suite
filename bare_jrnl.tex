@@ -311,7 +311,7 @@ The Cheshire authors report a 200~MHz design target and operation up to 325~MHz 
 Spatial safety limits accesses to the bounds of an object. Temporal safety prevents reuse of a reference after the object has been freed. A bounds check alone cannot prevent use-after-free.
 
 \subsection{Protego and Peripheral Requests}
-PMP in the CPU does not cover requests issued independently by a DMA controller or another bus master. Protego~\cite{wistoff2023protego} places an I/O physical memory protection (IOPMP) unit between an AXI4 master and the interconnect. Separate read and write checkers enforce programmed permissions and reject bursts that cross a 4~KiB boundary. The demultiplexer routes denied requests to an error slave. Protection depends on routing each relevant master through a configured filter.
+PMP in the CPU does not cover requests issued independently by a DMA controller or another bus master. Protego~\cite{wistoff2023protego} places an I/O physical memory protection (IOPMP) unit between an AXI4 master and the interconnect. Separate checkers enforce read and write permissions. Both rejected a two-beat incrementing burst across a 4~KiB boundary in our tests. The demultiplexer routes denied requests to an error slave. Protection depends on routing each relevant master through a configured filter.
 
 \subsection{Capability-Based Memory Safety}
 
@@ -342,7 +342,7 @@ DonkyLib reserves a 64~KiB exception stack per thread and a separate stack for e
 \toprule
 \textbf{Architecture} & \textbf{Target Implementation} & \textbf{Baseline} & \textbf{Area or resource use} & \textbf{Clock} & \textbf{Performance} & \textbf{Storage} \\ \midrule
 \textbf{CHERIoT}~\cite{amar2023cheriot} & TSMC 28~nm HPC+ / Ibex & Unmodified Ibex (RV32E) & 61.42 kGE (2.28$\times$ core) & 300 MHz (330 MHz $F_{\max}$) & CoreMark score drops: 13.18\% and 21.28\% (Ibex), 5.73\% (Flute) & 1 tag bit per 32-bit word, 64-bit capability, 1.56\% heap bitmap \\
-\textbf{Protego}~\cite{wistoff2023protego} & GlobalFoundries 22FDX & Standalone filter & 36--42 kGE ($\sim$37 kGE at 700 ps) & 0.5--2 GHz (700 ps ref.) & No added cycles for all-allowed traffic & 16 entries, storage cost NR \\
+\textbf{Protego}~\cite{wistoff2023protego} & GlobalFoundries 22FDX & Standalone filter & 36--42 kGE ($\sim$37 kGE at 700 ps) & 0.5--2 GHz (700 ps ref.) & No added cycles on the permitted direct path & 16 entries, storage cost NR \\
 \textbf{D-RI5CY}~\cite{palmiero2018design} & Xilinx ZedBoard (Zynq-7000) & Unmodified RI5CY / PULPino & $\leq 0.82\%$ LUT increase & NR & Parallel tag processing & $+12.5\%$ data memory (1 bit/byte) \\
 \textbf{Donky}~\cite{schilling2020donky} & Xilinx KC705 FPGA / CVA6 & Unmodified Ariane/CVA6 (RV64) & $+1.85\%$ LUTs, $+0.94\%$ FFs & 50 MHz & 160 cycles per library call, 2,136 cycles \texttt{dcall} & 64~KiB per thread plus domain stacks and static data \\
 \textbf{Servas!}~\cite{steinegger2021servas} & Xilinx KC705 FPGA / CVA6 & CVA6 (area), MEMSEC (runtime) & $+20.27\%$ LUTs, $+19.13\%$ FFs & 50 MHz & $+16.7\%$ CoreMark / $+24.5\%$ BEEBS (over MEMSEC) & 125 bits per 512-bit line (about 25\%) \\

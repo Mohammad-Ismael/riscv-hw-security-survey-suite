@@ -194,7 +194,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## Protego
 
-[Upstream implementation](https://github.com/pulp-platform/axi-io-pmp). Source locator - Table I, standalone timing and area.
+[Pinned implementation](https://github.com/pulp-platform/axi-io-pmp/tree/900c65616cbe0519d636444df3493bcfa5e74ef8) and [Linux checks](benchmarks_1to1/protego/LINUX.md). Table I gives the configuration. Figures 4 and 5 show area against period and the component shares. Tests use INCR bursts only.
 
 | Attribute | Evidence or deployment judgment |
 |---|---|
@@ -207,7 +207,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 | Hardware path | AXI filter / AXI checks cover addresses and burst limits [E] |
 | Software action | Configure every master |
 | OS, compiler or trusted runtime | Trusted code configures region rights. CPU page tables alone are insufficient |
-| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - GlobalFoundries 22FDX / Standalone filter / 36-42 kGE (about 37 kGE at 700 ps) / 0.5-2 GHz (700 ps ref.) / No added cycles for all-allowed traffic / 16 entries, storage cost NR. Published power or energy - NR. Our mapping - 62.04 kGE / -0.11 ns at 700 ps. Our power scope / A (mW) / B (mW) / change - AXI I/O filter / 13.8661 / - / - |
+| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - GlobalFoundries 22FDX / Standalone filter / 36-42 kGE (about 37 kGE at 700 ps) / 0.5-2 GHz (700 ps ref.) / No added cycles for all-allowed traffic on the direct path without an AXI cut / 16 entries, storage cost NR. Published power or energy - NR. Our mapping - 62.04 kGE / -0.11 ns at 700 ps. Our power scope / A (mW) / B (mW) / change - AXI I/O filter / 13.8661 / - / - |
 | IoT relevance | DMA endpoint with at least 4 KiB windows. Verify all routes |
 | Reproducibility and verification | [Report and source context](benchmarks_1to1/protego/result.md) / [design_compiler](benchmarks_1to1/protego/design_compiler) / [vcs](benchmarks_1to1/protego/vcs) / [verilator](benchmarks_1to1/protego/verilator) / [yosys](benchmarks_1to1/protego/yosys). SLVERR with no downstream read or write in Verilator. |
 

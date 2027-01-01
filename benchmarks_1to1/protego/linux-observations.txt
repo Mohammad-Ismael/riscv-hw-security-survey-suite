@@ -1,0 +1,27 @@
+Selected output from bash reproduce.sh all
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+[OBSERVED] PMP_ADDR_0=0x003ffffffffffc00 -> trailing_zeros=10 -> granularity=2^12 (4096 B)
+[OBSERVED] 2a base(0x0000): bresp=00 rresp=00 data=0xcafebabe00000001 ft_aw=1
+[OBSERVED] 2b high_valid(0x0FF8): bresp=00 rresp=00 data=0xdeadbeef00000ff8
+[OBSERVED] 2c low_invalid(0x1000): bresp=10 rresp=10 ft_aw=0 ft_ar=0
+[OBSERVED] 2d crossing_burst(0x0FF8+16B): bresp=10 rresp=10 ft_aw=0 ft_ar=0
+[OBSERVED] 16-slot priority checks passed: 16/16
+[OBSERVED] lane allow/deny pairs=15/15
+[OBSERVED] 2-beat INCR allow/deny pair passed
+[OBSERVED] 4-beat INCR allow/deny pair passed
+[OBSERVED] 8-beat INCR allow/deny pair passed
+[OBSERVED] 16-beat INCR allow/deny pair passed
+[OBSERVED] Listing1 Allow: rresp=00 bresp=00 dst[0]=0x000000000000002a ft_ar=1 ft_aw=1
+[OBSERVED] Listing1 Block: rresp=10 mst_req.ar_valid=0 dst[0]=0x0000000000000000
+[OBSERVED] Neighbor allowed, source read/write denied, source and destination preserved
+[VERDICT] PASS: 6 directed Protego groups
+Found and reported 9254 problems.
+Found and reported 0 problems.
+33826 wires
+100263 wire bits
+36006 cells
+1187   $_DFFE_PN0P_
+10   $_DFF_PN0_
+1   $_DFF_PN1_
+Warnings: 9255 unique messages, 9256 total

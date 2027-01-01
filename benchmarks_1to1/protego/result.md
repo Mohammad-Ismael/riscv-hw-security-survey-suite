@@ -1,5 +1,7 @@
 # Protego verification report
 
+[Linux walkthrough](LINUX.md) | [Fresh Linux observations](linux-observations.txt)
+
 ## 1. Published results
 
 The [paper](https://ssh-soc-workshop.github.io/2023/assets/data/papers/SSH_SOC_IOPMP-10.pdf) evaluates the standalone I/O PMP. Table I specifies 64-bit AXI addresses and data, 4-bit IDs, one user bit, four outstanding transactions, 16 entries and a 4 KiB minimum region. Figure 4 shows approximately 36 to 42 kGE over 0.5 to 2 GHz in GF 22FDX at 0.8 V and 25 C. The estimate at 700 ps is about 37 kGE. Figure 5 gives the shares below.
@@ -41,9 +43,9 @@ Run `bash verilator/run_verilator.sh` from this directory. The [testbench](tb_pr
 
 The archived VCS T-2022.06-SP2 and Verilator runs passed six earlier groups with full strobes and limited burst readback. [VCS launcher](vcs/run_vcs.sh). These directed checks do not cover the full randomized upstream workload, concurrent masters or recovery latency.
 
-## 4. Archived synthesis
+## 4. Reproduced generic synthesis and archived mapping
 
-[Yosys 0.71+211 with slang](yosys/run_yosys.sh) reported 33,826 wires, 100,263 wire bits and 36,006 generic cells including 1,198 FFs. The final check found zero problems despite 9,256 warnings (9,255 unique).
+[Yosys 0.71+211 with slang](yosys/run_yosys.sh) reported 33,826 wires, 100,263 wire bits and 36,006 generic cells including 1,198 FFs. The fresh run matched these counts (1,187 enabled flip-flops plus 11 other flip-flops). An intermediate check reported 9,254 logic-loop warnings. The final structural check reported zero problems. Of 9,256 warnings overall (9,255 unique), two concern shifts in the wrapping-burst checks at src/axi_io_pmp.sv lines 174 and 259. Our Verilator stimulus uses INCR only. Neither WRAP nor FIXED behavior is established by these results.
 
 [Design Compiler O-2018.06-SP5-3](design_compiler/synth_protego.tcl) used compile_ultra -no_autoungroup and a [compatibility shim](design_compiler/cf_math_pkg_dc.sv) for idx_width. SAED 14 nm RVT at 0.8 V and 25 C yielded 31,913 cells including 30,543 combinational and 1,183 sequential cells. Area was 19,283.452691 square micrometers divided by 310.8 square micrometers per kGE.
 
@@ -59,4 +61,4 @@ The archived VCS T-2022.06-SP2 and Verilator runs passed six earlier groups with
 
 The last row before the total compares residual logic with the paper's Other category. Shares are rounded. Library, normalization and mapping differences preclude interpreting the area gap as protection overhead.
 
-The 700 ps target was missed. External delays of 210 ps on each side leave 280 ps input to output. Worst slack was -0.11 ns from slv_aw_burst_i[1] to slv_w_ready_o. Estimated total power was 13.8661 mW. The report separately prints 13.8539 mW dynamic and 12.3532 microwatts leakage. These estimates do not establish operation at the target frequency.
+The 700 ps target was missed. External delays of 210 ps on each side leave 280 ps input to output. Worst slack was -0.11 ns from slv_aw_burst_i[1] to slv_w_ready_o. Estimated total power was 13.8661 mW. The report separately prints 13.8539 mW dynamic and 12.3532 microwatts leakage. Grouped leakage is 12.344 microwatts, slightly below the separate leakage summary. Use the printed grouped power directly. These estimates do not establish operation at the target frequency.

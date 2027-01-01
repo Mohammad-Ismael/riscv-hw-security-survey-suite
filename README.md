@@ -22,7 +22,7 @@ Full per-test breakdowns, GitHub provenance links, comparison limits, synthesis 
 
 | # | Architecture | Security Mechanism / Target | Report & Scripts |
 | :---: | :--- | :--- | :--- |
-| **1** | **Protego** | AXI4 I/O Physical Memory Protection (`axi_io_pmp`) | [`benchmarks_1to1/protego/result.md`](benchmarks_1to1/protego/result.md) |
+| **1** | **Protego** | AXI4 I/O Physical Memory Protection (`axi_io_pmp`) | [Linux walkthrough](benchmarks_1to1/protego/LINUX.md) and [results](benchmarks_1to1/protego/result.md) |
 | **2** | **CHERIoT-Ibex** | 64-bit capabilities over a 33-bit tagged bus + `CheriPPLBC` + `CheriTBRE` on Ibex (RV32E) | [Linux walkthrough](benchmarks_1to1/cheriot_ibex/LINUX.md) and [results](benchmarks_1to1/cheriot_ibex/result.md) |
 | **3** | **Donky** | CVA6, 10-bit Sv39 page keys, four DKRU slots with write-disable and a delegated user trap gate | [Linux walkthrough](benchmarks_1to1/donky/LINUX.md) and [results](benchmarks_1to1/donky/result.md) |
 | **4** | **Servas!** | RVAS CSRs and AXI tweak checks. Separate MEMSEC synthesis provisional. | [Linux walkthrough](benchmarks_1to1/servas/LINUX.md) and [results](benchmarks_1to1/servas/result.md) |
@@ -111,50 +111,22 @@ To run `vcs/run_vcs.sh` and `design_compiler/run_dc.sh`:
 
 ## 4. Step-by-Step Reproduction Guide (Real-Life Example: `#1 Protego`)
 
-Below is a complete walkthrough to clone the repository, fetch upstream RTL sources, and reproduce **Protego** ([`pulp-platform/axi-io-pmp`](https://github.com/pulp-platform/axi-io-pmp)) end-to-end.
-
-### Step 1 — Clone the Repository & Initialize Upstream RTL Sources
-```bash
-git clone --recursive https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite.git
-cd riscv-hw-security-survey-suite
-
-# If any upstream RTL directory under repositories/ is empty, populate it via:
-bash repositories/clone_extra_repos.sh
-```
-
-### Step 2 — Configure Your Shell Environment
-```bash
-export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
-# If Synopsys tools are installed on your server:
-# export PATH="$VCS_HOME/bin:$DC_HOME/bin:$PATH"
-```
-
-### Step 3 - Run the directed Verilator tests
+Install the [Linux prerequisites](benchmarks_1to1/protego/LINUX.md) first. From a new directory run
 
 ~~~bash
-cd benchmarks_1to1/protego
-bash verilator/run_verilator.sh
+git clone https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite.git
+cd riscv-hw-security-survey-suite/benchmarks_1to1/protego
+bash reproduce.sh all
 ~~~
 
-Expected verdict is **PASS: 6 directed Protego groups**. The [report](benchmarks_1to1/protego/result.md) details the 15 aligned lane cases, four burst lengths and modeled DMA checks.
-
-### Step 4 - Optional VCS simulation
+Copy the printed Run directory into the first command below.
 
 ~~~bash
-bash vcs/run_vcs.sh
+python3 verify.py /tmp/protego.XXXXXXXX
+python3 verify.py archive
 ~~~
 
-The archived VCS pass applies to the earlier testbench.
+The runner clones the pinned RTL and three dependencies. Expect six Verilator groups and 36,006 generic Yosys cells. The archived mapping missed its 700 ps constraint. See [individual commands and optional flows](benchmarks_1to1/protego/LINUX.md) and [results](benchmarks_1to1/protego/result.md).
 
-### Step 5 — Run Yosys Generic Synthesis & Synopsys Design Compiler (SAED 14 nm)
-```bash
-# Open-source Yosys + slang RTL cell count:
-bash yosys/run_yosys.sh
-
-# Commercial Synopsys Design Compiler SAED 14 nm RVT @ 700 ps (1.4 GHz):
-bash design_compiler/run_dc.sh
-```
-`run_dc.sh` runs [`synth_protego.tcl`](benchmarks_1to1/protego/design_compiler/synth_protego.tcl) (`compile_ultra -no_autoungroup`) and prints the SAED 14 nm hierarchical area summary (`62.04 kGE`, `19,283.45 um^2`) along with `timing.rpt` and `power.rpt`. Compare all measured numbers directly against [`benchmarks_1to1/protego/result.md`](benchmarks_1to1/protego/result.md).
-
-### Step 6 — Run Any Other Architecture
+### Run Any Other Architecture
 Read the individual `result.md` for generation steps, dependencies and expected outcomes. The four standard entry points under `benchmarks_1to1/<arch>/` are (`vcs/run_vcs.sh`, `verilator/run_verilator.sh`, `yosys/run_yosys.sh`, `design_compiler/run_dc.sh`).

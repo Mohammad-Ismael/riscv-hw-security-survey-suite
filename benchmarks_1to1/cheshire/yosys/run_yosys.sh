@@ -19,6 +19,10 @@ REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/cheshire/repo" && pwd)"
 YOSYS="${YOSYS:-$HOME/local/oss-cad-suite/bin/yosys}"
 
 cd "$SCRIPT_DIR"
+# Preserve each parameterized SRAM connection instead of resizing every
+# instance to the first black-box declaration. Legacy mode is for audit only.
+width_flag=-keep_portwidths
+if [[ ${CHESHIRE_LEGACY_WIDTHS:-0} == 1 ]]; then width_flag=; fi
 sed -E "s|/home/[^[:space:]]*repositories/cheshire/repo|$REPO_DIR|g" "$REPO_DIR/flist_rtl.f" | \
     grep -v "^+define+TARGET_VERILATOR$" | \
     grep -v "/tech_cells_generic.*/src/rtl/tc_sram\.sv$" > flist_yosys.f
@@ -37,7 +41,7 @@ done < flist_yosys.f
 
 "$YOSYS" -m slang -p "
 read_slang --allow-use-before-declare --ignore-assertions --top cheshire_top_base $SLANG_ARGS $SCRIPT_DIR/../tc_sram_blackbox.sv $SCRIPT_DIR/../cheshire_top_base.sv
-hierarchy -check -top cheshire_top_base
+hierarchy -check $width_flag -top cheshire_top_base
 proc; opt_expr; opt_clean; memory; opt_clean
 stat -top cheshire_top_base
 write_verilog -noattr $SCRIPT_DIR/cheshire_base_yosys.v
@@ -45,7 +49,7 @@ write_verilog -noattr $SCRIPT_DIR/cheshire_base_yosys.v
 
 "$YOSYS" -m slang -p "
 read_slang --allow-use-before-declare --ignore-assertions --top cheshire_top_pmp $SLANG_ARGS $SCRIPT_DIR/../tc_sram_blackbox.sv $SCRIPT_DIR/../cheshire_top_pmp.sv
-hierarchy -check -top cheshire_top_pmp
+hierarchy -check $width_flag -top cheshire_top_pmp
 proc; opt_expr; opt_clean; memory; opt_clean
 stat -top cheshire_top_pmp
 write_verilog -noattr $SCRIPT_DIR/cheshire_pmp_yosys.v

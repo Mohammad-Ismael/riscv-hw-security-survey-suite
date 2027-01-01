@@ -94,7 +94,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## Cheshire
 
-[Upstream implementation](https://github.com/pulp-platform/cheshire). Source locator - pp. 1 and 4, interface energy and crossbar share.
+[Upstream implementation](https://github.com/pulp-platform/cheshire/tree/6c6dd5e834347f72c7be31cd6c41021ec293c5b9). See pp. 3-5 for implementation, crossbar area and measured Neo results. [Reproduce the separate PMP experiment](benchmarks_1to1/cheshire/LINUX.md).
 
 | Attribute | Evidence or deployment judgment |
 |---|---|
@@ -107,7 +107,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 | Hardware path | CVA6 PMP / NA Per-value tracking |
 | Software action | Firmware programs entries |
 | OS, compiler or trusted runtime | Firmware must install and lock rules as needed |
-| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - TSMC 65nm (Neo) / CVA6 / 0-8 accelerator port pairs / Crossbar share 3.6-10.6% / 200 MHz (325 MHz at 1.2 V) / NR / Configurable PMP (R). Published power or energy - Neo up to 300 mW, reduced pin count DRAM interface about  250 pJ/B. Our mapping - 2,246.32 / 2,110.85 kGE, -0.04 / 0.00 ns at 200 MHz. Our power scope / A (mW) / B (mW) / change - Zero / eight PMP entries / 48.5943 / 48.8067 / +0.44% |
+| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - TSMC 65nm (Neo) / CVA6 / 0-8 accelerator port pairs / Crossbar share 3.6-10.6% / 200 MHz (325 MHz at 1.2 V) / NR / Configurable PMP (R). Published power or energy - Neo up to 300 mW, reduced pin count DRAM interface about  250 pJ/B. Provisional mapping and power (archived SRAM widths) - 2,246.32 / 2,110.85 kGE, -0.04 / 0.00 ns at 200 MHz. Our power scope / A (mW) / B (mW) / change - Zero / eight PMP entries / 48.5943 / 48.8067 / +0.44% |
 | IoT relevance | Linux-capable gateway. Retest at a feasible clock and protect DMA separately |
 | Reproducibility and verification | [Report and source context](benchmarks_1to1/cheshire/result.md) / [design_compiler](benchmarks_1to1/cheshire/design_compiler) / [pmp](benchmarks_1to1/cheshire/pmp) / [vcs](benchmarks_1to1/cheshire/vcs) / [verilator](benchmarks_1to1/cheshire/verilator) / [yosys](benchmarks_1to1/cheshire/yosys). PMP decisions matched. No bus or retirement trace. |
 

@@ -14,6 +14,8 @@ package cheshire_pmp_pkg;
 endpackage
 
 module tb_cheshire;
+  timeunit 1ns;
+  timeprecision 1ps;
   import cheshire_pkg::*;
   import cheshire_pmp_pkg::*;
 
@@ -33,6 +35,16 @@ module tb_cheshire;
 
   initial clk_i = 1'b0;
   always #2.5 clk_i = ~clk_i; // 200 MHz (5.0 ns)
+
+  initial begin
+    realtime start_ns;
+    @(posedge clk_i);
+    start_ns = $realtime;
+    @(posedge clk_i);
+    if ($realtime - start_ns != 5.0)
+      $fatal(1, "Expected a 5 ns clock period");
+    $display("[CLOCK] period=5 ns");
+  end
 
   initial rtc_i = 1'b0;
   always #25.0 rtc_i = ~rtc_i;

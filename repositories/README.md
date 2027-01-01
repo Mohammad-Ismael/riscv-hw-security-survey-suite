@@ -54,7 +54,7 @@ bash run_all_simulations.sh
 | 7 | **JARVIS** | RV32IM / Artix-7 | [Linux walkthrough](../benchmarks_1to1/jarvis/LINUX.md) | Verilator and Yosys | Modeled reset and idle checks. Netlist declarations and final hierarchy are counted separately. |
 | 8 | **Donky** | Ariane/CVA6 (RV64) | bash run_donky.sh | Verilator 5.055 | [CSR readback, delegated call and three store cases](../benchmarks_1to1/donky/LINUX.md) |
 | 9 | **OpenTitan** | Ibex and DPE | bash run_opentitan.sh | Verilator 5.055 | [Lockstep alert, PMP, bus integrity and sideload checks](../benchmarks_1to1/opentitan/LINUX.md). No full-chip test. |
-| 10 | **PULP Cheshire**| OpenHW CVA6 (RV64) | `bash run_cheshire.sh` | RTL Inspector | Validates CVA6 64-bit SoC wrapper, secure boot ROM, and AXI4 PMP address slicing filters, confirming modular lightweight peripheral isolation ($<5\%$ SoC area). |
+| 10 | **PULP Cheshire** | CVA6 (RV64) | [Linux walkthrough](../benchmarks_1to1/cheshire/LINUX.md) | Verilator and Yosys | Checks isolated CPU permissions and SoC reset signals. Secure boot and peripheral isolation remain unverified. |
 | 11 | **FTR-SE** | Security Engine (RoT) | `bash run_ftr_se.sh` | **Verilator** + **Yosys** | Synthesizes `PUF_Top` + `PUF_wrapper` and executes co-simulation of the PUF/ECC key-reconstruction controller alongside POCA FSM, TRNG, and crypto RTL. |
 | 12 | **Caliptra** | RoT Core (RV32) | `bash run_caliptra.sh` | **Verilator** + **Yosys** | Synthesizes `sha256_ctrl` and executes co-simulation of NIST SHA-256 + `ZEROIZE` over AHB-Lite. |
 

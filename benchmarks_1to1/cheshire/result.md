@@ -10,9 +10,11 @@
 
 Both archived runs sampled 200 post-reset cycles with zero reported errors. Both builds ended with debug inactive and UART TX high. The checks sample debug and test for unknown LLC address-valid and UART signals. Two-state Verilator cannot establish four-state X behavior. Neither bench requires instruction retirement, a BootROM fetch, a completed AXI transfer or a configured protection policy.
 
+The initial Linux replay inherited a 1 ps unit and finished in about 1 ns. Its cycle count alone did not demonstrate a 200 MHz stimulus. The revised RTL bench declares a 1 ns unit and 1 ps precision and checks for 5 ns between consecutive rising edges. The RTL reset run is independent of the black-boxed Yosys netlists.
+
 ## 3. Reproducing the isolated permission checks
 
-Run `bash repositories/run_cheshire.sh` with Git, Bender and Verilator. With the prepared checkout, `bash benchmarks_1to1/cheshire/pmp/run_verilator.sh` runs both suites. The [runner](pmp/run_verilator.sh) checks the Cheshire, CVA6 and common_cells revisions and resolves the [input list](pmp/inputs.f). It uses the CV64A6 IMAFDC Sv39 configuration with a 56-bit physical address and two instances of [CVA6 PMP](https://github.com/openhwgroup/cva6/blob/4c02b24fe7c04690f626776a92274da24f80d1da/core/pmp/src/pmp.sv). No boot software is involved.
+Follow the [Linux guide](LINUX.md) for a clean checkout, both simulations and the paired counts. The older `bash repositories/run_cheshire.sh` command covers only the isolated PMP suites. With the prepared checkout, `bash benchmarks_1to1/cheshire/pmp/run_verilator.sh` runs both suites. The [runner](pmp/run_verilator.sh) checks the Cheshire, CVA6 and common_cells revisions and resolves the [input list](pmp/inputs.f). It uses the CV64A6 IMAFDC Sv39 configuration with a 56-bit physical address and two instances of [CVA6 PMP](https://github.com/openhwgroup/cva6/blob/4c02b24fe7c04690f626776a92274da24f80d1da/core/pmp/src/pmp.sv). No boot software is involved.
 
 The [original test](pmp/original.sv) sets a read-only TOR range [0x1000, 0x2000). [Archived observations](pmp/archived.txt) agree in both simulators. The historical VCS run used this [port-width substitution](pmp/vcs_width.patch). Verilator uses unmodified PMP sources.
 
@@ -32,11 +34,11 @@ These are single-address permission decisions. They do not test multi-byte cross
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
 
-All synthesis data below are archived. The mapped builds use SAED 14 nm RVT, a 5 ns constraint and black-boxed SRAMs. The [preparation script](design_compiler/prep_dc_verilog.py) documents lowering. Area in kGE is cell area divided by 310.8 square micrometers.
+The corrected [Yosys flow](yosys/run_yosys.sh) uses `hierarchy -keep_portwidths`. The [width checker](check_widths.py) compares six buses per instance against the SRAM parameters. The [Linux observations](linux-observations.txt) separate the corrected counts from the original 176,334 and 180,821. Each original build had 107 port resize warnings affecting 33 of 41 SRAMs. For example, Yosys resized a valid/dirty SRAM data port from 136 to 36 bits. The corrected runs retain four shift-count warnings each. The counts are structural. The archived mapping remains provisional pending new runs with the corrected netlists. The mapping, timing and power reports are archived. The mapped builds use SAED 14 nm RVT, a 5 ns constraint and black-boxed SRAMs. The [preparation script](design_compiler/prep_dc_verilog.py) documents lowering. Area in kGE is cell area divided by 310.8 square micrometers.
 
 | Metric | Zero PMP entries | Eight PMP entries |
 | --- | ---: | ---: |
-| Yosys RTL cells | 176,334 | 180,821 |
+| Yosys RTL cells | 176,335 | 180,822 |
 | Cell area in square micrometers | [656,051.342159](design_compiler/area_base_hier.rpt) | [698,156.481741](design_compiler/area_pmp_hier.rpt) |
 | kGE | 2,110.85 | 2,246.32 |
 | Worst slack in ns | [0.00 met](design_compiler/timing_base.rpt) | [-0.04 violated](design_compiler/timing_pmp.rpt) |

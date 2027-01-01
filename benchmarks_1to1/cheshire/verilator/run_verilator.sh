@@ -8,7 +8,7 @@ VERILATOR="${VERILATOR:-$HOME/local/oss-cad-suite/bin/verilator}"
 cd "$SCRIPT_DIR"
 sed -E "s|/home/[^[:space:]]*repositories/cheshire/repo|$REPO_DIR|g" "$REPO_DIR/flist_rtl.f" > flist_verilator.f
 
-"$VERILATOR" --binary --timing -j 4 --top-module tb_cheshire \
+"$VERILATOR" --binary --timing -j 4 -CFLAGS "-O0" --top-module tb_cheshire \
     -Wno-fatal -Wno-TIMESCALEMOD -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC \
     -Wno-CASEINCOMPLETE -Wno-UNOPTFLAT -Wno-BLKANDNBLK -Wno-LATCH \
     -Wno-UNSIGNED -Wno-CMPCONST -Wno-ASCRANGE -Wno-SELRANGE \

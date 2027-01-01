@@ -1,0 +1,64 @@
+Cheshire | Bender 0.28.1 | Verilator 5.055 | Yosys 0.71+211
+30356b8947c69e56c954c60a58ecbe24024e948d840553afefc5981e22b3a826  reproduce.sh
+56a61e655fb0390b5d48171592ab67640688b0fa1518a0ad4877260b6147fe35  verify.py
+56ce9aaba7de78ed4a62a935538305ebaedc324ee9fa316f08a32273a903d431  check_widths.py
+70d9f0eabb499c748867dd78c860132587a474c16f4c46a6617a740017895f6b  pmp/run_verilator.sh
+e2f361f09e214ce79816c1a2d27ecbd30c6e13d4d6ab55627bed329da637a916  pmp/original.sv
+06bd618bb1633620c08287d0a35a48e1e36bdcc893834846922443281fb561fe  pmp/expanded.sv
+289cb6c226316ae647e08c55e56dc2e2c6c825e4cc1d1df7eb7743cc7ac78af3  tb_cheshire.sv
+b6f9bd2df3422c62d06ccc871ba83716731a4227bcb16ec1f8aa91a5f3dedcb4  yosys/run_yosys.sh
+2f3bbeced1327f19f5ef7a0dfaeb49ed09de901f2bc56af9244f028f0964db2c  verilator/run_verilator.sh
+c88656256d829f73fe64d64d7a3b3bae6d7fa5815f95651ae1d70d4274d41387  cheshire_top_base.sv
+871580dc5945ed995c0155697c328efef6aa01bd22f4432f6f5ec68189ef5535  cheshire_top_pmp.sv
+221d364b5b0b41204423038b288606bb6667c94bc311d107d245a5680de76fbe  tc_sram_blackbox.sv
+
+Simulation
+PASS PMP cases=16 allowed=7 denied=9 baseline_all_allowed PLEN=56
+PASS interval and permission cases=2160
+PASS expanded cases=3672 permitted=1800 denied=1872 zero-entry allowed all
+[CLOCK] period=5 ns
+[OBSERVED] Completed 200 post-reset cycles: base_dbg=0 pmp_dbg=0 base_uart=1 pmp_uart=1 errors=0
+[VERDICT] PASS: Both SoC configurations met the sampled reset-window checks.
+
+Preserved widths
+yosys_base.log
+=== cheshire_top_base ===
+   176335 cells
+       41   tc_sram_bb
+Warnings: 1 unique messages, 4 total
+yosys_pmp.log
+=== cheshire_top_pmp ===
+   180822 cells
+       41   tc_sram_bb
+Warnings: 1 unique messages, 4 total
+
+Legacy comparison only
+yosys_base.log
+=== cheshire_top_base ===
+   176334 cells
+       41   tc_sram_bb
+Warnings: 108 unique messages, 111 total
+yosys_pmp.log
+=== cheshire_top_pmp ===
+   180821 cells
+       41   tc_sram_bb
+Warnings: 108 unique messages, 111 total
+
+Checks (area, timing and power from archived reports)
+base: 0/41 SRAMs with differing widths
+pmp: 0/41 SRAMs with differing widths
+Matched source paths: 576
+Matched ordered RTL contents: 283cad42b11d0d7f3011b64f4d00627d45c3b60eea36669949fedcd6a5cddb61
+Matched permission tests: ['PASS PMP cases=16 allowed=7 denied=9 baseline_all_allowed PLEN=56', 'PASS interval and permission cases=2160', 'PASS expanded cases=3672 permitted=1800 denied=1872 zero-entry allowed all']
+Matched interval and priority cases: (2160, 1512)
+Matched allow and deny: (1800, 1872)
+Matched base SRAM placeholders: 41.0
+Matched base port resize warnings: 0
+Matched base: (176335, 656051.342159, 2110.85, 0.0, 48.5943, 48.315, 285.0482)
+Matched pmp SRAM placeholders: 41.0
+Matched pmp port resize warnings: 0
+Matched pmp: (180822, 698156.481741, 2246.32, -0.04, 48.8067, 48.4989, 313.4436)
+Matched RTL cells, archived area and grouped power changes (%): [2.54, 6.42, 0.44]
+Matched clock: True
+Matched reset observations: True
+Matched reset verdict: True

@@ -1,20 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Synthesizes both (1) CellIFT-instrumented Ibex (`ibex_cellift.v`)
-#               and (2) Baseline uninstrumented Ibex (`ibex_plain.v`) 1-to-1 in
-#               Synopsys Design Compiler targeting SAED 14 nm RVT (0.8 V, 25 C).
-# The Test    : Constrains `clk_i` at 100 MHz (10.0 ns period, matching the
-#               CellIFT paper's 100 MHz FPGA/emulation target) and runs
-#               `compile_ultra` on both netlists.
-# What Results Indicate:
-#               - Generates `cellift_area.rpt`, `cellift_timing.rpt`,
-#                 `cellift_power.rpt` vs `baseline_area.rpt`,
-#                 `baseline_timing.rpt`, `baseline_power.rpt`.
-#               - Quantifies exact ASIC area, FF, and power overhead of CellIFT
-#                 macrocell taint instrumentation over baseline Ibex.
-# Usage       : bash run_dc.sh
-# ==============================================================================
+# Run after generating Ibex RTL. Scope and archived results are in ../result.md.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 YOSYS_BUILD="$SCRIPT_DIR/../yosys/build"

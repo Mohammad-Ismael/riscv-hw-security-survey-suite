@@ -194,11 +194,9 @@ module tb_cellift;
     .trvk_revbm_req_shadow_o_t0 (trvk_revbm_req_shadow_o_t0)
   );
 
-  // Simple instruction ROM (boot at 0x00000080):
-  //   T1: 0x80..0x88: sw x1=0x5A -> 0x00010000 (clean store, t0=0)
-  //   T2: 0x8c..0x94: lw x3=0x1234(t0=0xFF) -> addi x3,1 -> sw 0x00010008 (carry taint t0=0x1FF)
-  //   T3: 0x98..0x9c: andi x4,x3,0 -> sw x4 -> 0x0001000c (bit-level sanitization t0=0)
-  //   T4: 0xa0..0xa8: andi x4,x3,0xc -> add x5,x2,x4 -> sw x1,12(x5) -> 0x00010010 (addr_t0!=0, wdata_t0=0)
+  logic [31:0] value, labels, keep, index_mask;
+  // The program stores a clean word, the sum, the masked sum and a clean
+  // payload at a computed address. The last address can alias store three.
   function automatic logic [31:0] rom_word(input logic [31:0] addr);
     case (addr)
       32'h00000080: return 32'h00010137; // lui  x2, 0x10
@@ -207,9 +205,9 @@ module tb_cellift;
       32'h0000008c: return 32'h00412183; // lw   x3, 4(x2)
       32'h00000090: return 32'h00118193; // addi x3, x3, 1
       32'h00000094: return 32'h00312423; // sw   x3, 8(x2)   [T2]
-      32'h00000098: return 32'h0001f213; // andi x4, x3, 0
+      32'h00000098: return 32'h0001f213 | (keep << 20);
       32'h0000009c: return 32'h00412623; // sw   x4, 12(x2)  [T3]
-      32'h000000a0: return 32'h00c1f213; // andi x4, x3, 0xc
+      32'h000000a0: return 32'h0001f213 | (index_mask << 20);
       32'h000000a4: return 32'h004102b3; // add  x5, x2, x4
       32'h000000a8: return 32'h0012a623; // sw   x1, 12(x5)  [T4]
       default:      return 32'h0000006f;
@@ -232,8 +230,8 @@ module tb_cellift;
 
       data_rvalid_i <= data_req_o;
       if (data_req_o && !data_we_o && data_addr_o == 32'h00010004) begin
-        data_rdata_i    <= 32'h00001234;
-        data_rdata_i_t0 <= 32'h000000ff;
+        data_rdata_i    <= value;
+        data_rdata_i_t0 <= labels;
       end else begin
         data_rdata_i    <= 32'h0;
         data_rdata_i_t0 <= 32'h0;
@@ -241,67 +239,88 @@ module tb_cellift;
     end
   end
 
-  logic [31:0] clean_val = 32'h0, clean_taint = 32'hFFFFFFFF;
-  logic [31:0] taint_val = 32'h0, taint_taint = 32'h0;
-  logic [31:0] san_val   = 32'hFFFFFFFF, san_taint = 32'hFFFFFFFF;
-  logic [31:0] ptr_val   = 32'h0, ptr_wdata_t0 = 32'hFFFFFFFF, ptr_addr_t0 = 32'h0;
-  bit saw_clean = 0, saw_taint = 0, saw_san = 0, saw_ptr = 0;
-  int err_cnt = 0;
-
+  int writes, reads;
+  logic [31:0] addresses[4], payloads[4], address_tags[4], payload_tags[4];
   always @(posedge clk_i) begin
-    if (rst_ni && data_req_o && data_we_o) begin
-      if (data_addr_o == 32'h00010000) begin
-        clean_val   <= data_wdata_o;
-        clean_taint <= data_wdata_o_t0;
-        saw_clean   <= 1'b1;
-      end else if (data_addr_o == 32'h00010008) begin
-        taint_val   <= data_wdata_o;
-        taint_taint <= data_wdata_o_t0;
-        saw_taint   <= 1'b1;
-      end else if (data_addr_o == 32'h0001000c) begin
-        san_val   <= data_wdata_o;
-        san_taint <= data_wdata_o_t0;
-        saw_san   <= 1'b1;
-      end else if (data_addr_o == 32'h00010010) begin
-        ptr_val      <= data_wdata_o;
-        ptr_wdata_t0 <= data_wdata_o_t0;
-        ptr_addr_t0  <= data_addr_o_t0;
-        saw_ptr      <= 1'b1;
+    if (!rst_ni) begin
+      writes <= 0;
+      reads <= 0;
+    end else if (data_req_o) begin
+      if (data_we_o) begin
+        if (writes >= 4 || data_be_o !== 4'hf) $fatal(1,"Unexpected store");
+        addresses[writes] <= data_addr_o;
+        payloads[writes] <= data_wdata_o;
+        address_tags[writes] <= data_addr_o_t0;
+        payload_tags[writes] <= data_wdata_o_t0;
+        writes <= writes + 1;
+      end else begin
+        if (data_addr_o !== 'h10004) $fatal(1,"Unexpected load");
+        reads <= reads + 1;
       end
     end
   end
 
+  int trials = 0, errors = 0;
+  task automatic check_store(input int n, input logic [31:0] addr, data, atag, dtag);
+    if ({addresses[n],payloads[n],address_tags[n],payload_tags[n]} !==
+        {addr,data,atag,dtag}) begin
+      errors++;
+      if (errors <= 10)
+        $display("trial=%0d store=%0d input=%h labels=%h expected=%h/%h/%h/%h actual=%h/%h/%h/%h",
+                 trials,n,value,labels,addr,data,atag,dtag,
+                 addresses[n],payloads[n],address_tags[n],payload_tags[n]);
+    end
+  endtask
+
+  task automatic trial(input logic [31:0] v, tag, mask, idx);
+    logic [31:0] sum, ptr, subset, candidate, sum_tag, ptr_tag;
+    if ($countones(tag) > 8 || mask > 'h7ff || (idx & ~32'h7fc) != 0)
+      $fatal(1,"Unsupported test vector");
+    sum = v + 1;
+    ptr = 'h1000c + (sum & idx);
+    sum_tag = 0;
+    ptr_tag = 0;
+    // Enumerate all assignments to the marked input bits. An output bit
+    // depends on them iff at least one assignment changes that bit.
+    subset = tag;
+    do begin
+      candidate = ((v & ~tag) | subset) + 1;
+      sum_tag |= candidate ^ sum;
+      ptr_tag |= ('h1000c + (candidate & idx)) ^ ptr;
+      subset = (subset - 1) & tag;
+    end while (subset != tag);
+
+    @(negedge clk_i);
+    rst_ni = 0;
+    value = v;
+    labels = tag;
+    keep = mask;
+    index_mask = idx;
+    repeat (5) @(negedge clk_i);
+    rst_ni = 1;
+    repeat (80) @(negedge clk_i);
+    if (reads != 1 || writes != 4) $fatal(1,"Incomplete program");
+    trials++;
+    check_store(0,'h10000,'h5a,0,0);
+    check_store(1,'h10008,sum,0,sum_tag);
+    check_store(2,'h1000c,sum & mask,0,sum_tag & mask);
+    check_store(3,ptr,'h5a,ptr_tag,0);
+    if (trials == 1) $display("Original vector: sum tag=%h address tag=%h",sum_tag,ptr_tag);
+  endtask
+
   initial begin
-    err_cnt = 0;
-    repeat (4) @(posedge clk_i);
-    rst_ni = 1'b1;
-    repeat (100) begin
-      @(posedge clk_i);
-      if (saw_clean && saw_taint && saw_san && saw_ptr) break;
+    trial('h1234,'hff,0,'hc);
+    for (int i=0; i<32; i++) begin
+      trial(0,1 << i,'h555,'hc);
+      trial('1,1 << i,'h2aa,'h3c);
     end
-
-    $display("[TEST] 1. Untainted store (sw 0x5A -> 0x00010000) checks zero false taint");
-    $display("[OBSERVED] T1: saw=%0d val=0x%08x wdata_t0=0x%08x", saw_clean, clean_val, clean_taint);
-    if (!saw_clean || clean_val != 32'h0000005a || clean_taint != 32'h0) err_cnt++;
-
-    $display("[TEST] 2. Tainted lw (0x1234, t0=0xFF) -> addi +1 -> sw 0x00010008 (carry taint)");
-    $display("[OBSERVED] T2: saw=%0d val=0x%08x wdata_t0=0x%08x", saw_taint, taint_val, taint_taint);
-    if (!saw_taint || taint_val != 32'h00001235 || taint_taint != 32'h000001ff) err_cnt++;
-
-    $display("[TEST] 3. Bit-level sanitization (andi x4,x3,0 -> sw 0x0001000c, expect t0=0)");
-    $display("[OBSERVED] T3: saw=%0d val=0x%08x wdata_t0=0x%08x", saw_san, san_val, san_taint);
-    if (!saw_san || san_val != 32'h0 || san_taint != 32'h0) err_cnt++;
-
-    $display("[TEST] 4. Tainted pointer store (andi 0xc -> add -> sw x1,12(x5) -> 0x00010010)");
-    $display("[OBSERVED] T4: saw=%0d val=0x%08x wdata_t0=0x%08x addr_t0=0x%08x", saw_ptr, ptr_val, ptr_wdata_t0, ptr_addr_t0);
-    if (!saw_ptr || ptr_val != 32'h0000005a || ptr_wdata_t0 != 32'h0 || ptr_addr_t0 == 32'h0) err_cnt++;
-
-    if (err_cnt == 0) begin
-      $display("[VERDICT] PASS: All 4 CellIFT precision & taint-tracking tests passed with 0 errors.");
-    end else begin
-      $display("[VERDICT] FAIL: %0d errors in CellIFT tests.", err_cnt);
-      $fatal(1);
+    for (int i=0; i<16; i++) begin
+      trial(i,0,'h7ff,'hc);
+      trial(i,'hf,i,i << 2);
     end
+    $display("Trials=%0d stores=%0d mismatches=%0d",trials,4*trials,errors);
+    if (errors) $fatal(1,"Dependency mismatch");
+    $display("PASS CellIFT directed checks");
     $finish;
   end
 endmodule

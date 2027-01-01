@@ -1,23 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Instruments OpenTitan/lowRISC Ibex (`ibex_top`, Small config:
-#               `SecureIbex=0, MemECC=0, PMPEnable=0`) using CellIFT's Yosys pass
-#               (`repositories/cellift/yosys`) and compares technology-independent
-#               cell counts against the uninstrumented `ibex_top` baseline.
-# The Test    : (1) Elaborates `ibex_top` via `yosys -m slang` into `ibex_plain.v`.
-#               (2) Runs `cellift-yosys` (`proc; flatten; pmuxtree; opt;
-#                   cellift -imprecise-shl-sshl -exclude-signals clk_i,rst_ni,test_en_i,scan_rst_ni;
-#                   opt_clean`) to emit `ibex_cellift.v` with `*_t0` taint shadow
-#                   ports and macrocell taint logic, then runs `synth -top ibex_top`
-#                   + `stat` on both `ibex_plain.v` and `ibex_cellift.v`.
-# What Results Indicate:
-#               - Quantifies exact macrocell & flip-flop expansion of CellIFT
-#                 pre-silicon IFT instrumentation over uninstrumented Ibex.
-#               - Produces `build/ibex_plain.v` and `build/ibex_cellift.v` for
-#                 VCS, Verilator, and Design Compiler 1-to-1 evaluation.
-# Usage       : bash run_yosys.sh
-# ==============================================================================
+# Generate both Ibex variants before running simulation.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
@@ -29,6 +11,11 @@ DV_UTILS="$OT_DIR/hw/dv/sv/dv_utils"
 CELLIFT_YOSYS="$REPO_ROOT/repositories/cellift/yosys"
 
 export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
+test "$(cd "$OT_DIR" && git rev-parse HEAD)" = "269ce1b32e36d617ccc62d9e7a71494f6f8fb52b"
+test "$(cd "$REPO_ROOT/repositories/cellift" && git rev-parse HEAD)" = "b38af3a24cc2c57451fe353dce6af4aaa1383afd"
+(cd "$OT_DIR" && git diff --quiet HEAD -- hw)
+(cd "$REPO_ROOT/repositories/cellift" && git diff --quiet HEAD -- passes)
+sha256sum "$CELLIFT_YOSYS"
 mkdir -p "$SCRIPT_DIR/build"
 cd "$SCRIPT_DIR"
 
@@ -108,7 +95,7 @@ opt_clean
 write_verilog -noattr $SCRIPT_DIR/build/ibex_cellift.v
 EOF
 
-LD_LIBRARY_PATH="/home/mismail/toolchains/gcc-13/lib64:${LD_LIBRARY_PATH:-}" \
+LD_LIBRARY_PATH="$HOME/toolchains/gcc-13/lib64:${LD_LIBRARY_PATH:-}" \
 "$CELLIFT_YOSYS" -s "$SCRIPT_DIR/build/cellift.ys" | tee "$SCRIPT_DIR/cellift_instr.log"
 
 # 3. Synthesize & compare cell counts in Yosys

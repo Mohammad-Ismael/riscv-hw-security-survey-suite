@@ -1,91 +1,61 @@
-# CellIFT (USENIX Security '22) — 1-to-1 Author-Parity & ASIC Evaluation
+# CellIFT on Ibex
 
-**Repository:** [`repositories/cellift`](../../repositories/cellift) (`comsec-group/cellift-yosys`, `cellift` Yosys pass applied to `lowRISC/opentitan` Small `ibex_top`)
-**Architecture:** RV32IM + Zca/Zcb/Zcmp (`ibex_top` with `SecureIbex=0`, `MemECC=0`, `PMPEnable=0`) instrumented at RTL macrocell granularity (`cellift -imprecise-shl-sshl`) with 1-bit shadow taint signals (`*_t0`)
+## 1. Published evidence
 
----
+[Solt, Gras and Razavi](../../Papers/CellIFT%20Leveraging%20Cells%20for%20Scalable%20and%20Precise%20Dynamic%20Information%20Flow%20Tracking%20in%20RTL.pdf) compare cell-level tracking with gate-level tracking. They report more than 5x faster instrumentation and synthesis and 21x to 61x faster simulation where comparable. Section 7.4 targets 100 MHz with Vivado and reports up to 39% higher FPGA frequency than GLIFT, with a small decrease for PULPissimo. The 72x figure counts gate-instrumented Ibex elements relative to plain Ibex. None of these figures is a matched ASIC area measurement.
 
-## 1. Authors' Experimental Setup & Published Claims
+## 2. Reproduction
 
-| Attribute | Authors' Setup (CellIFT, USENIX Security '22 — Solt et al.) |
-|---|---|
-| **Simulators / Evaluators** | Verilator / Synopsys VCS + `cellift-yosys` macrocell instrumentation pass |
-| **Target Technology & Clock** | **100 MHz** (`10.0 ns` period, Section 7.4 FPGA/ASIC emulation target) |
-| **Evaluated Cores** | lowRISC Ibex (`ibex_top`), Rocket, Ariane/CVA6 |
-| **Published Scaling Claims** | **`~3x–5x`** hardware expansion vs. GLIFT's **`~72x`** gate expansion |
-| **Published Precision Claims** | Bit-accurate carry taint propagation (`+1`), zero overtainting on untainted data/masked constants, and independent address vs. data taint tracking |
+Run ~bash repositories/run_cellift.sh~ from the survey root. Use [OpenTitan 269ce1b](https://github.com/lowRISC/opentitan/tree/269ce1b32e36d617ccc62d9e7a71494f6f8fb52b) and [CellIFT-Yosys b38af3a](https://github.com/comsec-group/cellift-yosys/tree/b38af3a24cc2c57451fe353dce6af4aaa1383afd). The runner checks out missing sources. The fork must be built as repositories/cellift/yosys. The BZU build has a local Makefile change linking libdl (-ldl), with executable SHA-256 82b12f4503554f03f9a88c2e9522784a3a187f533dd2d2104d31bb0febcf2573.
 
----
+[Generation](yosys/run_yosys.sh) uses Yosys with slang to lower ibex_top with SecureIbex, MemECC and PMP disabled. The fork adds shadow logic with -imprecise-shl-sshl and excludes clock, reset, test enable and scan reset. [Verilator](verilator/run_verilator.sh) runs the resulting instrumented RTL.
 
-## 2. Authors' Simulation & Benchmark Workload
+## 3. Local directed tests
 
-The CellIFT evaluation tests macrocell taint precision (no overtainting, carry propagation, constant masking, and tainted-pointer addressing) on instrumented RISC-V cores:
+The [bench](tb_cellift.sv) checks one load and four ordered full-word stores per trial. For each input, it enumerates all assignments to the marked bits, computes the possible sums and addresses, and marks each bit that can differ from the nominal result. It checks both values and complete 32-bit dependency masks for each store. The sequence distinguishes stores even when addresses coincide.
 
-| Test ID | Test / Mechanism Name | Upstream Provenance | Scope & Expected Behavior |
-|---|---|---|---|
-| **T1** | Zero False Taint (Untainted Store) | [`comsec-group/cellift-yosys`](https://github.com/comsec-group/cellift-yosys) (`cellift` pass) | Untainted constant `sw x1=0x5A` to `0x00010000` produces `data_wdata_o = 0x5a` and `data_wdata_o_t0 = 0x0` (zero spurious taint). |
-| **T2** | Bit-Accurate Carry Taint (`addi +1`) | [`comsec-group/cellift-yosys`](https://github.com/comsec-group/cellift-yosys) (`cellift_add.cc`) | Loading tainted `0x1234` (`data_rdata_i_t0 = 0xff`) and executing `addi x3, x3, 1` (`0x1235`) propagates carry taint into bit 8 (`data_wdata_o_t0 = 0x1ff`). |
-| **T3** | Bit-Level Masking Sanitization (`andi x4, x3, 0`) | [`comsec-group/cellift-yosys`](https://github.com/comsec-group/cellift-yosys) (`cellift_and.cc`) | Masking tainted `x3` with untainted constant `0` sanitizes all 32 taint bits (`val = 0x0`, `data_wdata_o_t0 = 0x0`). |
-| **T4** | Data-Dependent Tainted Pointer (`addr_t0` vs `wdata_t0`) | [`comsec-group/cellift-yosys`](https://github.com/comsec-group/cellift-yosys) (`cellift` RF/LSU) | Computing `x5 = x2 + (x3 & 0xc)` and storing untainted `x1=0x5A` to `12(x5)` (`0x00010010`) taints the address bus (`data_addr_o_t0 = 0x1c`) while keeping `data_wdata_o_t0 = 0x0`. |
-| **T5** | Full SoC Information-Flow Benchmarks (Ibex/CVA6) | `cellift-meta` / Cascade / Fuzzing harnesses | Multi-core SoC IFT fuzzing and full C-ELF benchmarks (outside core-only `ibex_top` parity). |
+1. A clean payload at a fixed address provides a negative control.
+2. Addition by one exercises carry propagation, including wraparound.
+3. AND-immediate keeps only dependencies selected by the mask.
+4. A masked index selects the store address while the payload remains clean.
 
----
+These tests examine exercised RTL dependencies. They do not establish universal precision, data erasure, access control or a simulation speedup.
 
-## 3. Our Experimental Setup
+## 4. Observed results
 
-| Attribute | Our Simulation & Synthesis Setup (`BZU_Account`) |
-|---|---|
-| **HDL Simulators** | **Our Synopsys VCS** `T-2022.06-SP2` (`-full64 -sverilog`) and **Our Verilator** `5.055 devel` (`--binary --timing`) |
-| **Testbench** | Our identical bare-metal SystemVerilog testbench [`tb_cellift.sv`](tb_cellift.sv) driving `ibex_cellift.v` (`data_rdata_i_t0` taint injection, `data_wdata_o_t0` & `data_addr_o_t0` monitors) |
-| **RTL Synthesis & Timing** | **CellIFT-Yosys** `0.48+77` (`cellift -imprecise-shl-sshl`, `8.08 s`), **Yosys** `0.71+211`, and **Synopsys Design Compiler** `O-2018.06-SP5-3` |
-| **Target Technology / PDK** | **SAED 14 nm RVT** (`saed14rvt_base_tt0p8v25c.db`, `0.8 V`, `25 C`, `ND2_1` = `0.3108 um^2`) @ **100 MHz** (`10.0 ns`, matching Section 7.4 clock) |
-| **Baseline Reference** | Uninstrumented `ibex_plain.v` (`ibex_top`) synthesized under the identical SAED 14 nm RVT @ 100 MHz constraints |
+Verilator 5.055 ran the original vector, two single-label cases per bit (zero and all-ones inputs), 16 clean trials and 16 low-nibble trials with varying masks. All 97 clean stores, 97 additions and 97 masked results matched. All pointer payloads remained clean. Address masks matched in 87/97 cases. The 10 mismatches were strict supersets, with no missing dependencies in these cases. The strict test exits nonzero after all 388 stores.
 
----
+For trial 3 the only possible addresses are 0x1000c and 0x10048. Their XOR is 0x44. The instrumented path marked 0x7c, including three extra bits. Treating intermediate bits as independently variable can lose correlations. These observations alone do not isolate a specific instrumentation rule.
 
-## 4. Detailed Simulation Breakdown (VCS & Verilator vs. Authors)
+~~~text
+Original vector: sum tag=000001ff address tag=0000001c
+trial=3 store=3 input=ffffffff labels=00000001 expected=0001000c/0000005a/00000044/00000000 actual=0001000c/0000005a/0000007c/00000000
+trial=5 store=3 input=ffffffff labels=00000002 expected=0001000c/0000005a/00000044/00000000 actual=0001000c/0000005a/0000007c/00000000
+trial=7 store=3 input=ffffffff labels=00000004 expected=0001000c/0000005a/00000044/00000000 actual=0001000c/0000005a/0000007c/00000000
+trial=9 store=3 input=ffffffff labels=00000008 expected=0001000c/0000005a/00000048/00000000 actual=0001000c/0000005a/00000078/00000000
+trial=77 store=3 input=00000005 labels=0000000f expected=00010010/0000005a/0000001c/00000000 actual=00010010/0000005a/0000003c/00000000
+trial=79 store=3 input=00000006 labels=0000000f expected=0001000c/0000005a/00000018/00000000 actual=0001000c/0000005a/00000038/00000000
+trial=81 store=3 input=00000007 labels=0000000f expected=00010014/0000005a/0000001c/00000000 actual=00010014/0000005a/0000003c/00000000
+trial=93 store=3 input=0000000d labels=0000000f expected=00010010/0000005a/0000001c/00000000 actual=00010010/0000005a/0000003c/00000000
+trial=95 store=3 input=0000000e labels=0000000f expected=00010014/0000005a/00000018/00000000 actual=00010014/0000005a/00000038/00000000
+trial=97 store=3 input=0000000f labels=0000000f expected=0001001c/0000005a/0000001c/00000000 actual=0001001c/0000005a/0000003c/00000000
+Trials=97 stores=388 mismatches=10
+~~~
 
-Both **Our Synopsys VCS** and **Our Verilator** executed [`tb_cellift.sv`](tb_cellift.sv) (`225 ns` sim time) against `ibex_cellift.v`:
-
-| Test ID | Benchmark / Scenario | Expected Author Behavior | Observed Result (**Our Synopsys VCS**) | Observed Result (**Our Verilator**) | Verdict | 100% Match (Authors vs. Our VCS/Verilator)? / Issues |
-|---|---|---|---|---|---|---|
-| **T1** | [Zero False Taint (`sw 0x5A`)](tb_cellift.sv#L283-L285) | Untainted `sw 0x5A` writes `0x0000005a` with `wdata_t0 = 0x0` | `saw=1`, `val=0x0000005a`, `wdata_t0=0x00000000` (`0` errors; `0.300 s` CPU, `225,000 ps`) | `saw=1`, `val=0x0000005a`, `wdata_t0=0x00000000` (`0` errors; `36.247 s` bld, `0.001 s` sim, `225 ns`) | **PASS** | **Yes (100% match).** Zero false taint on untainted store in both simulators. |
-| **T2** | [Carry Taint (`0x1234` + `1`, `t0=0xFF`)](tb_cellift.sv#L287-L289) | `addi +1` propagates carry into bit 8 (`val=0x1235`, `wdata_t0=0x1ff`) | `saw=1`, `val=0x00001235`, `wdata_t0=0x000001ff` (`0` errors) | `saw=1`, `val=0x00001235`, `wdata_t0=0x000001ff` (`0` errors) | **PASS** | **Yes (100% match).** Bit-accurate carry taint propagation confirmed. |
-| **T3** | [Constant Sanitization (`andi x4,x3,0`)](tb_cellift.sv#L291-L293) | Bitwise `AND` with `0` clears all taint (`val=0`, `wdata_t0=0`) | `saw=1`, `val=0x00000000`, `wdata_t0=0x00000000` (`0` errors) | `saw=1`, `val=0x00000000`, `wdata_t0=0x00000000` (`0` errors) | **PASS** | **Yes (100% match).** Zero overtainting on constant-zero bitmasking. |
-| **T4** | [Tainted Pointer Store (`addr_t0` vs `wdata_t0`)](tb_cellift.sv#L295-L297) | Tainted address `0x00010010` yields `addr_t0 != 0` and `wdata_t0 = 0` | `saw=1`, `val=0x0000005a`, `wdata_t0=0x0`, `addr_t0=0x0000001c` | `saw=1`, `val=0x0000005a`, `wdata_t0=0x0`, `addr_t0=0x0000001c` | **PASS** | **Yes (100% match).** Independent address taint (`0x1c`) vs. clean data (`0x0`) confirmed. |
-| **T5** | Full SoC IFT Fuzzing (`cellift-meta`) | End-to-end SoC fuzzing & C ELF benchmarks | **N/A** (Core-level `ibex_top` parity) | **N/A** (Core-level `ibex_top` parity) | **N/A** | **No (SoC scope gap).** Full SoC fuzzing harness (`cellift-meta`) is outside core-level `ibex_top` parity. |
-
----
+Each tuple lists address, payload, address mask and payload mask in hexadecimal. The archived VCS and Verilator results passed four narrower checks at one input. The old pointer check required only a nonzero address mask. VCS has not run the new suite.
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
 
-### 5.1 Yosys Generic RTL Synthesis (`ibex_cellift.v` vs. `ibex_plain.v`)
-- **CellIFT `ibex_top`:** `83,710` cells (`3,902` FFs, `6,304` MUXes) — `8.08 s` instrumentation pass
-- **Baseline `ibex_top`:** `17,470` cells (`1,962` FFs, `2,749` MUXes) $\rightarrow$ **`4.79x`** Yosys cells / **`1.99x`** FFs
+Yosys 0.71+211 reproduced the generic counts. The [mapped reports](design_compiler/) are archived SAED 14 nm RVT results with a 10 ns target and 0.5 ns I/O delays. Power is an estimate.
 
-### 5.2 ASIC Physical Synthesis (`Design Compiler O-2018.06-SP5-3`, SAED 14 nm RVT @ 100 MHz / 10.0 ns)
+| Metric | Plain Ibex | Instrumented Ibex |
+| --- | ---: | ---: |
+| Generic cells | 17,470 | 83,710 |
+| Mapped cells | 13,204 | 48,059 |
+| Sequential cells | 1,966 | 3,898 |
+| Cell area (square micrometers) | 5302.292412 | 16902.724774 |
+| kGE at 310.8 square micrometers per kGE | 17.06 | 54.38 |
+| Worst slack (ns, reported precision) | 0.00 | 0.00 |
+| Total estimated power (mW) | 61.8216 | 64.3506 |
 
-| Configuration | SAED 14 nm Area (um^2) | SAED 14 nm kGE (`Area / ND2_1`) | Seq Cells | Total Cells | WNS (`ns`) | Dynamic / Leakage Power |
-|---|---:|---:|---:|---:|---:|---|
-| **Baseline `ibex_top`** | `5,302.29` | `17.06 kGE` | `1,966` | `13,204` | `0.00 ns` | `61.82 mW` / `1.32 uW` |
-| **CellIFT `ibex_top`** | `16,902.72` | `54.38 kGE` | `3,898` | `48,059` | `0.00 ns` | `64.35 mW` / `4.96 uW` |
-| **1-to-1 IFT Overhead** | **`+11,600.43`** | **`+37.32 kGE` (`3.19x`)** | **`+1,932` (`1.98x`)** | **`+34,855` (`3.64x`)** | `0.00 ns` | `+2.53 mW` / `+3.64 uW` |
-
-> **Synthesis Fairness Assessment:** Target frequency (**100 MHz** / `10.0 ns`) and baseline comparison (`ibex_cellift.v` vs. `ibex_plain.v`) match the authors' setup. **The One Non-Identical Factor:** ASIC standard-cell library — **SAED 14 nm RVT** (ours, **3.19x** area overhead at **54.38 kGE**, `0.00 ns` WNS) vs. the authors' reported `~3x–5x` FPGA/ASIC scaling range (vs. GLIFT's `72x`).
-
----
-
-## 6. Issues We Faced
-
-1. **Two-Step Yosys Lowering + Instrumentation:** Upstream Ibex uses SV-2012 packages not natively supported by `cellift-yosys` (`0.48+77`); `yosys/run_yosys.sh` first lowers `ibex_top` via `yosys -m slang` into `ibex_plain.v` before running the `cellift` instrumentation pass to emit `ibex_cellift.v` for VCS, Verilator, and Design Compiler.
-2. **Large Combinational Netlist Build Time in Verilator:** Because `ibex_cellift.v` expands to `83,710` Yosys cells (`8.85 MB` Verilog), Verilator C++ compilation (`g++ -O3`) takes `36.247 s` (vs. `5.995 s` VCS compile), though runtime execution is `0.001 s`.
-
----
-
-## 7. Exact Scripts Used
-
-- **Shared SystemVerilog Testbench:** [`tb_cellift.sv`](tb_cellift.sv)
-- **Synopsys VCS:** [`vcs/run_vcs.sh`](vcs/run_vcs.sh) (`vcs -full64 -sverilog -timescale=1ns/1ps -top tb_cellift`)
-- **Verilator (`5.055 devel`):** [`verilator/run_verilator.sh`](verilator/run_verilator.sh) (`verilator --binary -j 4 --no-assert --timing --top-module tb_cellift`)
-- **Yosys + `cellift-yosys`:** [`yosys/run_yosys.sh`](yosys/run_yosys.sh)
-- **Design Compiler (`O-2018.06-SP5-3`):** [`design_compiler/run_dc.sh`](design_compiler/run_dc.sh) (`10.0 ns` / `100 MHz`, `compile_ultra`)
+Generic cell count increased by a factor of 4.79, mapped area by 3.19 and estimated power by 4.09%. These measure the instrumented core relative to plain Ibex. They do not measure GLIFT or deployed silicon costs.

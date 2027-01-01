@@ -387,7 +387,7 @@ Side-channel analysis uses observations such as execution time, power consumptio
 
 \subsection{JARVIS and Trace Acquisition}
 
-JARVIS~\cite{zoniJarvis2025} supports clock variation and software chaff. Leakage assessment requires workload traces~\cite{zoni2025fpga}. Our simplified clock forwarded the input. Serial and trigger outputs stayed idle over 7,568 samples. This establishes neither boot nor leakage resistance. The authors report 10,667 LUTs and 7,563 FFs after placement and routing. Table~\ref{tab:synth_comparison} distinguishes netlist declarations from the Yosys hierarchy.
+JARVIS~\cite{zoniJarvis2025} supports clock variation and software chaff. Leakage assessment requires workload traces~\cite{zoni2025fpga}. Our clock model forwarded the input at 50 MHz. Serial and trigger outputs stayed idle over 7,568 samples. This establishes neither boot nor leakage resistance. The authors report 10,667 LUTs and 7,563 FFs after placement and routing. Table~\ref{tab:synth_comparison} distinguishes netlist declarations from optimized Yosys counts. Yosys flagged 343 undriven wires before optimization.
 
 %==============================================================================
 

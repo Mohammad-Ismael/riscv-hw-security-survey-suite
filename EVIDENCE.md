@@ -369,7 +369,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## JARVIS
 
-[Upstream implementation](https://github.com/hardware-fab/JARVIS). Source locator - Table I of the JARVIS paper, post-route FPGA counts. The netlist and Yosys counts refer to other stages.
+[Upstream implementation](https://github.com/hardware-fab/JARVIS/tree/76f90293958ad85afbd7c261ed45bcc99e8add7e). [Table I](https://arxiv.org/pdf/2407.17432#page=9) reports post-route counts for the RV32IM system in Section V-B. [Linux walkthrough](benchmarks_1to1/jarvis/LINUX.md). The netlist and Yosys counts refer to other stages.
 
 | Attribute | Evidence or deployment judgment |
 |---|---|

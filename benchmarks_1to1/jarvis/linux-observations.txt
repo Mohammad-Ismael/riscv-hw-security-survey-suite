@@ -1,0 +1,41 @@
+JARVIS | bash reproduce.sh all | Verilator 5.055
+b19cb868d59443d60d6c02c5a17c73221469169e2ea942bfd55dd28617f7b042  reproduce.sh
+a656f90b9047720303dbd53f99519fd43d82504ee35518928083b4fac9c3ac1a  verify.py
+77b6c06b3745fa031fd8f4f8aea0ead4e370c4c21dafd6edd552dd35fdb95f7e  tb_jarvis.sv
+c24ef4aec615c33cb86f6fc85e82003f8fe5f202be14ac336cc2828b56115954  count_resources.py
+d39b5419897e4cee9c47df9b39f0a0446bd83661c36902b6852b5d0a84c944da  yosys/run_yosys.sh
+b4d86f68ab8dcfcb3ff7045440eec57571dec02c143ecaf7e526292edb9ef197  verilator/run_verilator.sh
+974fc24f5dc70fcff7ef6552ba1008534f817b98605390ccc949b8e51b7a54f7  vcs/xil_extra_prims.sv
+
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+Type   Netlist declarations   Yosys hierarchy
+LUT                   11544             11532
+FF                     7484              6920
+RAMB                     66                66
+DSP                       4                 4
+MMCM                      3                 3
+PASS reset=10 idle=200 RX_low=0 clock_edges=200
+PASS reset=100 idle=512 RX_low=1 clock_edges=512
+PASS reset=4 idle=1024 RX_low=2 clock_edges=1024
+PASS reset=16 idle=2048 RX_low=4 clock_edges=2048
+PASS JARVIS: 7568 idle samples
+
+Matched saved counts: True
+Matched LUT: (11544, 11532)
+Matched FF: (7484, 6920)
+Matched RAMB: (66, 66)
+Matched DSP: (4, 4)
+Matched MMCM: (3, 3)
+Matched resource rows: 6
+Matched initial and final problems: ['343', '0']
+Matched undriven wires: 343
+Matched idle windows: ['PASS reset=10 idle=200 RX_low=0 clock_edges=200', 'PASS reset=100 idle=512 RX_low=1 clock_edges=512', 'PASS reset=4 idle=1024 RX_low=2 clock_edges=1024', 'PASS reset=16 idle=2048 RX_low=4 clock_edges=2048', 'PASS JARVIS: 7568 idle samples']
+Matched simulation errors: False
+Matched archived cells: 34231.0
+Matched macro area: 0.0
+Matched square micrometers: 15203.714252
+Matched kGE: 48.92
+Matched minimum reported slack: 4.07
+Matched dynamic mW and leakage uW: (37.7888, 4.2737)
+Matched conflicting totals in mW: (37.7931, 36.3759)
+Aggregate power remains unresolved.

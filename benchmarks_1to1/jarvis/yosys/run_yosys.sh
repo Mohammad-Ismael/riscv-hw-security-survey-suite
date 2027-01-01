@@ -129,7 +129,6 @@ yosys -p "
 read_verilog -lib +/xilinx/cells_sim.v
 read_verilog -overwrite -lib build/jarvis_xil_bb.v
 read_verilog -defer build/jarvisTop_synth_noglbl.v
-blackbox MMCME2_ADV RAMB36E1 RAMB18E1 DSP48E1 xil_internal_svlib_BRAM_SINGLE_MACRO xil_internal_svlib_BRAM_SINGLE_MACRO__parameterized0
 hierarchy -top jarvisTop
 proc
 flatten

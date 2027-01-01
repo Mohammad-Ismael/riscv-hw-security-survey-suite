@@ -39,7 +39,7 @@ The order below is the reading order. Use directory names when comparing against
 - [x] 5. [D-RI5CY](benchmarks_1to1/d_ri5cy/result.md) - [Linux checks](benchmarks_1to1/d_ri5cy/LINUX.md). Reproduced 32 tag trials, including 15 failed denials. Generic cell count provisional due to one logic loop. Archived paired estimates checked.
 - [x] 6. [OpenTitan](benchmarks_1to1/opentitan/result.md) - [Linux checks](benchmarks_1to1/opentitan/LINUX.md). Reproduced Ibex, sideload and generic synthesis records. Archived arithmetic verified. Historical ASIC revision unknown.
 - [x] 7. [CellIFT](benchmarks_1to1/cellift/result.md) / [Linux](benchmarks_1to1/cellift/LINUX.md). Reproduced 87 exact address masks and 10 with extra bits. Strict precision failed.
-- [ ] 8. [JARVIS](benchmarks_1to1/jarvis/result.md)
+- [x] 8. [JARVIS](benchmarks_1to1/jarvis/result.md) / [Linux](benchmarks_1to1/jarvis/LINUX.md). Four modeled idle windows and structural counts only. Archived power unresolved.
 - [ ] 9. [SPEAR-V](benchmarks_1to1/spearv/result.md)
 - [ ] 10. [Cheshire](benchmarks_1to1/cheshire/result.md)
 - [ ] 11. [Caliptra](benchmarks_1to1/caliptra/result.md)

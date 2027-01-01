@@ -51,7 +51,7 @@ bash run_all_simulations.sh
 | 4 | **CellIFT** | OpenTitan Ibex | [Linux setup](../benchmarks_1to1/cellift/LINUX.md) | CellIFT-Yosys 0.48+77 and Yosys 0.71+211 | Tracks signal dependencies. Ten of 97 indexed address masks contain extra bits. |
 | 5 | **Servas!** | CVA6 (RV64) | bash run_servas.sh | Verilator 5.055 and Yosys 0.71+211 | [Reproduce both AXI outcomes and core statistics](../benchmarks_1to1/servas/LINUX.md). No MEE in simulation. |
 | 6 | **SPEAR-V** | OpenHW CVA6 (RV64) | `bash run_spearv.sh` | RTL Inspector | Validates page-granular memory tagging in CVA6 PTW/TLB and SATP monitor. |
-| 7 | **JARVIS** | OpenHW CVA6 / Artix-7 | `bash run_jarvis.sh` | Netlist Inspector | Parses post-synthesis netlist on Artix-7 (`11,544` LUTs, `7,484` FFs, `3` MMCM). |
+| 7 | **JARVIS** | RV32IM / Artix-7 | [Linux walkthrough](../benchmarks_1to1/jarvis/LINUX.md) | Verilator and Yosys | Modeled reset and idle checks. Netlist declarations and final hierarchy are counted separately. |
 | 8 | **Donky** | Ariane/CVA6 (RV64) | bash run_donky.sh | Verilator 5.055 | [CSR readback, delegated call and three store cases](../benchmarks_1to1/donky/LINUX.md) |
 | 9 | **OpenTitan** | Ibex and DPE | bash run_opentitan.sh | Verilator 5.055 | [Lockstep alert, PMP, bus integrity and sideload checks](../benchmarks_1to1/opentitan/LINUX.md). No full-chip test. |
 | 10 | **PULP Cheshire**| OpenHW CVA6 (RV64) | `bash run_cheshire.sh` | RTL Inspector | Validates CVA6 64-bit SoC wrapper, secure boot ROM, and AXI4 PMP address slicing filters, confirming modular lightweight peripheral isolation ($<5\%$ SoC area). |

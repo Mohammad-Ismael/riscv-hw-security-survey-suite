@@ -2,9 +2,13 @@
 
 **Two extended Verilator comparisons failed.** Both concern store invalidation of the newest entry. This test measures the pruning signal only.
 
+## Linux reproduction
+
+Use the [Linux walkthrough](LINUX.md), [launcher](reproduce.sh), [archive checker](verify.py) and [fresh observations](linux-observations.txt). The clean build matched the RTL digest and reproduced both failures exactly at comparisons 22,624 and 22,750. The extended run exited 1. Both Yosys checks reported zero problems and the primitive counts matched, including 5,120 flip-flops for 64 pairs of 16-bit IDs and 64-bit addresses. Scala generation emitted deprecation and feature warnings. Neither Verilator build reported a warning.
+
 ## Published evaluation
 
-[Table 2 of the paper](https://doi.org/10.1109/TC.2021.3133701) (PDF p. 11, column 9) reports 17.8% average performance overhead and a 3.9% minimum on 456.hmmer across the evaluated SPEC CPU2006 workloads. The complete configuration includes three 8 KiB dedicated caches. We did not run these workloads or measure system overhead.
+[Table 2 of the paper](https://doi.org/10.1109/TC.2021.3133701) (PDF p. 11, column 9) reports 17.8% average performance overhead and a 3.9% minimum on 456.hmmer across the evaluated SPEC CPU2006 workloads. The complete configuration includes three 8 KiB dedicated caches. Page 12 reports complete DFI memory overhead of 50% for four-byte alignment and 25% for eight-byte alignment. Section 2.3 assumes trusted hardware and considers software memory corruption. We did not run these workloads or measure system overhead.
 
 ## Component scope
 
@@ -38,7 +42,7 @@ Generated dut.v SHA-256 cab05c2268d2d236012715e3657c4bfb69ef9670347350eab61462f4
 - [Worst reported slack](design_compiler/timing.rpt) +6.19 ns. DC used a fanout estimate of 1000 for one high-fanout net (TIM-134).
 - [Estimated power](design_compiler/power.rpt) 1.9705 mW dynamic, 3.9582 uW leakage. The report lists 1.9743 mW total.
 
-## Reproduction on BZU
+## Historical four-tool workflow
 
 Set JDK17 to a JDK 17 directory or use the existing local JDK under dasics/build. Run bash generate.sh then bash run.sh from this directory. The generator uses Mill 0.11.7, Scala 2.12.17 and Chisel 3.4.4 with a pinned source check. Check all four exit codes in the run output and both simulator PASS lines.
 

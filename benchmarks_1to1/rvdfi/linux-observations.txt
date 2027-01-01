@@ -1,0 +1,40 @@
+Linux checkout 44dabc9c451b34f7e1f0eecc6822bd01755031b8 plus local launcher and checker
+RVDFI e09324d074b288428a4d150b937f7d0b73d7d08e
+SHA256 (LF)
+e3c9bd7cd40349c9fedb809527a49bfdd16b597b3a353a886e96ba238b2632f3  reproduce.sh
+7df06c8b803b734957c05d716369754e9b5569a5903705f37907084358bbf282  verify.py
+f00089f8366b4e7d07bc9cde568e464c7617832a5010d442446d168c13baefa5  generate.sh
+6b88c114b1d90e6cb51c4fa35b3e592a318b41ac8a358f3be07826e44d3c2ff2  tb.sv
+0d5d4010b2898e865e53a922f8b6ce16d1454dfe9af2d296ca56e9a9498c8f1e  tb_extended.sv
+465c9a9b515334cbbc8aaecd5fe588861a75bb1eb60e231651f477c94a59b5c6  yosys/run_yosys.sh
+351e63aff67f1365eb0cfad3bbe8a59477b4b75428fb720b204bf18e4eef038c  verilator/run_extended.sh
+944c574da0cccdb3a38d852062a7b7fea8165168538bbcd0a39f05ce3b386ce3  verilator/run_verilator.sh
+
+Found and reported 0 problems.
+Found and reported 0 problems.
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+PASS 262 buffer comparisons
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+
+Archive then fresh run
+RTL SHA256 cab05c2268d2d236012715e3657c4bfb69ef9670347350eab61462f4b1a59b9d
+Original PASS 262 buffer comparisons
+Extended failure trace ['replacement checks=18528 deviations=0', 'MISMATCH check=22624 id=0040 addr=0000000000000200 expected=0 observed=1', 'after invalidation checks=22624 deviations=1', 'MISMATCH check=22750 id=003f addr=0000000000000010 expected=0 observed=1', 'checks=22815 deviations=2']
+Assertion failure True
+Yosys complete True
+Generic cells 21283
+Primitive sum 21283
+Original PASS 262 buffer comparisons
+Extended failure trace ['replacement checks=18528 deviations=0', 'MISMATCH check=22624 id=0040 addr=0000000000000200 expected=0 observed=1', 'after invalidation checks=22624 deviations=1', 'MISMATCH check=22750 id=003f addr=0000000000000010 expected=0 observed=1', 'checks=22815 deviations=2']
+Assertion failure True
+Yosys complete True
+Generic cells 21283
+Primitive sum 21283
+Cell mix [('10490', '$_AND_'), ('22', '$_NOR_'), ('35', '$_NAND_'), ('4710', '$_XNOR_'), ('5120', '$_SDFFE_PP0P_'), ('6', '$_ANDNOT_'), ('80', '$_OR_'), ('820', '$_ORNOT_')]
+Archived mapped cells [25323.0]
+Archived area um2 and kGE (10785.425862, 34.702)
+Archived worst slack ns 6.19
+Archived grouped power mW [1.9743]
+Extended exit status 1
+Archive reproduced, including two failed comparisons. Pruning only. VCS evidence is an archived summary.

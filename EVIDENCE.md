@@ -319,7 +319,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## RVDFI
 
-[Upstream implementation](https://github.com/flwave/RVDFI/blob/e09324d074b288428a4d150b937f7d0b73d7d08e/rocket-chip/src/main/scala/tile/LazyRoCC.scala#L211-L254). Source locator - Table 2, column 9, full configuration.
+[Upstream implementation](https://github.com/flwave/RVDFI/blob/e09324d074b288428a4d150b937f7d0b73d7d08e/rocket-chip/src/main/scala/tile/LazyRoCC.scala#L211-L254). Source locator - Section 2.3 for trust, Section 5.3 and Fig. 11 for pruning, Table 2 column 9 for the full configuration and p. 12 for aligned storage. [Linux](benchmarks_1to1/rvdfi/LINUX.md)
 
 | Attribute | Evidence or deployment judgment |
 |---|---|
@@ -332,7 +332,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 | Hardware path | Coprocessor and buffer / Buffer compares load IDs and addresses [E] |
 | Software action | Compiler identifies stores |
 | OS, compiler or trusted runtime | Compiler computes writer sets and instruments accesses |
-| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - 17.8% mean performance overhead with 24 KiB dedicated caches.. Published power or energy - NR. Our mapping - 34.702 kGE pruning buffer. Our power scope / A (mW) / B (mW) / change - Load pruning buffer / 1.9743 / - / - |
+| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - 17.8% mean performance overhead with 24 KiB dedicated caches. The minimum was 3.9% on 456.hmmer. Complete DFI storage overhead was 50% at four-byte alignment and 25% at eight-byte alignment. Published power or energy - NR. Our mapping - 34.702 kGE pruning buffer. Our power scope / A (mW) / B (mW) / change - Load pruning buffer / 1.9743 / - / - |
 | IoT relevance | Evaluate cache cost and pruning correctness before use |
 | Reproducibility and verification | [Report and source context](benchmarks_1to1/rvdfi/result.md) / [design_compiler](benchmarks_1to1/rvdfi/design_compiler) / [vcs](benchmarks_1to1/rvdfi/vcs) / [verilator](benchmarks_1to1/rvdfi/verilator) / [yosys](benchmarks_1to1/rvdfi/yosys). Two extended invalidation checks failed. Writer authorization untested. |
 

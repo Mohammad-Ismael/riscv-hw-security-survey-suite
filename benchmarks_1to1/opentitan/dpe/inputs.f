@@ -1,0 +1,17 @@
++incdir+hw/ip/prim/rtl
++incdir+hw/ip/prim_generic/rtl
+hw/ip/prim/rtl/prim_util_pkg.sv
+hw/ip/prim/rtl/prim_mubi_pkg.sv
+hw/ip/kmac/rtl/sha3_pkg.sv
+hw/ip/kmac/rtl/kmac_pkg.sv
+hw/ip/keymgr_dpe/rtl/keymgr_dpe_reg_pkg.sv
+hw/ip/keymgr_dpe/rtl/keymgr_dpe_pkg.sv
+hw/ip/prim_generic/rtl/prim_buf.sv
+hw/ip/prim_generic/rtl/prim_flop.sv
+hw/ip/prim_generic/rtl/prim_flop_2sync.sv
+hw/ip/prim_generic/rtl/prim_xor2.sv
+hw/ip/prim/rtl/prim_sec_anchor_buf.sv
+hw/ip/prim/rtl/prim_mubi4_sync.sv
+hw/ip/prim/rtl/prim_sparse_fsm_flop.sv
+hw/ip/keymgr_dpe/rtl/keymgr_dpe_sideload_key.sv
+hw/ip/keymgr_dpe/rtl/keymgr_dpe_sideload_key_ctrl.sv

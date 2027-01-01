@@ -1,23 +1,9 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Synthesizes OpenTitan's Dual-Core Lockstep Ibex (`ibex_top` with
-#               `SecureIbex=1`, `MemECC=1`, `PMPEnable=1`, `PMPNumRegions=16`)
-#               using Yosys (`0.71+211` + `slang`) to obtain technology-independent
-#               standard-cell counts.
-# The Test    : Reads all OpenTitan primitive packages/modules and `ibex_*` RTL
-#               via `read_slang --ignore-assertions`, elaborates `ibex_top` with
-#               OpenTitan's lockstep + MemECC + PMP parameters, runs `synth -top ibex_top`,
-#               and prints `stat`.
-# What Results Indicate:
-#               - Reports exact Yosys cell counts (FFs, MUXes, logic gates) for
-#                 OpenTitan's security-hardened `ibex_top` core.
-#               Output is saved to `yosys.log`.
-# Usage       : bash run_yosys.sh
-# ==============================================================================
+# Ibex core only. See ../result.md for test scope and archived results.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OT_DIR="$(cd "$SCRIPT_DIR/../../../repositories/opentitan" && pwd)"
+source "$SCRIPT_DIR/../check_revision.sh"
 IBEX_DIR="$OT_DIR/hw/vendor/lowrisc_ibex/rtl"
 PRIM_DIR="$OT_DIR/hw/ip/prim/rtl"
 PRIM_GEN="$OT_DIR/hw/ip/prim_generic/rtl"

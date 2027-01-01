@@ -1,24 +1,9 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Compiles and simulates OpenTitan's Dual-Core Lockstep Ibex
-#               (`ibex_top` with `SecureIbex=1`, `MemECC=1`, `PMPEnable=1`,
-#               `PMPNumRegions=16`) in Synopsys VCS using `tb_opentitan.sv`.
-# The Test    : (1) Executes a SECDED-protected RV32IM sequence storing `0x5A`
-#               to `0x00010000` while verifying `alert_major_internal_o == 0`.
-#               (2) Injects a 1-bit SECDED ECC fault on `lw 0x00010004` and
-#               verifies `alert_major_bus_o == 1`.
-# What Results Indicate:
-#               - `stored_val == 0x5a` & `saw_lockstep_clean == 1`: Dual-core
-#                 lockstep Ibex executes in sync with zero spurious alerts.
-#               - `saw_bus_alert == 1`: Hardware SECDED integrity logic detects
-#                 bus/memory fault injection immediately.
-#               Output is saved to `vcs_sim.log`.
-# Usage       : bash run_vcs.sh
-# ==============================================================================
+# Ibex core only. See ../result.md for test scope and archived results.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OT_DIR="$(cd "$SCRIPT_DIR/../../../repositories/opentitan" && pwd)"
+source "$SCRIPT_DIR/../check_revision.sh"
 IBEX_DIR="$OT_DIR/hw/vendor/lowrisc_ibex/rtl"
 PRIM_DIR="$OT_DIR/hw/ip/prim/rtl"
 PRIM_GEN="$OT_DIR/hw/ip/prim_generic/rtl"

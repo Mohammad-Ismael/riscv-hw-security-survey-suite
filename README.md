@@ -21,7 +21,7 @@ Full per-test breakdowns, GitHub provenance links, author-parity matrices, synth
 | **3** | **Donky** | CVA6, 10-bit Sv39 page keys, four DKRU slots with write-disable and a delegated user trap gate | [`benchmarks_1to1/donky/result.md`](benchmarks_1to1/donky/result.md) |
 | **4** | **Servas!** | RVAS CSRs and AXI tweak checks. Separate MEMSEC synthesis provisional. | [`benchmarks_1to1/servas/result.md`](benchmarks_1to1/servas/result.md) |
 | **5** | **D-RI5CY** | In-pipeline 1-bit DIFT (`TPR`/`TCR` CSRs) on RI5CY / PULPino | [`benchmarks_1to1/d_ri5cy/result.md`](benchmarks_1to1/d_ri5cy/result.md) |
-| **6** | **OpenTitan** | Dual-core lockstep Ibex + 39/32 SECDED ECC + 16-region PMP | [`benchmarks_1to1/opentitan/result.md`](benchmarks_1to1/opentitan/result.md) |
+| **6** | **OpenTitan** | Lockstep Ibex, SECDED, 16-entry PMP and DPE sideload controller | [`benchmarks_1to1/opentitan/result.md`](benchmarks_1to1/opentitan/result.md) |
 | **7** | **CellIFT** | Macrocell RTL Dynamic Information-Flow Tracking on Ibex | [`benchmarks_1to1/cellift/result.md`](benchmarks_1to1/cellift/result.md) |
 | **8** | **JARVIS** | Artix-7 SCA SoC (`jarvisTop` post-Vivado netlist + Dual-MMCM DFS + TRNG) | [`benchmarks_1to1/jarvis/result.md`](benchmarks_1to1/jarvis/result.md) |
 | **9** | **SPEAR-V** | Page-granular memory tagging (`MTAG128` CSRs + extended PTW/TLB) on CVA6 | [`benchmarks_1to1/spearv/result.md`](benchmarks_1to1/spearv/result.md) |

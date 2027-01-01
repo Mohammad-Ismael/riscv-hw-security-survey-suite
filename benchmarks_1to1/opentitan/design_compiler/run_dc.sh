@@ -1,26 +1,9 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Synthesizes both OpenTitan's Dual-Core Lockstep Ibex
-#               (`SecureIbex=1, MemECC=1, PMPEnable=1, PMPNumRegions=16`) and
-#               the unprotected Baseline Single-Core Ibex (`SecureIbex=0,
-#               MemECC=0, PMPEnable=0`) in Synopsys Design Compiler using the
-#               SAED 14nm RVT standard cell library (`saed14rvt_base_tt0p8v25c.db`).
-# The Test    : Uses Yosys+slang (`read_slang` -> `hierarchy -top ibex_top;
-#               proc; opt_clean; write_verilog -noattr`) to lower SV-2012
-#               constructs cleanly for DC O-2018.06, constrains `clk_i` at
-#               500 MHz (2.0 ns period, matching the OpenTitan silicon paper's
-#               GF 22nm target clock), and runs `compile_ultra` on both designs.
-# What Results Indicate:
-#               - Generates `opentitan_area.rpt`, `opentitan_timing.rpt`,
-#                 `opentitan_power.rpt` (Lockstep) and `baseline_area.rpt`,
-#                 `baseline_timing.rpt`, `baseline_power.rpt` (Single-Ibex).
-#               - Quantifies exact kGE overhead of Dual-Lockstep + SECDED + PMP.
-# Usage       : bash run_dc.sh
-# ==============================================================================
+# Ibex core only. See ../result.md for test scope and archived results.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OT_DIR="$(cd "$SCRIPT_DIR/../../../repositories/opentitan" && pwd)"
+source "$SCRIPT_DIR/../check_revision.sh"
 IBEX_DIR="$OT_DIR/hw/vendor/lowrisc_ibex/rtl"
 PRIM_DIR="$OT_DIR/hw/ip/prim/rtl"
 PRIM_GEN="$OT_DIR/hw/ip/prim_generic/rtl"

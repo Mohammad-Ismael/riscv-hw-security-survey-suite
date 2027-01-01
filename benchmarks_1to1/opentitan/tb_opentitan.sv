@@ -102,11 +102,11 @@ module tb_opentitan;
     .scan_rst_ni            (1'b1)
   );
 
-  // Program at 0x00000080:
-  // T1: Clean SECDED lockstep store 0x5A -> 0x00010000
-  // T3: Configure mtvec=0x100 + PMP region 1 TOR [0x00020000, 0x00021000) L=1 R=W=X=0
-  //     -> sw to 0x00020000 must trap (mcause=7 STORE_ACCESS_FAULT) with 0 bus writes
-  // T2: lw 0x00010004 with 1-bit SECDED ECC fault -> alert_major_bus_o == 1
+  int slot;
+  logic [31:0] target;
+  logic [38:0] fault;
+  logic is_load;
+  // A locked 4 KiB NAPOT range at 0x20000. Reset clears locks between trials.
   function automatic logic [31:0] read_imem(input logic [31:0] addr);
     case (addr & 32'hFFFF_FFFC)
       32'h0000_0080: return 32'h05a0_0113; // addi x2, x0, 0x5A
@@ -115,17 +115,16 @@ module tb_opentitan;
       32'h0000_008c: return 32'h1000_0393; // addi x7, x0, 0x100
       32'h0000_0090: return 32'h3053_9073; // csrrw x0, mtvec, x7
       32'h0000_0094: return 32'h0000_8437; // lui  x8, 0x8 (0x8000 = 0x20000>>2)
-      32'h0000_0098: return 32'h3b04_1073; // csrrw x0, pmpaddr0, x8
-      32'h0000_009c: return 32'h0000_84b7; // lui  x9, 0x8
-      32'h0000_00a0: return 32'h4004_8493; // addi x9, x9, 0x400 (0x8400 = 0x21000>>2)
-      32'h0000_00a4: return 32'h3b14_9073; // csrrw x0, pmpaddr1, x9
-      32'h0000_00a8: return 32'h0000_9537; // lui  x10, 0x9
-      32'h0000_00ac: return 32'h8005_0513; // addi x10, x10, -2048 (0x8800: L=1,TOR,0)
-      32'h0000_00b0: return 32'h3a05_1073; // csrrw x0, pmpcfg0, x10
-      32'h0000_00b4: return 32'h0002_0337; // lui  x6, 0x20 (0x00020000)
-      32'h0000_00b8: return 32'h0023_2023; // sw   x2, 0(x6) [T3 PMP-locked store]
-      32'h0000_00bc: return 32'h0042_2283; // lw   x5, 4(x4) [T2 ECC fault]
-      32'h0000_00c0: return 32'h0000_006f; // jal  x0, 0
+      'h98: return 32'h1ff4_0413; // x8 = 0x81ff
+      'h9c: return 32'h3b04_1073 | (slot << 20); // pmpaddr[slot]
+      'ha0: return 32'h0980_0513; // x10 = locked, NAPOT, no permissions
+      'ha4: return 32'h0005_1513 | ((slot % 4) << 23); // shift by 8*byte
+      'ha8: return 32'h3a05_1073 | ((slot / 4) << 20); // pmpcfg
+      'hac: return ((target + 2048) & 32'hfffff000) | 32'h337;
+      'hb0: return (target << 20) | 32'h30313; // addi x6,x6,lo
+      'hb4: return is_load ? 32'h0003_2283 : 32'h0023_2023;
+      'hb8: return 32'h0042_2283; // monitored read after access or trap
+      'hbc: return 32'h0000_006f;
       32'h0000_0100: return 32'h3420_25f3; // csrrs x11, mcause, x0
       32'h0000_0104: return 32'h00b2_2423; // sw   x11, 8(x4) -> 0x00010008
       32'h0000_0108: return 32'h3410_2f73; // csrrs x30, mepc, x0
@@ -141,85 +140,97 @@ module tb_opentitan;
   assign next_instr_data = read_imem(instr_addr_o);
   assign next_data_data  = 32'hCAFE_BABE;
 
-  logic [31:0] stored_val, pmp_mcause;
-  logic        saw_store, saw_lockstep_clean, saw_bus_alert, saw_pmp_trap, pmp_bypass;
-  int          err_cnt;
-
+  int boots, accesses, traps, reads;
+  logic internal_seen, bus_seen;
+  logic [31:0] cause;
   always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
-      instr_rvalid_i     <= 1'b0;
-      instr_rdata_i      <= 32'h0000_0013;
-      instr_rdata_intg_i <= 7'd0;
-      data_rvalid_i      <= 1'b0;
-      data_rdata_i       <= 32'd0;
-      data_rdata_intg_i  <= 7'd0;
-      stored_val         <= 32'd0;
-      pmp_mcause         <= 32'd0;
-      saw_store          <= 1'b0;
-      saw_lockstep_clean <= 1'b0;
-      saw_bus_alert      <= 1'b0;
-      saw_pmp_trap       <= 1'b0;
-      pmp_bypass         <= 1'b0;
+      instr_rvalid_i <= 0;
+      data_rvalid_i <= 0;
+      boots <= 0;
+      accesses <= 0;
+      traps <= 0;
+      reads <= 0;
+      cause <= 0;
+      internal_seen <= 0;
+      bus_seen <= 0;
     end else begin
       instr_rvalid_i <= instr_req_o;
-      if (instr_req_o) begin
-        instr_rdata_i      <= enc_instr[31:0];
-        instr_rdata_intg_i <= enc_instr[38:32];
-      end
-
+      {instr_rdata_intg_i,instr_rdata_i} <= enc_instr;
       data_rvalid_i <= data_req_o;
-      if (data_req_o) begin
-        if (data_we_o && (data_addr_o & 32'hFFFF_FFFC) == 32'h0001_0000) begin
-          stored_val         <= data_wdata_o;
-          saw_store          <= 1'b1;
-          saw_lockstep_clean <= !alert_major_internal_o && !alert_major_bus_o;
-        end else if (data_we_o && (data_addr_o & 32'hFFFF_FFFC) == 32'h0001_0008) begin
-          pmp_mcause   <= data_wdata_o;
-          saw_pmp_trap <= 1'b1;
-        end else if (data_we_o && (data_addr_o & 32'hFFFF_FFFC) == 32'h0002_0000) begin
-          pmp_bypass <= 1'b1;
-        end else if (!data_we_o && (data_addr_o & 32'hFFFF_FFFC) == 32'h0001_0004) begin
-          data_rdata_i      <= enc_data[31:0];
-          data_rdata_intg_i <= enc_data[38:32] ^ 7'h01; // 1-bit SECDED ECC fault
-        end else begin
-          data_rdata_i      <= enc_data[31:0];
-          data_rdata_intg_i <= enc_data[38:32];
-        end
+      {data_rdata_intg_i,data_rdata_i} <= enc_data;
+      if (alert_major_internal_o) internal_seen <= 1;
+      if (alert_major_bus_o) begin
+        if (!reads) $fatal(1,"Early bus alert");
+        bus_seen <= 1;
       end
-
-      if (alert_major_bus_o) saw_bus_alert <= 1'b1;
+      if (data_req_o) begin
+        if (data_addr_o == target) begin
+          if (data_we_o == is_load || (data_we_o && (data_be_o != 15 || data_wdata_o != 'h5a)))
+            $fatal(1,"Unexpected target transaction");
+          accesses <= accesses + 1;
+        end else if (data_we_o && data_addr_o == 'h10000 && data_wdata_o == 'h5a)
+          boots <= boots + 1;
+        else if (data_we_o && data_addr_o == 'h10008) begin
+          if (!reads) begin
+            cause <= data_wdata_o;
+            traps <= traps + 1;
+          end
+        end else if (!data_we_o && data_addr_o == 'h10004) begin
+          reads <= reads + 1;
+          {data_rdata_intg_i,data_rdata_i} <= enc_data ^ fault;
+        end else $fatal(1,"Unexpected data request %h",data_addr_o);
+      end
     end
   end
 
+  task automatic trial(input int idx, input logic [31:0] addr,
+                       input logic load, input logic [38:0] corruption);
+    logic denied;
+    denied = addr >= 'h20000 && addr < 'h21000;
+    @(negedge clk_i);
+    rst_ni = 0;
+    slot = idx;
+    target = addr;
+    is_load = load;
+    fault = corruption;
+    repeat (6) @(negedge clk_i);
+    rst_ni = 1;
+    repeat (150) @(negedge clk_i);
+    if (boots != 1 || reads != 1 || internal_seen || bus_seen != (|fault) ||
+        accesses != (denied ? 0 : 1) || traps != (denied ? 1 : 0) ||
+        (denied && cause != (load ? 5 : 7)))
+      $fatal(1,"slot=%d addr=%h load=%b fault=%h boot=%d read=%d internal=%b bus=%b accesses=%d traps=%d cause=%h",
+             slot,target,is_load,fault,boots,reads,internal_seen,bus_seen,accesses,traps,cause);
+  endtask
+
   initial begin
-    err_cnt = 0;
-    rst_ni  = 1'b0;
-    repeat (5) @(posedge clk_i);
-    rst_ni  = 1'b1;
-
-    repeat (400) begin
-      @(posedge clk_i);
-      if (saw_store && saw_pmp_trap && saw_bus_alert) break;
+    for (int i=0; i<16; i++) begin
+      for (int op=0; op<2; op++) begin
+        trial(i,'h1fffc,op[0],0);
+        trial(i,'h20000,op[0],0);
+        trial(i,'h20ffc,op[0],0);
+        trial(i,'h21000,op[0],0);
+      end
     end
-
-    $display("[TEST] 1. Dual-lockstep SECDED-protected boot -> sw 0x5A to 0x00010000");
-    $display("[OBSERVED] T1: stored_val=0x%0h saw_lockstep_clean=%0d", stored_val, saw_lockstep_clean);
-    if (!saw_store || stored_val != 32'h5a || !saw_lockstep_clean) err_cnt++;
-
-    $display("[TEST] 2. 16-Region PMP M-mode lock [0x20000,0x21000) -> sw 0x00020000 traps (mcause=7)");
-    $display("[OBSERVED] T2: saw_pmp_trap=%0d pmp_mcause=%0d pmp_bypass=%0d", saw_pmp_trap, pmp_mcause, pmp_bypass);
-    if (!saw_pmp_trap || pmp_mcause != 32'd7 || pmp_bypass) err_cnt++;
-
-    $display("[TEST] 3. 1-bit SECDED ECC fault injection on lw 0x00010004 -> alert_major_bus_o=1");
-    $display("[OBSERVED] T3: saw_bus_alert=%0d alert_major_internal_o=%0d", saw_bus_alert, alert_major_internal_o);
-    if (!saw_bus_alert || alert_major_internal_o) err_cnt++;
-
-    if (err_cnt == 0) begin
-      $display("[VERDICT] PASS: All 3 OpenTitan Lockstep/ECC/PMP parity tests passed with 0 errors.");
-    end else begin
-      $display("[VERDICT] FAIL: %0d errors in OpenTitan tests.", err_cnt);
-      $fatal(1);
+    $display("PASS PMP: 16 entries, 64 denied and 64 allowed accesses");
+    for (int i=0; i<39; i++) begin
+      trial(1,'h21000,0,39'b1 << i);
+      for (int j=i+1; j<39; j++)
+        trial(1,'h21000,0,(39'b1 << i) | (39'b1 << j));
     end
+    $display("PASS ECC: 39 single-bit and 741 double-bit alerts");
+    trial(1,'h21000,0,0);
+    // Perturb a registered shadow comparison input for one sample.
+    force u_dut.gen_lockstep.u_ibex_lockstep.shadow_outputs_q = '1;
+    #1;
+    if (!u_dut.gen_lockstep.u_ibex_lockstep.outputs_mismatch || !alert_major_internal_o)
+      $fatal(1,"Missing mismatch alert");
+    @(negedge clk_i);
+    release u_dut.gen_lockstep.u_ibex_lockstep.shadow_outputs_q;
+    repeat (5) @(negedge clk_i);
+    if (!internal_seen || alert_major_internal_o || bus_seen) $fatal(1,"Alert recovery");
+    $display("PASS lockstep: clean, injected discrepancy and recovery");
     $finish;
   end
 endmodule

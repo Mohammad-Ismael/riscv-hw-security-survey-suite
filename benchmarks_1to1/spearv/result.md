@@ -1,94 +1,71 @@
-# SPEAR-V (ASIACCS / RAID — Schrammel et al.) — 1-to-1 Author-Parity & ASIC/FPGA Evaluation
+# SPEAR-V on CVA6
 
-**Repository:** [`repositories/spearv/repo/cva6_https`](../../repositories/spearv/repo/cva6_https) (`davidschrammel/cva6`, branch `spearv`, commit `19eaf312`) vs. Baseline [`repositories/spearv/repo/cva6_baseline`](../../repositories/spearv/repo/cva6_baseline) (`7760227f`)
-**Architecture:** RV64IMAC + FPU + `WT_DCACHE` + 8-entry PMP (`ariane`) extended with SPEAR-V Enclave & Memory-Tagging CSRs (`CSR_U_TAG_SIZE` `0x066`, `CSR_U_TAG_MODE` `0x067`, `CSR_U_TAG_STORAGE_BASE` `0x068`, `CSR_U_MPKEY_CONFIG` `0x069`, `CSR_U_EAM` `0x070`, `CSR_U_EMP` `0x073`, `CSR_U_TCS` `0x074`, `CSR_U_TAG_CONTROL` `0x075`, `CSR_U_TAG_DRAM_BASE` `0x076`), extended PTW (`ppn_to_tag_paddr`), and 4-bit TLB tag fields
+## 1. Paper results
 
----
+[Schrammel et al., ASIA CCS 2023](https://doi.org/10.1145/3579856.3595784) report a 50 MHz FPGA implementation. The design needs 24 bits of tag information per page. The optimized configuration adds four bits per TLB entry. The 104 additional bits in the 128-bit format are reserved for future use.
 
-## 1. Authors' Experimental Setup & Published Claims
+| Published FPGA configuration | LUTs | Flip-flops |
+| --- | ---: | ---: |
+| Baseline | 68,212 | 50,498 |
+| Optimized | 68,907 (+695) | 50,864 (+366) |
+| Optimized increase as printed | 1.01% | 0.72% |
+| With additional fields cached | 3.58% | 5.22% |
 
-| Attribute | Authors' Setup (SPEAR-V — Schrammel et al.) |
-|---|---|
-| **Simulators / Evaluators** | Verilator / QuestaSim + **Xilinx Vivado FPGA** synthesis & hardware execution |
-| **Target Platform & Clock** | **Digilent Genesys 2** (`xc7k325tffg900-2` Kintex-7) @ **50 MHz** (`20.0 ns` period) |
-| **Core Configuration** | RV64IMAC + FPU + `WT_DCACHE` + 8-entry PMP (`ArianeDefaultConfig`) |
-| **Published Baseline Resource Usage** | `68,212` LUTs, `50,498` FFs |
-| **Published Security Overhead** | **`+1.01%` LUTs, `+0.72%` FFs** (active 4-bit tag fields); `+3.58%` LUTs, `+5.22%` FFs (with 104 reserved future bits) |
+The LUT counts give 1.019% (1.02% rounded). We retain the authors' 1.01% as a reported value. Embench overhead was 1.1% for tagging alone and 1.2% for nested enclaves. LMbench latency increased 1.2% and 1.5% with 64- and 128-bit tags. A separate mprotect experiment on a neighboring page sharing an immutable page table took 21.7% longer on average. None of these benchmarks was rerun here.
 
----
+## 2. Reproduction and scope
 
-## 2. Authors' Simulation & Benchmark Workload
+Run `bash repositories/run_spearv.sh` from the survey root. The [Verilator launcher](verilator/run_verilator.sh) uses [modified CVA6](https://github.com/davidschrammel/cva6/tree/19eaf312051db59453a0b30df04504cfab820ba3) and WT_DCACHE. The [testbench](tb_spearv.sv) supplies 64 KiB of modeled AXI memory at 0x80000000. Machine-mode code sets MPRV with MPP=S for the target load or store. The host has no active enclave ID. Three Sv39 levels map virtual 0x4000 to physical 0x80008000 with PTE read/write permissions, A and D set and permissive PMP. A separate tag store begins at 0x8000A000. Each trial resets the core and memory.
 
-The SPEAR-V implementation (`davidschrammel/cva6` @ `19eaf312`) adds user-mode memory-tagging CSRs, TLB tag fields, and a hardware tag-table page-table walker (`ppn_to_tag_paddr`) evaluated via RTL simulation and Genesys 2 FPGA Linux workloads:
+## 3. What the checks establish
 
-| Test ID | Test / Mechanism Name | Upstream Provenance | Scope & Expected Behavior |
-|---|---|---|---|
-| **T1** | `CSR_U_TAG_MODE` (`0x067`) & `CSR_U_TAG_SIZE` (`0x066`) | [`src/csr_regfile.sv`](https://github.com/davidschrammel/cva6/blob/19eaf312/src/csr_regfile.sv) | Writing `3` (`MTAG128`) to `CSR_U_TAG_MODE` (`0x067`) configures `CSR_U_TAG_SIZE` (`0x066`) to `128` bits (`csrrs` readback = `128`). |
-| **T2** | `CSR_U_TAG_STORAGE_BASE` (`0x068`) & `CSR_U_TAG_CONTROL` (`0x075`) | [`src/csr_regfile.sv`](https://github.com/davidschrammel/cva6/blob/19eaf312/src/csr_regfile.sv) | Configuring `CSR_U_TAG_STORAGE_BASE` = `0x10010000` and enabling `CSR_U_TAG_CONTROL` = `1` commits cleanly without trapping. |
-| **T3** | AXI4 Memory Commit Sentinel (`0x8000_1018`) | [`src/ariane.sv`](https://github.com/davidschrammel/cva6/blob/19eaf312/src/ariane.sv) | `sd` commits `128`, `3`, `0x10010000`, and `0x5a` through `WT_DCACHE` and `wt_axi_adapter` onto the 64-bit AXI4 bus. |
-| **T4** | Full Linux + `Sv39` PTW Tag-Table (`ppn_to_tag_paddr`) & Enclave Suite | [`src/ptw.sv`](https://github.com/davidschrammel/cva6/blob/19eaf312/src/ptw.sv) (Genesys 2 SDK) | Full Linux OS + `Sv39` memory-tagging workload on Digilent Genesys 2 FPGA. |
+The program reads back mode, size, control, tag storage base and DRAM base. It checks a load result or stored payload, trap count, cause, AXI activity and a completion marker. The expected causes are 26 for enclave access or an immutable write and 28 for a mutable intermediate table on an enclave mapping. These are directed core tests. They exclude Linux, enclave entry, a running security monitor and the full sharing lifecycle.
 
----
+The earlier VCS and Verilator programs completed in 303 and 302 cycles, respectively. Both observed size 128, mode 3, base 0x10010000 and marker 0x5a. Neither read back control. Writing 1 sets disable_tag_compare_checks in [riscv_pkg.sv](https://github.com/davidschrammel/cva6/blob/19eaf312051db59453a0b30df04504cfab820ba3/include/riscv_pkg.sv). The earlier run provides no translated-access enforcement evidence. Revised VCS is pending.
 
-## 3. Our Experimental Setup
+## 4. Revised Verilator results
 
-| Attribute | Our Simulation & Synthesis Setup (`BZU_Account`) |
-|---|---|
-| **HDL Simulators** | **Our Synopsys VCS** `T-2022.06-SP2` (`-full64 -sverilog`) and **Our Verilator** `5.055 devel` (`--binary --timing`) |
-| **Testbench** | Our identical bare-metal SystemVerilog testbench [`tb_spearv.sv`](tb_spearv.sv) with a 32 KiB 64-bit AXI4 slave memory @ `0x8000_0000` clocked at `50 MHz` (`20.0 ns`) |
-| **RTL Synthesis & Timing** | **Yosys** `0.71+211` (`read_slang`, `SyncSpRamBeNx64` black-boxed) and **Synopsys Design Compiler** `O-2018.06-SP5-3` |
-| **Target Technology / PDK** | **SAED 14 nm RVT** (`saed14rvt_base_tt0p8v25c.db`, `0.8 V`, `25 C`, `ND2_1` = `0.3108 um^2`) @ **50 MHz** (`20.0 ns`, matching Genesys 2 clock) with `sram` black-boxed |
-| **Baseline Reference** | Unmodified `davidschrammel/cva6` (`7760227f`) synthesized under the identical SAED 14 nm RVT @ 50 MHz constraints |
+**57/63 passed.** The strict test exits nonzero for six missing traps. Tag modes 0 through 3 correspond to 0, 32, 64 and 128 bits. The enclave page carries EID 1. All tagged trials use even physical page numbers. Odd 32-bit tag positions are outside this sweep.
 
----
+| ASID | Cases | Observed |
+| --- | ---: | --- |
+| 1 | 24 | Both operations on normal, enclave and immutable pages in all four modes matched expectations. With tags enabled, enclave loads and stores and immutable stores raised cause 26 without a target transaction. |
+| 1 | 15 | Ordinary loads with control values 1 through 15 passed, complementing the control-zero tests. This checks readback, not every policy combination. |
+| 1 | 6 | Mutable intermediate page table with enclave leaf, both operations in all three active modes, cause 28 and no target transaction. |
+| 1 | 6 | With control bit 0 set, the comparison-off controls completed the enclave loads and stores. |
+| 0 | 6 | Ordinary loads and stores completed for each active mode. |
+| 0 | 6 | The same accesses to the enclave page timed out without an observed exception or target AXI read or write. |
 
-## 4. Detailed Simulation Breakdown (VCS & Verilator vs. Authors)
+The program waits up to 10,000 cycles for the marker and observes 20 additional cycles. The [TLB](https://github.com/davidschrammel/cva6/blob/19eaf312051db59453a0b30df04504cfab820ba3/src/tlb.sv) stores the enclave ID in the ASID field for enclave translations. The test varies the numerical ASID match while keeping the requester outside the enclave. The timeout does not establish a root cause or successful unauthorized access.
 
-Both **Our Synopsys VCS** and **Our Verilator** executed [`tb_spearv.sv`](tb_spearv.sv) against full SPEAR-V `ariane` (`+define+WT_DCACHE`):
-
-| Test ID | Benchmark / Scenario | Expected Author Behavior | Observed Result (**Our Synopsys VCS**) | Observed Result (**Our Verilator**) | Verdict | 100% Match (Authors vs. Our VCS/Verilator)? / Issues |
-|---|---|---|---|---|---|---|
-| **T1** | [`CSR_U_TAG_MODE` (`0x067`) & `CSR_U_TAG_SIZE` (`0x066`)](tb_spearv.sv#L156-L157) | `MODE=3` (`MTAG128`) sets `SIZE=128` bits | `CSR_U_TAG_SIZE=128 bits`, `CSR_U_TAG_MODE=3` (`0.350 s` CPU, `6,270,000 ps`) | `CSR_U_TAG_SIZE=128 bits`, `CSR_U_TAG_MODE=3` (`28.705 s` bld, `0.007 s` sim, `6 us`) | **PASS** | **Yes (100% match).** Bit-exact `MTAG128` CSR readback across both simulators. |
-| **T2** | [`CSR_U_TAG_STORAGE_BASE` (`0x068`) & `TAG_CONTROL` (`0x075`)](tb_spearv.sv#L158) | Base = `0x10010000`, Control = `1` commit cleanly | `CSR_U_TAG_STORAGE_BASE=0x0000000010010000` (`0` errors) | `CSR_U_TAG_STORAGE_BASE=0x0000000010010000` (`0` errors) | **PASS** | **Yes (100% match).** Identical CSR commit without traps. |
-| **T3** | [AXI4 Sentinel (`0x8000_1018` = `0x5a`)](tb_spearv.sv#L159-L162) | Core boots, configures CSRs, stores `0x5a` via AXI4 | `Completed in 303 cycles`, `Sentinel=0x5a` (`0` errors) | `Completed in 302 cycles`, `Sentinel=0x5a` (`0` errors) | **PASS** | **Yes (100% match).** 1-cycle reset/AXI sampling delta (`303` vs `302`), identical stored values. |
-| **T4** | Full Linux + `Sv39` PTW Tag-Table (Genesys 2) | Full Linux OS + `ppn_to_tag_paddr` tag-table walk | **N/A** (Bare-metal RTL testbench) | **N/A** (Bare-metal RTL testbench) | **N/A** | **No (OS/FPGA scope gap).** Full Linux SDK & Genesys 2 FPGA runtime evaluation is outside bare-metal RTL unit parity. |
-
----
+~~~text
+ASID1 cases=51 errors=0
+ASID0 mode=1 store=0 enclave=1 completed=0 faults=0 reads=0 writes=0
+ASID0 mode=1 store=1 enclave=1 completed=0 faults=0 reads=0 writes=0
+ASID0 mode=2 store=0 enclave=1 completed=0 faults=0 reads=0 writes=0
+ASID0 mode=2 store=1 enclave=1 completed=0 faults=0 reads=0 writes=0
+ASID0 mode=3 store=0 enclave=1 completed=0 faults=0 reads=0 writes=0
+ASID0 mode=3 store=1 enclave=1 completed=0 faults=0 reads=0 writes=0
+ASID0 mode=1 store=0 enclave=0 completed=1 faults=0 reads=1 writes=0
+ASID0 mode=1 store=1 enclave=0 completed=1 faults=0 reads=0 writes=1
+ASID0 mode=2 store=0 enclave=0 completed=1 faults=0 reads=1 writes=0
+ASID0 mode=2 store=1 enclave=0 completed=1 faults=0 reads=0 writes=1
+ASID0 mode=3 store=0 enclave=0 completed=1 faults=0 reads=1 writes=0
+ASID0 mode=3 store=1 enclave=0 completed=1 faults=0 reads=0 writes=1
+cases=63 errors=6 timeouts=6
+~~~
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
 
-### 5.1 Yosys Generic RTL Synthesis (`ariane`, `SyncSpRamBeNx64` black-boxed, 36 macros)
-- **SPEAR-V `ariane`:** `38,481` hierarchical cells (`33,628` wires, `2,107` FF blocks)
-- **Baseline `ariane`:** `36,221` hierarchical cells (`31,477` wires, `1,969` FF blocks) $\rightarrow$ **`+6.24%`** (`+2,260` cells)
+[Archived reports](design_compiler/) compare modified CVA6 with [baseline 7760227f](https://github.com/davidschrammel/cva6/tree/7760227f887c59a2ae1b89e70fb20582a2d5c5b3). Both omit SRAM macro area. The 20 ns constraint matches the reported frequency. FPGA utilization and mapped ASIC area have different scopes and units.
 
-### 5.2 ASIC Physical Synthesis (`Design Compiler O-2018.06-SP5-3`, SAED 14 nm RVT @ 50 MHz / 20.0 ns)
+| Metric | Baseline | SPEAR-V |
+| --- | ---: | ---: |
+| Yosys hierarchical cells before technology mapping | 36,221 | 38,481 |
+| Cell area in square micrometers | 74,521.537495 | 75,930.971090 |
+| kGE at 310.8 square micrometers per kGE | 239.77 | 244.31 |
+| Sequential cells | 23,602 | 24,006 |
+| Worst slack (ns) | +1.75 | +2.37 |
+| Grouped estimated power (mW) | 2.6087 | 2.6524 |
 
-| Submodule (`ariane`) | SPEAR-V Area (um^2) | Baseline Area (um^2) | Overhead (um^2) | Overhead (%) |
-|---|---:|---:|---:|---:|
-| `csr_regfile_i` (Tagging & Enclave CSRs) | `4,302.80` | `3,956.93` | `+345.88` | `+8.74%` |
-| `ex_stage_i/lsu_i/i_mmu` (total) | `13,016.53` | `11,913.14` | `+1,103.38` | `+9.26%` |
-| &nbsp;&nbsp;`i_ptw` (Tag-table FSM) | `2,351.38` | `1,851.70` | `+499.68` | `+26.98%` |
-| &nbsp;&nbsp;`i_dtlb` (4-bit tag fields) | `3,713.84` | `3,417.91` | `+295.93` | `+8.66%` |
-| &nbsp;&nbsp;`i_itlb` (4-bit tag fields) | `3,587.25` | `3,334.71` | `+252.55` | `+7.57%` |
-| Remainder of `ariane` (FPU, caches, pipeline) | `58,611.64` | `58,651.47` | `-39.83` | `-0.07%` |
-| **Total Cell Area (`Area / ND2_1`, `0.3108 um^2`)** | **`75,930.97` (`244.31 kGE`)** | **`74,521.54` (`239.77 kGE`)** | **`+1,409.43` (`+4.54 kGE`)** | **`+1.89%`** |
-| **WNS / Power (`50 MHz`)** | WNS `+2.37 ns`, `2.6524 mW` | WNS `+1.75 ns`, `2.6087 mW` | `+404` FFs (`+1.71%`) | Both MET |
-
-> **Synthesis Fairness Assessment:** Target frequency (`50 MHz`), SRAM black-boxing (matching FPGA BRAM exclusion), and baseline pairing (`19eaf312` vs. `7760227f`) match the authors' setup. **The One Non-Identical Factor:** Target fabric — Digilent Genesys 2 FPGA LUTs/FFs (authors, `+1.01%`–`+3.58%` LUTs, `+0.72%`–`+5.22%` FFs) vs. **SAED 14 nm RVT** ASIC standard cells (ours, **244.31 kGE** vs. **239.77 kGE** = **`+1.89%`**, `+1.71%` FFs).
-
----
-
-## 6. Issues We Faced
-
-1. **OS-Level Tag-Table Walk (`T4`) Scope:** End-to-end `Sv39` tag-table walking (`ppn_to_tag_paddr`) requires OS virtual memory setup and Linux runtime; bare-metal RTL parity (`T1`–`T3`) directly exercises SPEAR-V's tagging CSRs (`0x066`, `0x067`, `0x068`, `0x075`) and AXI4 commit path.
-2. **SRAM Black-Boxing Parity:** Cache SRAM arrays are black-boxed (`sram_blackbox.sv` in Design Compiler; `SyncSpRamBeNx64` in Yosys) to isolate pure standard-cell logic/FF delta (`+1.89%`) cleanly against the authors' FPGA BRAM-excluded LUT/FF delta (`+1.01%`–`+3.58%`).
-
----
-
-## 7. Exact Scripts Used
-
-- **Shared SystemVerilog Testbench:** [`tb_spearv.sv`](tb_spearv.sv)
-- **Synopsys VCS:** [`vcs/run_vcs.sh`](vcs/run_vcs.sh) (`vcs -full64 -sverilog -timescale=1ns/1ps +define+WT_DCACHE -top tb_spearv`)
-- **Verilator (`5.055 devel`):** [`verilator/run_verilator.sh`](verilator/run_verilator.sh) (`verilator --binary --timing -j 4 -DWT_DCACHE --top-module tb_spearv`)
-- **Yosys + `slang`:** [`yosys/run_yosys.sh`](yosys/run_yosys.sh)
-- **Design Compiler (`O-2018.06-SP5-3`):** [`design_compiler/run_dc.sh`](design_compiler/run_dc.sh) (`20.0 ns` / `50 MHz`)
+The changes are +6.24% in Yosys cell count, +1.89% in mapped area, +1.71% in sequential cells and +1.68% in estimated power.

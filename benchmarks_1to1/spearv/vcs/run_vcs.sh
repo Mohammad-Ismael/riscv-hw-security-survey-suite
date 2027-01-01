@@ -1,16 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Compiles and simulates the SPEAR-V CVA6 (ariane) core with
-#               Synopsys VCS T-2022.06-SP2.
-# The Test    : Boots SPEAR-V CVA6 at 0x8000_0000 via an AXI4 slave memory,
-#               configures MTAG128 CSRs (0x067, 0x068, 0x075), reads back
-#               CSR_U_TAG_SIZE (0x066), and verifies AXI store results.
-# What Results Indicate:
-#               PASS confirms functional RV64 execution and SPEAR-V memory-tagging
-#               CSR hardware behavior.
-# Usage       : bash run_vcs.sh
-# ==============================================================================
+# Revised testbench pending licensed verification.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

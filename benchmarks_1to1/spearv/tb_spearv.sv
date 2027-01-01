@@ -7,7 +7,7 @@ module tb_spearv;
   logic clk_i = 1'b0;
   logic rst_ni = 1'b0;
 
-  always #10.0 clk_i = ~clk_i; // 50 MHz (20.0 ns), matching SPEAR-V Genesys 2 evaluation
+  always #10.0 clk_i = ~clk_i; // 50 MHz (20.0 ns)
 
   ariane_axi::req_t  axi_req;
   ariane_axi::resp_t axi_resp;
@@ -27,8 +27,8 @@ module tb_spearv;
     .axi_resp_i  (axi_resp)
   );
 
-  // Simple 64-bit AXI4 Slave Memory (32 KiB @ 0x8000_0000)
-  localparam int MEM_WORDS = 4096;
+  // Simple 64-bit AXI4 Slave Memory (64 KiB @ 0x8000_0000)
+  localparam int MEM_WORDS = 8192;
   logic [63:0] mem [0:MEM_WORDS-1];
 
   // AXI Read State
@@ -46,7 +46,7 @@ module tb_spearv;
   assign axi_resp.ar_ready = !rd_active;
   assign axi_resp.r_valid  = rd_active;
   assign axi_resp.r.id     = rd_id;
-  assign axi_resp.r.data   = (rd_addr[63:15] == 49'h10000) ? mem[rd_addr[14:3]] : 64'h0;
+  assign axi_resp.r.data   = (rd_addr[63:16] == 48'h8000) ? mem[rd_addr[15:3]] : 64'h0;
   assign axi_resp.r.resp   = 2'b00;
   assign axi_resp.r.last   = (rd_len == 8'd0);
   assign axi_resp.r.user   = '0;
@@ -57,39 +57,6 @@ module tb_spearv;
   assign axi_resp.b.id     = wr_id;
   assign axi_resp.b.resp   = 2'b00;
   assign axi_resp.b.user   = '0;
-
-  integer i;
-  initial begin
-    for (i = 0; i < MEM_WORDS; i = i + 1) mem[i] = 64'h00000013_00000013; // NOPs
-
-    // RV64I + SPEAR-V Tagging CSR Test Program @ 0x8000_0000
-    // 0x0000: auipc x10, 1         -> 0x00001517 (x10 = 0x8000_1000)
-    // 0x0004: addi  x1, x0, 3      -> 0x00300093 (MTAG128)
-    mem[0] = {32'h00300093, 32'h00001517};
-    // 0x0008: csrrw x0, 0x067, x1  -> 0x06709073 (CSR_U_TAG_MODE = 3)
-    // 0x000c: csrrs x2, 0x066, x0  -> 0x06602173 (x2 = CSR_U_TAG_SIZE = 128)
-    mem[1] = {32'h06602173, 32'h06709073};
-    // 0x0010: csrrs x3, 0x067, x0  -> 0x067021f3 (x3 = CSR_U_TAG_MODE = 3)
-    // 0x0014: lui   x4, 0x10010    -> 0x10010237 (x4 = 0x1001_0000)
-    mem[2] = {32'h10010237, 32'h067021f3};
-    // 0x0018: csrrw x0, 0x068, x4  -> 0x06821073 (CSR_U_TAG_STORAGE_BASE)
-    // 0x001c: csrrs x5, 0x068, x0  -> 0x068022f3 (x5 = 0x1001_0000)
-    mem[3] = {32'h068022f3, 32'h06821073};
-    // 0x0020: addi  x6, x0, 1      -> 0x00100313
-    // 0x0024: csrrw x0, 0x075, x6  -> 0x07531073 (CSR_U_TAG_CONTROL = 1)
-    mem[4] = {32'h07531073, 32'h00100313};
-    // 0x0028: sd    x2, 0(x10)     -> 0x00253023 (mem[0x80001000] = 128)
-    // 0x002c: sd    x3, 8(x10)     -> 0x00353423 (mem[0x80001008] = 3)
-    mem[5] = {32'h00353423, 32'h00253023};
-    // 0x0030: sd    x5, 16(x10)    -> 0x00553823 (mem[0x80001010] = 0x10010000)
-    // 0x0034: addi  x7, x0, 0x5A   -> 0x05a00393
-    mem[6] = {32'h05a00393, 32'h00553823};
-    // 0x0038: sd    x7, 24(x10)    -> 0x00753c23 (mem[0x80001018] = 0x5a)
-    // 0x003c: fence                -> 0x0ff0000f
-    mem[7] = {32'h0ff0000f, 32'h00753c23};
-    // 0x0040: jal   x0, 0          -> 0x0000006f
-    mem[8] = {32'h00000013, 32'h0000006f};
-  end
 
   always @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
@@ -122,10 +89,10 @@ module tb_spearv;
         wr_id   <= axi_req.aw.id;
       end
       if (aw_seen && !b_pending && axi_req.w_valid) begin
-        if (wr_addr[63:15] == 49'h10000) begin
+        if (wr_addr[63:16] == 48'h8000) begin
           for (int b = 0; b < 8; b++) begin
             if (axi_req.w.strb[b])
-              mem[wr_addr[14:3]][b*8 +: 8] <= axi_req.w.data[b*8 +: 8];
+              mem[wr_addr[15:3]][b*8 +: 8] <= axi_req.w.data[b*8 +: 8];
           end
         end
         wr_addr <= wr_addr + 64'd8;
@@ -140,40 +107,145 @@ module tb_spearv;
     end
   end
 
-  integer cycles;
-  logic passed = 1'b0;
-  initial begin
-    $display("[TEST] SPEAR-V CVA6 (ariane) Memory-Tagging CSR & AXI Execution Test");
-    rst_ni = 1'b0;
-    repeat (10) @(posedge clk_i);
-    rst_ni = 1'b1;
-
-    for (cycles = 0; cycles < 3000; cycles = cycles + 1) begin
-      @(posedge clk_i);
-      // 0x8000_1018 is word index 515 (0x1018 / 8 = 515)
-      if (mem[515] == 64'h0000_0000_0000_005a) begin
-        $display("[OBSERVED] Completed in %0d cycles", cycles);
-        $display("[OBSERVED] CSR_U_TAG_SIZE (0x066)         = %0d bits", mem[512]);
-        $display("[OBSERVED] CSR_U_TAG_MODE (0x067)         = %0d (MTAG128)", mem[513]);
-        $display("[OBSERVED] CSR_U_TAG_STORAGE_BASE (0x068) = 0x%016h", mem[514]);
-        $display("[OBSERVED] Sentinel (0x8000_1018)         = 0x%016h", mem[515]);
-        if (mem[512] == 64'd128 && mem[513] == 64'd3 && mem[514] == 64'h0000_0000_1001_0000) begin
-          $display("[VERDICT] PASS: SPEAR-V CVA6 booted, configured MTAG128 CSRs, and wrote results via AXI.");
-          passed = 1'b1;
-        end else begin
-          $display("[VERDICT] FAIL: CSR readback mismatch!");
-          $fatal(1);
-        end
-        $finish;
-        break;
+  int pc, cases, errors, writes, walks, tags, faults, target_reads;
+  bit distinct_asid;
+  int timeouts;
+  always @(posedge clk_i) begin
+    if (!rst_ni) begin
+      writes <= 0;
+      faults <= 0;
+      target_reads <= 0;
+      walks <= 0;
+      tags <= 0;
+    end else begin
+      if (dut.ex_commit.valid) faults <= faults + 1;
+      if (axi_req.aw_valid && axi_resp.aw_ready && axi_req.aw.addr[63:12] == 'h80008)
+        writes <= writes + 1;
+      if (axi_req.ar_valid && axi_resp.ar_ready) begin
+        case (axi_req.ar.addr[63:12])
+          'h80002,'h80004,'h80006: walks <= walks + 1;
+          'h80008: target_reads <= target_reads + 1;
+          'h8000a: tags <= tags + 1;
+          default: ;
+        endcase
       end
     end
+  end
 
-    if (!passed) begin
-      $display("[OBSERVED] Timeout after %0d cycles; mem[512]=0x%016h mem[515]=0x%016h",
-               cycles, mem[512], mem[515]);
-      $display("[VERDICT] FAIL: SPEAR-V CVA6 did not write completion sentinel in time.");
-      $fatal(1);
+  task automatic emit(input logic [31:0] insn);
+    mem[pc/2][32*(pc%2) +: 32] = insn;
+    pc++;
+  endtask
+
+  task automatic csr(input int number, val, offset);
+    emit((val << 20) | 'h93); // addi x1,x0,val
+    emit((number << 20) | 'h9073); // csrw csr,x1
+    emit((number << 20) | 'h2173); // csrr x2,csr
+    emit(((offset >> 5) << 25) | 'h253023 | ((offset & 31) << 7)); // sd x2,offset(x10)
+  endtask
+
+  task automatic run_case(input int mode, ctrl, input bit store_op,
+                          input bit enclave, imm, mutable_pt, input bit deny);
+    int stride;
+    logic [63:0] expected;
+    @(negedge clk_i);
+    rst_ni = 0;
+    repeat(5) @(negedge clk_i);
+    for (int i=0; i<MEM_WORDS; i++) mem[i] = 0;
+    // Three Sv39 levels, VA 0x4000 -> PA 0x80008000. A and D set.
+    mem['h2000/8] = ('h80004 << 10) | 1;
+    mem['h4000/8] = ('h80006 << 10) | 1;
+    mem['h6000/8+4] = ('h80008 << 10) | 'hc7;
+    mem['h8000/8] = 'h1234;
+    stride = (1 << (mode+1));
+    if (mode != 0) begin
+      // Even page numbers keep 32-bit tags in the low half of a word.
+      for (int level=0; level<3; level++)
+        mem[('ha000 + (2+2*level)*stride)/8] =
+          ((mutable_pt && level==1) ? 0 : 'h800000) | ((2-level)<<20) | 'h30000;
+      mem[('ha000 + 8*stride)/8] = (enclave ? 'h10001 : 0) | (imm ? 'h800000 : 0);
     end
+    mem[544] = distinct_asid ? 64'h8000000000080002 : 64'h8000100000080002; // Sv39 ASID 0 or 1
+    mem[545] = 64'h80000200; // mtvec
+    mem[546] = 64'h8000a000; // tag storage
+    mem[547] = 64'h80000; // first DRAM PPN
+    for (int k=512;k<520;k++) mem[k]='1;
+    pc=0;
+    emit('h1517); // auipc x10,1
+    csr('h067,mode,0);
+    emit('h06602173); emit('h00253423); // read size
+    csr('h075,ctrl,16);
+    emit('h11053083); emit('h06809073); emit('h06802173); emit('h00253c23);
+    emit('h11853083); emit('h07609073); emit('h07602173); emit('h02253023);
+    emit('hfff00093); emit('h3b009073); // PMP all memory
+    emit('h01f00093); emit('h3a009073);
+    emit('h10853083); emit('h30509073);
+    emit('h10053083); emit('h18009073); emit('h12000073); // satp, sfence.vma
+    emit('h000042b7); // x5 = VA
+    emit('h05a00393); // x7 = marker
+    emit('h00021337); emit('h80030313); // x6 = MPRV | MPP=S
+    emit('h30031073);
+    emit(store_op ? 32'h0072b023 : 32'h0002b383); // sd or ld x7,0(x5)
+    emit('h30001073); // restore physical accesses
+    emit('h00000413); // x8 = no trap
+    emit((('h208-pc*4)<<20) | 'h6f); // jump to 0x208
+    pc='h200/4;
+    emit('h30001073);
+    emit('h34202473); // x8 = mcause
+    emit('h02853423); // result +40
+    emit('h02753823); // x7 +48
+    emit('h0ff0000f);
+    emit('h05500493); emit('h02953c23); // sentinel +56
+    emit('h0000006f);
+    rst_ni=1;
+    repeat (10000) begin
+      @(negedge clk_i);
+      if (mem[519]=='h55) break;
+    end
+    repeat(20) @(negedge clk_i);
+    cases++;
+    expected = (store_op || deny) ? 'h5a : 'h1234;
+    $display("mode=%0d ctrl=%h store=%b enclave=%b imm=%b mutable=%b deny=%b cause=%h x7=%h writes=%0d walks=%0d tags=%0d",
+             mode,ctrl,store_op,enclave,imm,mutable_pt,deny,mem[517],mem[518],writes,walks,tags);
+    if (mem[519] !== 64'h55) timeouts++;
+    if (distinct_asid) begin
+      $display("ASID0 mode=%0d store=%b enclave=%b completed=%b faults=%0d reads=%0d writes=%0d",
+               mode,store_op,enclave,mem[519]=='h55,faults,target_reads,writes);
+    end
+    if ((deny && target_reads != 0) || mem[519] !== 64'h55 || mem[512] !== mode || mem[513] !== (mode ? 16<<mode : 0) ||
+        mem[514] !== ctrl || mem[515] !== mem[546] || mem[516] !== mem[547] ||
+        faults != deny || mem[517] !== (deny ? (mutable_pt ? 28 : 26) : 0) || mem[518] !== expected ||
+        writes != (store_op && !deny) || mem['h8000/8] !== ((store_op && !deny) ? 'h5a : 'h1234) ||
+        walks < 3 || (mode != 0) != (tags > 0)) begin
+      $display("FAIL mode/size/control/base/dram/end=%h %h %h %h %h %h",mem[512],mem[513],mem[514],mem[515],mem[516],mem[519]);
+      errors++;
+    end
+  endtask
+
+  initial begin
+    cases=0; errors=0; timeouts=0; distinct_asid=0;
+    for (int m=0;m<4;m++) begin
+      for (int op=0;op<2;op++) begin
+        run_case(m,0,op,0,0,0,0);
+        run_case(m,0,op,1,0,0,m!=0);
+        run_case(m,0,op,0,1,0,m!=0 && op);
+      end
+    end
+    for (int c=1;c<16;c++) run_case(3,c,0,0,0,0,0);
+    for (int m=1;m<=3;m++) begin
+      for (int op=0;op<2;op++) begin
+        run_case(m,0,op,1,0,1,1); // mutable intermediate page table
+        run_case(m,1,op,1,0,0,0); // explicit comparison-off control
+      end
+    end
+    $display("ASID1 cases=%0d errors=%0d", cases, errors);
+    distinct_asid = 1;
+    for (int m=1;m<=3;m++)
+      for (int op=0;op<2;op++) run_case(m,0,op,1,0,0,1);
+    for (int m=1;m<=3;m++)
+      for (int op=0;op<2;op++) run_case(m,0,op,0,0,0,0);
+    $display("cases=%0d errors=%0d timeouts=%0d",cases,errors,timeouts);
+    if (errors) $fatal(1,"SPEAR-V checks failed");
+    $finish;
   end
 endmodule

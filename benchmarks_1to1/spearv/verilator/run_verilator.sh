@@ -1,16 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Compiles and simulates the SPEAR-V CVA6 (ariane) core with
-#               Verilator 5.055 (--binary --timing).
-# The Test    : Boots SPEAR-V CVA6 at 0x8000_0000 via an AXI4 slave memory,
-#               configures MTAG128 CSRs (0x067, 0x068, 0x075), reads back
-#               CSR_U_TAG_SIZE (0x066), and verifies AXI store results.
-# What Results Indicate:
-#               PASS confirms open-source SystemVerilog compilation and identical
-#               SPEAR-V CSR functional behavior.
-# Usage       : bash run_verilator.sh
-# ==============================================================================
+# Directed CSR and Sv39 checks on SPEAR-V CVA6.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -27,6 +16,9 @@ grep -v -E 'openpiton/|fpga/src/' "${REPO_DIR}/Flist.ariane" \
   | sed "s|+incdir+|+incdir+${REPO_DIR}/|g" \
   | sed "s|^\([^+]\)|${REPO_DIR}/\1|" > "$SCRIPT_DIR/work/flist_verilator.f"
 
+test "$(cd "$REPO_DIR" && git rev-parse HEAD)" = 19eaf312051db59453a0b30df04504cfab820ba3
+(cd "$REPO_DIR" && git diff --quiet HEAD -- src include Flist.ariane)
+verilator --version
 verilator --binary --timing -j 4 \
   -Wno-fatal -Wno-DECLFILENAME -Wno-PINMISSING -Wno-WIDTH -Wno-UNOPTFLAT \
   -Wno-CASEINCOMPLETE -Wno-UNSIGNED -Wno-CMPCONST -Wno-SELRANGE \

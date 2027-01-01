@@ -1,0 +1,5 @@
+PASS 262 buffer comparisons
+- ../tb.sv:33: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 466ps; walltime 0.001 s; speed 751.884 ns/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 2 MB

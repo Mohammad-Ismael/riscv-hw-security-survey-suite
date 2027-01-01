@@ -1,0 +1,10 @@
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+cab05c2268d2d236012715e3657c4bfb69ef9670347350eab61462f4b1a59b9d  ../build/dut.v
+replacement checks=18528 deviations=0
+MISMATCH check=22624 id=0040 addr=0000000000000200 expected=0 observed=1
+after invalidation checks=22624 deviations=1
+MISMATCH check=22750 id=003f addr=0000000000000010 expected=0 observed=1
+checks=22815 deviations=2
+[36267] %Fatal: tb_extended.sv:59: Assertion failed in tb: buffer contract
+%Error: ../tb_extended.sv:59: Verilog $stop
+Aborting...

@@ -1,4 +1,12 @@
-# RVDFI (#16) - component test
+# RVDFI (#16) - partial reproduction
+
+**Two extended Verilator comparisons failed.** Both concern store invalidation of the newest entry. This test measures the pruning signal only.
+
+## Published evaluation
+
+[Table 2 of the paper](../../Papers/rvdfi.pdf) (PDF p. 11, column 9) reports 17.8% average performance overhead and a 3.9% minimum on 456.hmmer across the evaluated SPEC CPU2006 workloads. The complete configuration includes three 8 KiB dedicated caches. We did not run these workloads or measure system overhead.
+
+## Component scope
 
 [Paper](https://jyhuang91.github.io/papers/tc2021-rvdfi.pdf), pp. 5-8, and [source](https://github.com/flwave/RVDFI/blob/e09324d074b288428a4d150b937f7d0b73d7d08e/rocket-chip/src/main/scala/tile/LazyRoCC.scala#L211-L254). The paper uses LLVM IR and static value-flow analysis to identify allowed definitions. The release describes LLVM 6 for SVF, 7 for instrumentation and 11 for binary generation. We inspected programs/instru.py and the hardware source. We did not compile an application or reproduce the complete DFI enforcement path.
 
@@ -6,13 +14,29 @@
 
 [Directed simulation](tb.sv) checked 64 initial misses, 192 pair and mismatch probes, and six further comparisons covering replacement, retention, invalidation and reset. The scope excludes the RoCC interface, policy tables, compiler correctness and processor response.
 
+## Extended Verilator 5.055 verification
+
+The [archived VCS](vcs/sim.log), [archived Verilator](verilator/sim.log) and [fresh Verilator](verilator/recheck.log) runs passed the original 262 comparisons. The original invalidation probe targets an older entry.
+
+After generation, run [bash verilator/run_extended.sh](verilator/run_extended.sh) separately. The [extended test](tb_extended.sv) expects a matching store to invalidate all matching pairs, following Section 5.3 and Figure 11. Each comparison samples the redundancy output. The [transcript](verilator/extended.log) ends with a failing assertion because the released buffer differs from this expectation.
+
+| Group | Comparisons | Deviations |
+|---|---:|---:|
+| Three successive 64-entry windows, checking retention and eviction | 18,528 | 0 |
+| Invalidate each of 64 distinct addresses and recheck all entries | 4,096 | 1 |
+| Shared address across 63 IDs, disjoint control and reset | 191 | 1 |
+| Total | 22,815 | 2 |
+
+Both discrepancies were hits after a matching store. In DFILdOptBuf, entry 0 retains its value on a store while entries 1 through 63 clear matching addresses. The upstream RTL remains unchanged. No extended VCS run or end-to-end authorization test was performed.
+
+## Archived synthesis
+
 Generated dut.v SHA-256 cab05c2268d2d236012715e3657c4bfb69ef9670347350eab61462f4b1a59b9d.
 
-- VCS and Verilator each passed the same 262 comparisons.
-- Yosys reported 21,283 generic cells.
+- [Yosys](yosys/yosys.log) reported 21,283 generic cells.
 - [DC area](design_compiler/area_hier.rpt) 25,323 cells, 10785.425862 um^2 / 310.8 = 34.702 kGE.
 - [Worst reported slack](design_compiler/timing.rpt) +6.19 ns. DC used a fanout estimate of 1000 for one high-fanout net (TIM-134).
-- [Estimated power](design_compiler/power.rpt) 1.9705 mW dynamic, 3.9582 uW leakage.
+- [Estimated power](design_compiler/power.rpt) 1.9705 mW dynamic, 3.9582 uW leakage. The report lists 1.9743 mW total.
 
 ## Reproduction on BZU
 

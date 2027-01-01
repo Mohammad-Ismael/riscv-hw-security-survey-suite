@@ -28,7 +28,7 @@ Full per-test breakdowns, GitHub provenance links, comparison limits, synthesis 
 | **4** | **Servas!** | RVAS CSRs and AXI tweak checks. Separate MEMSEC synthesis provisional. | [Linux walkthrough](benchmarks_1to1/servas/LINUX.md) and [results](benchmarks_1to1/servas/result.md) |
 | **5** | **D-RI5CY** | In-pipeline 1-bit DIFT (`TPR`/`TCR` CSRs) on RI5CY / PULPino | [Linux walkthrough](benchmarks_1to1/d_ri5cy/LINUX.md) and [results](benchmarks_1to1/d_ri5cy/result.md) |
 | **6** | **OpenTitan** | Lockstep Ibex, SECDED, 16-entry PMP and DPE sideload controller | [Linux walkthrough](benchmarks_1to1/opentitan/LINUX.md) and [results](benchmarks_1to1/opentitan/result.md) |
-| **7** | **CellIFT** | Ibex RTL dependency tracking (10 of 97 address masks include extra bits) | [`benchmarks_1to1/cellift/result.md`](benchmarks_1to1/cellift/result.md) |
+| **7** | [**CellIFT**](benchmarks_1to1/cellift/LINUX.md) | Ibex RTL dependency tracking (10 of 97 address masks include extra bits) | [`benchmarks_1to1/cellift/result.md`](benchmarks_1to1/cellift/result.md) |
 | **8** | **JARVIS** | Artix-7 netlist counts and modeled reset/idle checks only | [`benchmarks_1to1/jarvis/result.md`](benchmarks_1to1/jarvis/result.md) |
 | **9** | **SPEAR-V** | CVA6 tag CSRs and Sv39 access checks (six unresolved timeouts) | [`benchmarks_1to1/spearv/result.md`](benchmarks_1to1/spearv/result.md) |
 | **10** | **Cheshire** | Linux-capable RV64GC CVA6 SoC (`PMP=0` vs. `PMP=8`) | [`benchmarks_1to1/cheshire/result.md`](benchmarks_1to1/cheshire/result.md) |
@@ -72,7 +72,7 @@ tar -xf oss-cad-suite-linux-x64-*.tgz
 export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
 ```
 
-- **Note for `#7 CellIFT`:** Instrumentation requires [`cellift-yosys`](https://github.com/comsec-group/cellift-yosys) (`Yosys 0.48+77` with the `cellift` pass) in addition to `yosys -m slang`. The [strict CellIFT runner](repositories/run_cellift.sh) exits nonzero on the documented address-mask discrepancies.
+- **CellIFT**. The [Linux guide](benchmarks_1to1/cellift/LINUX.md) builds the instrumentation fork from source. The [strict runner for existing installations](repositories/run_cellift.sh) exits nonzero on the ten address-mask discrepancies.
 
 ### 2.3 Commercial Synopsys Toolchain (Optional — For VCS & SAED 14 nm ASIC Flow)
 To run `vcs/run_vcs.sh` and `design_compiler/run_dc.sh`:

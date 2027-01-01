@@ -6,7 +6,7 @@
 
 ## 2. Reproduction
 
-Run ~bash repositories/run_cellift.sh~ from the survey root. Use [OpenTitan 269ce1b](https://github.com/lowRISC/opentitan/tree/269ce1b32e36d617ccc62d9e7a71494f6f8fb52b) and [CellIFT-Yosys b38af3a](https://github.com/comsec-group/cellift-yosys/tree/b38af3a24cc2c57451fe353dce6af4aaa1383afd). The runner checks out missing sources. The fork must be built as repositories/cellift/yosys. The BZU build has a local Makefile change linking libdl (-ldl), with executable SHA-256 82b12f4503554f03f9a88c2e9522784a3a187f533dd2d2104d31bb0febcf2573.
+Follow the [Linux guide](LINUX.md) and run `bash reproduce.sh all` here. Use [OpenTitan 269ce1b](https://github.com/lowRISC/opentitan/tree/269ce1b32e36d617ccc62d9e7a71494f6f8fb52b) and [CellIFT-Yosys b38af3a](https://github.com/comsec-group/cellift-yosys/tree/b38af3a24cc2c57451fe353dce6af4aaa1383afd). The launcher builds the fork from source with -O0. The earlier optimized build linked libdl (-ldl), with executable SHA-256 82b12f4503554f03f9a88c2e9522784a3a187f533dd2d2104d31bb0febcf2573.
 
 [Generation](yosys/run_yosys.sh) uses Yosys with slang to lower ibex_top with SecureIbex, MemECC and PMP disabled. The fork adds shadow logic with -imprecise-shl-sshl and excludes clock, reset, test enable and scan reset. [Verilator](verilator/run_verilator.sh) runs the resulting instrumented RTL.
 
@@ -23,7 +23,7 @@ These tests examine exercised RTL dependencies. They do not establish universal 
 
 ## 4. Observed results
 
-Verilator 5.055 ran the original vector, two single-label cases per bit (zero and all-ones inputs), 16 clean trials and 16 low-nibble trials with varying masks. All 97 clean stores, 97 additions and 97 masked results matched. All pointer payloads remained clean. Address masks matched in 87/97 cases. The 10 mismatches were strict supersets, with no missing dependencies in these cases. The strict test exits nonzero after all 388 stores.
+Verilator 5.055 ran the original vector, two single-label cases per bit (zero and all-ones inputs), 16 clean trials and 16 low-nibble trials with varying masks. All 97 clean stores, 97 additions and 97 masked results matched. All pointer payloads remained clean. Address masks matched in 87/97 cases. The 10 mismatches were strict supersets, with no missing dependencies in these cases. The strict test exits nonzero after all 388 stores. The [independent checker](verify.py) compares every [trace entry](linux-observations.txt) against possible input assignments.
 
 For trial 3 the only possible addresses are 0x1000c and 0x10048. Their XOR is 0x44. The instrumented path marked 0x7c, including three extra bits. Treating intermediate bits as independently variable can lose correlations. These observations alone do not isolate a specific instrumentation rule.
 

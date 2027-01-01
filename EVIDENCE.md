@@ -269,7 +269,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## CellIFT
 
-[Upstream implementation](https://github.com/comsec-group/cellift-yosys). Source locator - pp. 1 and 10, simulation speed and frequency relative to gate-level tracking.
+[Upstream implementation](https://github.com/comsec-group/cellift-yosys/tree/b38af3a24cc2c57451fe353dce6af4aaa1383afd). See pp. 1-3 for speed and element counts and Section 7.4 for FPGA frequency. [Reproduce the Ibex experiment](benchmarks_1to1/cellift/LINUX.md).
 
 | Attribute | Evidence or deployment judgment |
 |---|---|

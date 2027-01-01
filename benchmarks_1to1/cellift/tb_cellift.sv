@@ -262,6 +262,8 @@ module tb_cellift;
 
   int trials = 0, errors = 0;
   task automatic check_store(input int n, input logic [31:0] addr, data, atag, dtag);
+    $display("TRACE %0d %0d %h %h %h %h", trials, n, addresses[n],
+             payloads[n], address_tags[n], payload_tags[n]);
     if ({addresses[n],payloads[n],address_tags[n],payload_tags[n]} !==
         {addr,data,atag,dtag}) begin
       errors++;

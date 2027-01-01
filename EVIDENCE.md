@@ -394,7 +394,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## OpenTitan
 
-[Upstream implementation](https://github.com/lowRISC/opentitan). Source locator - pp. 2, 21 and 27, accelerator speed, target frequency and secure element area.
+[Pinned implementation](https://github.com/lowRISC/opentitan/tree/269ce1b32e36d617ccc62d9e7a71494f6f8fb52b) and [Linux checks](benchmarks_1to1/opentitan/LINUX.md). Historical ASIC revision unconfirmed. Source locator - pp. 2, 21, 25 and 27, accelerator speed, target frequency and secure element area.
 
 | Attribute | Evidence or deployment judgment |
 |---|---|
@@ -407,7 +407,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 | Hardware path | Key manager / Validity and destination signals govern delivery [E+R] |
 | Software action | Request hardware delivery |
 | OS, compiler or trusted runtime | Driver selects hardware destination. Initialization and lifecycle control matter |
-| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - GlobalFoundries (GF) 22FDX / extended Earl Grey / Baseline Earl Grey datapath / 1.7 mm^2 (secure element) / 500 MHz target / Up to 2.7x SHA/HMAC, 1.6x AES speedup / 39/32 ECC (corrects one bit, detects two). Published power or energy - NR. Our mapping - 84.35 vs. 20.08 kGE (4.20x) / 0.00 ns @ 500 MHz. Our power scope / A (mW) / B (mW) / change - Baseline / hardened Ibex / 310.2911 / 322.6686 / +3.99% |
+| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - GlobalFoundries (GF) 22FDX / extended Earl Grey / Baseline Earl Grey datapath / 1.7 mm^2 (secure element) / 500 MHz target / L1 speedups up to 2.7x SHA-256/HMAC and 1.6x AES / Ibex read path uses 7 check bits per 32 data bits and reports errors without using the corrected data output. Published power or energy - NR. Our mapping - 84.35 vs. 20.08 kGE (4.20x) / 0.00 ns @ 500 MHz. Our power scope / A (mW) / B (mW) / change - Baseline / hardened Ibex / 310.2911 / 322.6686 / +3.99% |
 | IoT relevance | Device key service. Check consumer copies |
 | Reproducibility and verification | [Report and source context](benchmarks_1to1/opentitan/result.md) / [design_compiler](benchmarks_1to1/opentitan/design_compiler) / [dpe](benchmarks_1to1/opentitan/dpe) / [vcs](benchmarks_1to1/opentitan/vcs) / [verilator](benchmarks_1to1/opentitan/verilator) / [yosys](benchmarks_1to1/opentitan/yosys). Controller output validity matched all nine checkpoints. |
 

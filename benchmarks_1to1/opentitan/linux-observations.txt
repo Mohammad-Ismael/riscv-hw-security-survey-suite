@@ -1,0 +1,29 @@
+OpenTitan 269ce1b32e36d617ccc62d9e7a71494f6f8fb52b
+Verilator 5.055 (7d00ea0d7), Yosys 0.71+211 (bc7e35f27)
+Selected simulation records verified against both fresh logs
+PASS PMP: 16 entries, 64 denied and 64 allowed accesses
+PASS ECC: 39 single-bit and 741 double-bit alerts
+PASS lockstep: clean, injected discrepancy and recovery
+case=1 valid=0000 expected=0000
+case=2 valid=0000 expected=0000
+case=3 valid=0001 expected=0001
+case=4 valid=0101 expected=0101
+case=5 valid=0100 expected=0100
+case=6 valid=0101 expected=0101
+case=7 valid=0000 expected=0000
+case=8 valid=0000 expected=0000
+case=9 valid=0001 expected=0001
+PASS DPE routing, selective clear, wipe, valid lockout, restart
+
+Hardened ibex_top, final generic statistics
+75776 wires
+149024 wire bits
+91199 cells
+4398 $_DFFE_PN0P_
+146 $_DFFE_PN1P_
+264 $_DFF_PN0_
+9 $_DFF_PN1_
+926 $_DFF_P_
+1 $_SDFF_PP0_
+1 $_DLATCH_N_
+Found and reported 0 problems.

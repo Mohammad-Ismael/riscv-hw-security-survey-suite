@@ -13,7 +13,7 @@ export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
 cd "$SCRIPT_DIR"
 
 sed 's/logic unused_scramble_inputs = /logic unused_scramble_inputs; assign unused_scramble_inputs = /' \
-  "$IBEX_DIR/ibex_top.sv" > /tmp/ibex_top_yosys.sv
+  "$IBEX_DIR/ibex_top.sv" > "$SCRIPT_DIR/ibex_top_yosys.sv"
 
 yosys -m slang -p "
 read_slang --ignore-assertions -D SYNTHESIS -D VERILATOR \
@@ -63,7 +63,7 @@ read_slang --ignore-assertions -D SYNTHESIS -D VERILATOR \
   $IBEX_DIR/ibex_trvk.sv \
   $IBEX_DIR/ibex_core.sv \
   $IBEX_DIR/ibex_lockstep.sv \
-  /tmp/ibex_top_yosys.sv
+  $SCRIPT_DIR/ibex_top_yosys.sv
 synth -top ibex_top
 stat
 " | tee "$SCRIPT_DIR/yosys.log"

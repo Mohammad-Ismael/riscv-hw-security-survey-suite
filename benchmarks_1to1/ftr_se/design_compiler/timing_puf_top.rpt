@@ -1,0 +1,205 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : PUF_Top
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 16:00:48 2026
+****************************************
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: datapath/ECC_Decode/o_Data_reg[8]
+              (falling edge-triggered flip-flop clocked by clk)
+  Endpoint: data_out[255]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  PUF_Top            8000                  saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (fall edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  datapath/ECC_Decode/o_Data_reg[8]/CK (SAEDRVT14_FDN_V2_0P5)
+                                                          0.00       5.00 f
+  datapath/ECC_Decode/o_Data_reg[8]/Q (SAEDRVT14_FDN_V2_0P5)
+                                                          0.08       5.08 r
+  datapath/ECC_Decode/o_Data[8] (decoder_top)             0.00       5.08 r
+  datapath/mux1/b[255] (Mux_N_WIDTH256)                   0.00       5.08 r
+  datapath/mux1/U132/X (SAEDRVT14_MUX2_MM_0P5)            0.05       5.13 r
+  datapath/mux1/z[255] (Mux_N_WIDTH256)                   0.00       5.13 r
+  datapath/data_out[0] (PUF_Data_Path)                    0.00       5.13 r
+  data_out[255] (out)                                     0.00       5.13 r
+  data arrival time                                                  5.13
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  output external delay                                  -3.00       7.00
+  data required time                                                 7.00
+  --------------------------------------------------------------------------
+  data required time                                                 7.00
+  data arrival time                                                 -5.13
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.87
+
+
+  Startpoint: datapath/ECC_Decode/o_Data_reg[260]
+              (falling edge-triggered flip-flop clocked by clk)
+  Endpoint: data_out[3]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  PUF_Top            8000                  saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (fall edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  datapath/ECC_Decode/o_Data_reg[260]/CK (SAEDRVT14_FDN_V2_0P5)
+                                                          0.00       5.00 f
+  datapath/ECC_Decode/o_Data_reg[260]/Q (SAEDRVT14_FDN_V2_0P5)
+                                                          0.05       5.05 r
+  datapath/ECC_Decode/o_Data[260] (decoder_top)           0.00       5.05 r
+  datapath/mux1/b[3] (Mux_N_WIDTH256)                     0.00       5.05 r
+  datapath/mux1/U45/X (SAEDRVT14_MUX2_MM_0P5)             0.04       5.10 r
+  datapath/mux1/z[3] (Mux_N_WIDTH256)                     0.00       5.10 r
+  datapath/data_out[252] (PUF_Data_Path)                  0.00       5.10 r
+  data_out[3] (out)                                       0.00       5.10 r
+  data arrival time                                                  5.10
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  output external delay                                  -3.00       7.00
+  data required time                                                 7.00
+  --------------------------------------------------------------------------
+  data required time                                                 7.00
+  data arrival time                                                 -5.10
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.90
+
+
+  Startpoint: datapath/ECC_Decode/o_Data_reg[261]
+              (falling edge-triggered flip-flop clocked by clk)
+  Endpoint: data_out[2]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  PUF_Top            8000                  saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (fall edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  datapath/ECC_Decode/o_Data_reg[261]/CK (SAEDRVT14_FDN_V2_0P5)
+                                                          0.00       5.00 f
+  datapath/ECC_Decode/o_Data_reg[261]/Q (SAEDRVT14_FDN_V2_0P5)
+                                                          0.05       5.05 r
+  datapath/ECC_Decode/o_Data[261] (decoder_top)           0.00       5.05 r
+  datapath/mux1/b[2] (Mux_N_WIDTH256)                     0.00       5.05 r
+  datapath/mux1/U237/X (SAEDRVT14_MUX2_MM_0P5)            0.04       5.10 r
+  datapath/mux1/z[2] (Mux_N_WIDTH256)                     0.00       5.10 r
+  datapath/data_out[253] (PUF_Data_Path)                  0.00       5.10 r
+  data_out[2] (out)                                       0.00       5.10 r
+  data arrival time                                                  5.10
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  output external delay                                  -3.00       7.00
+  data required time                                                 7.00
+  --------------------------------------------------------------------------
+  data required time                                                 7.00
+  data arrival time                                                 -5.10
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.90
+
+
+  Startpoint: datapath/ECC_Decode/o_Data_reg[262]
+              (falling edge-triggered flip-flop clocked by clk)
+  Endpoint: data_out[1]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  PUF_Top            8000                  saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (fall edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  datapath/ECC_Decode/o_Data_reg[262]/CK (SAEDRVT14_FDN_V2_0P5)
+                                                          0.00       5.00 f
+  datapath/ECC_Decode/o_Data_reg[262]/Q (SAEDRVT14_FDN_V2_0P5)
+                                                          0.05       5.05 r
+  datapath/ECC_Decode/o_Data[262] (decoder_top)           0.00       5.05 r
+  datapath/mux1/b[1] (Mux_N_WIDTH256)                     0.00       5.05 r
+  datapath/mux1/U107/X (SAEDRVT14_MUX2_MM_0P5)            0.04       5.10 r
+  datapath/mux1/z[1] (Mux_N_WIDTH256)                     0.00       5.10 r
+  datapath/data_out[254] (PUF_Data_Path)                  0.00       5.10 r
+  data_out[1] (out)                                       0.00       5.10 r
+  data arrival time                                                  5.10
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  output external delay                                  -3.00       7.00
+  data required time                                                 7.00
+  --------------------------------------------------------------------------
+  data required time                                                 7.00
+  data arrival time                                                 -5.10
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.90
+
+
+  Startpoint: datapath/ECC_Decode/o_Data_reg[263]
+              (falling edge-triggered flip-flop clocked by clk)
+  Endpoint: data_out[0]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  PUF_Top            8000                  saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (fall edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  datapath/ECC_Decode/o_Data_reg[263]/CK (SAEDRVT14_FDN_V2_0P5)
+                                                          0.00       5.00 f
+  datapath/ECC_Decode/o_Data_reg[263]/Q (SAEDRVT14_FDN_V2_0P5)
+                                                          0.05       5.05 r
+  datapath/ECC_Decode/o_Data[263] (decoder_top)           0.00       5.05 r
+  datapath/mux1/b[0] (Mux_N_WIDTH256)                     0.00       5.05 r
+  datapath/mux1/U67/X (SAEDRVT14_MUX2_MM_0P5)             0.04       5.10 r
+  datapath/mux1/z[0] (Mux_N_WIDTH256)                     0.00       5.10 r
+  datapath/data_out[255] (PUF_Data_Path)                  0.00       5.10 r
+  data_out[0] (out)                                       0.00       5.10 r
+  data arrival time                                                  5.10
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  output external delay                                  -3.00       7.00
+  data required time                                                 7.00
+  --------------------------------------------------------------------------
+  data required time                                                 7.00
+  data arrival time                                                 -5.10
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.90
+
+
+1

@@ -1,0 +1,20 @@
+direct mode=0 seed=a5 cycles_after_go_low=        261 busy_cycles=        260 response=6f32db772474a8b1e65a150ffc317f062517784ec715bfef395720baf8ddec05
+direct mode=0 seed=a5 cycles_after_go_low=        261 busy_cycles=        260 response=6f32db772474a8b1e65a150ffc317f062517784ec715bfef395720baf8ddec05
+direct mode=0 seed=5a cycles_after_go_low=        261 busy_cycles=        260 response=901394ddc4b1ceee5a87df9bb7770cc0e739c5f0dd7ed5e6e07127f21adf2ba4
+direct mode=1 seed=a5 cycles_after_go_low=        287 busy_cycles=        286 response=0679a6a775c68b8b1ad3151ff91807f48f70643f1bb51afd3da74ba18fae7000
+direct mode=1 seed=a5 cycles_after_go_low=        287 busy_cycles=        286 response=0679a6a775c68b8b1ad3151ff91807f48f70643f1bb51afd3da74ba18fae7000
+PASS repeatability and enrollment seed variation
+PASS mode=0 AXI readback: 8 ARPROT values x 8 words
+PASS mode=1 AXI readback: 8 ARPROT values x 8 words
+PASS byte strobe, busy/done and full response comparisons
+direct mode=0 seed=a5 cycles_after_go_low=        261 busy_cycles=        260 response=b69b45aefddd36693ff38bd42598e1dcfcbee6931ebc2133e0febe65217472db
+PASS mode=0 AXI readback: 8 ARPROT values x 8 words
+direct mode=1 seed=a5 cycles_after_go_low=        287 busy_cycles=        286 response=1cb741fba767b6796e7d7ab614335c1767ba92cbe686a64a0febf48f425c7800
+direct mode=1 seed=a5 cycles_after_go_low=        287 busy_cycles=        286 response=0cb7457ba77f1679277f7a3616137c37e7be92dbc68726522fabfccf525c5800
+helper variation changed response=1
+PASS mode=1 AXI readback: 8 ARPROT values x 8 words
+PASS distinct input and helper word ordering
+- /home/mismail/ftrcheck.NOfiC4nk/benchmarks_1to1/ftr_se/verilator/../tb_extended.sv:174: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 42us; walltime 0.002 s; speed 17.109 ms/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 2 MB

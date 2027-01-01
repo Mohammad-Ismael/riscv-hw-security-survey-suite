@@ -1,0 +1,130 @@
+        1   $xor
+
+=== PUF_Top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       17 wires
+      637 wire bits
+       17 public wires
+      637 public wire bits
+        9 ports
+      622 port bits
+        2 submodules
+        1   PUF_Controller
+        1   PUF_Data_Path
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      191 PUF_Top
+       64 PUF_Controller
+       26   $paramod$ef7bf2ffbaf27d2ad9bae9f8ea5b755a4174eacc\LFSR
+        1   $paramod\Mux_N\WIDTH=s32'00000000000000000000000100000000
+       33   decoder_top
+       67     decoder_ECC
+
+        +----------Count including submodules.
+        | 
+      227 wires
+     7660 wire bits
+       78 public wires
+     3837 public wire bits
+       56 ports
+     3223 port bits
+        - memories
+        - memory bits
+        - processes
+      191 cells
+       30   $add
+        5   $adff
+        2   $and
+       14   $dff
+        1   $dlatch
+       40   $eq
+        9   $logic_not
+        2   $mul
+       55   $mux
+        4   $neg
+        2   $not
+        2   $or
+        7   $pmux
+        4   $shift
+        4   $shiftx
+        6   $sub
+        3   $xnor
+        1   $xor
+        2 submodules
+        1   PUF_Controller
+        1   PUF_Data_Path
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: 4d6c64465a, time: 0.12s, user: 0.12s, system: 0.02s, MEM: 14.00 MB peak
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 52% 10x read_verilog (0 sec), 22% 4x opt_clean (0 sec), ...
+       57 public wires
+     1318 public wire bits
+       21 ports
+      104 port bits
+      399 cells
+        2   $and
+       26   $dff
+       79   $eq
+       14   $logic_and
+        5   $logic_not
+      265   $mux
+        7   $not
+        1   $pmux
+        1 submodules
+        1   PUF_Top
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      590 PUF_wrapper
+       64   PUF_Controller
+       26     $paramod$ef7bf2ffbaf27d2ad9bae9f8ea5b755a4174eacc\LFSR
+        1     $paramod\Mux_N\WIDTH=s32'00000000000000000000000100000000
+       33     decoder_top
+       67       decoder_ECC
+
+        +----------Count including submodules.
+        | 
+      609 wires
+    11118 wire bits
+      135 public wires
+     5155 public wire bits
+       77 ports
+     3327 port bits
+        - memories
+        - memory bits
+        - processes
+      590 cells
+       30   $add
+        5   $adff
+        4   $and
+       40   $dff
+        1   $dlatch
+      119   $eq
+       14   $logic_and
+       14   $logic_not
+        2   $mul
+      320   $mux
+        4   $neg
+        9   $not
+        2   $or
+        8   $pmux
+        4   $shift
+        4   $shiftx
+        6   $sub
+        3   $xnor
+        1   $xor
+        1 submodules
+        1   PUF_Top
+
+Warnings: 3 unique messages, 3 total
+End of script. Logfile hash: 736e0ce2bb, time: 0.18s, user: 0.18s, system: 0.01s, MEM: 15.55 MB peak
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 28% 10x read_verilog (0 sec), 24% 4x opt_clean (0 sec), ...

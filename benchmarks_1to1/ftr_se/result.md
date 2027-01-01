@@ -1,31 +1,12 @@
-# FTR-SE (IEEE iSES '21) — 1-to-1 Author-Parity & ASIC Evaluation
+# FTR-SE digital PUF path and AXI4-Lite readout
 
-**Repository:** [`repositories/ftr_se/repo`](../../repositories/ftr_se/repo) (`mashahedurrahman/Security-Engine`, `PUF_final/`)
-**Architecture:** UF FICS Security Engine PUF/ECC Core (`PUF_Top`: `PUF_Controller`, `PUF_Datapath`, `LFSR`, `Mux_N`, `DECODER_256`, `Decoder_ECC`) & AXI4-Lite Slave Wrapper (`PUF_wrapper`: `slv_reg0`–`slv_reg31`)
+## 1. Published scope
 
----
+Mohammad, Rahman and Farahmandi, [Required Policies and Properties of the Security Engine of an SoC](../../Papers/Required_Policies_and_Properties_of_the_Security_Engine_of_an_SoC.pdf), iSES 2021, discuss a PUF as a possible source of device identity (p. 415). Table I lists 51 policies. Our two digital modes do not reproduce that policy evaluation. All timing, responses and synthesis results below come from our experiments.
 
-## 1. Authors' Experimental Setup & Published Claims
+## 2. Implementation
 
-| Attribute | Authors' Setup (FTR-SE, IEEE iSES '21 — Mohammad, Rahman, & Farahmandi) |
-|---|---|
-| **Target Architecture** | UF FICS Security Engine (SE) Root-of-Trust HSM integrating crypto engines (AES, SHA-2, RSA, ECC), PUF/TRNG, OTPM, private APB/AHB interconnect, Secure Key Provisioning, Logic Locking, and Secure Boot |
-| **Security Policies Verified** | 51 SoC security policies and properties (key confidentiality, debug/scan-chain lock, tamper zeroization, PUF challenge-response integrity, secure boot verification) |
-| **Released Open-Source RTL** | `PUF_final/` containing standalone `PUF_Top` (Enroll/LFSR scrambler + ECC helper-data reconstruction) and AXI4-Lite slave wrapper `PUF_wrapper` |
-
----
-
-## 2. Authors' Simulation & Benchmark Workload
-
-The open-source `mashahedurrahman/Security-Engine` repository (`PUF_final/`) exposes `PUF_Top` and `PUF_wrapper` across two operational modes plus full-HSM security property assertions:
-
-| Test ID | Test / Mechanism Name | Upstream Provenance | Scope & Expected Behavior |
-|---|---|---|---|
-| **T1** | `PUF_Top` Enroll / LFSR Scrambler (`Op_Type = 2'b00`) | [`PUF_final/Top.v`](https://github.com/mashahedurrahman/Security-Engine/blob/main/PUF_final/Top.v), [`PUF_final/LFSR.v`](https://github.com/mashahedurrahman/Security-Engine/blob/main/PUF_final/LFSR.v) | Asserting `PUF_Go` with `Challenge_Seed = 8'hA5` runs LFSR scrambler enrollment and asserts `PUF_Done = 1` with non-X 256-bit `data_out`. |
-| **T2** | `PUF_Top` ECC Reconstruction (`Op_Type = 2'b01`) & `PUF_wrapper` | [`PUF_final/Decoder_ECC.v`](https://github.com/mashahedurrahman/Security-Engine/blob/main/PUF_final/Decoder_ECC.v), [`PUF_final/PUF_wrapper.v`](https://github.com/mashahedurrahman/Security-Engine/blob/main/PUF_final/PUF_wrapper.v) | Runs ECC helper-data decoding (`Op_Type = 2'b01`) until `PUF_Done = 1` while verifying quiescent AXI4-Lite slave (`S_AXI_BVALID = 0`). |
-| **T3** | Full HSM 51-Policy Verification (AES/SHA/RSA/OTPM) | Paper Table I–II (closed-source HSM IP) | Remaining HSM cryptographic cores and formal security policies are described in the paper but not released in `mashahedurrahman/Security-Engine`. |
-
----
+We used [Security-Engine revision 18fe8b2](https://github.com/mashahedurrahman/Security-Engine/tree/18fe8b261c6591db9b5fd179e0d46d8594ec98ae/PUF_final). Mode 00 selects the LFSR scrambler (enrollment label in our harness). Mode 01 selects the ECC decoder. Fixed digital inputs cannot measure physical uniqueness, stability or unclonability.
 
 ## 3. Our Experimental Setup
 
@@ -39,46 +20,35 @@ The open-source `mashahedurrahman/Security-Engine` repository (`PUF_final/`) exp
 
 ---
 
-## 4. Detailed Simulation Breakdown (VCS & Verilator vs. Authors)
+## 4. Archived completion checks and extended Verilator tests
 
-Both **Our Synopsys VCS** and **Our Verilator** executed [`tb_ftr_se_puf.sv`](tb_ftr_se_puf.sv) (`3.045 us` VCS / `6 us` Verilator sim time):
+The original harness supplied seed A5, eight copies of CAFEBABE and zero helper data. It checked completion and unknown bits, logged only the low 64 bits and left AXI idle. Its historical PASS message overstates coverage.
 
-| Test ID | Benchmark / Scenario | Expected Author Behavior | Observed Result (**Our Synopsys VCS**) | Observed Result (**Our Verilator**) | Verdict | 100% Match (Authors vs. Our VCS/Verilator)? / Issues |
-|---|---|---|---|---|---|---|
-| **T1** | [`PUF_Top` Enroll (`Op_Type=2'b00`, `Seed=0xA5`)](tb_ftr_se_puf.sv#L87-L107) | `PUF_Done=1`, deterministic 256-bit `data_out` | `PUF_Done=1` after `260` cycles, `data_out[63:0]=0x395720baf8ddec05` (`0.330 s` CPU, `3,045,000 ps`) | `PUF_Done=1` after `260` cycles, `data_out[63:0]=0x395720baf8ddec05` (`11.737 s` bld, `0.001 s` sim) | **PASS** | **Yes (100% match).** Bit-exact (`260` cycles, `0x395720baf8ddec05`) across both simulators. |
-| **T2** | [`PUF_Top` ECC Decode (`Op_Type=2'b01`) & `PUF_wrapper`](tb_ftr_se_puf.sv#L112-L132) | `PUF_Done=1`, `S_AXI_BVALID=0` | `PUF_Done=1` after `30` cycles, `data_out[63:0]=0x3da74ba18fae7503`, `axi_bvalid=0` | `PUF_Done=1` after `286` cycles, `data_out[63:0]=0x3da74ba18fae7000`, `axi_bvalid=0` | **PASS** | **Partial (4-state vs. 2-state divergence).** Both pass (`PUF_Done=1`, `0` errors), but uninitialized internal PUF/ECC bits cause VCS (4-state, `30` cyc) and Verilator (2-state, `286` cyc) to diverge in cycle count and lower 12 bits. |
-| **T3** | Full HSM 51-Policy Verification (AES/SHA/RSA/OTPM) | Full SoC HSM formal/sim policies | **N/A** (Closed-source IP) | **N/A** (Closed-source IP) | **N/A** | **No (Upstream availability gap).** Upstream `PUF_final/` releases only `PUF_Top` and `PUF_wrapper`; remaining HSM blocks are not open-sourced. |
+| Mode | [Archived VCS](evidence/vcs.txt) cycles / low 64 bits | [Archived Verilator](evidence/verilator.txt) cycles / low 64 bits | Finding |
+|---|---|---|---|
+| Enrollment | 260 / 395720baf8ddec05 | 260 / 395720baf8ddec05 | Logged portion agrees |
+| Decode | 30 / 3da74ba18fae7503 | 286 / 3da74ba18fae7000 | Timing and data disagree. Cause unresolved |
 
----
+### Extended Verilator 5.055 run
+
+From this directory run `bash verilator/run_extended.sh` with the checkout under `repositories/ftr_se/repo`. See the [testbench](tb_extended.sv) and [transcript](evidence/extended.txt).
+
+- Both modes repeated across all 256 bits for identical inputs. The test checks the archived Verilator low words and 260/286 busy cycles from first low to next high on PUF_Done. Sampling from Go deassertion adds one cycle. Changing the seed to 5A changed enrollment. Changing helper data with a fixed second input changed decode.
+- The AXI harness checked seed byte strobes, distinct input and helper register ordering, busy/done transitions and bus responses. All four runs (two inputs per mode) returned the standalone output for all eight ARPROT settings and eight words per setting, giving 256 matching response reads. The wrapper exposed the data under every setting tested. System-level recipient authorization remains untested.
+- The standalone and wrapped paths share RTL. Agreement checks integration and repeatability only. No independent ECC reference or new VCS run resolves the historical discrepancy.
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
 
-### 5.1 Yosys Generic RTL Synthesis (`PUF_Top` vs. `PUF_wrapper`)
-- **`PUF_Top`:** `191` leaf cells (`14 $dff`, `5 $adff`, `1 $dlatch`, `55 $mux`, `0.13 s`)
-- **`PUF_wrapper`:** `590` hierarchical cells (`40 $dff`, `5 $adff`, `1 $dlatch`, `320 $mux`, `0.16 s`) $\rightarrow$ **`+399` cells (`+208.9%`)**
+[Yosys statistics](evidence/yosys.txt) show 191 core cells and 590 hierarchical cells including the core, a difference of 399. The archived [Design Compiler reports](design_compiler/) use separate maps.
 
-### 5.2 ASIC Physical Synthesis (`Design Compiler O-2018.06-SP5-3`, SAED 14 nm RVT @ 100 MHz / 10.0 ns)
-
-| Module / Hierarchy | SAED 14 nm Area (um^2) | SAED 14 nm kGE (`Area / ND2_1`) | Comb / Seq Area (um^2) | Mapped Cells (Comb / Seq) | WNS (`ns`) | Total Power (`mW`) / Leakage (`pW`) |
-|---|---:|---:| :---: | :---: | :---: |---|
+| Module | Area (um^2) | kGE | Comb / Seq area (um^2) | Cells (Comb / Seq) | Worst slack | Estimated total / leakage |
+|---|---:|---:|---:|---:|---:|---:|
 | **`PUF_Top`** (Core Only) | `1,187.17` | **3.82 kGE** | `640.20` / `546.96` | `2,460` (`1,865` / `589`) | `+1.87 ns` (MET) | `0.1447 mW` / `3.7144e+05 pW` |
-| &nbsp;&nbsp;`datapath/ECC_Decode` (`decoder_top`) | `521.17` | `1.68 kGE` | `246.64` / `274.53` | — | — | — |
-| &nbsp;&nbsp;`datapath/scrambler` (`LFSR`) | `519.75` | `1.67 kGE` | `265.20` / `254.55` | — | — | — |
-| &nbsp;&nbsp;`datapath/mux1` + `controller` | `145.28` | `0.47 kGE` | `127.38` / `17.89` | — | — | — |
-| **`PUF_wrapper`** (AXI4-Lite Interface Only*) | `1,081.10` | **3.48 kGE** | `645.84` / `435.25` | `2,408` (`1,940` / `468`) | `+3.27 ns` (MET) | `0.6265 mW` / `3.0007e+05 pW` |
-| **Combined (`PUF_Top` + `PUF_wrapper`)** | **`2,268.26`** | **`7.30 kGE`** | `1,286.05` / `982.22` | `4,868` (`3,805` / `1,057`) | — | `0.7712 mW` / `6.7151e+05 pW` |
+| **`PUF_wrapper`** (AXI4-Lite interface, provisional) | `1,081.10` | **3.48 kGE** | `645.84` / `435.25` | `2,408` (`1,940` / `468`) | `+3.27 ns` (MET) | `0.6265 mW` / `3.0007e+05 pW` |
 
-> **Synthesis Fairness Assessment:** Both `PUF_Top` and `PUF_wrapper` are synthesized directly from upstream `PUF_final/` RTL at **100 MHz** (`10.0 ns`) on **SAED 14 nm RVT**. **The One Non-Identical Factor:** Upstream `PUF_wrapper.v:87` has a `32`-bit vs. `8`-bit `Challenge_Seed` width mismatch (`LINK-3`) that leaves `PUF_Top` unlinked inside `PUF_wrapper` in Design Compiler, so `PUF_Top` (`3.82 kGE`) and `PUF_wrapper` (`3.48 kGE`) are reported both separately and combined (`7.30 kGE`).
+## 6. Limitations
 
----
-
-## 6. Issues We Faced
-
-1. **Upstream `Challenge_Seed` Port-Width Defect (`LINK-3`):** `PUF_wrapper.v:87` declares `wire [0:31] Challenge_Seed` (32 bits) while `Top.v:17` declares `input wire [0:7] Challenge_Seed` (8 bits). VCS/Verilator silently truncate this, whereas Design Compiler raises `Error: Width mismatch on port 'Challenge_Seed' (LINK-3)` and leaves `PUF_Top` unlinked inside `PUF_wrapper`.
-2. **4-State vs. 2-State Divergence in `Op_Type=2'b01` (`T2`):** Uninitialized internal PUF/ECC bits produce `PUF_Done=1` in `30` cycles (`0x3da74ba18fae7503`) in 4-state VCS vs. `286` cycles (`0x3da74ba18fae7000`) in 2-state Verilator.
-3. **Yosys `read_verilog` vs. `read_slang`:** `LFSR.v` contains parameterized dead `case` branches (`r_LFSR[9..32]`) when `NUM_BITS=8`, requiring `read_verilog` in Yosys and triggering `[SIOB]` warnings in VCS.
-
----
+The [LINK-3 error](evidence/link.txt) concerns the 32-bit Challenge_Seed in PUF_wrapper.v and the 8-bit input in Top.v. The wrapper map has an unresolved core instance. Its area, slack and power are provisional. Neither the sum of the areas nor the separate timing paths establish integrated cost or timing closure. No synthesis was rerun for this extension.
 
 ## 7. Exact Scripts Used
 

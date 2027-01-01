@@ -1,0 +1,48 @@
+Error: Width mismatch on port 'Challenge_Seed' of reference to 'PUF_Top' in 'PUF_wrapper'. (LINK-3)
+Warning: Unable to resolve reference 'PUF_Top' in 'PUF_wrapper'. (LINK-5)
+ 
+****************************************
+Report : area
+Design : PUF_wrapper
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 16:01:41 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+Number of ports:                          104
+Number of nets:                          2787
+Number of cells:                         2408
+Number of combinational cells:           1940
+Number of sequential cells:               468
+Number of macros/black boxes:               0
+Number of buf/inv:                        480
+Number of references:                      35
+
+Combinational area:                645.842398
+Buf/Inv area:                       90.886798
+Noncombinational area:             435.253194
+Macro/Black Box area:                0.000000
+Net Interconnect area:            2098.300939
+
+Total cell area:                  1081.095592
+Total area:                       3179.396531
+
+Information: This design contains black box (unknown) components. (RPT-8)
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  --------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-    Noncombi-  Black-
+                                  Total      Total    national  national   boxes   Design
+--------------------------------  ---------  -------  --------  ---------  ------  ---------
+PUF_wrapper                       1081.0956    100.0  645.8424   435.2532  0.0000  PUF_wrapper
+--------------------------------  ---------  -------  --------  ---------  ------  ---------
+Total                                                 645.8424   435.2532  0.0000
+
+1

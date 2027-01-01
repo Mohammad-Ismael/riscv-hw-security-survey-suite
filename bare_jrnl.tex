@@ -62,7 +62,7 @@ The RISC-V instruction set architecture (ISA) supports custom instructions and c
 
 \subsection{Related Work}
 \label{sec:related_surveys}
-Table~\ref{tab:related_surveys} compares nine surveys. Prior work covers trusted execution environments (TEEs), input/output (I/O) protection and processor defenses. The closest RISC-V comparison, Brohet and Regazzoni~\cite{brohet2024memory}, documents source availability and published costs. Jin et al.~\cite{jin2025iasp} compare isolation within an address space. We connect each policy to the point where an unauthorized operation should stop, and compare that expectation with observations from released designs.
+Table~\ref{tab:related_surveys} compares nine surveys. Journal dates follow issue years. Prior work covers trusted execution environments (TEEs), input/output (I/O) protection and processor defenses. The closest RISC-V comparison, Brohet and Regazzoni~\cite{brohet2024memory}, documents source availability and published costs. Jin et al.~\cite{jin2025iasp} compare isolation within an address space. We connect each policy to the point where an unauthorized operation should stop, and compare that expectation with observations from released designs.
 
 \begin{table*}[!t]
 \centering
@@ -82,7 +82,7 @@ Jin et al.~\cite{jin2025iasp} (2025) & Single address space & Memory safety and 
 Boubakri and Zouari~\cite{boubakri2025enclaves} (2025) & RISC-V TEEs & Enclave memory, I/O and cache defenses & Platform, software support and trusted code size & Implementation and validation classified \\
 C.~Wang et al.~\cite{wang2026accelerators} (2026) & Accelerator TEEs & Device memory and attestation & Security metadata and trusted computing base size & Source availability and driver analysis \\
 Kia et al.~\cite{kia2026embedded} (2026) & Embedded and IoT devices & Device secrets, TEEs and leakage & Reported processor, I/O and memory costs & Device feature comparison \\
-J.~Wang et al.~\cite{wang2026sca} (2026) & Open RISC-V cores & Side-channel defenses & Reported costs and symmetry scores & Platform case studies and scoring \\ \midrule
+J.~Wang et al.~\cite{wang2027sca} (2027) & Open RISC-V cores & Side-channel defenses & Reported costs and symmetry scores & Platform case studies and scoring \\ \midrule
 \textbf{This study} & 17 cases & Five pillars of sensitive data protection & Published costs plus our hardware tests and synthesis & 12 primary benchmarks and 5 partial reproductions \\
 \bottomrule
 \end{tabular}
@@ -399,7 +399,7 @@ JARVIS~\cite{zoniJarvis2025} supports clock variation and software chaff. Leakag
 A hardware root of trust (RoT) can restrict the destination of a key. A throughput measurement alone cannot establish how software or hardware delivered that key.
 
 \subsection{OpenTitan and Key Delivery}
-OpenTitan can route a derived key to an Advanced Encryption Standard (AES) engine without a software copy~\cite{otkeymgr}. The hash-based message authentication code (HMAC) procedure in~\cite{ciani2025unleashing} includes loading a key. The Ibex hardening comparison and the key manager experiment cover different hardware. In Ibex, a comparator mismatch raised an alert. All 64 denied PMP accesses trapped without target requests and all 64 neighboring controls succeeded. The bus error-correcting code (ECC) check raised alerts for all 39 single-bit and 741 double-bit corruptions of one response. The tested Ibex read path uses the error flags and discards the corrected data output.
+OpenTitan can route a derived key to an Advanced Encryption Standard (AES) engine without a software copy~\cite{otkeymgr}. The hash-based message authentication code (HMAC) procedure in~\cite{ciani2025unleashing} includes loading a key. Table~\ref{tab:ppa_comparison} follows the detailed L1 results in~\cite{ciani2025unleashing}, which attribute the $1.6\times$ speedup to AES. One passage instead names the big-number accelerator. The Ibex hardening comparison and the key manager experiment cover different hardware. In Ibex, a comparator mismatch raised an alert. All 64 denied PMP accesses trapped without target requests and all 64 neighboring controls succeeded. The bus error-correcting code (ECC) check raised alerts for all 39 single-bit and 741 double-bit corruptions of one response. The tested Ibex read path uses the error flags and discards the corrected data output.
 
 \subsection{Caliptra: Restricting Key Use}
 Caliptra's Key Vault associates a stored value with permitted destinations. For example, the hardware distinguishes use as an HMAC key from use as an elliptic-curve private key~\cite{caliptrahwspec}. This lets a policy constrain the operation that consumes a secret. Our test of the 256-bit Secure Hash Algorithm (SHA-256) wrapper checks that all eight digest words clear through \texttt{ZEROIZE}. A separate test checks Key Vault destinations (Section~\ref{sec:scenarios}). Neither test establishes erasure of every copy.
@@ -649,7 +649,7 @@ FTR-SE~\cite{mohammad2021ftrse} & \textbf{NR} Response confidentiality & All eig
 \label{sec:partial_reproductions}
 Panel A of Table~\ref{tab:partial_reproductions} separates the original tests from Verilator extensions. Our \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1}{per-design reports} give revisions, harnesses and synthesis scope.
 
-We drove HDFI directly, varying all 31 writable destinations, both expected tags and three values ($31\times2\times3=186$ trials per outcome). The released core raised a flag without routing it to the exception path. Our change covers aligned loads. We did not test the external tagger.
+We drove HDFI directly, varying all 31 writable destinations, both expected tags and three values ($31\times2\times3=186$ trials per outcome). The released core raised a flag without routing it to the exception path. Our change covers aligned loads. We did not test the external tagger. The archived DC mapping of the released HDFI core (45.862~kGE) excludes caches and the tagger. Without a matched Rocket baseline, HDFI's incremental area is unknown.
 
 Both CHERI-Crypt modes used the protected core. Zero-initialized VCS matched Verilator's 557 encrypted cycles. The protected and baseline mappings were 393.97 and 142.07~kGE. Memory adaptations lack equivalence checks, and the programs differ from the published workload.
 
@@ -769,7 +769,7 @@ CHERI-Crypt~\cite{jackson2025chericrypt} & FPGA dynamic power, 143 to 257~mW & C
 \midrule
 D-RI5CY~\cite{palmiero2018design} & NR & DIFT off / on (core) & 0.539444 & 0.566274 & $+4.97\%$ \\
 CellIFT~\cite{solt2022cellift} & NR & Plain / instrumented Ibex & 61.8216 & 64.3506 & $+4.09\%$ \\
-HDFI~\cite{song2016hdfi} & NR & Modified Rocket core & 0.9604 & -- & -- \\
+HDFI~\cite{song2016hdfi} & NR & Released HDFI Rocket core & 0.9604 & -- & -- \\
 RVDFI~\cite{feng2022rvdfi} & NR & Load pruning buffer & 1.9743 & -- & -- \\
 Raft~\cite{wang2023raft} & Whole FPGA system, 3.46 to 3.54~W & Register update and wrapper & 0.015343 & -- & -- \\
 \midrule
@@ -866,7 +866,7 @@ The authors used Google Gemini for English copyediting~\cite{google_gemini}. Ope
 %==============================================================================
 % References
 %==============================================================================
-\IEEEtriggeratref{34}
+\IEEEtriggeratref{31}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 

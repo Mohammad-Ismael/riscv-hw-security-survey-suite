@@ -44,7 +44,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## Servas!
 
-[Upstream implementation](https://github.com/isec-tugraz/servas). Source locator - pp. 13-14, benchmark baselines and FPGA use.
+[Pinned implementation](https://github.com/isec-tugraz/servas/tree/0354efcfa5bf582ae329d71bdbf27f0b952693fd) and [Linux checks](benchmarks_1to1/servas/LINUX.md). Source locator - pp. 13-14, benchmark baselines and FPGA use.
 
 | Attribute | Evidence or deployment judgment |
 |---|---|

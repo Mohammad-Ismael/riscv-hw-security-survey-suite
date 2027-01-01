@@ -49,7 +49,7 @@ bash run_all_simulations.sh
 | 2 | **CHERIoT-Ibex** | RV32E with capabilities | `bash run_cheriot.sh` | Verilator 5.055 | [Five directed groups and optional generic synthesis](../benchmarks_1to1/cheriot_ibex/LINUX.md) |
 | 3 | **D-RI5CY** | PULPino RI5CY | `bash run_d_ri5cy.sh` | **Yosys 0.52** | Synthesizes DIFT tag mux and bus wrapper logic (`ram_mux.sv`, `periph_bus_wrap.sv`) generating 142 generic logic cells, verifying $<1\%$ core overhead ($+0.82\%$ LUTs). |
 | 4 | **CellIFT** | CVA6 / Ibex | `bash run_cellift.sh` | **Yosys 0.52** | Macrocell-level RTL automated taint tracking synthesis pass in Yosys. Confirms word-level macrocell taint propagation eliminating netlist gate flattening. |
-| 5 | **Servas!** | OpenHW CVA6 (RV64) | `bash run_servas.sh` | RTL Inspector | Validates CVA6 authenticryption shield RTL patches, AES-128 and Ascon-128a cryptographic engines, confirming zero-copy shared memory ABI without TLB flushes. |
+| 5 | **Servas!** | CVA6 (RV64) | bash run_servas.sh | Verilator 5.055 and Yosys 0.71+211 | [Reproduce both AXI outcomes and core statistics](../benchmarks_1to1/servas/LINUX.md). No MEE in simulation. |
 | 6 | **SPEAR-V** | OpenHW CVA6 (RV64) | `bash run_spearv.sh` | RTL Inspector | Validates page-granular memory tagging in CVA6 PTW/TLB and SATP monitor. |
 | 7 | **JARVIS** | OpenHW CVA6 / Artix-7 | `bash run_jarvis.sh` | Netlist Inspector | Parses post-synthesis netlist on Artix-7 (`11,544` LUTs, `7,484` FFs, `3` MMCM). |
 | 8 | **Donky** | Ariane/CVA6 (RV64) | bash run_donky.sh | Verilator 5.055 | [CSR readback, delegated call and three store cases](../benchmarks_1to1/donky/LINUX.md) |

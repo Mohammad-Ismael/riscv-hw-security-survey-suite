@@ -2,6 +2,8 @@
 
 [Steinegger et al., ESORICS 2021](https://doi.org/10.1007/978-3-030-88428-4_19) | [Servas! repository](https://github.com/isec-tugraz/servas/tree/0354efcfa5bf582ae329d71bdbf27f0b952693fd)
 
+[Linux setup and rerun](LINUX.md) | [Selected Linux observations](linux-observations.txt)
+
 ## 1. Published design
 
 RVAS uses authenticated memory encryption. The prototype uses ASCON-128 with MEMSEC. AES was proposed for future study. The general 192-bit tweak includes a 58-bit freshness counter managed by the memory encryption engine (MEE) and 134 context bits. The Sv39 implementation uses 125 context bits per 512-bit cache line, roughly 25% storage overhead (section 7.2). The released RTL declares a 134-bit AXI user field. Its packed context contains 33 offset, 3 range, 2 privilege, 7 page attribute and 80 session bits. An agreed segment and secret memory color allow sharing without a copy. This is distinct from distributing the MEE key.
@@ -74,9 +76,9 @@ case result=PASS
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
 
-Archived runs only. The adjusted RTL has not been synthesized. Yosys 0.71+211 with slang counted 38,466 hierarchical cells, 32,977 wires, 1,540,004 wire bits and six ports. This is a coarse RTL count with SRAM stubs.
+The new Linux run reproduced the released RTL statistics. The adjusted RTL has not been synthesized. Yosys 0.71+211 with slang counted 38,466 hierarchical cells, 32,977 wires, 1,540,004 wire bits and six ports. This coarse RTL count includes 32 SRAM stubs. Of 81 warnings, 80 concern SRAM port resizing and one concerns an unsized concatenation in src/csr_regfile.sv:1133. Verilator also flagged an out-of-range selection at src/pmp/src/pmp.sv:41. These runs do not verify PMP or SRAM behavior.
 
-The SAED 14 nm RVT mappings use a 20 ns clock constraint, 6 ns I/O delays and 0.3108 square micrometers per GE. Divide cell area by 310.8 for kGE.
+The archived SAED 14 nm RVT mappings use a 20 ns clock constraint, 6 ns I/O delays and 0.3108 square micrometers per GE. Divide cell area by 310.8 for kGE.
 
 | Block | Area (square micrometers) | kGE | Slack (ns) | Power (mW) | Cells |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -87,11 +89,11 @@ The SAED 14 nm RVT mappings use a 20 ns clock constraint, 6 ns I/O delays and 0.
 
 [Provisional engine area](design_compiler/memsec_area_hier.rpt), [timing](design_compiler/memsec_timing.rpt), [power](design_compiler/memsec_power.rpt). The archived dc_memsec.log contains 205 error messages, including 102 LINK-1 and 102 LINK-25 messages about rate_converter ports and one UID-109 design lookup error. These are repeated messages, not a count of unique defects. The generated reports do not confirm a complete mapping or timing closure.
 
-## 6. Limits and pending checks
+## 6. Interpretation limits
 
 The archived core script adapted the read-tweak port width in a temporary cache source. Yosys normalized aggregate resets for slang. The simulation-only adjustments above are separate. There is no matched unmodified CVA6 ASIC run. Donky is a modified design, so subtraction cannot establish RVAS overhead. The separately mapped blocks are not an integrated system and their results are not summed.
 
-The revised DC launcher isolates new output and rejects logged errors. The engine script checks the parameterized top and link result. These safeguards await licensed verification. Resolve the VHDL port mismatches and verify the intended memories and hierarchy before relying on any engine figure.
+The revised DC launcher isolates new output and rejects logged errors. The engine script checks the parameterized top and link result. Resolve the VHDL port mismatches and verify the intended memories and hierarchy before relying on any engine figure.
 
 ## 7. Launchers and sources
 

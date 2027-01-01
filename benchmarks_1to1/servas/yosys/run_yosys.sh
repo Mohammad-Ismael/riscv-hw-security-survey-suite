@@ -21,9 +21,9 @@ if ! command -v yosys >/dev/null 2>&1; then
 fi
 
 cd "$REPO_DIR"
-sed "356s/mem_q.*<= '{default: 0};/for (int i = 0; i < NR_ENTRIES; i++) mem_q[i] <= '0;/" src/scoreboard.sv > /tmp/scoreboard_servas_yosys.sv
+sed "356s/mem_q.*<= '{default: 0};/for (int i = 0; i < NR_ENTRIES; i++) mem_q[i] <= '0;/" src/scoreboard.sv > "$SCRIPT_DIR/scoreboard_servas_yosys.sv"
 sed -e "232s/speculative_queue_q.*<= '{default: 0};/for (int i = 0; i < DEPTH_SPEC; i++) speculative_queue_q[i] <= '0;/" \
-    -e "247s/commit_queue_q.*<= '{default: 0};/for (int i = 0; i < DEPTH_COMMIT; i++) commit_queue_q[i] <= '0;/" src/store_buffer.sv > /tmp/store_buffer_servas_yosys.sv
+    -e "247s/commit_queue_q.*<= '{default: 0};/for (int i = 0; i < DEPTH_COMMIT; i++) commit_queue_q[i] <= '0;/" src/store_buffer.sv > "$SCRIPT_DIR/store_buffer_servas_yosys.sv"
 yosys -m slang -p "
 read_slang -DRVAS -DWT_DCACHE -DSYNTHESIS \
   -Isrc/common_cells/include \
@@ -108,8 +108,8 @@ read_slang -DRVAS -DWT_DCACHE -DSYNTHESIS \
   src/ptw.sv \
   src/ariane_regfile_ff.sv \
   src/re_name.sv \
-  /tmp/scoreboard_servas_yosys.sv \
-  /tmp/store_buffer_servas_yosys.sv \
+  $SCRIPT_DIR/scoreboard_servas_yosys.sv \
+  $SCRIPT_DIR/store_buffer_servas_yosys.sv \
   src/amo_buffer.sv \
   src/store_unit.sv \
   src/tlb.sv \

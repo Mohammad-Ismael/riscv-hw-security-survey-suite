@@ -34,7 +34,7 @@ The order below is the reading order. Use directory names when comparing against
 
 - [x] 1. [CHERIoT-Ibex](benchmarks_1to1/cheriot_ibex/result.md) - [Linux reproduction](benchmarks_1to1/cheriot_ibex/LINUX.md). Verified T1-T5, generic synthesis and archived mapping arithmetic. Published application workloads remain literature evidence.
 - [x] 2. [Donky](benchmarks_1to1/donky/result.md) - [Linux verification](benchmarks_1to1/donky/LINUX.md). Five directed cases, Yosys statistics and archived mapping arithmetic verified. FPGA and application measurements remain published results.
-- [ ] 3. [Servas!](benchmarks_1to1/servas/result.md)
+- [x] 3. [Servas!](benchmarks_1to1/servas/result.md) - [Linux verification](benchmarks_1to1/servas/LINUX.md). Reproduced 0/6 released and 6/6 adjusted cases and released RTL statistics. The separate MEE mapping remains provisional.
 - [ ] 4. [Protego](benchmarks_1to1/protego/result.md)
 - [ ] 5. [D-RI5CY](benchmarks_1to1/d_ri5cy/result.md)
 - [ ] 6. [OpenTitan](benchmarks_1to1/opentitan/result.md)

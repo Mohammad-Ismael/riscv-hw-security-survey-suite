@@ -51,3 +51,28 @@ __pycache__/
 .ipynb_checkpoints/
 repositories/mojov_repo/
 notebook_replay/
+
+# Local reference copies and original tool transcripts
+/Papers/CellIFT Leveraging Cells for Scalable and Precise Dynamic Information Flow Tracking in RTL.pdf
+/Papers/Cheshire A Lightweight, Linux-Capable RISC-V Host Platform for Domain-Specific Accelerator Plug-In.pdf
+/Papers/D-RI5CY Dynamic Information Flow Tracking on PULPino.pdf
+/benchmarks_1to1/d_ri5cy/DRI5CY_Paper.pdf
+/Papers/DASICS Enhancing Memory Protection with Dynamic Compartmentalization.pdf
+/Papers/Donky Domain Keys Efficient In-Process Isolation for RISC-V and x86.pdf
+/benchmarks_1to1/donky/Donky_Paper.pdf
+/Papers/HDFI Hardware-Assisted Data-Flow Isolation.pdf
+/Papers/MEMSEC Transparent Memory Encryption and Authentication.pdf
+/Papers/Protego A Low-Overhead Open-Source IO Physical Memory Protection Unit for RISC-V.pdf
+/benchmarks_1to1/protego/Protego_Paper.pdf
+/Papers/Required_Policies_and_Properties_of_the_Security_Engine_of_an_SoC.pdf
+/Papers/Servas Secure Enclaves via RISC-V Authenticryption Shield.pdf
+/benchmarks_1to1/servas/Servas_Paper.pdf
+/Papers/The Impact of Run-Time Variability on Side-Channel Attacks Targeting FPGAs.pdf
+/Papers/Unleashing OpenTitan’s Potential a Silicon-Ready Embedded Secure Element for Root of Trust and Cryptographic Offloading.pdf
+/benchmarks_1to1/opentitan/OpenTitan_Paper.pdf
+/Papers/rvdfi.pdf
+/benchmarks_1to1/cheri-crypt/vcs/sim.log
+/benchmarks_1to1/dasics/vcs/sim.log
+/benchmarks_1to1/hdfi/vcs/sim.log
+/benchmarks_1to1/raft/vcs/sim.log
+/benchmarks_1to1/rvdfi/vcs/sim.log

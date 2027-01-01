@@ -22,7 +22,7 @@ The paper's prose gives 34.04% for LUTs. The raw counts yield 34.07%, matching T
 
 ## Extended Verilator 5.055 verification
 
-The [VCS archive](vcs/sim.log), [Verilator archive](verilator/sim.log) and [Verilator rerun](verilator/recheck.log) show 256 original updates each. After generation, run [bash verilator/run_extended.sh](verilator/run_extended.sh) separately for the [extended test](tb_extended.sv).
+The [VCS summary](vcs/SUMMARY.md), [Verilator archive](verilator/sim.log) and [Verilator rerun](verilator/recheck.log) show 256 original updates each. After generation, run [bash verilator/run_extended.sh](verilator/run_extended.sh) separately for the [extended test](tb_extended.sv).
 
 [All 258,109 extended updates passed](verilator/extended.log). For each of 32 destinations and two operations, the test checks 992 ordered distinct source pairs with four tag assignments each and 32 equal-source pairs with two assignments each. This gives 258,048 updates. The reference model reads the pre-edge tags even when the destination is a source. A further 30 dependent updates propagate a set bit, then 31 copies clear the affected bits. The test compares the complete 32-bit state after every edge, including seeding, idle and reset. These counts describe wrapper operations, not retired instructions or verified sink decisions.
 

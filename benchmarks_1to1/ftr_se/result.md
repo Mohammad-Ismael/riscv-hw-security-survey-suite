@@ -2,7 +2,7 @@
 
 ## 1. Published scope
 
-Mohammad, Rahman and Farahmandi, [Required Policies and Properties of the Security Engine of an SoC](../../Papers/Required_Policies_and_Properties_of_the_Security_Engine_of_an_SoC.pdf), iSES 2021, discuss a PUF as a possible source of device identity (p. 415). Table I lists 51 policies. Our two digital modes do not reproduce that policy evaluation. All timing, responses and synthesis results below come from our experiments.
+Mohammad, Rahman and Farahmandi, [Required Policies and Properties of the Security Engine of an SoC](https://doi.org/10.1109/iSES52644.2021.00100), iSES 2021, discuss a PUF as a possible source of device identity (p. 415). Table I lists 51 policies. Our two digital modes do not reproduce that policy evaluation. All timing, responses and synthesis results below come from our experiments.
 
 ## 2. Implementation
 

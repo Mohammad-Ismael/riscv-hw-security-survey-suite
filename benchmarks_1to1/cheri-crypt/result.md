@@ -27,7 +27,7 @@ The FPGA resources and dynamic power are separate from our RAM-excluded ASIC est
 
 | Tool / initialization | Control | Encrypted | Code / data writes during encrypted run |
 |---|---|---|---|
-| [VCS T-2022.06-SP2 default](vcs/sim.log) | PASS, 91 cycles | FAIL, timeout after 20,000 cycles | 16 / 32 |
+| [VCS T-2022.06-SP2 default summary](vcs/SUMMARY.md) | PASS, 91 cycles | FAIL, timeout after 20,000 cycles | 16 / 32 |
 | [Verilator 5.055](verilator/sim.log) | PASS, 91 cycles | PASS, 557 cycles | 16 / 32 |
 | [VCS init 0](vcs/initialization.log) | PASS, 91 cycles | PASS, 557 cycles | 16 / 32 |
 | VCS init 1, 42, 123, each | PASS, 91 cycles | FAIL, timeout | 16 / 32 |

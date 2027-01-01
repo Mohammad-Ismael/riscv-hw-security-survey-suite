@@ -4,7 +4,7 @@
 
 ## Source and scope
 
-- Song et al., [HDFI, IEEE S&P 2016](../../Papers/HDFI%20Hardware-Assisted%20Data-Flow%20Isolation.pdf), PDF pp. 5, 8–9. The paper specifies a memory exception on mismatch.
+- Song et al., [HDFI, IEEE S&P 2016](https://doi.org/10.1109/SP.2016.9), PDF pp. 5, 8–9. The paper specifies a memory exception on mismatch.
 - [Upstream revision](https://github.com/sslab-gatech/hdfi/tree/b917c9e245ad1121549b300d9cb548d926a9cdeb). The [Rocket source](https://github.com/sslab-gatech/hdfi/blob/b917c9e245ad1121549b300d9cb548d926a9cdeb/chip/rocket/src/main/scala/rocket.scala#L345-L450) computes the mismatch flag at line 425. The DFI exception and cause assignments at lines 353, 362–363, 379 and 383 are commented out. The flag also drives simulation diagnostics.
 - The test instantiates Rocket from DefaultTaggerCPPConfig and supplies instruction and data responses directly. It covers the core's LDCHK instructions. It excludes the cache, DFITaggerTop, operating system, compiler and application workloads. It cannot establish system-level protection or incremental area. The default untagged configuration still shares the modified core, so no unmodified Rocket delta is claimed.
 
@@ -14,7 +14,7 @@ Song et al. report 1.56% memory overhead for one tag bit per 64-bit word (PDF p.
 
 ## Original simulation
 
-The [testbench](tb.sv) supplies a valid tagged response at writeback, checks the instruction tag, observes the registered alarm and writeback exception for seven cycles, and checks writes to x1 and its stored value. Both [VCS](vcs/sim.log) and [Verilator](verilator/sim.log) returned the same observations.
+The [testbench](tb.sv) supplies a valid tagged response at writeback, checks the instruction tag, observes the registered alarm and writeback exception for seven cycles, and checks writes to x1 and its stored value. Both [VCS summary](vcs/SUMMARY.md) and [Verilator](verilator/sim.log) returned the same observations.
 
 | Instruction | Returned tag | Alarm | Exception | x1 writes | Paper behavior |
 |---|---:|---:|---:|---:|---|

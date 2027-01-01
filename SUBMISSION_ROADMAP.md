@@ -103,7 +103,7 @@ The local Overleaf installation produced 16 pages including references. The revi
 - [x] Inspect all 16 rendered pages, including 13 tables and three figures. Recheck affected pages after layout changes.
 - [ ] Authors confirm current affiliation, membership grades, corresponding author and contact, author order, funding, disclosure completeness and approval of claims. Verify identifiers and declarations in the submission portal.
 - [x] Complete the [local overlap and publication rights review](PUBLICATION_REVIEW.md) for the manuscript and inventory repository material separately.
-- [ ] Authors confirm originality and exclusive submission. Obtain institutional clearance for repository copies and tool outputs or limit distribution to authorized material.
+- [ ] Authors confirm originality and exclusive submission. Current files use [publication links](Papers/README.md) and [verified summaries](PUBLICATION_REVIEW.md). Review historical distribution and any additional tool outputs with the institution.
 - [ ] Confirm budget for mandatory overlength charges. The posted rate is USD 175 per published page beyond eight, or USD 1,400 if the published version has 16 pages. Recheck the rate and final typeset count.
 
 **Reviewer finding.** The source meets the tested length and structure checks. Author declarations and final visual quality remain open. These three passes are self-reviews, not independent external peer reviews.

@@ -2,7 +2,7 @@
 
 ## 1. Published scope
 
-[Palmiero et al., HPEC 2018](DRI5CY_Paper.pdf), Sections III and IV, describe RI5CY/PULPino on a ZedBoard XC7Z020. The authors report at most 0.82% additional LUT use and 4 KB tag RAM for 32 KB data RAM (+12.5%). They attribute unchanged instruction latency to parallel tag processing. They describe an exception without commitment of the offending instruction. The application and Wilander experiments were not rerun here.
+[Palmiero et al., HPEC 2018](https://sld.cs.columbia.edu/pubs/palmiero_hpec18.pdf), Sections III and IV, describe RI5CY/PULPino on a ZedBoard XC7Z020. The authors report at most 0.82% additional LUT use and 4 KB tag RAM for 32 KB data RAM (+12.5%). They attribute unchanged instruction latency to parallel tag processing. They describe an exception without commitment of the offending instruction. The application and Wilander experiments were not rerun here.
 
 ## 2. Reproduction
 

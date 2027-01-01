@@ -4,11 +4,11 @@
 
 ## Published evaluation
 
-[Table 2 of the paper](../../Papers/rvdfi.pdf) (PDF p. 11, column 9) reports 17.8% average performance overhead and a 3.9% minimum on 456.hmmer across the evaluated SPEC CPU2006 workloads. The complete configuration includes three 8 KiB dedicated caches. We did not run these workloads or measure system overhead.
+[Table 2 of the paper](https://doi.org/10.1109/TC.2021.3133701) (PDF p. 11, column 9) reports 17.8% average performance overhead and a 3.9% minimum on 456.hmmer across the evaluated SPEC CPU2006 workloads. The complete configuration includes three 8 KiB dedicated caches. We did not run these workloads or measure system overhead.
 
 ## Component scope
 
-[Paper](https://jyhuang91.github.io/papers/tc2021-rvdfi.pdf), pp. 5-8, and [source](https://github.com/flwave/RVDFI/blob/e09324d074b288428a4d150b937f7d0b73d7d08e/rocket-chip/src/main/scala/tile/LazyRoCC.scala#L211-L254). The paper uses LLVM IR and static value-flow analysis to identify allowed definitions. The release describes LLVM 6 for SVF, 7 for instrumentation and 11 for binary generation. We inspected programs/instru.py and the hardware source. We did not compile an application or reproduce the complete DFI enforcement path.
+[Paper](https://doi.org/10.1109/TC.2021.3133701), pp. 5-8, and [source](https://github.com/flwave/RVDFI/blob/e09324d074b288428a4d150b937f7d0b73d7d08e/rocket-chip/src/main/scala/tile/LazyRoCC.scala#L211-L254). The paper uses LLVM IR and static value-flow analysis to identify allowed definitions. The release describes LLVM 6 for SVF, 7 for instrumentation and 11 for binary generation. We inspected programs/instru.py and the hardware source. We did not compile an application or reproduce the complete DFI enforcement path.
 
 [Generation](generate.sh) extracts DFILdOptBuf, removes the unused implicit Parameters argument and supplies the Chisel import. The parent selects 64 entries. We used a 64-bit address and a 16-bit instruction ID. The buffer flags repeated ID/address pairs for pruning. This signal alone does not determine whether a load is authorized.
 
@@ -16,7 +16,7 @@
 
 ## Extended Verilator 5.055 verification
 
-The [archived VCS](vcs/sim.log), [archived Verilator](verilator/sim.log) and [fresh Verilator](verilator/recheck.log) runs passed the original 262 comparisons. The original invalidation probe targets an older entry.
+The [VCS summary](vcs/SUMMARY.md), [archived Verilator](verilator/sim.log) and [fresh Verilator](verilator/recheck.log) runs passed the original 262 comparisons. The original invalidation probe targets an older entry.
 
 After generation, run [bash verilator/run_extended.sh](verilator/run_extended.sh) separately. The [extended test](tb_extended.sv) expects a matching store to invalidate all matching pairs, following Section 5.3 and Figure 11. Each comparison samples the redundancy output. The [transcript](verilator/extended.log) ends with a failing assertion because the released buffer differs from this expectation.
 

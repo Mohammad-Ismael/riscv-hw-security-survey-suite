@@ -2,7 +2,7 @@
 
 ## 1. Published evidence
 
-[Solt, Gras and Razavi](../../Papers/CellIFT%20Leveraging%20Cells%20for%20Scalable%20and%20Precise%20Dynamic%20Information%20Flow%20Tracking%20in%20RTL.pdf) compare cell-level tracking with gate-level tracking. They report more than 5x faster instrumentation and synthesis and 21x to 61x faster simulation where comparable. Section 7.4 targets 100 MHz with Vivado and reports up to 39% higher FPGA frequency than GLIFT, with a small decrease for PULPissimo. The 72x figure counts gate-instrumented Ibex elements relative to plain Ibex. None of these figures is a matched ASIC area measurement.
+[Solt, Gras and Razavi](https://www.usenix.org/conference/usenixsecurity22/presentation/solt) compare cell-level tracking with gate-level tracking. They report more than 5x faster instrumentation and synthesis and 21x to 61x faster simulation where comparable. Section 7.4 targets 100 MHz with Vivado and reports up to 39% higher FPGA frequency than GLIFT, with a small decrease for PULPissimo. The 72x figure counts gate-instrumented Ibex elements relative to plain Ibex. None of these figures is a matched ASIC area measurement.
 
 ## 2. Reproduction
 

@@ -16,7 +16,7 @@ The repository is a research workspace, not a submission bundle. Keep the paper 
 
 ## Paper copies and credit
 
-The repository contains 23 tracked third-party PDF paths representing 17 distinct documents. The six benchmark copies duplicate files in Papers. A publicly readable paper or a citation does not itself grant hosting rights. The following notices were visible in the inspected copies. Copies retain their internal credits. No edits to the paper files were made in this review.
+The working tree at the published branch tip contains five tracked third-party PDF paths for the four documents below. The [publication index](Papers/README.md) replaces the other 13 papers and five duplicate paths. The originals remain in the local research archive. A publicly readable paper or a citation does not itself grant hosting rights. The following notices were visible in the inspected copies. Copies retain their internal credits. No edits to the paper files were made in this review.
 
 | Work and attribution | Notice | Scope to check |
 |---|---|---|
@@ -27,13 +27,17 @@ The repository contains 23 tracked third-party PDF paths representing 17 distinc
 
 Check excluded third-party material and retain notices when relying on these licenses.
 
-- Explicit restricted-use notices appear in RVDFI, The Impact of Run-Time Variability, and the OpenTitan paper. The latter is also stored under the benchmark. Personal or classroom use does not establish public repository permission.
-- No affirmative general redistribution grant was established for CellIFT, Cheshire, D-RI5CY, DASICS, Donky, HDFI, MEMSEC, Protego, Required Policies and Properties of the Security Engine of an SoC, or Servas! This group includes copies under four benchmark folders. Do not infer restrictions on the underlying research findings from restrictions on the PDFs.
-- For the 13 works without an established redistribution grant, locate a written permission, applicable license or authorized repository version before relying on continued hosting. Otherwise host a bibliographic link instead. Preserve the original local research archive. Review repository history separately because replacing a file in a new commit does not withdraw earlier copies.
-
 ## Code and tool outputs
 
-Five tracked VCS sim.log files under cheri-crypt, dasics, hdfi, raft and rvdfi explicitly identify proprietary information. Confirm the institution's tool agreement covers distribution of these logs and other vendor outputs before sharing. A banner is a warning, not a determination of the license terms. Keep the archived evidence intact. If clearance is unavailable, limit public material to authorized summaries and original scripts.
+Five VCS transcripts carrying proprietary notices were replaced with verified summaries in the current tree. Each summary identifies the original Git blob by SHA-256 of its content and distinguishes extended results from the archived test.
+
+- [CHERI-Crypt](benchmarks_1to1/cheri-crypt/vcs/SUMMARY.md)
+- [DASICS](benchmarks_1to1/dasics/vcs/SUMMARY.md)
+- [HDFI](benchmarks_1to1/hdfi/vcs/SUMMARY.md)
+- [Raft](benchmarks_1to1/raft/vcs/SUMMARY.md)
+- [RVDFI](benchmarks_1to1/rvdfi/vcs/SUMMARY.md)
+
+The change does not purge earlier commits, existing clones or cached copies. Review prior distribution with the institution if removal from history is necessary. Check the applicable terms before sharing any additional vendor outputs.
 
 Local upstream checkouts contain different licenses, including Apache 2.0, Solderpad, MIT, MulanPSL, ISC and GPL notices. These licenses do not apply uniformly to all submodules or grant rights to unrelated papers, design libraries or vendor outputs. No blanket repository license was established. Check copied and adapted files individually before offering a source distribution. No new license was applied on behalf of the authors.
 

@@ -2,7 +2,7 @@
 
 ## 1. Published evaluation
 
-[Ciani et al.](https://doi.org/10.1145/3690823) integrated an extended Earl Grey secure element in a larger SoC. The [paper](OpenTitan_Paper.pdf) reports 1.7 square millimeters for the secure element in GF 22 nm FD-SOI, a 500 MHz target for its clock domain and up to 2.7x SHA-256/HMAC and 1.6x AES acceleration over the baseline datapath. These are system results. Our experiments do not reproduce accelerator throughput, silicon area or end-to-end key delivery.
+[Ciani et al.](https://doi.org/10.1145/3690823) integrated an extended Earl Grey secure element in a larger SoC. The [paper](https://doi.org/10.1145/3690823) reports 1.7 square millimeters for the secure element in GF 22 nm FD-SOI, a 500 MHz target for its clock domain and up to 2.7x SHA-256/HMAC and 1.6x AES acceleration over the baseline datapath. These are system results. Our experiments do not reproduce accelerator throughput, silicon area or end-to-end key delivery.
 
 ## 2. Reproduction
 

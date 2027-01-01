@@ -2,7 +2,7 @@
 
 ## 1. Published scope
 
-[Ottaviano et al.](../../Papers/Cheshire%20A%20Lightweight,%20Linux-Capable%20RISC-V%20Host%20Platform%20for%20Domain-Specific%20Accelerator%20Plug-In.pdf) studied accelerator integration in TSMC 65 nm. The crossbar share grew from 3.6% to 10.6% with zero to eight accelerator port pairs. The 200 MHz design target and measured Neo operation up to 325 MHz at 1.2 V are separate results. Neo stayed within 300 mW in the reported experiments. Approximately 250 pJ/B applies to the RPC DRAM interface. None of these figures measures PMP overhead.
+[Ottaviano et al.](https://doi.org/10.1109/TCSII.2023.3289186) studied accelerator integration in TSMC 65 nm. The crossbar share grew from 3.6% to 10.6% with zero to eight accelerator port pairs. The 200 MHz design target and measured Neo operation up to 325 MHz at 1.2 V are separate results. Neo stayed within 300 mW in the reported experiments. Approximately 250 pJ/B applies to the RPC DRAM interface. None of these figures measures PMP overhead.
 
 ## 2. SoC configuration and historical checks
 

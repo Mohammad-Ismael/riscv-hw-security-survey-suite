@@ -1,6 +1,6 @@
 # Servas! on CVA6
 
-[Steinegger et al., ESORICS 2021](Servas_Paper.pdf) | [Publication](https://doi.org/10.1007/978-3-030-88428-4_19) | [Servas! repository](https://github.com/isec-tugraz/servas/tree/0354efcfa5bf582ae329d71bdbf27f0b952693fd)
+[Steinegger et al., ESORICS 2021](https://doi.org/10.1007/978-3-030-88428-4_19) | [Servas! repository](https://github.com/isec-tugraz/servas/tree/0354efcfa5bf582ae329d71bdbf27f0b952693fd)
 
 ## 1. Published design
 

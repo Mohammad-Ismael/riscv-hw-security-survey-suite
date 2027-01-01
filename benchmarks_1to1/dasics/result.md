@@ -13,7 +13,7 @@ Run bash generate.sh with the pinned checkout in ../../repositories/dasics/repo 
 
 Both simulators ran the same [testbench](tb.sv). Each privilege mode (U and S) had 550 checks across 16 slots, read/write permissions, address boundaries, invalid slots and six control cases. The fixture directly connects combinational permission signals. Pipeline, operating system and FPGA behavior remain outside the test.
 
-The archived [VCS](vcs/sim.log) and [Verilator](verilator/sim.log) logs both show 1,100 passes. The [Verilator rerun](verilator/recheck.log) reproduced that count. See also the [Yosys statistics](yosys/yosys.log).
+The [VCS summary](vcs/SUMMARY.md) and [Verilator log](verilator/sim.log) both show 1,100 passes. The [Verilator rerun](verilator/recheck.log) reproduced that count. See also the [Yosys statistics](yosys/yosys.log).
 
 ## Additional checks in Verilator 5.055
 

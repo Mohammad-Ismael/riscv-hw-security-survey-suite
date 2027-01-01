@@ -1,6 +1,6 @@
 # Donky on Ariane/CVA6: published FPGA results and directed RTL evaluation
 
-[Schrammel et al., USENIX Security 2020](Donky_Paper.pdf), pp. 1677-1694. [Donky source](https://github.com/IAIK/Donky) and [CVA6 revision](https://github.com/davidschrammel/cva6/tree/fa398218e7bb6cf95cbc7fc4d38680822a4550da).
+[Schrammel et al., USENIX Security 2020](https://www.usenix.org/conference/usenixsecurity20/presentation/schrammel), pp. 1677-1694. [Donky source](https://github.com/IAIK/Donky) and [CVA6 revision](https://github.com/davidschrammel/cva6/tree/fa398218e7bb6cf95cbc7fc4d38680822a4550da).
 
 ## 1. Published platform and measurements
 

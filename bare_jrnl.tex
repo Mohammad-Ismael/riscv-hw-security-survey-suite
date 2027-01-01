@@ -427,7 +427,7 @@ DonkyLib reserves a 64~KiB exception stack per thread and a separate stack for e
 Dynamic information-flow tracking (DIFT) follows the propagation of labels, such as a taint bit marking untrusted input. Data-flow integrity (DFI) instead checks which definitions may supply a value to a particular use. Both require a policy that specifies when to act on the metadata.
 
 \subsection{Word-Level Data-Flow Isolation}
-HDFI~\cite{song2016hdfi} associates one tag bit with each machine word in a RISC-V Rocket system. Software selects tagged stores and checked loads to enforce an isolation policy. The expected tag is encoded in the load instruction. A mismatch should raise a memory exception. This distinction between detecting a mismatch and preventing the load from committing determines what the testbench must observe.
+HDFI~\cite{song2016hdfi} associates one tag bit with each machine word in a RISC-V Rocket system. Software selects tagged stores and checked loads to enforce an isolation policy. The expected tag is encoded in the load instruction. A mismatch should raise a memory exception. Song et al. report 1.56\% memory overhead for tag storage. With both tag optimizations enabled (TVB+MTT), execution-time changes ranged from $-0.11\%$ to $+1.87\%$ across seven SPEC CINT 2000 benchmarks relative to the baseline FPGA system~\cite{song2016hdfi}. Our core tests did not measure application performance.
 
 \subsection{Compiler Assistance in RVDFI and Raft}
 RVDFI~\cite{feng2022rvdfi} uses static value-flow analysis on LLVM intermediate representation to determine which stores may supply each load. Instrumentation associates memory operations with identifiers. At runtime, a RISC-V coprocessor compares the recorded writer with the permitted set for a load. A pruning buffer recognizes repeated requests by instruction identifier and address, reducing redundant checks.
@@ -690,6 +690,7 @@ For the experiments in Table~\ref{tab:partial_reproductions}, we generated Veril
 \midrule
 HDFI~\cite{song2016hdfi} (\texttt{b917c9e}) & Matching tags & 2/2 loads committed & 2/2 loads committed \\
  & Mismatched tags & 2/2 flagged, 0 traps, 2 writes & 2/2 flagged, 0 traps, 2 writes \\
+ & Extended mismatches & Not run & 186 flagged, 0 traps, 186 writes \\
 CHERI-Crypt~\cite{jackson2025chericrypt} (\texttt{b8beb12}) & Encryption disabled & Completed in 91 cycles & Completed in 91 cycles \\
  & Encryption enabled & Timeout after 20,000 cycles & Completed in 557 cycles \\
 DASICS~\cite{jin2025dasics} (\texttt{edea2d3}) & Load/store permissions & 1,100/1,100 passed & 1,100/1,100 passed \\
@@ -700,7 +701,7 @@ Raft~\cite{wang2023raft} (\texttt{41b367f}) & Shadow taint updates & 256/256 pas
 \end{table*}
 
 \subsubsection{HDFI}
-We supplied tagged memory responses directly to the Rocket core for \texttt{LDCHK0} and \texttt{LDCHK1}. Both simulators classified all four tag combinations correctly. For both mismatches, the core raised its internal flag but still wrote \texttt{0x5a} to register \texttt{x1}. We observed no writeback exception during the seven-cycle observation window. In the tested revision, the code connecting the mismatch flag to the exception path is commented out. This result concerns the released core under direct stimulation. We did not exercise the external tagger, caches, or OS handler. Yosys reported 32,381 cells. Design Compiler reported $14{,}253.91~\mu\mathrm{m}^2$ (45.86~kGE) with $+9.14$~ns slack at a 20~ns period. These are core totals, with no estimate of incremental protection cost.
+We supplied tagged memory responses directly to the Rocket core for \texttt{LDCHK0} and \texttt{LDCHK1}. In the original test, both simulators classified all four tag combinations correctly. For both mismatches, the core raised its internal flag but still wrote \texttt{0x5a} to register \texttt{x1}. We observed no writeback exception during the seven-cycle observation window. We extended the Verilator test to all 31 writable integer registers, both expected tags and three data patterns. All 186 matching controls committed without an alarm. All 186 mismatches raised an alarm, but none trapped and every destination changed to the supplied value. In the tested revision, the code connecting the mismatch flag to the exception path is commented out. This result concerns the released core under direct stimulation. We did not exercise the external tagger, caches, or OS handler. Yosys reported 32,381 cells. Design Compiler reported $14{,}253.91~\mu\mathrm{m}^2$ (45.86~kGE) with $+9.14$~ns slack at a 20~ns period. These are core totals, with no estimate of incremental protection cost.
 
 \subsubsection{CHERI-Crypt}
 We used a 128~KiB external memory model and 32-byte batches. Both programs executed on the protected core and returned a marker after enclave invocation when successful. With encryption enabled, zero-initialized VCS matched Verilator at 557 cycles. VCS timed out under default initialization, all-ones initialization, and seeds 42 and 123. The unencrypted control completed in 91 cycles in every run. The cause of this sensitivity remains unresolved. Our program and memory timing differ from the authors' benchmark~\cite{jackson2025chericrypt}, so these cycle counts cannot establish the published latency overhead. Yosys reported 240,302 generic cells for CHERI-Crypt and 87,497 for CHERI-Proteus with the same memory interface ($+174.64\%$). Both counts exclude external RAM.
@@ -818,7 +819,7 @@ CHERI-Crypt~\cite{jackson2025chericrypt} & Encrypted run completed in Verilator 
 \midrule
 D-RI5CY~\cite{palmiero2018design} & Trap with target write accepted\textsuperscript{E} & \textbf{NR} Authorized cross-domain transfer & \textbf{NR} End-of-use tag and data cleanup \\
 CellIFT~\cite{solt2022cellift} & \textbf{NA} Runtime access control & \textbf{NA} Granting access to a recipient & AND with zero removes an output dependency only\textsuperscript{E} \\
-HDFI~\cite{song2016hdfi} & Both mismatches raised alarms but still wrote results\textsuperscript{E} & \textbf{NR} Explicit grants between principals & Ordinary store resets the tag without guaranteeing data erasure\textsuperscript{P} \\
+HDFI~\cite{song2016hdfi} & Mismatches raised alarms but still wrote results\textsuperscript{E} & \textbf{NR} Explicit grants between principals & Ordinary store resets the tag without guaranteeing data erasure\textsuperscript{P} \\
 RVDFI~\cite{feng2022rvdfi} & Coprocessor checks the writer. Test covers pruning only\textsuperscript{P} & \textbf{NA} Delegation between principals & Reset and invalidation removed tested buffer entries only\textsuperscript{E} \\
 Raft~\cite{wang2023raft} & Monitor checks policy sinks. Extracted logic omits them\textsuperscript{P} & \textbf{NR} Tag handoff across compartments & Reset cleared wrapper taint bits only\textsuperscript{E} \\
 \midrule
@@ -864,7 +865,7 @@ CHERI-Crypt~\cite{jackson2025chericrypt} & Capability core, encryption engine an
 \midrule
 D-RI5CY~\cite{palmiero2018design} & Tag storage, propagation and policy checks & Mark untrusted inputs and enable checks on sensitive uses. & Untagged inputs or unchecked uses can escape detection. \\
 CellIFT~\cite{solt2022cellift} & Instrumentation pass, RTL model and analysis environment & Select sources and exercise paths with representative inputs. & Observed dependencies cover exercised behavior only. \\
-HDFI~\cite{song2016hdfi} & Processor, tags and instrumented code & Place checked loads and tagged stores on sensitive paths. & Hardware flaws excluded. Both mismatches still wrote back in our test. \\
+HDFI~\cite{song2016hdfi} & Processor, tags and instrumented code & Place checked loads and tagged stores on sensitive paths. & Hardware flaws excluded. Mismatched loads still wrote back in our tests. \\
 RVDFI~\cite{feng2022rvdfi} & Compiler analysis, CPU and DFI coprocessor & Assign instruction IDs and supply correct permitted definitions. & Hardware and cache attacks excluded. Only a load buffer was tested. \\
 Raft~\cite{wang2023raft} & Compiler, instruction interface, coprocessor and shadow state & Deliver accurate events and configure sources and sinks. & Physical, JTAG and side channels excluded. Only register tags tested. \\
 \midrule
@@ -907,7 +908,7 @@ CHERI-Crypt~\cite{jackson2025chericrypt} & An observer reads off-chip enclave da
 \midrule
 D-RI5CY~\cite{palmiero2018design} & A tainted pointer drives a forbidden store. & Trap and suppress the store. & 15/15 traps, 0/15 writes suppressed. \\
 CellIFT~\cite{solt2022cellift} & A marked input influences an address. & Analysis should expose the dependency. & 87 exact masks and 10 with extra bits. No blocking policy tested. \\
-HDFI~\cite{song2016hdfi} & A checked load receives the wrong tag. & Raise an exception and prevent writeback. & Both mismatches flagged. Both loads committed. \\
+HDFI~\cite{song2016hdfi} & A checked load receives the wrong tag. & Raise an exception and prevent writeback. & Verilator extension: 186/186 flagged, all committed. \\
 RVDFI~\cite{feng2022rvdfi} & A load consumes an unapproved definition. & Reject the writer under the DFI policy. & 262 pruning comparisons passed. Writer authorization untested. \\
 Raft~\cite{wang2023raft} & Tainted input reaches a restricted sink. & The monitor should report the policy violation. & 256 register updates passed. Sink checks untested. \\
 \midrule

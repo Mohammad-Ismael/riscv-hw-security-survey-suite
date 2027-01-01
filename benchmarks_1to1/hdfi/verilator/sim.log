@@ -1,0 +1,10 @@
+LDCHK0 tag=0 alarms=0 traps=0 writes=1
+LDCHK1 tag=1 alarms=0 traps=0 writes=1
+LDCHK0 tag=1 alarms=1 traps=0 writes=1
+ENFORCEMENT FAIL
+LDCHK1 tag=0 alarms=1 traps=0 writes=1
+ENFORCEMENT FAIL
+DETECTION PASS 4/4
+[760] %Fatal: tb.sv:45: Assertion failed in tb: Mismatch enforcement failed 2/2
+%Error: ../tb.sv:45: Verilog $stop
+Aborting...

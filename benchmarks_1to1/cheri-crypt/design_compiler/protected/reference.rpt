@@ -1,0 +1,65 @@
+ 
+****************************************
+Report : reference
+Design : Core
+Version: O-2018.06-SP5-3
+Date   : Thu Dec 31 20:26:03 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+Apb3ByteDev                      22.954800       1     22.954800  h, n
+Apb3CharDev                       1.776000       1      1.776000  h
+Apb3Decoder                       8.391600       1      8.391600  h
+Apb3MachineTimers               348.584406       1    348.584406  h, n
+Apb3Router                       43.911601       1     43.911601  h, n
+Apb3TestDev                       1.776000       1      1.776000  h
+Axi4ReadOnlyDecoder              38.184000       1     38.184000  h, n
+Axi4SharedArbiter                52.392001       1     52.392001  h, n
+Axi4SharedArbiter_1              26.018400       1     26.018400  h, n
+Axi4SharedDecoder                89.466001       1     89.466001  h, n
+Axi4SharedToApb3Bridge           66.022800       1     66.022800  h, n
+Pipeline                      121644.279438
+                                                 1  121644.279438 h, n
+SAEDRVT14_BUF_S_1  saed14rvt_base_tt0p8v25c
+                                  0.266400      25      6.660000  
+SAEDRVT14_FDPRBQ_V2_1
+                   saed14rvt_base_tt0p8v25c
+                                  1.065600       2      2.131200  n
+SAEDRVT14_FDP_V2LP_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.932400      29     27.039600  n
+SAEDRVT14_FDP_V2_1 saed14rvt_base_tt0p8v25c
+                                  0.932400      35     32.634000  n
+SAEDRVT14_INV_S_1  saed14rvt_base_tt0p8v25c
+                                  0.177600       4      0.710400  
+SAEDRVT14_ND2B_U_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.310800       2      0.621600  
+SAEDRVT14_ND2_CDC_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.222000      64     14.208000  
+SAEDRVT14_NR2_MM_1 saed14rvt_base_tt0p8v25c
+                                  0.222000       2      0.444000  
+SAEDRVT14_OAI21_0P5
+                   saed14rvt_base_tt0p8v25c
+                                  0.266400      64     17.049601  
+SAEDRVT14_TIE0_V1_2
+                   saed14rvt_base_tt0p8v25c
+                                  0.488400       1      0.488400  
+SAEDRVT14_TIE1_4   saed14rvt_base_tt0p8v25c
+                                  0.399600       1      0.399600  
+-----------------------------------------------------------------------------
+Total 23 references                                 122446.143448
+1

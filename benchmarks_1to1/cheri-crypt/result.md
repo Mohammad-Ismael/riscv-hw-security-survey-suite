@@ -2,6 +2,20 @@
 
 **Partial reproduction.** The unencrypted control completes in both simulators. Encrypted seal and invoke completes under Verilator and zero-initialized VCS, but times out under default VCS. Do not claim unconditional parity.
 
+## Published comparison
+
+Jackson et al., Section 5.2 (PDF p. 16), report **626 additional cycles** relative to 17 unencrypted cycles for their seal-and-invoke example with 32-byte batches. Table 4 (PDF p. 19) gives these FPGA results including 128 KiB of memory.
+
+| FPGA metric | CHERI-Proteus | CHERI-Crypt-Proteus |
+|---|---:|---:|
+| LUTs | 7,790 | 25,512 |
+| Flip-flops | 3,905 | 15,831 |
+| BRAMs | 32 | 32 |
+| Maximum frequency | 63 MHz | 57 MHz |
+| Estimated dynamic power | 143 mW | 257 mW |
+
+The FPGA resources and dynamic power are separate from our RAM-excluded ASIC estimates. The simulation control disables the permission on the protected core. Synthesis instead compares two elaborated designs.
+
 ## Experimental scope
 
 - [TCHES 2025 paper](../../Papers/CHERI-Crypt%20Transparent%20Memory%20Encryption%20on%20Capability%20Architectures.pdf), pp. 268–292, DOI 10.46586/tches.v2025.i2.268-292. See sections 5.2 and 5.2.4.
@@ -20,11 +34,33 @@
 
 Both passing encrypted runs returned 0x5a and stored 0xb625dc8b at the first code word. The control left 0x05a00e13 unchanged and made no writes to these regions. The initialization sweep suggests sensitivity to initial state. The specific RTL cause is unresolved. A VCS process status of zero also accompanied fatal assertions. Interpret the PASS and timeout lines.
 
+### Extended Verilator 5.055 checks
+
+After generation, run [bash verilator/run_extended.sh](verilator/run_extended.sh). The [extended harness](tb_extended.sv) uses the protected core in both modes and the same single-outstanding model. [All 12 cases passed](verilator/extended.log): three marker/data variants, two modes and two address-channel schedules. Markers were 0x5a, 0x155 and 0x3ff. In the latter two variants the input data words also vary by address.
+
+| AXI address acceptance | Control cycles | Encrypted cycles |
+|---|---:|---:|
+| Original | 91 | 557 |
+| Blocked every third cycle | 130 | 712 |
+
+Each run returned its requested marker and read the code base. Controls issued no external writes. Each encrypted run wrote every word of the allocated code and data regions (16 and 32 words including metadata) exactly once with full strobes, changed the first instruction in external memory and issued no writes outside these regions. These checks cover execution and write coverage only. They do not test confidentiality, authentication or the cause of the archived VCS timeout.
+
 ## Synthesis
 
 | Yosys 0.71+211 hierarchy total | CHERI-Proteus | CHERI-Crypt | Change |
 |---|---:|---:|---:|
 | Generic cells | 87,497 | 240,302 | +174.64% |
+
+Archived [base](design_compiler/base/) and [protected](design_compiler/protected/) reports, SAED 14 nm RVT, 100 MHz, zero external delays:
+
+| Quantity | Base | Protected | Change |
+|---|---:|---:|---:|
+| Cell area (um^2) | 44,154.912522 | 122,446.143448 | +177.31% |
+| kGE (area / 310.8) | 142.07 | 393.97 | +177.31% |
+| Worst reported slack (ns) | 0.00 | 0.00 | 0.00 |
+| Estimated total power (mW) | 3.7051 | 9.2329 | +149.19% |
+
+[Base](yosys/base.log.gz) and [protected](yosys/protected.log.gz) Yosys logs are gzip compressed. [Checksums](yosys/hashes.txt) refer to the original uncompressed files and archived reports. The protected log includes undriven-signal warnings. Their connection to the timeout has not been established.
 
 [prepare.py](prepare.py) includes the upstream sim/gfm128_16.v multiplier in both protected tool flows. Simulation and Yosys use the generated memory initializers. For DC, the script converts read-only lookup tables to case functions, drops writable memory initialization and groups writes to each array into one clocked process in source order. Concurrent writes to the same address may have different priority. This is an ASIC estimate with unspecified writable memory power-up state. No netlist equivalence is claimed. The DC input RTL also passed both zero-initialized VCS programs. With all ones it timed out before any encrypted writes, unlike the initialized-memory simulation RTL.
 

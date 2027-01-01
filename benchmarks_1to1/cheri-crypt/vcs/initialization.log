@@ -1,0 +1,48 @@
+full init=0 mode=0 status=0
+mode=0 cycles=91 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS
+full init=0 mode=1 status=0
+mode=1 cycles=557 marker=0000005a code_writes=16 data_writes=32 code0=b625dc8b
+PASS
+full init=1 mode=0 status=0
+mode=0 cycles=91 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS
+full init=1 mode=1 status=0
+Fatal: "../../tb.sv", 65: tb: at time 200095000 ps
+timeout cw=16 dw=32 last address=00000
+full init=42 mode=0 status=0
+mode=0 cycles=91 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS
+full init=42 mode=1 status=0
+Fatal: "../../tb.sv", 65: tb: at time 200095000 ps
+timeout cw=16 dw=32 last address=00000
+full init=123 mode=0 status=0
+mode=0 cycles=91 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS
+full init=123 mode=1 status=0
+Fatal: "../../tb.sv", 65: tb: at time 200095000 ps
+timeout cw=16 dw=32 last address=00000
+dc init=0 mode=0 status=0
+mode=0 cycles=91 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS
+dc init=0 mode=1 status=0
+mode=1 cycles=557 marker=0000005a code_writes=16 data_writes=32 code0=b625dc8b
+PASS
+dc init=1 mode=0 status=0
+mode=0 cycles=91 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS
+dc init=1 mode=1 status=0
+Fatal: "../../tb.sv", 65: tb: at time 200095000 ps
+timeout cw=0 dw=0 last address=1ffff
+dc init=42 mode=0 status=0
+mode=0 cycles=91 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS
+dc init=42 mode=1 status=0
+Fatal: "../../tb.sv", 65: tb: at time 200095000 ps
+timeout cw=16 dw=32 last address=00000
+dc init=123 mode=0 status=0
+mode=0 cycles=91 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS
+dc init=123 mode=1 status=0
+Fatal: "../../tb.sv", 65: tb: at time 200095000 ps
+timeout cw=16 dw=32 last address=00000

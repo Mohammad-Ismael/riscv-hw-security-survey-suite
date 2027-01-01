@@ -1,0 +1,1996 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : Core
+Version: O-2018.06-SP5-3
+Date   : Thu Dec 31 20:42:38 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: pipeline/pipelineRegs_ID_1/reg_ALU_OP_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Core               70000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00 #     0.00 r
+  pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]/Q (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.07       0.07 f
+  pipeline/pipelineRegs_MEM_1/out_RS1[3] (PipelineRegs_MEM)
+                                                          0.00       0.07 f
+  pipeline/writeback/in_RS1[3] (Stage_WB)                 0.00       0.07 f
+  pipeline/writeback/U20/X (SAEDRVT14_INV_S_1)            0.05       0.13 r
+  pipeline/writeback/U50/X (SAEDRVT14_ND2_CDC_4)          0.02       0.14 f
+  pipeline/writeback/U49/X (SAEDRVT14_OR3_4)              0.03       0.17 f
+  pipeline/writeback/U51/X (SAEDRVT14_NR2_MM_8)           0.01       0.18 r
+  pipeline/writeback/U64/X (SAEDRVT14_OAI21_0P5)          0.03       0.21 f
+  pipeline/writeback/U21/X (SAEDRVT14_AN2_MM_1)           0.10       0.30 f
+  pipeline/writeback/U43/X (SAEDRVT14_NR2_MM_4)           0.08       0.38 r
+  pipeline/writeback/U283/X (SAEDRVT14_BUF_S_1)           0.10       0.48 r
+  pipeline/writeback/U314/X (SAEDRVT14_NR2_MM_1)          0.06       0.54 f
+  pipeline/writeback/CsrFile_csrIo_wid[7] (Stage_WB)      0.00       0.54 f
+  pipeline/CsrFile/io_wid[7] (CsrFile)                    0.00       0.54 f
+  pipeline/CsrFile/U246/X (SAEDRVT14_OR3_1)               0.03       0.57 f
+  pipeline/CsrFile/U37/X (SAEDRVT14_OR4_2)                0.03       0.61 f
+  pipeline/CsrFile/U247/X (SAEDRVT14_NR2_MM_1)            0.06       0.66 r
+  pipeline/CsrFile/U201/X (SAEDRVT14_OAI21_0P5)           0.07       0.73 f
+  pipeline/CsrFile/U25/X (SAEDRVT14_OAI21_3)              0.02       0.76 r
+  pipeline/CsrFile/U243/X (SAEDRVT14_AN4_1)               0.03       0.79 r
+  pipeline/CsrFile/U5/X (SAEDRVT14_OAI22_3)               0.02       0.81 f
+  pipeline/CsrFile/io_error (CsrFile)                     0.00       0.81 f
+  pipeline/writeback/CsrFile_csrIo_error (Stage_WB)       0.00       0.81 f
+  pipeline/writeback/U59/X (SAEDRVT14_AO221_4)            0.04       0.85 f
+  pipeline/writeback/U8/X (SAEDRVT14_NR2_MM_4)            0.04       0.88 r
+  pipeline/writeback/U62/X (SAEDRVT14_NR2_MM_8)           0.02       0.90 f
+  pipeline/writeback/U54/X (SAEDRVT14_NR2_MM_10)          0.01       0.91 r
+  pipeline/writeback/U25/X (SAEDRVT14_INV_S_1)            0.02       0.93 f
+  pipeline/writeback/arbitration_jumpRequested (Stage_WB)
+                                                          0.00       0.93 f
+  pipeline/U9996/X (SAEDRVT14_ND2_CDC_0P5)                0.06       0.99 r
+  pipeline/U191/X (SAEDRVT14_AN3_2)                       0.11       1.10 r
+  pipeline/memory/arbitration_isValid (Stage_MEM)         0.00       1.10 r
+  pipeline/memory/U830/X (SAEDRVT14_ND2_CDC_0P5)          0.10       1.20 f
+  pipeline/memory/U361/X (SAEDRVT14_AN2_4)                0.03       1.22 f
+  pipeline/memory/U1031/X (SAEDRVT14_AO21B_0P5)           0.02       1.25 r
+  pipeline/memory/arbitration_rs1Needed (Stage_MEM)       0.00       1.25 r
+  pipeline/U1396/X (SAEDRVT14_ND2_MM_2)                   0.02       1.27 f
+  pipeline/U10178/X (SAEDRVT14_INV_S_1)                   0.03       1.30 r
+  pipeline/U291/X (SAEDRVT14_AOI21_6)                     0.02       1.32 f
+  pipeline/U290/X (SAEDRVT14_AOI21_V1_6)                  0.01       1.33 r
+  pipeline/U175/X (SAEDRVT14_OR3_1)                       0.03       1.36 r
+  pipeline/U165/X (SAEDRVT14_BUF_S_1)                     0.03       1.39 r
+  pipeline/U1292/X (SAEDRVT14_BUF_UCDC_0P5)               0.07       1.46 r
+  pipeline/U9764/X (SAEDRVT14_INV_S_1)                    0.06       1.52 f
+  pipeline/U81/X (SAEDRVT14_INV_S_1)                      0.10       1.62 r
+  pipeline/U100/X (SAEDRVT14_AO21_1)                      0.06       1.69 r
+  pipeline/memory/in_CS1_DATA_offset[0] (Stage_MEM)       0.00       1.69 r
+  pipeline/memory/r415/B[0] (Stage_MEM_DW01_add_3)        0.00       1.69 r
+  pipeline/memory/r415/U2/X (SAEDRVT14_EO2_1)             0.04       1.73 f
+  pipeline/memory/r415/SUM[0] (Stage_MEM_DW01_add_3)      0.00       1.73 f
+  pipeline/memory/U740/X (SAEDRVT14_INV_S_1)              0.04       1.76 r
+  pipeline/memory/U115/X (SAEDRVT14_OAI21_0P5)            0.05       1.82 f
+  pipeline/memory/add_24061_aco/B[0] (Stage_MEM_DW01_add_7)
+                                                          0.00       1.82 f
+  pipeline/memory/add_24061_aco/U2/X (SAEDRVT14_EO2_1)
+                                                          0.08       1.90 f
+  pipeline/memory/add_24061_aco/SUM[0] (Stage_MEM_DW01_add_7)
+                                                          0.00       1.90 f
+  pipeline/memory/U121/X (SAEDRVT14_NR2_MM_3)             0.04       1.94 r
+  pipeline/memory/U530/X (SAEDRVT14_BUF_S_1)              0.08       2.02 r
+  pipeline/memory/U133/X (SAEDRVT14_OA22_2)               0.07       2.09 r
+  pipeline/memory/U108/X (SAEDRVT14_ND2_CDC_0P5)          0.04       2.13 f
+  pipeline/memory/U529/X (SAEDRVT14_BUF_S_1)              0.06       2.19 f
+  pipeline/memory/U145/X (SAEDRVT14_NR2_MM_4)             0.04       2.23 r
+  pipeline/memory/U528/X (SAEDRVT14_INV_S_1)              0.04       2.27 f
+  pipeline/memory/U704/X (SAEDRVT14_ND2_CDC_0P5)          0.03       2.30 r
+  pipeline/memory/arbitration_rs2Needed (Stage_MEM)       0.00       2.30 r
+  pipeline/U10175/X (SAEDRVT14_ND2_CDC_0P5)               0.04       2.34 f
+  pipeline/U1380/X (SAEDRVT14_OR3_4)                      0.03       2.37 f
+  pipeline/U10181/X (SAEDRVT14_OAI22_1)                   0.02       2.39 r
+  pipeline/U10180/X (SAEDRVT14_AO21_1)                    0.03       2.42 r
+  pipeline/U96/X (SAEDRVT14_OR2_MM_2)                     0.04       2.46 r
+  pipeline/memory/arbitration_isStalled (Stage_MEM)       0.00       2.46 r
+  pipeline/memory/U51/X (SAEDRVT14_NR2_MM_6)              0.02       2.47 f
+  pipeline/memory/U680/X (SAEDRVT14_BUF_S_1)              0.03       2.50 f
+  pipeline/memory/U154/X (SAEDRVT14_INV_S_1)              0.11       2.61 r
+  pipeline/memory/U152/X (SAEDRVT14_OAI21_0P5)            0.06       2.67 f
+  pipeline/memory/U15/X (SAEDRVT14_BUF_10)                0.03       2.70 f
+  pipeline/memory/U18/X (SAEDRVT14_BUF_ECO_3)             0.10       2.80 f
+  pipeline/memory/U883/X (SAEDRVT14_AO22_0P5)             0.07       2.88 f
+  pipeline/memory/add_22787/B[1] (Stage_MEM_DW01_add_2)
+                                                          0.00       2.88 f
+  pipeline/memory/add_22787/U1_1/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       2.91 f
+  pipeline/memory/add_22787/U1_2/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       2.95 f
+  pipeline/memory/add_22787/U1_3/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       2.98 f
+  pipeline/memory/add_22787/U1_4/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.00 f
+  pipeline/memory/add_22787/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.03 f
+  pipeline/memory/add_22787/U1_6/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.06 f
+  pipeline/memory/add_22787/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.09 f
+  pipeline/memory/add_22787/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.13 f
+  pipeline/memory/add_22787/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.16 f
+  pipeline/memory/add_22787/U1_10/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.18 f
+  pipeline/memory/add_22787/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.22 f
+  pipeline/memory/add_22787/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.25 f
+  pipeline/memory/add_22787/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.29 f
+  pipeline/memory/add_22787/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.32 f
+  pipeline/memory/add_22787/U1_15/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.36 f
+  pipeline/memory/add_22787/U1_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.39 f
+  pipeline/memory/add_22787/U1_17/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.43 f
+  pipeline/memory/add_22787/U1_18/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.46 f
+  pipeline/memory/add_22787/U1_19/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.50 f
+  pipeline/memory/add_22787/U1_20/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.53 f
+  pipeline/memory/add_22787/U1_21/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.57 f
+  pipeline/memory/add_22787/U1_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.60 f
+  pipeline/memory/add_22787/U1_23/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.64 f
+  pipeline/memory/add_22787/U1_24/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.67 f
+  pipeline/memory/add_22787/U1_25/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.71 f
+  pipeline/memory/add_22787/U1_26/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.74 f
+  pipeline/memory/add_22787/U1_27/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.78 f
+  pipeline/memory/add_22787/U1_28/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.06       3.84 r
+  pipeline/memory/add_22787/SUM[28] (Stage_MEM_DW01_add_2)
+                                                          0.00       3.84 r
+  pipeline/memory/U1293/X (SAEDRVT14_AO221_0P5)           0.04       3.88 r
+  pipeline/memory/U330/X (SAEDRVT14_OA221_2)              0.03       3.91 r
+  pipeline/memory/U1294/X (SAEDRVT14_AO221_0P5)           0.03       3.94 r
+  pipeline/memory/U1295/X (SAEDRVT14_OAI21_0P5)           0.03       3.97 f
+  pipeline/memory/U1296/X (SAEDRVT14_AO21B_0P5)           0.03       4.00 r
+  pipeline/memory/U1297/X (SAEDRVT14_OAI21_0P5)           0.04       4.03 f
+  pipeline/memory/U190/X (SAEDRVT14_OAI21_V1_4)           0.02       4.05 r
+  pipeline/memory/U322/X (SAEDRVT14_AOI21_4)              0.02       4.07 f
+  pipeline/memory/U191/X (SAEDRVT14_OAI21_V1_8)           0.02       4.10 r
+  pipeline/memory/U25/X (SAEDRVT14_ND2_MM_12)             0.02       4.11 f
+  pipeline/memory/U24/X (SAEDRVT14_AN3_0P5)               0.04       4.15 f
+  pipeline/memory/U21/X (SAEDRVT14_INV_4)                 0.02       4.16 r
+  pipeline/memory/U22/X (SAEDRVT14_INV_S_4)               0.01       4.17 f
+  pipeline/memory/U119/X (SAEDRVT14_NR2_MM_1)             0.02       4.19 r
+  pipeline/memory/U502/X (SAEDRVT14_BUF_S_1)              0.03       4.22 r
+  pipeline/memory/U120/X (SAEDRVT14_INV_2)                0.03       4.25 f
+  pipeline/memory/U449/X (SAEDRVT14_INV_S_1)              0.11       4.36 r
+  pipeline/memory/U122/X (SAEDRVT14_ND2B_1P5)             0.06       4.42 f
+  pipeline/memory/out_HAS_TRAPPED (Stage_MEM)             0.00       4.42 f
+  pipeline/U310/X (SAEDRVT14_AO21B_0P5)                   0.04       4.46 f
+  pipeline/U508/X (SAEDRVT14_INV_S_4)                     0.02       4.48 r
+  pipeline/U1370/X (SAEDRVT14_AN3_4)                      0.03       4.51 r
+  pipeline/execute/arbitration_isValid (Stage_EX)         0.00       4.51 r
+  pipeline/execute/U171/X (SAEDRVT14_INV_2)               0.02       4.53 f
+  pipeline/execute/U362/X (SAEDRVT14_INV_S_0P5)           0.11       4.65 r
+  pipeline/execute/U133/X (SAEDRVT14_ND2_CDC_0P5)         0.10       4.74 f
+  pipeline/execute/U345/X (SAEDRVT14_INV_S_1)             0.05       4.79 r
+  pipeline/execute/U1164/X (SAEDRVT14_NR2_MM_6)           0.01       4.80 f
+  pipeline/execute/U338/X (SAEDRVT14_OAI21_0P5)           0.03       4.83 r
+  pipeline/execute/U1163/X (SAEDRVT14_OR4_2)              0.04       4.87 r
+  pipeline/execute/arbitration_rs1Needed (Stage_EX)       0.00       4.87 r
+  pipeline/U9997/X (SAEDRVT14_INV_S_1)                    0.05       4.92 f
+  pipeline/U10176/X (SAEDRVT14_OAI21_0P5)                 0.05       4.97 r
+  pipeline/U285/X (SAEDRVT14_AOI21_8)                     0.04       5.01 f
+  pipeline/U27/X (SAEDRVT14_BUF_20)                       0.03       5.03 f
+  pipeline/U31/X (SAEDRVT14_INV_6)                        0.05       5.08 r
+  pipeline/U88/X (SAEDRVT14_ND2_CDC_0P5)                  0.04       5.12 f
+  pipeline/U87/X (SAEDRVT14_OAI21_3)                      0.07       5.18 r
+  pipeline/execute/in_CS1_DATA_base[1] (Stage_EX)         0.00       5.18 r
+  pipeline/execute/U3151/X (SAEDRVT14_BUF_S_1)            0.09       5.27 r
+  pipeline/execute/r1403/A[1] (Stage_EX_DW01_add_12)      0.00       5.27 r
+  pipeline/execute/r1403/U1_1/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.06       5.34 r
+  pipeline/execute/r1403/U1_2/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       5.37 r
+  pipeline/execute/r1403/U1_3/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       5.39 r
+  pipeline/execute/r1403/U1_4/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       5.43 r
+  pipeline/execute/r1403/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.46 r
+  pipeline/execute/r1403/U1_6/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.50 r
+  pipeline/execute/r1403/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.53 r
+  pipeline/execute/r1403/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.57 r
+  pipeline/execute/r1403/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.61 r
+  pipeline/execute/r1403/U1_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.64 r
+  pipeline/execute/r1403/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.68 r
+  pipeline/execute/r1403/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.71 r
+  pipeline/execute/r1403/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.75 r
+  pipeline/execute/r1403/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.78 r
+  pipeline/execute/r1403/U1_15/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.82 r
+  pipeline/execute/r1403/U1_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.86 r
+  pipeline/execute/r1403/U1_17/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.89 r
+  pipeline/execute/r1403/U1_18/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.93 r
+  pipeline/execute/r1403/U1_19/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.97 r
+  pipeline/execute/r1403/U1_20/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.00 r
+  pipeline/execute/r1403/U1_21/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.04 r
+  pipeline/execute/r1403/U1_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.07 r
+  pipeline/execute/r1403/U1_23/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.11 r
+  pipeline/execute/r1403/U1_24/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.15 r
+  pipeline/execute/r1403/U1_25/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.18 r
+  pipeline/execute/r1403/U1_26/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.22 r
+  pipeline/execute/r1403/U1_27/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.26 r
+  pipeline/execute/r1403/U1_28/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.29 r
+  pipeline/execute/r1403/U1_29/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.33 r
+  pipeline/execute/r1403/U1_30/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.12       6.45 f
+  pipeline/execute/r1403/SUM[30] (Stage_EX_DW01_add_12)
+                                                          0.00       6.45 f
+  pipeline/execute/U105/X (SAEDRVT14_INV_S_1)             0.06       6.51 r
+  pipeline/execute/U5576/X (SAEDRVT14_AO221_0P5)          0.05       6.56 r
+  pipeline/execute/U5577/X (SAEDRVT14_OAI21_0P5)          0.03       6.58 f
+  pipeline/execute/U5578/X (SAEDRVT14_AO21B_0P5)          0.03       6.61 r
+  pipeline/execute/U5579/X (SAEDRVT14_OAI21_0P5)          0.05       6.67 f
+  pipeline/execute/U142/X (SAEDRVT14_NR2_MM_3)            0.04       6.71 r
+  pipeline/execute/U134/X (SAEDRVT14_ND2_CDC_0P5)         0.05       6.76 f
+  pipeline/execute/U198/X (SAEDRVT14_BUF_8)               0.04       6.80 f
+  pipeline/execute/U1871/X (SAEDRVT14_INV_S_1)            0.10       6.90 r
+  pipeline/execute/U130/X (SAEDRVT14_ND2_CDC_4)           0.05       6.95 f
+  pipeline/execute/U1756/X (SAEDRVT14_BUF_S_1)            0.03       6.98 f
+  pipeline/execute/U92/X (SAEDRVT14_BUF_S_1)              0.03       7.00 f
+  pipeline/execute/U1692/X (SAEDRVT14_BUF_S_1)            0.03       7.03 f
+  pipeline/execute/U107/X (SAEDRVT14_BUF_S_1)             0.03       7.06 f
+  pipeline/execute/U1639/X (SAEDRVT14_BUF_S_1)            0.03       7.08 f
+  pipeline/execute/U166/X (SAEDRVT14_BUF_S_1)             0.03       7.11 f
+  pipeline/execute/U236/X (SAEDRVT14_INV_S_1)             0.10       7.21 r
+  pipeline/execute/U56/X (SAEDRVT14_OAI22_4)              0.08       7.29 f
+  pipeline/execute/add_30254/A[2] (Stage_EX_DW01_add_5)
+                                                          0.00       7.29 f
+  pipeline/execute/add_30254/U1_2/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.06       7.35 f
+  pipeline/execute/add_30254/U1_3/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       7.38 f
+  pipeline/execute/add_30254/U1_4/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.42 f
+  pipeline/execute/add_30254/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.45 f
+  pipeline/execute/add_30254/U1_6/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.49 f
+  pipeline/execute/add_30254/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.52 f
+  pipeline/execute/add_30254/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.56 f
+  pipeline/execute/add_30254/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.60 f
+  pipeline/execute/add_30254/U1_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.64 f
+  pipeline/execute/add_30254/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.67 f
+  pipeline/execute/add_30254/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.71 f
+  pipeline/execute/add_30254/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.74 f
+  pipeline/execute/add_30254/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.78 f
+  pipeline/execute/add_30254/U1_15/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.08       7.86 r
+  pipeline/execute/add_30254/SUM[15] (Stage_EX_DW01_add_5)
+                                                          0.00       7.86 r
+  pipeline/execute/add_26084/A[15] (Stage_EX_DW01_add_4)
+                                                          0.00       7.86 r
+  pipeline/execute/add_26084/U34/X (SAEDRVT14_AN2_MM_1)
+                                                          0.04       7.90 r
+  pipeline/execute/add_26084/U24/X (SAEDRVT14_AN2_MM_1)
+                                                          0.03       7.93 r
+  pipeline/execute/add_26084/U35/X (SAEDRVT14_AN2_MM_1)
+                                                          0.03       7.97 r
+  pipeline/execute/add_26084/U46/X (SAEDRVT14_EO2_1)      0.04       8.01 f
+  pipeline/execute/add_26084/SUM[18] (Stage_EX_DW01_add_4)
+                                                          0.00       8.01 f
+  pipeline/execute/U71/X (SAEDRVT14_INV_S_1)              0.03       8.03 r
+  pipeline/execute/U5800/X (SAEDRVT14_AO221_0P5)          0.04       8.07 r
+  pipeline/execute/U5801/X (SAEDRVT14_OA221_U_0P5)        0.04       8.11 r
+  pipeline/execute/U5802/X (SAEDRVT14_AO221_0P5)          0.03       8.14 r
+  pipeline/execute/U5803/X (SAEDRVT14_OA221_U_0P5)        0.04       8.18 r
+  pipeline/execute/U334/X (SAEDRVT14_AO221_2)             0.02       8.20 r
+  pipeline/execute/U5804/X (SAEDRVT14_OA221_U_0P5)        0.04       8.24 r
+  pipeline/execute/U5805/X (SAEDRVT14_AO221_0P5)          0.03       8.27 r
+  pipeline/execute/U5806/X (SAEDRVT14_OA221_U_0P5)        0.04       8.31 r
+  pipeline/execute/U5807/X (SAEDRVT14_AO221_0P5)          0.03       8.34 r
+  pipeline/execute/U5808/X (SAEDRVT14_OA221_U_0P5)        0.04       8.38 r
+  pipeline/execute/U94/X (SAEDRVT14_AO221_0P5)            0.03       8.41 r
+  pipeline/execute/U5809/X (SAEDRVT14_OA221_U_0P5)        0.04       8.45 r
+  pipeline/execute/U5810/X (SAEDRVT14_AO221_0P5)          0.03       8.48 r
+  pipeline/execute/U5811/X (SAEDRVT14_OAI21_0P5)          0.03       8.51 f
+  pipeline/execute/U5812/X (SAEDRVT14_AO21B_0P5)          0.03       8.54 r
+  pipeline/execute/U5813/X (SAEDRVT14_OAI21_0P5)          0.05       8.59 f
+  pipeline/execute/U842/X (SAEDRVT14_OR3_4)               0.03       8.62 f
+  pipeline/execute/U819/X (SAEDRVT14_ND2B_4)              0.04       8.67 f
+  pipeline/execute/U667/X (SAEDRVT14_OAI21_V1_8)          0.02       8.68 r
+  pipeline/execute/U60/X (SAEDRVT14_OAI21_V1_4)           0.02       8.71 f
+  pipeline/execute/U2521/X (SAEDRVT14_INV_S_1)            0.06       8.76 r
+  pipeline/execute/U128/X (SAEDRVT14_ND2_CDC_0P5)         0.03       8.80 f
+  pipeline/execute/U5514/X (SAEDRVT14_AO22_0P5)           0.04       8.84 f
+  pipeline/execute/U5515/X (SAEDRVT14_AO221_0P5)          0.04       8.87 f
+  pipeline/execute/U3005/X (SAEDRVT14_OA2BB2_V1_1)        0.03       8.90 r
+  pipeline/execute/U3003/X (SAEDRVT14_OAI311_1)           0.07       8.97 f
+  pipeline/execute/U234/X (SAEDRVT14_INV_S_1)             0.05       9.02 r
+  pipeline/execute/U1482/X (SAEDRVT14_ND2B_4)             0.04       9.06 f
+  pipeline/execute/out_HAS_TRAPPED (Stage_EX)             0.00       9.06 f
+  pipeline/U10177/X (SAEDRVT14_ND2_CDC_0P5)               0.04       9.09 r
+  pipeline/U1358/X (SAEDRVT14_AN4_8)                      0.03       9.13 r
+  pipeline/decode/arbitration_isValid (Stage_ID)          0.00       9.13 r
+  pipeline/decode/U4/X (SAEDRVT14_AN2B_MM_1)              0.03       9.16 r
+  pipeline/decode/arbitration_isDone (Stage_ID)           0.00       9.16 r
+  pipeline/pipelineRegs_ID_1/shift (PipelineRegs_ID)      0.00       9.16 r
+  pipeline/pipelineRegs_ID_1/U60/X (SAEDRVT14_BUF_S_1)
+                                                          0.03       9.19 r
+  pipeline/pipelineRegs_ID_1/U981/X (SAEDRVT14_BUF_S_1)
+                                                          0.13       9.32 r
+  pipeline/pipelineRegs_ID_1/U238/X (SAEDRVT14_BUF_S_1)
+                                                          0.17       9.49 r
+  pipeline/pipelineRegs_ID_1/U982/X (SAEDRVT14_BUF_S_1)
+                                                          0.05       9.54 r
+  pipeline/pipelineRegs_ID_1/U244/X (SAEDRVT14_BUF_S_1)
+                                                          0.15       9.69 r
+  pipeline/pipelineRegs_ID_1/U1048/X (SAEDRVT14_NR2_1)
+                                                          0.16       9.86 f
+  pipeline/pipelineRegs_ID_1/U116/X (SAEDRVT14_INV_S_1)
+                                                          0.07       9.93 r
+  pipeline/pipelineRegs_ID_1/U1764/X (SAEDRVT14_AO22_0P5)
+                                                          0.05       9.98 r
+  pipeline/pipelineRegs_ID_1/reg_ALU_OP_reg[0]/D (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00       9.98 r
+  data arrival time                                                  9.98
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  pipeline/pipelineRegs_ID_1/reg_ALU_OP_reg[0]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00      10.00 r
+  library setup time                                     -0.02       9.98
+  data required time                                                 9.98
+  --------------------------------------------------------------------------
+  data required time                                                 9.98
+  data arrival time                                                 -9.98
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: pipeline/pipelineRegs_ID_1/reg_ALU_OP_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Core               70000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00 #     0.00 r
+  pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]/Q (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.07       0.07 f
+  pipeline/pipelineRegs_MEM_1/out_RS1[3] (PipelineRegs_MEM)
+                                                          0.00       0.07 f
+  pipeline/writeback/in_RS1[3] (Stage_WB)                 0.00       0.07 f
+  pipeline/writeback/U20/X (SAEDRVT14_INV_S_1)            0.05       0.13 r
+  pipeline/writeback/U50/X (SAEDRVT14_ND2_CDC_4)          0.02       0.14 f
+  pipeline/writeback/U49/X (SAEDRVT14_OR3_4)              0.03       0.17 f
+  pipeline/writeback/U51/X (SAEDRVT14_NR2_MM_8)           0.01       0.18 r
+  pipeline/writeback/U64/X (SAEDRVT14_OAI21_0P5)          0.03       0.21 f
+  pipeline/writeback/U21/X (SAEDRVT14_AN2_MM_1)           0.10       0.30 f
+  pipeline/writeback/U43/X (SAEDRVT14_NR2_MM_4)           0.08       0.38 r
+  pipeline/writeback/U283/X (SAEDRVT14_BUF_S_1)           0.10       0.48 r
+  pipeline/writeback/U314/X (SAEDRVT14_NR2_MM_1)          0.06       0.54 f
+  pipeline/writeback/CsrFile_csrIo_wid[7] (Stage_WB)      0.00       0.54 f
+  pipeline/CsrFile/io_wid[7] (CsrFile)                    0.00       0.54 f
+  pipeline/CsrFile/U246/X (SAEDRVT14_OR3_1)               0.03       0.57 f
+  pipeline/CsrFile/U37/X (SAEDRVT14_OR4_2)                0.03       0.61 f
+  pipeline/CsrFile/U247/X (SAEDRVT14_NR2_MM_1)            0.06       0.66 r
+  pipeline/CsrFile/U201/X (SAEDRVT14_OAI21_0P5)           0.07       0.73 f
+  pipeline/CsrFile/U25/X (SAEDRVT14_OAI21_3)              0.02       0.76 r
+  pipeline/CsrFile/U243/X (SAEDRVT14_AN4_1)               0.03       0.79 r
+  pipeline/CsrFile/U5/X (SAEDRVT14_OAI22_3)               0.02       0.81 f
+  pipeline/CsrFile/io_error (CsrFile)                     0.00       0.81 f
+  pipeline/writeback/CsrFile_csrIo_error (Stage_WB)       0.00       0.81 f
+  pipeline/writeback/U59/X (SAEDRVT14_AO221_4)            0.04       0.85 f
+  pipeline/writeback/U8/X (SAEDRVT14_NR2_MM_4)            0.04       0.88 r
+  pipeline/writeback/U62/X (SAEDRVT14_NR2_MM_8)           0.02       0.90 f
+  pipeline/writeback/U54/X (SAEDRVT14_NR2_MM_10)          0.01       0.91 r
+  pipeline/writeback/U25/X (SAEDRVT14_INV_S_1)            0.02       0.93 f
+  pipeline/writeback/arbitration_jumpRequested (Stage_WB)
+                                                          0.00       0.93 f
+  pipeline/U9996/X (SAEDRVT14_ND2_CDC_0P5)                0.06       0.99 r
+  pipeline/U191/X (SAEDRVT14_AN3_2)                       0.11       1.10 r
+  pipeline/memory/arbitration_isValid (Stage_MEM)         0.00       1.10 r
+  pipeline/memory/U830/X (SAEDRVT14_ND2_CDC_0P5)          0.10       1.20 f
+  pipeline/memory/U361/X (SAEDRVT14_AN2_4)                0.03       1.22 f
+  pipeline/memory/U1031/X (SAEDRVT14_AO21B_0P5)           0.02       1.25 r
+  pipeline/memory/arbitration_rs1Needed (Stage_MEM)       0.00       1.25 r
+  pipeline/U1396/X (SAEDRVT14_ND2_MM_2)                   0.02       1.27 f
+  pipeline/U10178/X (SAEDRVT14_INV_S_1)                   0.03       1.30 r
+  pipeline/U291/X (SAEDRVT14_AOI21_6)                     0.02       1.32 f
+  pipeline/U290/X (SAEDRVT14_AOI21_V1_6)                  0.01       1.33 r
+  pipeline/U175/X (SAEDRVT14_OR3_1)                       0.03       1.36 r
+  pipeline/U165/X (SAEDRVT14_BUF_S_1)                     0.03       1.39 r
+  pipeline/U1292/X (SAEDRVT14_BUF_UCDC_0P5)               0.07       1.46 r
+  pipeline/U9764/X (SAEDRVT14_INV_S_1)                    0.06       1.52 f
+  pipeline/U81/X (SAEDRVT14_INV_S_1)                      0.10       1.62 r
+  pipeline/U100/X (SAEDRVT14_AO21_1)                      0.06       1.69 r
+  pipeline/memory/in_CS1_DATA_offset[0] (Stage_MEM)       0.00       1.69 r
+  pipeline/memory/r415/B[0] (Stage_MEM_DW01_add_3)        0.00       1.69 r
+  pipeline/memory/r415/U2/X (SAEDRVT14_EO2_1)             0.04       1.73 f
+  pipeline/memory/r415/SUM[0] (Stage_MEM_DW01_add_3)      0.00       1.73 f
+  pipeline/memory/U740/X (SAEDRVT14_INV_S_1)              0.04       1.76 r
+  pipeline/memory/U115/X (SAEDRVT14_OAI21_0P5)            0.05       1.82 f
+  pipeline/memory/add_24061_aco/B[0] (Stage_MEM_DW01_add_7)
+                                                          0.00       1.82 f
+  pipeline/memory/add_24061_aco/U2/X (SAEDRVT14_EO2_1)
+                                                          0.08       1.90 f
+  pipeline/memory/add_24061_aco/SUM[0] (Stage_MEM_DW01_add_7)
+                                                          0.00       1.90 f
+  pipeline/memory/U121/X (SAEDRVT14_NR2_MM_3)             0.04       1.94 r
+  pipeline/memory/U530/X (SAEDRVT14_BUF_S_1)              0.08       2.02 r
+  pipeline/memory/U133/X (SAEDRVT14_OA22_2)               0.07       2.09 r
+  pipeline/memory/U108/X (SAEDRVT14_ND2_CDC_0P5)          0.04       2.13 f
+  pipeline/memory/U529/X (SAEDRVT14_BUF_S_1)              0.06       2.19 f
+  pipeline/memory/U145/X (SAEDRVT14_NR2_MM_4)             0.04       2.23 r
+  pipeline/memory/U528/X (SAEDRVT14_INV_S_1)              0.04       2.27 f
+  pipeline/memory/U704/X (SAEDRVT14_ND2_CDC_0P5)          0.03       2.30 r
+  pipeline/memory/arbitration_rs2Needed (Stage_MEM)       0.00       2.30 r
+  pipeline/U10175/X (SAEDRVT14_ND2_CDC_0P5)               0.04       2.34 f
+  pipeline/U1380/X (SAEDRVT14_OR3_4)                      0.03       2.37 f
+  pipeline/U10181/X (SAEDRVT14_OAI22_1)                   0.02       2.39 r
+  pipeline/U10180/X (SAEDRVT14_AO21_1)                    0.03       2.42 r
+  pipeline/U96/X (SAEDRVT14_OR2_MM_2)                     0.04       2.46 r
+  pipeline/memory/arbitration_isStalled (Stage_MEM)       0.00       2.46 r
+  pipeline/memory/U51/X (SAEDRVT14_NR2_MM_6)              0.02       2.47 f
+  pipeline/memory/U680/X (SAEDRVT14_BUF_S_1)              0.03       2.50 f
+  pipeline/memory/U154/X (SAEDRVT14_INV_S_1)              0.11       2.61 r
+  pipeline/memory/U152/X (SAEDRVT14_OAI21_0P5)            0.06       2.67 f
+  pipeline/memory/U15/X (SAEDRVT14_BUF_10)                0.03       2.70 f
+  pipeline/memory/U18/X (SAEDRVT14_BUF_ECO_3)             0.10       2.80 f
+  pipeline/memory/U883/X (SAEDRVT14_AO22_0P5)             0.07       2.88 f
+  pipeline/memory/add_22787/B[1] (Stage_MEM_DW01_add_2)
+                                                          0.00       2.88 f
+  pipeline/memory/add_22787/U1_1/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       2.91 f
+  pipeline/memory/add_22787/U1_2/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       2.95 f
+  pipeline/memory/add_22787/U1_3/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       2.98 f
+  pipeline/memory/add_22787/U1_4/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.00 f
+  pipeline/memory/add_22787/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.03 f
+  pipeline/memory/add_22787/U1_6/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.06 f
+  pipeline/memory/add_22787/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.09 f
+  pipeline/memory/add_22787/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.13 f
+  pipeline/memory/add_22787/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.16 f
+  pipeline/memory/add_22787/U1_10/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.18 f
+  pipeline/memory/add_22787/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.22 f
+  pipeline/memory/add_22787/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.25 f
+  pipeline/memory/add_22787/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.29 f
+  pipeline/memory/add_22787/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.32 f
+  pipeline/memory/add_22787/U1_15/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.36 f
+  pipeline/memory/add_22787/U1_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.39 f
+  pipeline/memory/add_22787/U1_17/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.43 f
+  pipeline/memory/add_22787/U1_18/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.46 f
+  pipeline/memory/add_22787/U1_19/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.50 f
+  pipeline/memory/add_22787/U1_20/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.53 f
+  pipeline/memory/add_22787/U1_21/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.57 f
+  pipeline/memory/add_22787/U1_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.60 f
+  pipeline/memory/add_22787/U1_23/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.64 f
+  pipeline/memory/add_22787/U1_24/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.67 f
+  pipeline/memory/add_22787/U1_25/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.71 f
+  pipeline/memory/add_22787/U1_26/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.74 f
+  pipeline/memory/add_22787/U1_27/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.78 f
+  pipeline/memory/add_22787/U1_28/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.06       3.84 r
+  pipeline/memory/add_22787/SUM[28] (Stage_MEM_DW01_add_2)
+                                                          0.00       3.84 r
+  pipeline/memory/U1293/X (SAEDRVT14_AO221_0P5)           0.04       3.88 r
+  pipeline/memory/U330/X (SAEDRVT14_OA221_2)              0.03       3.91 r
+  pipeline/memory/U1294/X (SAEDRVT14_AO221_0P5)           0.03       3.94 r
+  pipeline/memory/U1295/X (SAEDRVT14_OAI21_0P5)           0.03       3.97 f
+  pipeline/memory/U1296/X (SAEDRVT14_AO21B_0P5)           0.03       4.00 r
+  pipeline/memory/U1297/X (SAEDRVT14_OAI21_0P5)           0.04       4.03 f
+  pipeline/memory/U190/X (SAEDRVT14_OAI21_V1_4)           0.02       4.05 r
+  pipeline/memory/U322/X (SAEDRVT14_AOI21_4)              0.02       4.07 f
+  pipeline/memory/U191/X (SAEDRVT14_OAI21_V1_8)           0.02       4.10 r
+  pipeline/memory/U25/X (SAEDRVT14_ND2_MM_12)             0.02       4.11 f
+  pipeline/memory/U24/X (SAEDRVT14_AN3_0P5)               0.04       4.15 f
+  pipeline/memory/U21/X (SAEDRVT14_INV_4)                 0.02       4.16 r
+  pipeline/memory/U22/X (SAEDRVT14_INV_S_4)               0.01       4.17 f
+  pipeline/memory/U119/X (SAEDRVT14_NR2_MM_1)             0.02       4.19 r
+  pipeline/memory/U502/X (SAEDRVT14_BUF_S_1)              0.03       4.22 r
+  pipeline/memory/U120/X (SAEDRVT14_INV_2)                0.03       4.25 f
+  pipeline/memory/U449/X (SAEDRVT14_INV_S_1)              0.11       4.36 r
+  pipeline/memory/U122/X (SAEDRVT14_ND2B_1P5)             0.06       4.42 f
+  pipeline/memory/out_HAS_TRAPPED (Stage_MEM)             0.00       4.42 f
+  pipeline/U310/X (SAEDRVT14_AO21B_0P5)                   0.04       4.46 f
+  pipeline/U508/X (SAEDRVT14_INV_S_4)                     0.02       4.48 r
+  pipeline/U1370/X (SAEDRVT14_AN3_4)                      0.03       4.51 r
+  pipeline/execute/arbitration_isValid (Stage_EX)         0.00       4.51 r
+  pipeline/execute/U171/X (SAEDRVT14_INV_2)               0.02       4.53 f
+  pipeline/execute/U362/X (SAEDRVT14_INV_S_0P5)           0.11       4.65 r
+  pipeline/execute/U133/X (SAEDRVT14_ND2_CDC_0P5)         0.10       4.74 f
+  pipeline/execute/U345/X (SAEDRVT14_INV_S_1)             0.05       4.79 r
+  pipeline/execute/U1164/X (SAEDRVT14_NR2_MM_6)           0.01       4.80 f
+  pipeline/execute/U338/X (SAEDRVT14_OAI21_0P5)           0.03       4.83 r
+  pipeline/execute/U1163/X (SAEDRVT14_OR4_2)              0.04       4.87 r
+  pipeline/execute/arbitration_rs1Needed (Stage_EX)       0.00       4.87 r
+  pipeline/U9997/X (SAEDRVT14_INV_S_1)                    0.05       4.92 f
+  pipeline/U10176/X (SAEDRVT14_OAI21_0P5)                 0.05       4.97 r
+  pipeline/U285/X (SAEDRVT14_AOI21_8)                     0.04       5.01 f
+  pipeline/U27/X (SAEDRVT14_BUF_20)                       0.03       5.03 f
+  pipeline/U31/X (SAEDRVT14_INV_6)                        0.05       5.08 r
+  pipeline/U88/X (SAEDRVT14_ND2_CDC_0P5)                  0.04       5.12 f
+  pipeline/U87/X (SAEDRVT14_OAI21_3)                      0.07       5.18 r
+  pipeline/execute/in_CS1_DATA_base[1] (Stage_EX)         0.00       5.18 r
+  pipeline/execute/U3151/X (SAEDRVT14_BUF_S_1)            0.09       5.27 r
+  pipeline/execute/r1403/A[1] (Stage_EX_DW01_add_12)      0.00       5.27 r
+  pipeline/execute/r1403/U1_1/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.06       5.34 r
+  pipeline/execute/r1403/U1_2/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       5.37 r
+  pipeline/execute/r1403/U1_3/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       5.39 r
+  pipeline/execute/r1403/U1_4/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       5.43 r
+  pipeline/execute/r1403/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.46 r
+  pipeline/execute/r1403/U1_6/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.50 r
+  pipeline/execute/r1403/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.53 r
+  pipeline/execute/r1403/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.57 r
+  pipeline/execute/r1403/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.61 r
+  pipeline/execute/r1403/U1_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.64 r
+  pipeline/execute/r1403/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.68 r
+  pipeline/execute/r1403/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.71 r
+  pipeline/execute/r1403/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.75 r
+  pipeline/execute/r1403/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.78 r
+  pipeline/execute/r1403/U1_15/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.82 r
+  pipeline/execute/r1403/U1_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.86 r
+  pipeline/execute/r1403/U1_17/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.89 r
+  pipeline/execute/r1403/U1_18/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.93 r
+  pipeline/execute/r1403/U1_19/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.97 r
+  pipeline/execute/r1403/U1_20/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.00 r
+  pipeline/execute/r1403/U1_21/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.04 r
+  pipeline/execute/r1403/U1_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.07 r
+  pipeline/execute/r1403/U1_23/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.11 r
+  pipeline/execute/r1403/U1_24/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.15 r
+  pipeline/execute/r1403/U1_25/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.18 r
+  pipeline/execute/r1403/U1_26/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.22 r
+  pipeline/execute/r1403/U1_27/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.26 r
+  pipeline/execute/r1403/U1_28/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.29 r
+  pipeline/execute/r1403/U1_29/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.33 r
+  pipeline/execute/r1403/U1_30/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.12       6.45 f
+  pipeline/execute/r1403/SUM[30] (Stage_EX_DW01_add_12)
+                                                          0.00       6.45 f
+  pipeline/execute/U105/X (SAEDRVT14_INV_S_1)             0.06       6.51 r
+  pipeline/execute/U5576/X (SAEDRVT14_AO221_0P5)          0.05       6.56 r
+  pipeline/execute/U5577/X (SAEDRVT14_OAI21_0P5)          0.03       6.58 f
+  pipeline/execute/U5578/X (SAEDRVT14_AO21B_0P5)          0.03       6.61 r
+  pipeline/execute/U5579/X (SAEDRVT14_OAI21_0P5)          0.05       6.67 f
+  pipeline/execute/U142/X (SAEDRVT14_NR2_MM_3)            0.04       6.71 r
+  pipeline/execute/U134/X (SAEDRVT14_ND2_CDC_0P5)         0.05       6.76 f
+  pipeline/execute/U198/X (SAEDRVT14_BUF_8)               0.04       6.80 f
+  pipeline/execute/U1871/X (SAEDRVT14_INV_S_1)            0.10       6.90 r
+  pipeline/execute/U130/X (SAEDRVT14_ND2_CDC_4)           0.05       6.95 f
+  pipeline/execute/U1756/X (SAEDRVT14_BUF_S_1)            0.03       6.98 f
+  pipeline/execute/U92/X (SAEDRVT14_BUF_S_1)              0.03       7.00 f
+  pipeline/execute/U1692/X (SAEDRVT14_BUF_S_1)            0.03       7.03 f
+  pipeline/execute/U107/X (SAEDRVT14_BUF_S_1)             0.03       7.06 f
+  pipeline/execute/U1639/X (SAEDRVT14_BUF_S_1)            0.03       7.08 f
+  pipeline/execute/U166/X (SAEDRVT14_BUF_S_1)             0.03       7.11 f
+  pipeline/execute/U236/X (SAEDRVT14_INV_S_1)             0.10       7.21 r
+  pipeline/execute/U56/X (SAEDRVT14_OAI22_4)              0.08       7.29 f
+  pipeline/execute/add_30254/A[2] (Stage_EX_DW01_add_5)
+                                                          0.00       7.29 f
+  pipeline/execute/add_30254/U1_2/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.06       7.35 f
+  pipeline/execute/add_30254/U1_3/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       7.38 f
+  pipeline/execute/add_30254/U1_4/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.42 f
+  pipeline/execute/add_30254/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.45 f
+  pipeline/execute/add_30254/U1_6/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.49 f
+  pipeline/execute/add_30254/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.52 f
+  pipeline/execute/add_30254/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.56 f
+  pipeline/execute/add_30254/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.60 f
+  pipeline/execute/add_30254/U1_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.64 f
+  pipeline/execute/add_30254/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.67 f
+  pipeline/execute/add_30254/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.71 f
+  pipeline/execute/add_30254/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.74 f
+  pipeline/execute/add_30254/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.78 f
+  pipeline/execute/add_30254/U1_15/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.08       7.86 r
+  pipeline/execute/add_30254/SUM[15] (Stage_EX_DW01_add_5)
+                                                          0.00       7.86 r
+  pipeline/execute/add_26084/A[15] (Stage_EX_DW01_add_4)
+                                                          0.00       7.86 r
+  pipeline/execute/add_26084/U34/X (SAEDRVT14_AN2_MM_1)
+                                                          0.04       7.90 r
+  pipeline/execute/add_26084/U24/X (SAEDRVT14_AN2_MM_1)
+                                                          0.03       7.93 r
+  pipeline/execute/add_26084/U35/X (SAEDRVT14_AN2_MM_1)
+                                                          0.03       7.97 r
+  pipeline/execute/add_26084/U46/X (SAEDRVT14_EO2_1)      0.04       8.01 f
+  pipeline/execute/add_26084/SUM[18] (Stage_EX_DW01_add_4)
+                                                          0.00       8.01 f
+  pipeline/execute/U71/X (SAEDRVT14_INV_S_1)              0.03       8.03 r
+  pipeline/execute/U5800/X (SAEDRVT14_AO221_0P5)          0.04       8.07 r
+  pipeline/execute/U5801/X (SAEDRVT14_OA221_U_0P5)        0.04       8.11 r
+  pipeline/execute/U5802/X (SAEDRVT14_AO221_0P5)          0.03       8.14 r
+  pipeline/execute/U5803/X (SAEDRVT14_OA221_U_0P5)        0.04       8.18 r
+  pipeline/execute/U334/X (SAEDRVT14_AO221_2)             0.02       8.20 r
+  pipeline/execute/U5804/X (SAEDRVT14_OA221_U_0P5)        0.04       8.24 r
+  pipeline/execute/U5805/X (SAEDRVT14_AO221_0P5)          0.03       8.27 r
+  pipeline/execute/U5806/X (SAEDRVT14_OA221_U_0P5)        0.04       8.31 r
+  pipeline/execute/U5807/X (SAEDRVT14_AO221_0P5)          0.03       8.34 r
+  pipeline/execute/U5808/X (SAEDRVT14_OA221_U_0P5)        0.04       8.38 r
+  pipeline/execute/U94/X (SAEDRVT14_AO221_0P5)            0.03       8.41 r
+  pipeline/execute/U5809/X (SAEDRVT14_OA221_U_0P5)        0.04       8.45 r
+  pipeline/execute/U5810/X (SAEDRVT14_AO221_0P5)          0.03       8.48 r
+  pipeline/execute/U5811/X (SAEDRVT14_OAI21_0P5)          0.03       8.51 f
+  pipeline/execute/U5812/X (SAEDRVT14_AO21B_0P5)          0.03       8.54 r
+  pipeline/execute/U5813/X (SAEDRVT14_OAI21_0P5)          0.05       8.59 f
+  pipeline/execute/U842/X (SAEDRVT14_OR3_4)               0.03       8.62 f
+  pipeline/execute/U819/X (SAEDRVT14_ND2B_4)              0.04       8.67 f
+  pipeline/execute/U667/X (SAEDRVT14_OAI21_V1_8)          0.02       8.68 r
+  pipeline/execute/U60/X (SAEDRVT14_OAI21_V1_4)           0.02       8.71 f
+  pipeline/execute/U2521/X (SAEDRVT14_INV_S_1)            0.06       8.76 r
+  pipeline/execute/U128/X (SAEDRVT14_ND2_CDC_0P5)         0.03       8.80 f
+  pipeline/execute/U5514/X (SAEDRVT14_AO22_0P5)           0.04       8.84 f
+  pipeline/execute/U5515/X (SAEDRVT14_AO221_0P5)          0.04       8.87 f
+  pipeline/execute/U3005/X (SAEDRVT14_OA2BB2_V1_1)        0.03       8.90 r
+  pipeline/execute/U3003/X (SAEDRVT14_OAI311_1)           0.07       8.97 f
+  pipeline/execute/U234/X (SAEDRVT14_INV_S_1)             0.05       9.02 r
+  pipeline/execute/U1482/X (SAEDRVT14_ND2B_4)             0.04       9.06 f
+  pipeline/execute/out_HAS_TRAPPED (Stage_EX)             0.00       9.06 f
+  pipeline/U10177/X (SAEDRVT14_ND2_CDC_0P5)               0.04       9.09 r
+  pipeline/U1358/X (SAEDRVT14_AN4_8)                      0.03       9.13 r
+  pipeline/decode/arbitration_isValid (Stage_ID)          0.00       9.13 r
+  pipeline/decode/U4/X (SAEDRVT14_AN2B_MM_1)              0.03       9.16 r
+  pipeline/decode/arbitration_isDone (Stage_ID)           0.00       9.16 r
+  pipeline/pipelineRegs_ID_1/shift (PipelineRegs_ID)      0.00       9.16 r
+  pipeline/pipelineRegs_ID_1/U60/X (SAEDRVT14_BUF_S_1)
+                                                          0.03       9.19 r
+  pipeline/pipelineRegs_ID_1/U981/X (SAEDRVT14_BUF_S_1)
+                                                          0.13       9.32 r
+  pipeline/pipelineRegs_ID_1/U238/X (SAEDRVT14_BUF_S_1)
+                                                          0.17       9.49 r
+  pipeline/pipelineRegs_ID_1/U982/X (SAEDRVT14_BUF_S_1)
+                                                          0.05       9.54 r
+  pipeline/pipelineRegs_ID_1/U244/X (SAEDRVT14_BUF_S_1)
+                                                          0.15       9.69 r
+  pipeline/pipelineRegs_ID_1/U1048/X (SAEDRVT14_NR2_1)
+                                                          0.16       9.86 f
+  pipeline/pipelineRegs_ID_1/U116/X (SAEDRVT14_INV_S_1)
+                                                          0.07       9.93 r
+  pipeline/pipelineRegs_ID_1/U1765/X (SAEDRVT14_AO22_0P5)
+                                                          0.05       9.98 r
+  pipeline/pipelineRegs_ID_1/reg_ALU_OP_reg[1]/D (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00       9.98 r
+  data arrival time                                                  9.98
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  pipeline/pipelineRegs_ID_1/reg_ALU_OP_reg[1]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00      10.00 r
+  library setup time                                     -0.02       9.98
+  data required time                                                 9.98
+  --------------------------------------------------------------------------
+  data required time                                                 9.98
+  data arrival time                                                 -9.98
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: pipeline/pipelineRegs_ID_1/reg_ALU_OP_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Core               70000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00 #     0.00 r
+  pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]/Q (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.07       0.07 f
+  pipeline/pipelineRegs_MEM_1/out_RS1[3] (PipelineRegs_MEM)
+                                                          0.00       0.07 f
+  pipeline/writeback/in_RS1[3] (Stage_WB)                 0.00       0.07 f
+  pipeline/writeback/U20/X (SAEDRVT14_INV_S_1)            0.05       0.13 r
+  pipeline/writeback/U50/X (SAEDRVT14_ND2_CDC_4)          0.02       0.14 f
+  pipeline/writeback/U49/X (SAEDRVT14_OR3_4)              0.03       0.17 f
+  pipeline/writeback/U51/X (SAEDRVT14_NR2_MM_8)           0.01       0.18 r
+  pipeline/writeback/U64/X (SAEDRVT14_OAI21_0P5)          0.03       0.21 f
+  pipeline/writeback/U21/X (SAEDRVT14_AN2_MM_1)           0.10       0.30 f
+  pipeline/writeback/U43/X (SAEDRVT14_NR2_MM_4)           0.08       0.38 r
+  pipeline/writeback/U283/X (SAEDRVT14_BUF_S_1)           0.10       0.48 r
+  pipeline/writeback/U314/X (SAEDRVT14_NR2_MM_1)          0.06       0.54 f
+  pipeline/writeback/CsrFile_csrIo_wid[7] (Stage_WB)      0.00       0.54 f
+  pipeline/CsrFile/io_wid[7] (CsrFile)                    0.00       0.54 f
+  pipeline/CsrFile/U246/X (SAEDRVT14_OR3_1)               0.03       0.57 f
+  pipeline/CsrFile/U37/X (SAEDRVT14_OR4_2)                0.03       0.61 f
+  pipeline/CsrFile/U247/X (SAEDRVT14_NR2_MM_1)            0.06       0.66 r
+  pipeline/CsrFile/U201/X (SAEDRVT14_OAI21_0P5)           0.07       0.73 f
+  pipeline/CsrFile/U25/X (SAEDRVT14_OAI21_3)              0.02       0.76 r
+  pipeline/CsrFile/U243/X (SAEDRVT14_AN4_1)               0.03       0.79 r
+  pipeline/CsrFile/U5/X (SAEDRVT14_OAI22_3)               0.02       0.81 f
+  pipeline/CsrFile/io_error (CsrFile)                     0.00       0.81 f
+  pipeline/writeback/CsrFile_csrIo_error (Stage_WB)       0.00       0.81 f
+  pipeline/writeback/U59/X (SAEDRVT14_AO221_4)            0.04       0.85 f
+  pipeline/writeback/U8/X (SAEDRVT14_NR2_MM_4)            0.04       0.88 r
+  pipeline/writeback/U62/X (SAEDRVT14_NR2_MM_8)           0.02       0.90 f
+  pipeline/writeback/U54/X (SAEDRVT14_NR2_MM_10)          0.01       0.91 r
+  pipeline/writeback/U25/X (SAEDRVT14_INV_S_1)            0.02       0.93 f
+  pipeline/writeback/arbitration_jumpRequested (Stage_WB)
+                                                          0.00       0.93 f
+  pipeline/U9996/X (SAEDRVT14_ND2_CDC_0P5)                0.06       0.99 r
+  pipeline/U191/X (SAEDRVT14_AN3_2)                       0.11       1.10 r
+  pipeline/memory/arbitration_isValid (Stage_MEM)         0.00       1.10 r
+  pipeline/memory/U830/X (SAEDRVT14_ND2_CDC_0P5)          0.10       1.20 f
+  pipeline/memory/U361/X (SAEDRVT14_AN2_4)                0.03       1.22 f
+  pipeline/memory/U1031/X (SAEDRVT14_AO21B_0P5)           0.02       1.25 r
+  pipeline/memory/arbitration_rs1Needed (Stage_MEM)       0.00       1.25 r
+  pipeline/U1396/X (SAEDRVT14_ND2_MM_2)                   0.02       1.27 f
+  pipeline/U10178/X (SAEDRVT14_INV_S_1)                   0.03       1.30 r
+  pipeline/U291/X (SAEDRVT14_AOI21_6)                     0.02       1.32 f
+  pipeline/U290/X (SAEDRVT14_AOI21_V1_6)                  0.01       1.33 r
+  pipeline/U175/X (SAEDRVT14_OR3_1)                       0.03       1.36 r
+  pipeline/U165/X (SAEDRVT14_BUF_S_1)                     0.03       1.39 r
+  pipeline/U1292/X (SAEDRVT14_BUF_UCDC_0P5)               0.07       1.46 r
+  pipeline/U9764/X (SAEDRVT14_INV_S_1)                    0.06       1.52 f
+  pipeline/U81/X (SAEDRVT14_INV_S_1)                      0.10       1.62 r
+  pipeline/U100/X (SAEDRVT14_AO21_1)                      0.06       1.69 r
+  pipeline/memory/in_CS1_DATA_offset[0] (Stage_MEM)       0.00       1.69 r
+  pipeline/memory/r415/B[0] (Stage_MEM_DW01_add_3)        0.00       1.69 r
+  pipeline/memory/r415/U2/X (SAEDRVT14_EO2_1)             0.04       1.73 f
+  pipeline/memory/r415/SUM[0] (Stage_MEM_DW01_add_3)      0.00       1.73 f
+  pipeline/memory/U740/X (SAEDRVT14_INV_S_1)              0.04       1.76 r
+  pipeline/memory/U115/X (SAEDRVT14_OAI21_0P5)            0.05       1.82 f
+  pipeline/memory/add_24061_aco/B[0] (Stage_MEM_DW01_add_7)
+                                                          0.00       1.82 f
+  pipeline/memory/add_24061_aco/U2/X (SAEDRVT14_EO2_1)
+                                                          0.08       1.90 f
+  pipeline/memory/add_24061_aco/SUM[0] (Stage_MEM_DW01_add_7)
+                                                          0.00       1.90 f
+  pipeline/memory/U121/X (SAEDRVT14_NR2_MM_3)             0.04       1.94 r
+  pipeline/memory/U530/X (SAEDRVT14_BUF_S_1)              0.08       2.02 r
+  pipeline/memory/U133/X (SAEDRVT14_OA22_2)               0.07       2.09 r
+  pipeline/memory/U108/X (SAEDRVT14_ND2_CDC_0P5)          0.04       2.13 f
+  pipeline/memory/U529/X (SAEDRVT14_BUF_S_1)              0.06       2.19 f
+  pipeline/memory/U145/X (SAEDRVT14_NR2_MM_4)             0.04       2.23 r
+  pipeline/memory/U528/X (SAEDRVT14_INV_S_1)              0.04       2.27 f
+  pipeline/memory/U704/X (SAEDRVT14_ND2_CDC_0P5)          0.03       2.30 r
+  pipeline/memory/arbitration_rs2Needed (Stage_MEM)       0.00       2.30 r
+  pipeline/U10175/X (SAEDRVT14_ND2_CDC_0P5)               0.04       2.34 f
+  pipeline/U1380/X (SAEDRVT14_OR3_4)                      0.03       2.37 f
+  pipeline/U10181/X (SAEDRVT14_OAI22_1)                   0.02       2.39 r
+  pipeline/U10180/X (SAEDRVT14_AO21_1)                    0.03       2.42 r
+  pipeline/U96/X (SAEDRVT14_OR2_MM_2)                     0.04       2.46 r
+  pipeline/memory/arbitration_isStalled (Stage_MEM)       0.00       2.46 r
+  pipeline/memory/U51/X (SAEDRVT14_NR2_MM_6)              0.02       2.47 f
+  pipeline/memory/U680/X (SAEDRVT14_BUF_S_1)              0.03       2.50 f
+  pipeline/memory/U154/X (SAEDRVT14_INV_S_1)              0.11       2.61 r
+  pipeline/memory/U152/X (SAEDRVT14_OAI21_0P5)            0.06       2.67 f
+  pipeline/memory/U15/X (SAEDRVT14_BUF_10)                0.03       2.70 f
+  pipeline/memory/U18/X (SAEDRVT14_BUF_ECO_3)             0.10       2.80 f
+  pipeline/memory/U883/X (SAEDRVT14_AO22_0P5)             0.07       2.88 f
+  pipeline/memory/add_22787/B[1] (Stage_MEM_DW01_add_2)
+                                                          0.00       2.88 f
+  pipeline/memory/add_22787/U1_1/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       2.91 f
+  pipeline/memory/add_22787/U1_2/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       2.95 f
+  pipeline/memory/add_22787/U1_3/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       2.98 f
+  pipeline/memory/add_22787/U1_4/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.00 f
+  pipeline/memory/add_22787/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.03 f
+  pipeline/memory/add_22787/U1_6/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.06 f
+  pipeline/memory/add_22787/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.09 f
+  pipeline/memory/add_22787/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.13 f
+  pipeline/memory/add_22787/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.16 f
+  pipeline/memory/add_22787/U1_10/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.18 f
+  pipeline/memory/add_22787/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.22 f
+  pipeline/memory/add_22787/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.25 f
+  pipeline/memory/add_22787/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.29 f
+  pipeline/memory/add_22787/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.32 f
+  pipeline/memory/add_22787/U1_15/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.36 f
+  pipeline/memory/add_22787/U1_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.39 f
+  pipeline/memory/add_22787/U1_17/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.43 f
+  pipeline/memory/add_22787/U1_18/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.46 f
+  pipeline/memory/add_22787/U1_19/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.50 f
+  pipeline/memory/add_22787/U1_20/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.53 f
+  pipeline/memory/add_22787/U1_21/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.57 f
+  pipeline/memory/add_22787/U1_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.60 f
+  pipeline/memory/add_22787/U1_23/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.64 f
+  pipeline/memory/add_22787/U1_24/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.67 f
+  pipeline/memory/add_22787/U1_25/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.71 f
+  pipeline/memory/add_22787/U1_26/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.74 f
+  pipeline/memory/add_22787/U1_27/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.78 f
+  pipeline/memory/add_22787/U1_28/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.06       3.84 r
+  pipeline/memory/add_22787/SUM[28] (Stage_MEM_DW01_add_2)
+                                                          0.00       3.84 r
+  pipeline/memory/U1293/X (SAEDRVT14_AO221_0P5)           0.04       3.88 r
+  pipeline/memory/U330/X (SAEDRVT14_OA221_2)              0.03       3.91 r
+  pipeline/memory/U1294/X (SAEDRVT14_AO221_0P5)           0.03       3.94 r
+  pipeline/memory/U1295/X (SAEDRVT14_OAI21_0P5)           0.03       3.97 f
+  pipeline/memory/U1296/X (SAEDRVT14_AO21B_0P5)           0.03       4.00 r
+  pipeline/memory/U1297/X (SAEDRVT14_OAI21_0P5)           0.04       4.03 f
+  pipeline/memory/U190/X (SAEDRVT14_OAI21_V1_4)           0.02       4.05 r
+  pipeline/memory/U322/X (SAEDRVT14_AOI21_4)              0.02       4.07 f
+  pipeline/memory/U191/X (SAEDRVT14_OAI21_V1_8)           0.02       4.10 r
+  pipeline/memory/U25/X (SAEDRVT14_ND2_MM_12)             0.02       4.11 f
+  pipeline/memory/U24/X (SAEDRVT14_AN3_0P5)               0.04       4.15 f
+  pipeline/memory/U21/X (SAEDRVT14_INV_4)                 0.02       4.16 r
+  pipeline/memory/U22/X (SAEDRVT14_INV_S_4)               0.01       4.17 f
+  pipeline/memory/U119/X (SAEDRVT14_NR2_MM_1)             0.02       4.19 r
+  pipeline/memory/U502/X (SAEDRVT14_BUF_S_1)              0.03       4.22 r
+  pipeline/memory/U120/X (SAEDRVT14_INV_2)                0.03       4.25 f
+  pipeline/memory/U449/X (SAEDRVT14_INV_S_1)              0.11       4.36 r
+  pipeline/memory/U122/X (SAEDRVT14_ND2B_1P5)             0.06       4.42 f
+  pipeline/memory/out_HAS_TRAPPED (Stage_MEM)             0.00       4.42 f
+  pipeline/U310/X (SAEDRVT14_AO21B_0P5)                   0.04       4.46 f
+  pipeline/U508/X (SAEDRVT14_INV_S_4)                     0.02       4.48 r
+  pipeline/U1370/X (SAEDRVT14_AN3_4)                      0.03       4.51 r
+  pipeline/execute/arbitration_isValid (Stage_EX)         0.00       4.51 r
+  pipeline/execute/U171/X (SAEDRVT14_INV_2)               0.02       4.53 f
+  pipeline/execute/U362/X (SAEDRVT14_INV_S_0P5)           0.11       4.65 r
+  pipeline/execute/U133/X (SAEDRVT14_ND2_CDC_0P5)         0.10       4.74 f
+  pipeline/execute/U345/X (SAEDRVT14_INV_S_1)             0.05       4.79 r
+  pipeline/execute/U1164/X (SAEDRVT14_NR2_MM_6)           0.01       4.80 f
+  pipeline/execute/U338/X (SAEDRVT14_OAI21_0P5)           0.03       4.83 r
+  pipeline/execute/U1163/X (SAEDRVT14_OR4_2)              0.04       4.87 r
+  pipeline/execute/arbitration_rs1Needed (Stage_EX)       0.00       4.87 r
+  pipeline/U9997/X (SAEDRVT14_INV_S_1)                    0.05       4.92 f
+  pipeline/U10176/X (SAEDRVT14_OAI21_0P5)                 0.05       4.97 r
+  pipeline/U285/X (SAEDRVT14_AOI21_8)                     0.04       5.01 f
+  pipeline/U27/X (SAEDRVT14_BUF_20)                       0.03       5.03 f
+  pipeline/U31/X (SAEDRVT14_INV_6)                        0.05       5.08 r
+  pipeline/U88/X (SAEDRVT14_ND2_CDC_0P5)                  0.04       5.12 f
+  pipeline/U87/X (SAEDRVT14_OAI21_3)                      0.07       5.18 r
+  pipeline/execute/in_CS1_DATA_base[1] (Stage_EX)         0.00       5.18 r
+  pipeline/execute/U3151/X (SAEDRVT14_BUF_S_1)            0.09       5.27 r
+  pipeline/execute/r1403/A[1] (Stage_EX_DW01_add_12)      0.00       5.27 r
+  pipeline/execute/r1403/U1_1/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.06       5.34 r
+  pipeline/execute/r1403/U1_2/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       5.37 r
+  pipeline/execute/r1403/U1_3/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       5.39 r
+  pipeline/execute/r1403/U1_4/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       5.43 r
+  pipeline/execute/r1403/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.46 r
+  pipeline/execute/r1403/U1_6/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.50 r
+  pipeline/execute/r1403/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.53 r
+  pipeline/execute/r1403/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.57 r
+  pipeline/execute/r1403/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.61 r
+  pipeline/execute/r1403/U1_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.64 r
+  pipeline/execute/r1403/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.68 r
+  pipeline/execute/r1403/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.71 r
+  pipeline/execute/r1403/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.75 r
+  pipeline/execute/r1403/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.78 r
+  pipeline/execute/r1403/U1_15/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.82 r
+  pipeline/execute/r1403/U1_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.86 r
+  pipeline/execute/r1403/U1_17/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.89 r
+  pipeline/execute/r1403/U1_18/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.93 r
+  pipeline/execute/r1403/U1_19/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.97 r
+  pipeline/execute/r1403/U1_20/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.00 r
+  pipeline/execute/r1403/U1_21/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.04 r
+  pipeline/execute/r1403/U1_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.07 r
+  pipeline/execute/r1403/U1_23/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.11 r
+  pipeline/execute/r1403/U1_24/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.15 r
+  pipeline/execute/r1403/U1_25/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.18 r
+  pipeline/execute/r1403/U1_26/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.22 r
+  pipeline/execute/r1403/U1_27/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.26 r
+  pipeline/execute/r1403/U1_28/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.29 r
+  pipeline/execute/r1403/U1_29/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.33 r
+  pipeline/execute/r1403/U1_30/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.12       6.45 f
+  pipeline/execute/r1403/SUM[30] (Stage_EX_DW01_add_12)
+                                                          0.00       6.45 f
+  pipeline/execute/U105/X (SAEDRVT14_INV_S_1)             0.06       6.51 r
+  pipeline/execute/U5576/X (SAEDRVT14_AO221_0P5)          0.05       6.56 r
+  pipeline/execute/U5577/X (SAEDRVT14_OAI21_0P5)          0.03       6.58 f
+  pipeline/execute/U5578/X (SAEDRVT14_AO21B_0P5)          0.03       6.61 r
+  pipeline/execute/U5579/X (SAEDRVT14_OAI21_0P5)          0.05       6.67 f
+  pipeline/execute/U142/X (SAEDRVT14_NR2_MM_3)            0.04       6.71 r
+  pipeline/execute/U134/X (SAEDRVT14_ND2_CDC_0P5)         0.05       6.76 f
+  pipeline/execute/U198/X (SAEDRVT14_BUF_8)               0.04       6.80 f
+  pipeline/execute/U1871/X (SAEDRVT14_INV_S_1)            0.10       6.90 r
+  pipeline/execute/U130/X (SAEDRVT14_ND2_CDC_4)           0.05       6.95 f
+  pipeline/execute/U1756/X (SAEDRVT14_BUF_S_1)            0.03       6.98 f
+  pipeline/execute/U92/X (SAEDRVT14_BUF_S_1)              0.03       7.00 f
+  pipeline/execute/U1692/X (SAEDRVT14_BUF_S_1)            0.03       7.03 f
+  pipeline/execute/U107/X (SAEDRVT14_BUF_S_1)             0.03       7.06 f
+  pipeline/execute/U1639/X (SAEDRVT14_BUF_S_1)            0.03       7.08 f
+  pipeline/execute/U166/X (SAEDRVT14_BUF_S_1)             0.03       7.11 f
+  pipeline/execute/U236/X (SAEDRVT14_INV_S_1)             0.10       7.21 r
+  pipeline/execute/U56/X (SAEDRVT14_OAI22_4)              0.08       7.29 f
+  pipeline/execute/add_30254/A[2] (Stage_EX_DW01_add_5)
+                                                          0.00       7.29 f
+  pipeline/execute/add_30254/U1_2/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.06       7.35 f
+  pipeline/execute/add_30254/U1_3/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       7.38 f
+  pipeline/execute/add_30254/U1_4/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.42 f
+  pipeline/execute/add_30254/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.45 f
+  pipeline/execute/add_30254/U1_6/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.49 f
+  pipeline/execute/add_30254/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.52 f
+  pipeline/execute/add_30254/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.56 f
+  pipeline/execute/add_30254/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.60 f
+  pipeline/execute/add_30254/U1_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.64 f
+  pipeline/execute/add_30254/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.67 f
+  pipeline/execute/add_30254/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.71 f
+  pipeline/execute/add_30254/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.74 f
+  pipeline/execute/add_30254/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.78 f
+  pipeline/execute/add_30254/U1_15/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.08       7.86 r
+  pipeline/execute/add_30254/SUM[15] (Stage_EX_DW01_add_5)
+                                                          0.00       7.86 r
+  pipeline/execute/add_26084/A[15] (Stage_EX_DW01_add_4)
+                                                          0.00       7.86 r
+  pipeline/execute/add_26084/U34/X (SAEDRVT14_AN2_MM_1)
+                                                          0.04       7.90 r
+  pipeline/execute/add_26084/U24/X (SAEDRVT14_AN2_MM_1)
+                                                          0.03       7.93 r
+  pipeline/execute/add_26084/U35/X (SAEDRVT14_AN2_MM_1)
+                                                          0.03       7.97 r
+  pipeline/execute/add_26084/U46/X (SAEDRVT14_EO2_1)      0.04       8.01 f
+  pipeline/execute/add_26084/SUM[18] (Stage_EX_DW01_add_4)
+                                                          0.00       8.01 f
+  pipeline/execute/U71/X (SAEDRVT14_INV_S_1)              0.03       8.03 r
+  pipeline/execute/U5800/X (SAEDRVT14_AO221_0P5)          0.04       8.07 r
+  pipeline/execute/U5801/X (SAEDRVT14_OA221_U_0P5)        0.04       8.11 r
+  pipeline/execute/U5802/X (SAEDRVT14_AO221_0P5)          0.03       8.14 r
+  pipeline/execute/U5803/X (SAEDRVT14_OA221_U_0P5)        0.04       8.18 r
+  pipeline/execute/U334/X (SAEDRVT14_AO221_2)             0.02       8.20 r
+  pipeline/execute/U5804/X (SAEDRVT14_OA221_U_0P5)        0.04       8.24 r
+  pipeline/execute/U5805/X (SAEDRVT14_AO221_0P5)          0.03       8.27 r
+  pipeline/execute/U5806/X (SAEDRVT14_OA221_U_0P5)        0.04       8.31 r
+  pipeline/execute/U5807/X (SAEDRVT14_AO221_0P5)          0.03       8.34 r
+  pipeline/execute/U5808/X (SAEDRVT14_OA221_U_0P5)        0.04       8.38 r
+  pipeline/execute/U94/X (SAEDRVT14_AO221_0P5)            0.03       8.41 r
+  pipeline/execute/U5809/X (SAEDRVT14_OA221_U_0P5)        0.04       8.45 r
+  pipeline/execute/U5810/X (SAEDRVT14_AO221_0P5)          0.03       8.48 r
+  pipeline/execute/U5811/X (SAEDRVT14_OAI21_0P5)          0.03       8.51 f
+  pipeline/execute/U5812/X (SAEDRVT14_AO21B_0P5)          0.03       8.54 r
+  pipeline/execute/U5813/X (SAEDRVT14_OAI21_0P5)          0.05       8.59 f
+  pipeline/execute/U842/X (SAEDRVT14_OR3_4)               0.03       8.62 f
+  pipeline/execute/U819/X (SAEDRVT14_ND2B_4)              0.04       8.67 f
+  pipeline/execute/U667/X (SAEDRVT14_OAI21_V1_8)          0.02       8.68 r
+  pipeline/execute/U60/X (SAEDRVT14_OAI21_V1_4)           0.02       8.71 f
+  pipeline/execute/U2521/X (SAEDRVT14_INV_S_1)            0.06       8.76 r
+  pipeline/execute/U128/X (SAEDRVT14_ND2_CDC_0P5)         0.03       8.80 f
+  pipeline/execute/U5514/X (SAEDRVT14_AO22_0P5)           0.04       8.84 f
+  pipeline/execute/U5515/X (SAEDRVT14_AO221_0P5)          0.04       8.87 f
+  pipeline/execute/U3005/X (SAEDRVT14_OA2BB2_V1_1)        0.03       8.90 r
+  pipeline/execute/U3003/X (SAEDRVT14_OAI311_1)           0.07       8.97 f
+  pipeline/execute/U234/X (SAEDRVT14_INV_S_1)             0.05       9.02 r
+  pipeline/execute/U1482/X (SAEDRVT14_ND2B_4)             0.04       9.06 f
+  pipeline/execute/out_HAS_TRAPPED (Stage_EX)             0.00       9.06 f
+  pipeline/U10177/X (SAEDRVT14_ND2_CDC_0P5)               0.04       9.09 r
+  pipeline/U1358/X (SAEDRVT14_AN4_8)                      0.03       9.13 r
+  pipeline/decode/arbitration_isValid (Stage_ID)          0.00       9.13 r
+  pipeline/decode/U4/X (SAEDRVT14_AN2B_MM_1)              0.03       9.16 r
+  pipeline/decode/arbitration_isDone (Stage_ID)           0.00       9.16 r
+  pipeline/pipelineRegs_ID_1/shift (PipelineRegs_ID)      0.00       9.16 r
+  pipeline/pipelineRegs_ID_1/U60/X (SAEDRVT14_BUF_S_1)
+                                                          0.03       9.19 r
+  pipeline/pipelineRegs_ID_1/U981/X (SAEDRVT14_BUF_S_1)
+                                                          0.13       9.32 r
+  pipeline/pipelineRegs_ID_1/U238/X (SAEDRVT14_BUF_S_1)
+                                                          0.17       9.49 r
+  pipeline/pipelineRegs_ID_1/U982/X (SAEDRVT14_BUF_S_1)
+                                                          0.05       9.54 r
+  pipeline/pipelineRegs_ID_1/U244/X (SAEDRVT14_BUF_S_1)
+                                                          0.15       9.69 r
+  pipeline/pipelineRegs_ID_1/U1048/X (SAEDRVT14_NR2_1)
+                                                          0.16       9.86 f
+  pipeline/pipelineRegs_ID_1/U116/X (SAEDRVT14_INV_S_1)
+                                                          0.07       9.93 r
+  pipeline/pipelineRegs_ID_1/U1261/X (SAEDRVT14_AO22_0P5)
+                                                          0.05       9.98 r
+  pipeline/pipelineRegs_ID_1/reg_ALU_OP_reg[2]/D (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00       9.98 r
+  data arrival time                                                  9.98
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  pipeline/pipelineRegs_ID_1/reg_ALU_OP_reg[2]/CK (SAEDRVT14_FDPRBQ_V2LP_1)
+                                                          0.00      10.00 r
+  library setup time                                     -0.02       9.98
+  data required time                                                 9.98
+  --------------------------------------------------------------------------
+  data required time                                                 9.98
+  data arrival time                                                 -9.98
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/ram_reg[2][1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Core               70000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00 #     0.00 r
+  pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]/Q (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.07       0.07 f
+  pipeline/pipelineRegs_MEM_1/out_RS1[3] (PipelineRegs_MEM)
+                                                          0.00       0.07 f
+  pipeline/writeback/in_RS1[3] (Stage_WB)                 0.00       0.07 f
+  pipeline/writeback/U20/X (SAEDRVT14_INV_S_1)            0.05       0.13 r
+  pipeline/writeback/U50/X (SAEDRVT14_ND2_CDC_4)          0.02       0.14 f
+  pipeline/writeback/U49/X (SAEDRVT14_OR3_4)              0.03       0.17 f
+  pipeline/writeback/U51/X (SAEDRVT14_NR2_MM_8)           0.01       0.18 r
+  pipeline/writeback/U64/X (SAEDRVT14_OAI21_0P5)          0.03       0.21 f
+  pipeline/writeback/U21/X (SAEDRVT14_AN2_MM_1)           0.10       0.30 f
+  pipeline/writeback/U43/X (SAEDRVT14_NR2_MM_4)           0.08       0.38 r
+  pipeline/writeback/U283/X (SAEDRVT14_BUF_S_1)           0.10       0.48 r
+  pipeline/writeback/U314/X (SAEDRVT14_NR2_MM_1)          0.06       0.54 f
+  pipeline/writeback/CsrFile_csrIo_wid[7] (Stage_WB)      0.00       0.54 f
+  pipeline/CsrFile/io_wid[7] (CsrFile)                    0.00       0.54 f
+  pipeline/CsrFile/U246/X (SAEDRVT14_OR3_1)               0.03       0.57 f
+  pipeline/CsrFile/U37/X (SAEDRVT14_OR4_2)                0.03       0.61 f
+  pipeline/CsrFile/U247/X (SAEDRVT14_NR2_MM_1)            0.06       0.66 r
+  pipeline/CsrFile/U201/X (SAEDRVT14_OAI21_0P5)           0.07       0.73 f
+  pipeline/CsrFile/U25/X (SAEDRVT14_OAI21_3)              0.02       0.76 r
+  pipeline/CsrFile/U243/X (SAEDRVT14_AN4_1)               0.03       0.79 r
+  pipeline/CsrFile/U5/X (SAEDRVT14_OAI22_3)               0.02       0.81 f
+  pipeline/CsrFile/io_error (CsrFile)                     0.00       0.81 f
+  pipeline/writeback/CsrFile_csrIo_error (Stage_WB)       0.00       0.81 f
+  pipeline/writeback/U59/X (SAEDRVT14_AO221_4)            0.04       0.85 f
+  pipeline/writeback/U8/X (SAEDRVT14_NR2_MM_4)            0.04       0.88 r
+  pipeline/writeback/U62/X (SAEDRVT14_NR2_MM_8)           0.02       0.90 f
+  pipeline/writeback/U54/X (SAEDRVT14_NR2_MM_10)          0.01       0.91 r
+  pipeline/writeback/U25/X (SAEDRVT14_INV_S_1)            0.02       0.93 f
+  pipeline/writeback/arbitration_jumpRequested (Stage_WB)
+                                                          0.00       0.93 f
+  pipeline/U9996/X (SAEDRVT14_ND2_CDC_0P5)                0.06       0.99 r
+  pipeline/U191/X (SAEDRVT14_AN3_2)                       0.11       1.10 r
+  pipeline/memory/arbitration_isValid (Stage_MEM)         0.00       1.10 r
+  pipeline/memory/U830/X (SAEDRVT14_ND2_CDC_0P5)          0.10       1.20 f
+  pipeline/memory/U361/X (SAEDRVT14_AN2_4)                0.03       1.22 f
+  pipeline/memory/U1031/X (SAEDRVT14_AO21B_0P5)           0.02       1.25 r
+  pipeline/memory/arbitration_rs1Needed (Stage_MEM)       0.00       1.25 r
+  pipeline/U1396/X (SAEDRVT14_ND2_MM_2)                   0.02       1.27 f
+  pipeline/U10178/X (SAEDRVT14_INV_S_1)                   0.03       1.30 r
+  pipeline/U291/X (SAEDRVT14_AOI21_6)                     0.02       1.32 f
+  pipeline/U290/X (SAEDRVT14_AOI21_V1_6)                  0.01       1.33 r
+  pipeline/U175/X (SAEDRVT14_OR3_1)                       0.03       1.36 r
+  pipeline/U165/X (SAEDRVT14_BUF_S_1)                     0.03       1.39 r
+  pipeline/U1292/X (SAEDRVT14_BUF_UCDC_0P5)               0.07       1.46 r
+  pipeline/U9764/X (SAEDRVT14_INV_S_1)                    0.06       1.52 f
+  pipeline/U81/X (SAEDRVT14_INV_S_1)                      0.10       1.62 r
+  pipeline/U100/X (SAEDRVT14_AO21_1)                      0.06       1.69 r
+  pipeline/memory/in_CS1_DATA_offset[0] (Stage_MEM)       0.00       1.69 r
+  pipeline/memory/r415/B[0] (Stage_MEM_DW01_add_3)        0.00       1.69 r
+  pipeline/memory/r415/U2/X (SAEDRVT14_EO2_1)             0.04       1.73 f
+  pipeline/memory/r415/SUM[0] (Stage_MEM_DW01_add_3)      0.00       1.73 f
+  pipeline/memory/U740/X (SAEDRVT14_INV_S_1)              0.04       1.76 r
+  pipeline/memory/U115/X (SAEDRVT14_OAI21_0P5)            0.05       1.82 f
+  pipeline/memory/add_24061_aco/B[0] (Stage_MEM_DW01_add_7)
+                                                          0.00       1.82 f
+  pipeline/memory/add_24061_aco/U2/X (SAEDRVT14_EO2_1)
+                                                          0.08       1.90 f
+  pipeline/memory/add_24061_aco/SUM[0] (Stage_MEM_DW01_add_7)
+                                                          0.00       1.90 f
+  pipeline/memory/U121/X (SAEDRVT14_NR2_MM_3)             0.04       1.94 r
+  pipeline/memory/U530/X (SAEDRVT14_BUF_S_1)              0.08       2.02 r
+  pipeline/memory/U133/X (SAEDRVT14_OA22_2)               0.07       2.09 r
+  pipeline/memory/U108/X (SAEDRVT14_ND2_CDC_0P5)          0.04       2.13 f
+  pipeline/memory/U529/X (SAEDRVT14_BUF_S_1)              0.06       2.19 f
+  pipeline/memory/U145/X (SAEDRVT14_NR2_MM_4)             0.04       2.23 r
+  pipeline/memory/U528/X (SAEDRVT14_INV_S_1)              0.04       2.27 f
+  pipeline/memory/U704/X (SAEDRVT14_ND2_CDC_0P5)          0.03       2.30 r
+  pipeline/memory/arbitration_rs2Needed (Stage_MEM)       0.00       2.30 r
+  pipeline/U10175/X (SAEDRVT14_ND2_CDC_0P5)               0.04       2.34 f
+  pipeline/U1380/X (SAEDRVT14_OR3_4)                      0.03       2.37 f
+  pipeline/U10181/X (SAEDRVT14_OAI22_1)                   0.02       2.39 r
+  pipeline/U10180/X (SAEDRVT14_AO21_1)                    0.03       2.42 r
+  pipeline/U96/X (SAEDRVT14_OR2_MM_2)                     0.04       2.46 r
+  pipeline/memory/arbitration_isStalled (Stage_MEM)       0.00       2.46 r
+  pipeline/memory/U51/X (SAEDRVT14_NR2_MM_6)              0.02       2.47 f
+  pipeline/memory/U680/X (SAEDRVT14_BUF_S_1)              0.03       2.50 f
+  pipeline/memory/U154/X (SAEDRVT14_INV_S_1)              0.11       2.61 r
+  pipeline/memory/U152/X (SAEDRVT14_OAI21_0P5)            0.06       2.67 f
+  pipeline/memory/U15/X (SAEDRVT14_BUF_10)                0.03       2.70 f
+  pipeline/memory/U18/X (SAEDRVT14_BUF_ECO_3)             0.10       2.80 f
+  pipeline/memory/U883/X (SAEDRVT14_AO22_0P5)             0.07       2.88 f
+  pipeline/memory/add_22787/B[1] (Stage_MEM_DW01_add_2)
+                                                          0.00       2.88 f
+  pipeline/memory/add_22787/U1_1/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       2.91 f
+  pipeline/memory/add_22787/U1_2/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       2.95 f
+  pipeline/memory/add_22787/U1_3/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       2.98 f
+  pipeline/memory/add_22787/U1_4/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.00 f
+  pipeline/memory/add_22787/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.03 f
+  pipeline/memory/add_22787/U1_6/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.06 f
+  pipeline/memory/add_22787/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.09 f
+  pipeline/memory/add_22787/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.13 f
+  pipeline/memory/add_22787/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.16 f
+  pipeline/memory/add_22787/U1_10/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.18 f
+  pipeline/memory/add_22787/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.22 f
+  pipeline/memory/add_22787/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.25 f
+  pipeline/memory/add_22787/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.29 f
+  pipeline/memory/add_22787/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.32 f
+  pipeline/memory/add_22787/U1_15/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.36 f
+  pipeline/memory/add_22787/U1_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.39 f
+  pipeline/memory/add_22787/U1_17/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.43 f
+  pipeline/memory/add_22787/U1_18/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.46 f
+  pipeline/memory/add_22787/U1_19/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.50 f
+  pipeline/memory/add_22787/U1_20/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.53 f
+  pipeline/memory/add_22787/U1_21/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.57 f
+  pipeline/memory/add_22787/U1_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.60 f
+  pipeline/memory/add_22787/U1_23/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.64 f
+  pipeline/memory/add_22787/U1_24/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.67 f
+  pipeline/memory/add_22787/U1_25/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.71 f
+  pipeline/memory/add_22787/U1_26/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.74 f
+  pipeline/memory/add_22787/U1_27/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.78 f
+  pipeline/memory/add_22787/U1_28/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.06       3.84 r
+  pipeline/memory/add_22787/SUM[28] (Stage_MEM_DW01_add_2)
+                                                          0.00       3.84 r
+  pipeline/memory/U1293/X (SAEDRVT14_AO221_0P5)           0.04       3.88 r
+  pipeline/memory/U330/X (SAEDRVT14_OA221_2)              0.03       3.91 r
+  pipeline/memory/U1294/X (SAEDRVT14_AO221_0P5)           0.03       3.94 r
+  pipeline/memory/U1295/X (SAEDRVT14_OAI21_0P5)           0.03       3.97 f
+  pipeline/memory/U1296/X (SAEDRVT14_AO21B_0P5)           0.03       4.00 r
+  pipeline/memory/U1297/X (SAEDRVT14_OAI21_0P5)           0.04       4.03 f
+  pipeline/memory/U190/X (SAEDRVT14_OAI21_V1_4)           0.02       4.05 r
+  pipeline/memory/U322/X (SAEDRVT14_AOI21_4)              0.02       4.07 f
+  pipeline/memory/U191/X (SAEDRVT14_OAI21_V1_8)           0.02       4.10 r
+  pipeline/memory/U25/X (SAEDRVT14_ND2_MM_12)             0.02       4.11 f
+  pipeline/memory/U24/X (SAEDRVT14_AN3_0P5)               0.04       4.15 f
+  pipeline/memory/U21/X (SAEDRVT14_INV_4)                 0.02       4.16 r
+  pipeline/memory/U22/X (SAEDRVT14_INV_S_4)               0.01       4.17 f
+  pipeline/memory/U119/X (SAEDRVT14_NR2_MM_1)             0.02       4.19 r
+  pipeline/memory/U502/X (SAEDRVT14_BUF_S_1)              0.03       4.22 r
+  pipeline/memory/U120/X (SAEDRVT14_INV_2)                0.03       4.25 f
+  pipeline/memory/U449/X (SAEDRVT14_INV_S_1)              0.11       4.36 r
+  pipeline/memory/U122/X (SAEDRVT14_ND2B_1P5)             0.06       4.42 f
+  pipeline/memory/out_HAS_TRAPPED (Stage_MEM)             0.00       4.42 f
+  pipeline/U310/X (SAEDRVT14_AO21B_0P5)                   0.04       4.46 f
+  pipeline/U508/X (SAEDRVT14_INV_S_4)                     0.02       4.48 r
+  pipeline/U1370/X (SAEDRVT14_AN3_4)                      0.03       4.51 r
+  pipeline/execute/arbitration_isValid (Stage_EX)         0.00       4.51 r
+  pipeline/execute/U171/X (SAEDRVT14_INV_2)               0.02       4.53 f
+  pipeline/execute/U362/X (SAEDRVT14_INV_S_0P5)           0.11       4.65 r
+  pipeline/execute/U133/X (SAEDRVT14_ND2_CDC_0P5)         0.10       4.74 f
+  pipeline/execute/U345/X (SAEDRVT14_INV_S_1)             0.05       4.79 r
+  pipeline/execute/U1164/X (SAEDRVT14_NR2_MM_6)           0.01       4.80 f
+  pipeline/execute/U338/X (SAEDRVT14_OAI21_0P5)           0.03       4.83 r
+  pipeline/execute/U1163/X (SAEDRVT14_OR4_2)              0.04       4.87 r
+  pipeline/execute/arbitration_rs1Needed (Stage_EX)       0.00       4.87 r
+  pipeline/U9997/X (SAEDRVT14_INV_S_1)                    0.05       4.92 f
+  pipeline/U10176/X (SAEDRVT14_OAI21_0P5)                 0.05       4.97 r
+  pipeline/U285/X (SAEDRVT14_AOI21_8)                     0.04       5.01 f
+  pipeline/U27/X (SAEDRVT14_BUF_20)                       0.03       5.03 f
+  pipeline/U31/X (SAEDRVT14_INV_6)                        0.05       5.08 r
+  pipeline/U88/X (SAEDRVT14_ND2_CDC_0P5)                  0.04       5.12 f
+  pipeline/U87/X (SAEDRVT14_OAI21_3)                      0.07       5.18 r
+  pipeline/execute/in_CS1_DATA_base[1] (Stage_EX)         0.00       5.18 r
+  pipeline/execute/U3151/X (SAEDRVT14_BUF_S_1)            0.09       5.27 r
+  pipeline/execute/r1403/A[1] (Stage_EX_DW01_add_12)      0.00       5.27 r
+  pipeline/execute/r1403/U1_1/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.06       5.34 r
+  pipeline/execute/r1403/U1_2/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       5.37 r
+  pipeline/execute/r1403/U1_3/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       5.39 r
+  pipeline/execute/r1403/U1_4/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       5.43 r
+  pipeline/execute/r1403/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.46 r
+  pipeline/execute/r1403/U1_6/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.50 r
+  pipeline/execute/r1403/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.53 r
+  pipeline/execute/r1403/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.57 r
+  pipeline/execute/r1403/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.61 r
+  pipeline/execute/r1403/U1_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.64 r
+  pipeline/execute/r1403/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.68 r
+  pipeline/execute/r1403/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.71 r
+  pipeline/execute/r1403/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.75 r
+  pipeline/execute/r1403/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.78 r
+  pipeline/execute/r1403/U1_15/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.82 r
+  pipeline/execute/r1403/U1_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.86 r
+  pipeline/execute/r1403/U1_17/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.89 r
+  pipeline/execute/r1403/U1_18/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.93 r
+  pipeline/execute/r1403/U1_19/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.97 r
+  pipeline/execute/r1403/U1_20/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.00 r
+  pipeline/execute/r1403/U1_21/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.04 r
+  pipeline/execute/r1403/U1_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.07 r
+  pipeline/execute/r1403/U1_23/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.11 r
+  pipeline/execute/r1403/U1_24/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.15 r
+  pipeline/execute/r1403/U1_25/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.18 r
+  pipeline/execute/r1403/U1_26/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.22 r
+  pipeline/execute/r1403/U1_27/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.26 r
+  pipeline/execute/r1403/U1_28/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.29 r
+  pipeline/execute/r1403/U1_29/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.33 r
+  pipeline/execute/r1403/U1_30/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.12       6.45 f
+  pipeline/execute/r1403/SUM[30] (Stage_EX_DW01_add_12)
+                                                          0.00       6.45 f
+  pipeline/execute/U105/X (SAEDRVT14_INV_S_1)             0.06       6.51 r
+  pipeline/execute/U5576/X (SAEDRVT14_AO221_0P5)          0.05       6.56 r
+  pipeline/execute/U5577/X (SAEDRVT14_OAI21_0P5)          0.03       6.58 f
+  pipeline/execute/U5578/X (SAEDRVT14_AO21B_0P5)          0.03       6.61 r
+  pipeline/execute/U5579/X (SAEDRVT14_OAI21_0P5)          0.05       6.67 f
+  pipeline/execute/U142/X (SAEDRVT14_NR2_MM_3)            0.04       6.71 r
+  pipeline/execute/U134/X (SAEDRVT14_ND2_CDC_0P5)         0.05       6.76 f
+  pipeline/execute/U198/X (SAEDRVT14_BUF_8)               0.04       6.80 f
+  pipeline/execute/U1871/X (SAEDRVT14_INV_S_1)            0.10       6.90 r
+  pipeline/execute/U130/X (SAEDRVT14_ND2_CDC_4)           0.05       6.95 f
+  pipeline/execute/U1756/X (SAEDRVT14_BUF_S_1)            0.03       6.98 f
+  pipeline/execute/U92/X (SAEDRVT14_BUF_S_1)              0.03       7.00 f
+  pipeline/execute/U1692/X (SAEDRVT14_BUF_S_1)            0.03       7.03 f
+  pipeline/execute/U107/X (SAEDRVT14_BUF_S_1)             0.03       7.06 f
+  pipeline/execute/U1639/X (SAEDRVT14_BUF_S_1)            0.03       7.08 f
+  pipeline/execute/U166/X (SAEDRVT14_BUF_S_1)             0.03       7.11 f
+  pipeline/execute/U236/X (SAEDRVT14_INV_S_1)             0.10       7.21 r
+  pipeline/execute/U56/X (SAEDRVT14_OAI22_4)              0.08       7.29 f
+  pipeline/execute/add_30254/A[2] (Stage_EX_DW01_add_5)
+                                                          0.00       7.29 f
+  pipeline/execute/add_30254/U1_2/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.06       7.35 f
+  pipeline/execute/add_30254/U1_3/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       7.38 f
+  pipeline/execute/add_30254/U1_4/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.42 f
+  pipeline/execute/add_30254/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.45 f
+  pipeline/execute/add_30254/U1_6/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.49 f
+  pipeline/execute/add_30254/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.52 f
+  pipeline/execute/add_30254/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.56 f
+  pipeline/execute/add_30254/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.60 f
+  pipeline/execute/add_30254/U1_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.64 f
+  pipeline/execute/add_30254/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.67 f
+  pipeline/execute/add_30254/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.71 f
+  pipeline/execute/add_30254/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.74 f
+  pipeline/execute/add_30254/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.78 f
+  pipeline/execute/add_30254/U1_15/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.08       7.86 r
+  pipeline/execute/add_30254/SUM[15] (Stage_EX_DW01_add_5)
+                                                          0.00       7.86 r
+  pipeline/execute/add_26084/A[15] (Stage_EX_DW01_add_4)
+                                                          0.00       7.86 r
+  pipeline/execute/add_26084/U34/X (SAEDRVT14_AN2_MM_1)
+                                                          0.04       7.90 r
+  pipeline/execute/add_26084/U24/X (SAEDRVT14_AN2_MM_1)
+                                                          0.03       7.93 r
+  pipeline/execute/add_26084/U35/X (SAEDRVT14_AN2_MM_1)
+                                                          0.03       7.97 r
+  pipeline/execute/add_26084/U46/X (SAEDRVT14_EO2_1)      0.04       8.01 f
+  pipeline/execute/add_26084/SUM[18] (Stage_EX_DW01_add_4)
+                                                          0.00       8.01 f
+  pipeline/execute/U71/X (SAEDRVT14_INV_S_1)              0.03       8.03 r
+  pipeline/execute/U5800/X (SAEDRVT14_AO221_0P5)          0.04       8.07 r
+  pipeline/execute/U5801/X (SAEDRVT14_OA221_U_0P5)        0.04       8.11 r
+  pipeline/execute/U5802/X (SAEDRVT14_AO221_0P5)          0.03       8.14 r
+  pipeline/execute/U5803/X (SAEDRVT14_OA221_U_0P5)        0.04       8.18 r
+  pipeline/execute/U334/X (SAEDRVT14_AO221_2)             0.02       8.20 r
+  pipeline/execute/U5804/X (SAEDRVT14_OA221_U_0P5)        0.04       8.24 r
+  pipeline/execute/U5805/X (SAEDRVT14_AO221_0P5)          0.03       8.27 r
+  pipeline/execute/U5806/X (SAEDRVT14_OA221_U_0P5)        0.04       8.31 r
+  pipeline/execute/U5807/X (SAEDRVT14_AO221_0P5)          0.03       8.34 r
+  pipeline/execute/U5808/X (SAEDRVT14_OA221_U_0P5)        0.04       8.38 r
+  pipeline/execute/U94/X (SAEDRVT14_AO221_0P5)            0.03       8.41 r
+  pipeline/execute/U5809/X (SAEDRVT14_OA221_U_0P5)        0.04       8.45 r
+  pipeline/execute/U5810/X (SAEDRVT14_AO221_0P5)          0.03       8.48 r
+  pipeline/execute/U5811/X (SAEDRVT14_OAI21_0P5)          0.03       8.51 f
+  pipeline/execute/U5812/X (SAEDRVT14_AO21B_0P5)          0.03       8.54 r
+  pipeline/execute/U5813/X (SAEDRVT14_OAI21_0P5)          0.05       8.59 f
+  pipeline/execute/U842/X (SAEDRVT14_OR3_4)               0.03       8.62 f
+  pipeline/execute/U819/X (SAEDRVT14_ND2B_4)              0.04       8.67 f
+  pipeline/execute/U667/X (SAEDRVT14_OAI21_V1_8)          0.02       8.68 r
+  pipeline/execute/U60/X (SAEDRVT14_OAI21_V1_4)           0.02       8.71 f
+  pipeline/execute/U2521/X (SAEDRVT14_INV_S_1)            0.06       8.76 r
+  pipeline/execute/U128/X (SAEDRVT14_ND2_CDC_0P5)         0.03       8.80 f
+  pipeline/execute/U5514/X (SAEDRVT14_AO22_0P5)           0.04       8.84 f
+  pipeline/execute/U5515/X (SAEDRVT14_AO221_0P5)          0.04       8.87 f
+  pipeline/execute/U3005/X (SAEDRVT14_OA2BB2_V1_1)        0.03       8.90 r
+  pipeline/execute/U3003/X (SAEDRVT14_OAI311_1)           0.07       8.97 f
+  pipeline/execute/U234/X (SAEDRVT14_INV_S_1)             0.05       9.02 r
+  pipeline/execute/U1482/X (SAEDRVT14_ND2B_4)             0.04       9.06 f
+  pipeline/execute/out_HAS_TRAPPED (Stage_EX)             0.00       9.06 f
+  pipeline/U10177/X (SAEDRVT14_ND2_CDC_0P5)               0.04       9.09 r
+  pipeline/U1358/X (SAEDRVT14_AN4_8)                      0.03       9.13 r
+  pipeline/U162/X (SAEDRVT14_ND2_CDC_0P5)                 0.02       9.14 f
+  pipeline/U10179/X (SAEDRVT14_AN4_1)                     0.04       9.19 f
+  pipeline/fetch/arbitration_isValid (Stage_IF)           0.00       9.19 f
+  pipeline/fetch/U74/X (SAEDRVT14_ND2B_4)                 0.04       9.22 r
+  pipeline/fetch/U187/X (SAEDRVT14_INV_S_1)               0.04       9.26 f
+  pipeline/fetch/U56/X (SAEDRVT14_ND2_CDC_0P5)            0.03       9.29 r
+  pipeline/fetch/U62/X (SAEDRVT14_AO221_0P5)              0.07       9.36 r
+  pipeline/fetch/U58/X (SAEDRVT14_ND2B_U_0P5)             0.09       9.46 f
+  pipeline/fetch/U4/X (SAEDRVT14_ND2_CDC_4)               0.03       9.48 r
+  pipeline/fetch/U57/X (SAEDRVT14_ND2_CDC_0P5)            0.04       9.52 f
+  pipeline/fetch/U101/X (SAEDRVT14_AN2_4)                 0.02       9.55 f
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/io_push_valid (StreamFifoLowLatency)
+                                                          0.00       9.55 f
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U66/X (SAEDRVT14_ND2_CDC_4)
+                                                          0.01       9.56 r
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U80/X (SAEDRVT14_INV_S_1)
+                                                          0.05       9.61 f
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U64/X (SAEDRVT14_ND2_CDC_0P5)
+                                                          0.06       9.67 r
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U9/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.04       9.71 r
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U3/X (SAEDRVT14_INV_S_1)
+                                                          0.08       9.79 f
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U4/CKOUTB (SAEDRVT14_CLKSPLT_1)
+                                                          0.12       9.91 r
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U138/X (SAEDRVT14_OAI22_1)
+                                                          0.06       9.97 f
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/ram_reg[2][1]/D (SAEDRVT14_FDPQB_V2_1)
+                                                          0.00       9.97 f
+  data arrival time                                                  9.97
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/ram_reg[2][1]/CK (SAEDRVT14_FDPQB_V2_1)
+                                                          0.00      10.00 r
+  library setup time                                     -0.02       9.98
+  data required time                                                 9.98
+  --------------------------------------------------------------------------
+  data required time                                                 9.98
+  data arrival time                                                 -9.97
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+  Startpoint: pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/ram_reg[2][0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  Core               70000                 saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]/CK (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.00 #     0.00 r
+  pipeline/pipelineRegs_MEM_1/reg_RS1_reg[3]/Q (SAEDRVT14_FDPRBQ_V2_1)
+                                                          0.07       0.07 f
+  pipeline/pipelineRegs_MEM_1/out_RS1[3] (PipelineRegs_MEM)
+                                                          0.00       0.07 f
+  pipeline/writeback/in_RS1[3] (Stage_WB)                 0.00       0.07 f
+  pipeline/writeback/U20/X (SAEDRVT14_INV_S_1)            0.05       0.13 r
+  pipeline/writeback/U50/X (SAEDRVT14_ND2_CDC_4)          0.02       0.14 f
+  pipeline/writeback/U49/X (SAEDRVT14_OR3_4)              0.03       0.17 f
+  pipeline/writeback/U51/X (SAEDRVT14_NR2_MM_8)           0.01       0.18 r
+  pipeline/writeback/U64/X (SAEDRVT14_OAI21_0P5)          0.03       0.21 f
+  pipeline/writeback/U21/X (SAEDRVT14_AN2_MM_1)           0.10       0.30 f
+  pipeline/writeback/U43/X (SAEDRVT14_NR2_MM_4)           0.08       0.38 r
+  pipeline/writeback/U283/X (SAEDRVT14_BUF_S_1)           0.10       0.48 r
+  pipeline/writeback/U314/X (SAEDRVT14_NR2_MM_1)          0.06       0.54 f
+  pipeline/writeback/CsrFile_csrIo_wid[7] (Stage_WB)      0.00       0.54 f
+  pipeline/CsrFile/io_wid[7] (CsrFile)                    0.00       0.54 f
+  pipeline/CsrFile/U246/X (SAEDRVT14_OR3_1)               0.03       0.57 f
+  pipeline/CsrFile/U37/X (SAEDRVT14_OR4_2)                0.03       0.61 f
+  pipeline/CsrFile/U247/X (SAEDRVT14_NR2_MM_1)            0.06       0.66 r
+  pipeline/CsrFile/U201/X (SAEDRVT14_OAI21_0P5)           0.07       0.73 f
+  pipeline/CsrFile/U25/X (SAEDRVT14_OAI21_3)              0.02       0.76 r
+  pipeline/CsrFile/U243/X (SAEDRVT14_AN4_1)               0.03       0.79 r
+  pipeline/CsrFile/U5/X (SAEDRVT14_OAI22_3)               0.02       0.81 f
+  pipeline/CsrFile/io_error (CsrFile)                     0.00       0.81 f
+  pipeline/writeback/CsrFile_csrIo_error (Stage_WB)       0.00       0.81 f
+  pipeline/writeback/U59/X (SAEDRVT14_AO221_4)            0.04       0.85 f
+  pipeline/writeback/U8/X (SAEDRVT14_NR2_MM_4)            0.04       0.88 r
+  pipeline/writeback/U62/X (SAEDRVT14_NR2_MM_8)           0.02       0.90 f
+  pipeline/writeback/U54/X (SAEDRVT14_NR2_MM_10)          0.01       0.91 r
+  pipeline/writeback/U25/X (SAEDRVT14_INV_S_1)            0.02       0.93 f
+  pipeline/writeback/arbitration_jumpRequested (Stage_WB)
+                                                          0.00       0.93 f
+  pipeline/U9996/X (SAEDRVT14_ND2_CDC_0P5)                0.06       0.99 r
+  pipeline/U191/X (SAEDRVT14_AN3_2)                       0.11       1.10 r
+  pipeline/memory/arbitration_isValid (Stage_MEM)         0.00       1.10 r
+  pipeline/memory/U830/X (SAEDRVT14_ND2_CDC_0P5)          0.10       1.20 f
+  pipeline/memory/U361/X (SAEDRVT14_AN2_4)                0.03       1.22 f
+  pipeline/memory/U1031/X (SAEDRVT14_AO21B_0P5)           0.02       1.25 r
+  pipeline/memory/arbitration_rs1Needed (Stage_MEM)       0.00       1.25 r
+  pipeline/U1396/X (SAEDRVT14_ND2_MM_2)                   0.02       1.27 f
+  pipeline/U10178/X (SAEDRVT14_INV_S_1)                   0.03       1.30 r
+  pipeline/U291/X (SAEDRVT14_AOI21_6)                     0.02       1.32 f
+  pipeline/U290/X (SAEDRVT14_AOI21_V1_6)                  0.01       1.33 r
+  pipeline/U175/X (SAEDRVT14_OR3_1)                       0.03       1.36 r
+  pipeline/U165/X (SAEDRVT14_BUF_S_1)                     0.03       1.39 r
+  pipeline/U1292/X (SAEDRVT14_BUF_UCDC_0P5)               0.07       1.46 r
+  pipeline/U9764/X (SAEDRVT14_INV_S_1)                    0.06       1.52 f
+  pipeline/U81/X (SAEDRVT14_INV_S_1)                      0.10       1.62 r
+  pipeline/U100/X (SAEDRVT14_AO21_1)                      0.06       1.69 r
+  pipeline/memory/in_CS1_DATA_offset[0] (Stage_MEM)       0.00       1.69 r
+  pipeline/memory/r415/B[0] (Stage_MEM_DW01_add_3)        0.00       1.69 r
+  pipeline/memory/r415/U2/X (SAEDRVT14_EO2_1)             0.04       1.73 f
+  pipeline/memory/r415/SUM[0] (Stage_MEM_DW01_add_3)      0.00       1.73 f
+  pipeline/memory/U740/X (SAEDRVT14_INV_S_1)              0.04       1.76 r
+  pipeline/memory/U115/X (SAEDRVT14_OAI21_0P5)            0.05       1.82 f
+  pipeline/memory/add_24061_aco/B[0] (Stage_MEM_DW01_add_7)
+                                                          0.00       1.82 f
+  pipeline/memory/add_24061_aco/U2/X (SAEDRVT14_EO2_1)
+                                                          0.08       1.90 f
+  pipeline/memory/add_24061_aco/SUM[0] (Stage_MEM_DW01_add_7)
+                                                          0.00       1.90 f
+  pipeline/memory/U121/X (SAEDRVT14_NR2_MM_3)             0.04       1.94 r
+  pipeline/memory/U530/X (SAEDRVT14_BUF_S_1)              0.08       2.02 r
+  pipeline/memory/U133/X (SAEDRVT14_OA22_2)               0.07       2.09 r
+  pipeline/memory/U108/X (SAEDRVT14_ND2_CDC_0P5)          0.04       2.13 f
+  pipeline/memory/U529/X (SAEDRVT14_BUF_S_1)              0.06       2.19 f
+  pipeline/memory/U145/X (SAEDRVT14_NR2_MM_4)             0.04       2.23 r
+  pipeline/memory/U528/X (SAEDRVT14_INV_S_1)              0.04       2.27 f
+  pipeline/memory/U704/X (SAEDRVT14_ND2_CDC_0P5)          0.03       2.30 r
+  pipeline/memory/arbitration_rs2Needed (Stage_MEM)       0.00       2.30 r
+  pipeline/U10175/X (SAEDRVT14_ND2_CDC_0P5)               0.04       2.34 f
+  pipeline/U1380/X (SAEDRVT14_OR3_4)                      0.03       2.37 f
+  pipeline/U10181/X (SAEDRVT14_OAI22_1)                   0.02       2.39 r
+  pipeline/U10180/X (SAEDRVT14_AO21_1)                    0.03       2.42 r
+  pipeline/U96/X (SAEDRVT14_OR2_MM_2)                     0.04       2.46 r
+  pipeline/memory/arbitration_isStalled (Stage_MEM)       0.00       2.46 r
+  pipeline/memory/U51/X (SAEDRVT14_NR2_MM_6)              0.02       2.47 f
+  pipeline/memory/U680/X (SAEDRVT14_BUF_S_1)              0.03       2.50 f
+  pipeline/memory/U154/X (SAEDRVT14_INV_S_1)              0.11       2.61 r
+  pipeline/memory/U152/X (SAEDRVT14_OAI21_0P5)            0.06       2.67 f
+  pipeline/memory/U15/X (SAEDRVT14_BUF_10)                0.03       2.70 f
+  pipeline/memory/U18/X (SAEDRVT14_BUF_ECO_3)             0.10       2.80 f
+  pipeline/memory/U883/X (SAEDRVT14_AO22_0P5)             0.07       2.88 f
+  pipeline/memory/add_22787/B[1] (Stage_MEM_DW01_add_2)
+                                                          0.00       2.88 f
+  pipeline/memory/add_22787/U1_1/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       2.91 f
+  pipeline/memory/add_22787/U1_2/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       2.95 f
+  pipeline/memory/add_22787/U1_3/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       2.98 f
+  pipeline/memory/add_22787/U1_4/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.00 f
+  pipeline/memory/add_22787/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.03 f
+  pipeline/memory/add_22787/U1_6/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.06 f
+  pipeline/memory/add_22787/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.09 f
+  pipeline/memory/add_22787/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.13 f
+  pipeline/memory/add_22787/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.16 f
+  pipeline/memory/add_22787/U1_10/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.02       3.18 f
+  pipeline/memory/add_22787/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       3.22 f
+  pipeline/memory/add_22787/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.25 f
+  pipeline/memory/add_22787/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.29 f
+  pipeline/memory/add_22787/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.32 f
+  pipeline/memory/add_22787/U1_15/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.36 f
+  pipeline/memory/add_22787/U1_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.39 f
+  pipeline/memory/add_22787/U1_17/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.43 f
+  pipeline/memory/add_22787/U1_18/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.46 f
+  pipeline/memory/add_22787/U1_19/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.50 f
+  pipeline/memory/add_22787/U1_20/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.53 f
+  pipeline/memory/add_22787/U1_21/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.57 f
+  pipeline/memory/add_22787/U1_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.60 f
+  pipeline/memory/add_22787/U1_23/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.64 f
+  pipeline/memory/add_22787/U1_24/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.67 f
+  pipeline/memory/add_22787/U1_25/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.71 f
+  pipeline/memory/add_22787/U1_26/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.74 f
+  pipeline/memory/add_22787/U1_27/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       3.78 f
+  pipeline/memory/add_22787/U1_28/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.06       3.84 r
+  pipeline/memory/add_22787/SUM[28] (Stage_MEM_DW01_add_2)
+                                                          0.00       3.84 r
+  pipeline/memory/U1293/X (SAEDRVT14_AO221_0P5)           0.04       3.88 r
+  pipeline/memory/U330/X (SAEDRVT14_OA221_2)              0.03       3.91 r
+  pipeline/memory/U1294/X (SAEDRVT14_AO221_0P5)           0.03       3.94 r
+  pipeline/memory/U1295/X (SAEDRVT14_OAI21_0P5)           0.03       3.97 f
+  pipeline/memory/U1296/X (SAEDRVT14_AO21B_0P5)           0.03       4.00 r
+  pipeline/memory/U1297/X (SAEDRVT14_OAI21_0P5)           0.04       4.03 f
+  pipeline/memory/U190/X (SAEDRVT14_OAI21_V1_4)           0.02       4.05 r
+  pipeline/memory/U322/X (SAEDRVT14_AOI21_4)              0.02       4.07 f
+  pipeline/memory/U191/X (SAEDRVT14_OAI21_V1_8)           0.02       4.10 r
+  pipeline/memory/U25/X (SAEDRVT14_ND2_MM_12)             0.02       4.11 f
+  pipeline/memory/U24/X (SAEDRVT14_AN3_0P5)               0.04       4.15 f
+  pipeline/memory/U21/X (SAEDRVT14_INV_4)                 0.02       4.16 r
+  pipeline/memory/U22/X (SAEDRVT14_INV_S_4)               0.01       4.17 f
+  pipeline/memory/U119/X (SAEDRVT14_NR2_MM_1)             0.02       4.19 r
+  pipeline/memory/U502/X (SAEDRVT14_BUF_S_1)              0.03       4.22 r
+  pipeline/memory/U120/X (SAEDRVT14_INV_2)                0.03       4.25 f
+  pipeline/memory/U449/X (SAEDRVT14_INV_S_1)              0.11       4.36 r
+  pipeline/memory/U122/X (SAEDRVT14_ND2B_1P5)             0.06       4.42 f
+  pipeline/memory/out_HAS_TRAPPED (Stage_MEM)             0.00       4.42 f
+  pipeline/U310/X (SAEDRVT14_AO21B_0P5)                   0.04       4.46 f
+  pipeline/U508/X (SAEDRVT14_INV_S_4)                     0.02       4.48 r
+  pipeline/U1370/X (SAEDRVT14_AN3_4)                      0.03       4.51 r
+  pipeline/execute/arbitration_isValid (Stage_EX)         0.00       4.51 r
+  pipeline/execute/U171/X (SAEDRVT14_INV_2)               0.02       4.53 f
+  pipeline/execute/U362/X (SAEDRVT14_INV_S_0P5)           0.11       4.65 r
+  pipeline/execute/U133/X (SAEDRVT14_ND2_CDC_0P5)         0.10       4.74 f
+  pipeline/execute/U345/X (SAEDRVT14_INV_S_1)             0.05       4.79 r
+  pipeline/execute/U1164/X (SAEDRVT14_NR2_MM_6)           0.01       4.80 f
+  pipeline/execute/U338/X (SAEDRVT14_OAI21_0P5)           0.03       4.83 r
+  pipeline/execute/U1163/X (SAEDRVT14_OR4_2)              0.04       4.87 r
+  pipeline/execute/arbitration_rs1Needed (Stage_EX)       0.00       4.87 r
+  pipeline/U9997/X (SAEDRVT14_INV_S_1)                    0.05       4.92 f
+  pipeline/U10176/X (SAEDRVT14_OAI21_0P5)                 0.05       4.97 r
+  pipeline/U285/X (SAEDRVT14_AOI21_8)                     0.04       5.01 f
+  pipeline/U27/X (SAEDRVT14_BUF_20)                       0.03       5.03 f
+  pipeline/U31/X (SAEDRVT14_INV_6)                        0.05       5.08 r
+  pipeline/U88/X (SAEDRVT14_ND2_CDC_0P5)                  0.04       5.12 f
+  pipeline/U87/X (SAEDRVT14_OAI21_3)                      0.07       5.18 r
+  pipeline/execute/in_CS1_DATA_base[1] (Stage_EX)         0.00       5.18 r
+  pipeline/execute/U3151/X (SAEDRVT14_BUF_S_1)            0.09       5.27 r
+  pipeline/execute/r1403/A[1] (Stage_EX_DW01_add_12)      0.00       5.27 r
+  pipeline/execute/r1403/U1_1/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.06       5.34 r
+  pipeline/execute/r1403/U1_2/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       5.37 r
+  pipeline/execute/r1403/U1_3/CO (SAEDRVT14_ADDF_V1_2)
+                                                          0.03       5.39 r
+  pipeline/execute/r1403/U1_4/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       5.43 r
+  pipeline/execute/r1403/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.46 r
+  pipeline/execute/r1403/U1_6/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.50 r
+  pipeline/execute/r1403/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.53 r
+  pipeline/execute/r1403/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.57 r
+  pipeline/execute/r1403/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.61 r
+  pipeline/execute/r1403/U1_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.64 r
+  pipeline/execute/r1403/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.68 r
+  pipeline/execute/r1403/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.71 r
+  pipeline/execute/r1403/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.75 r
+  pipeline/execute/r1403/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.78 r
+  pipeline/execute/r1403/U1_15/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.82 r
+  pipeline/execute/r1403/U1_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.86 r
+  pipeline/execute/r1403/U1_17/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.89 r
+  pipeline/execute/r1403/U1_18/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.93 r
+  pipeline/execute/r1403/U1_19/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       5.97 r
+  pipeline/execute/r1403/U1_20/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.00 r
+  pipeline/execute/r1403/U1_21/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.04 r
+  pipeline/execute/r1403/U1_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.07 r
+  pipeline/execute/r1403/U1_23/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.11 r
+  pipeline/execute/r1403/U1_24/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.15 r
+  pipeline/execute/r1403/U1_25/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.18 r
+  pipeline/execute/r1403/U1_26/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.22 r
+  pipeline/execute/r1403/U1_27/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.26 r
+  pipeline/execute/r1403/U1_28/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.29 r
+  pipeline/execute/r1403/U1_29/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       6.33 r
+  pipeline/execute/r1403/U1_30/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.12       6.45 f
+  pipeline/execute/r1403/SUM[30] (Stage_EX_DW01_add_12)
+                                                          0.00       6.45 f
+  pipeline/execute/U105/X (SAEDRVT14_INV_S_1)             0.06       6.51 r
+  pipeline/execute/U5576/X (SAEDRVT14_AO221_0P5)          0.05       6.56 r
+  pipeline/execute/U5577/X (SAEDRVT14_OAI21_0P5)          0.03       6.58 f
+  pipeline/execute/U5578/X (SAEDRVT14_AO21B_0P5)          0.03       6.61 r
+  pipeline/execute/U5579/X (SAEDRVT14_OAI21_0P5)          0.05       6.67 f
+  pipeline/execute/U142/X (SAEDRVT14_NR2_MM_3)            0.04       6.71 r
+  pipeline/execute/U134/X (SAEDRVT14_ND2_CDC_0P5)         0.05       6.76 f
+  pipeline/execute/U198/X (SAEDRVT14_BUF_8)               0.04       6.80 f
+  pipeline/execute/U1871/X (SAEDRVT14_INV_S_1)            0.10       6.90 r
+  pipeline/execute/U130/X (SAEDRVT14_ND2_CDC_4)           0.05       6.95 f
+  pipeline/execute/U1756/X (SAEDRVT14_BUF_S_1)            0.03       6.98 f
+  pipeline/execute/U92/X (SAEDRVT14_BUF_S_1)              0.03       7.00 f
+  pipeline/execute/U1692/X (SAEDRVT14_BUF_S_1)            0.03       7.03 f
+  pipeline/execute/U107/X (SAEDRVT14_BUF_S_1)             0.03       7.06 f
+  pipeline/execute/U1639/X (SAEDRVT14_BUF_S_1)            0.03       7.08 f
+  pipeline/execute/U166/X (SAEDRVT14_BUF_S_1)             0.03       7.11 f
+  pipeline/execute/U236/X (SAEDRVT14_INV_S_1)             0.10       7.21 r
+  pipeline/execute/U56/X (SAEDRVT14_OAI22_4)              0.08       7.29 f
+  pipeline/execute/add_30254/A[2] (Stage_EX_DW01_add_5)
+                                                          0.00       7.29 f
+  pipeline/execute/add_30254/U1_2/CO (SAEDRVT14_ADDF_V2_2)
+                                                          0.06       7.35 f
+  pipeline/execute/add_30254/U1_3/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.03       7.38 f
+  pipeline/execute/add_30254/U1_4/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.42 f
+  pipeline/execute/add_30254/U1_5/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.45 f
+  pipeline/execute/add_30254/U1_6/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.49 f
+  pipeline/execute/add_30254/U1_7/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.52 f
+  pipeline/execute/add_30254/U1_8/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.56 f
+  pipeline/execute/add_30254/U1_9/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.60 f
+  pipeline/execute/add_30254/U1_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.64 f
+  pipeline/execute/add_30254/U1_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.67 f
+  pipeline/execute/add_30254/U1_12/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.71 f
+  pipeline/execute/add_30254/U1_13/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.74 f
+  pipeline/execute/add_30254/U1_14/CO (SAEDRVT14_ADDF_V1_1)
+                                                          0.04       7.78 f
+  pipeline/execute/add_30254/U1_15/S (SAEDRVT14_ADDF_V1_1)
+                                                          0.08       7.86 r
+  pipeline/execute/add_30254/SUM[15] (Stage_EX_DW01_add_5)
+                                                          0.00       7.86 r
+  pipeline/execute/add_26084/A[15] (Stage_EX_DW01_add_4)
+                                                          0.00       7.86 r
+  pipeline/execute/add_26084/U34/X (SAEDRVT14_AN2_MM_1)
+                                                          0.04       7.90 r
+  pipeline/execute/add_26084/U24/X (SAEDRVT14_AN2_MM_1)
+                                                          0.03       7.93 r
+  pipeline/execute/add_26084/U35/X (SAEDRVT14_AN2_MM_1)
+                                                          0.03       7.97 r
+  pipeline/execute/add_26084/U46/X (SAEDRVT14_EO2_1)      0.04       8.01 f
+  pipeline/execute/add_26084/SUM[18] (Stage_EX_DW01_add_4)
+                                                          0.00       8.01 f
+  pipeline/execute/U71/X (SAEDRVT14_INV_S_1)              0.03       8.03 r
+  pipeline/execute/U5800/X (SAEDRVT14_AO221_0P5)          0.04       8.07 r
+  pipeline/execute/U5801/X (SAEDRVT14_OA221_U_0P5)        0.04       8.11 r
+  pipeline/execute/U5802/X (SAEDRVT14_AO221_0P5)          0.03       8.14 r
+  pipeline/execute/U5803/X (SAEDRVT14_OA221_U_0P5)        0.04       8.18 r
+  pipeline/execute/U334/X (SAEDRVT14_AO221_2)             0.02       8.20 r
+  pipeline/execute/U5804/X (SAEDRVT14_OA221_U_0P5)        0.04       8.24 r
+  pipeline/execute/U5805/X (SAEDRVT14_AO221_0P5)          0.03       8.27 r
+  pipeline/execute/U5806/X (SAEDRVT14_OA221_U_0P5)        0.04       8.31 r
+  pipeline/execute/U5807/X (SAEDRVT14_AO221_0P5)          0.03       8.34 r
+  pipeline/execute/U5808/X (SAEDRVT14_OA221_U_0P5)        0.04       8.38 r
+  pipeline/execute/U94/X (SAEDRVT14_AO221_0P5)            0.03       8.41 r
+  pipeline/execute/U5809/X (SAEDRVT14_OA221_U_0P5)        0.04       8.45 r
+  pipeline/execute/U5810/X (SAEDRVT14_AO221_0P5)          0.03       8.48 r
+  pipeline/execute/U5811/X (SAEDRVT14_OAI21_0P5)          0.03       8.51 f
+  pipeline/execute/U5812/X (SAEDRVT14_AO21B_0P5)          0.03       8.54 r
+  pipeline/execute/U5813/X (SAEDRVT14_OAI21_0P5)          0.05       8.59 f
+  pipeline/execute/U842/X (SAEDRVT14_OR3_4)               0.03       8.62 f
+  pipeline/execute/U819/X (SAEDRVT14_ND2B_4)              0.04       8.67 f
+  pipeline/execute/U667/X (SAEDRVT14_OAI21_V1_8)          0.02       8.68 r
+  pipeline/execute/U60/X (SAEDRVT14_OAI21_V1_4)           0.02       8.71 f
+  pipeline/execute/U2521/X (SAEDRVT14_INV_S_1)            0.06       8.76 r
+  pipeline/execute/U128/X (SAEDRVT14_ND2_CDC_0P5)         0.03       8.80 f
+  pipeline/execute/U5514/X (SAEDRVT14_AO22_0P5)           0.04       8.84 f
+  pipeline/execute/U5515/X (SAEDRVT14_AO221_0P5)          0.04       8.87 f
+  pipeline/execute/U3005/X (SAEDRVT14_OA2BB2_V1_1)        0.03       8.90 r
+  pipeline/execute/U3003/X (SAEDRVT14_OAI311_1)           0.07       8.97 f
+  pipeline/execute/U234/X (SAEDRVT14_INV_S_1)             0.05       9.02 r
+  pipeline/execute/U1482/X (SAEDRVT14_ND2B_4)             0.04       9.06 f
+  pipeline/execute/out_HAS_TRAPPED (Stage_EX)             0.00       9.06 f
+  pipeline/U10177/X (SAEDRVT14_ND2_CDC_0P5)               0.04       9.09 r
+  pipeline/U1358/X (SAEDRVT14_AN4_8)                      0.03       9.13 r
+  pipeline/U162/X (SAEDRVT14_ND2_CDC_0P5)                 0.02       9.14 f
+  pipeline/U10179/X (SAEDRVT14_AN4_1)                     0.04       9.19 f
+  pipeline/fetch/arbitration_isValid (Stage_IF)           0.00       9.19 f
+  pipeline/fetch/U74/X (SAEDRVT14_ND2B_4)                 0.04       9.22 r
+  pipeline/fetch/U187/X (SAEDRVT14_INV_S_1)               0.04       9.26 f
+  pipeline/fetch/U56/X (SAEDRVT14_ND2_CDC_0P5)            0.03       9.29 r
+  pipeline/fetch/U62/X (SAEDRVT14_AO221_0P5)              0.07       9.36 r
+  pipeline/fetch/U58/X (SAEDRVT14_ND2B_U_0P5)             0.09       9.46 f
+  pipeline/fetch/U4/X (SAEDRVT14_ND2_CDC_4)               0.03       9.48 r
+  pipeline/fetch/U57/X (SAEDRVT14_ND2_CDC_0P5)            0.04       9.52 f
+  pipeline/fetch/U101/X (SAEDRVT14_AN2_4)                 0.02       9.55 f
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/io_push_valid (StreamFifoLowLatency)
+                                                          0.00       9.55 f
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U66/X (SAEDRVT14_ND2_CDC_4)
+                                                          0.01       9.56 r
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U80/X (SAEDRVT14_INV_S_1)
+                                                          0.05       9.61 f
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U64/X (SAEDRVT14_ND2_CDC_0P5)
+                                                          0.06       9.67 r
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U9/X (SAEDRVT14_ND2B_U_0P5)
+                                                          0.04       9.71 r
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U3/X (SAEDRVT14_INV_S_1)
+                                                          0.08       9.79 f
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U6/CKOUTB (SAEDRVT14_CLKSPLT_1)
+                                                          0.12       9.91 r
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/U107/X (SAEDRVT14_OAI22_1)
+                                                          0.06       9.97 f
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/ram_reg[2][0]/D (SAEDRVT14_FDPQB_V2_1)
+                                                          0.00       9.97 f
+  data arrival time                                                  9.97
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  pipeline/fetch/Fetcher_ibusCtrl_cmdFifo/ram_reg[2][0]/CK (SAEDRVT14_FDPQB_V2_1)
+                                                          0.00      10.00 r
+  library setup time                                     -0.02       9.98
+  data required time                                                 9.98
+  --------------------------------------------------------------------------
+  data required time                                                 9.98
+  data arrival time                                                 -9.97
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+1

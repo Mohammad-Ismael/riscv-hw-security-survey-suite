@@ -1,0 +1,72 @@
+mode=0 cycles=91 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS mode=0 variant=0 stall=0
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 995ns; walltime 0.002 s; speed 453.592 us/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 2 MB
+mode=1 cycles=557 marker=0000005a code_writes=16 data_writes=32 code0=b625dc8b
+PASS mode=1 variant=0 stall=0
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 6us; walltime 0.005 s; speed 1.078 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 2 MB
+mode=0 cycles=130 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS mode=0 variant=0 stall=1
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 1us; walltime 0.002 s; speed 597.238 us/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 2 MB
+mode=1 cycles=712 marker=0000005a code_writes=16 data_writes=32 code0=b625dc8b
+PASS mode=1 variant=0 stall=1
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 7us; walltime 0.005 s; speed 1.354 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 2 MB
+mode=0 cycles=91 marker=00000155 code_writes=0 data_writes=0 code0=15500e13
+PASS mode=0 variant=1 stall=0
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 995ns; walltime 0.002 s; speed 489.242 us/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 2 MB
+mode=1 cycles=557 marker=00000155 code_writes=16 data_writes=32 code0=a6d5dc8b
+PASS mode=1 variant=1 stall=0
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 6us; walltime 0.004 s; speed 1.295 ms/s
+- Verilator: cpu 0.004 s on 1 threads; allocated 2 MB
+mode=0 cycles=130 marker=00000155 code_writes=0 data_writes=0 code0=15500e13
+PASS mode=0 variant=1 stall=1
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 1us; walltime 0.002 s; speed 653.153 us/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 2 MB
+mode=1 cycles=712 marker=00000155 code_writes=16 data_writes=32 code0=a6d5dc8b
+PASS mode=1 variant=1 stall=1
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 7us; walltime 0.005 s; speed 1.397 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 2 MB
+mode=0 cycles=91 marker=000003ff code_writes=0 data_writes=0 code0=3ff00e13
+PASS mode=0 variant=2 stall=0
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 995ns; walltime 0.002 s; speed 512.655 us/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 2 MB
+mode=1 cycles=557 marker=000003ff code_writes=16 data_writes=32 code0=8c75dc8b
+PASS mode=1 variant=2 stall=0
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 6us; walltime 0.004 s; speed 1.291 ms/s
+- Verilator: cpu 0.004 s on 1 threads; allocated 2 MB
+mode=0 cycles=130 marker=000003ff code_writes=0 data_writes=0 code0=3ff00e13
+PASS mode=0 variant=2 stall=1
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 1us; walltime 0.002 s; speed 621.161 us/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 2 MB
+mode=1 cycles=712 marker=000003ff code_writes=16 data_writes=32 code0=8c75dc8b
+PASS mode=1 variant=2 stall=1
+- ../../tb_extended.sv:95: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 7us; walltime 0.005 s; speed 1.324 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 2 MB

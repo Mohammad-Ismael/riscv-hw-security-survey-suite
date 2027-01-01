@@ -1,0 +1,4 @@
+!vcs/sim.log
+!vcs/initialization.log
+!verilator/sim.log
+!verilator/extended.log

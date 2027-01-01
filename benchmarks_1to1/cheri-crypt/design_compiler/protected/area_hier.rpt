@@ -1,0 +1,370 @@
+ 
+****************************************
+Report : area
+Design : Core
+Version: O-2018.06-SP5-3
+Date   : Thu Dec 31 20:25:16 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'Core' contains 2 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+Number of ports:                        66595
+Number of nets:                        357706
+Number of cells:                       291331
+Number of combinational cells:         246205
+Number of sequential cells:             44912
+Number of macros/black boxes:               0
+Number of buf/inv:                      66913
+Number of references:                      23
+
+Combinational area:              78641.147658
+Buf/Inv area:                    15931.119878
+Noncombinational area:           43804.995790
+Macro/Black Box area:                0.000000
+Net Interconnect area:          299435.614289
+
+Total cell area:                122446.143448
+Total area:                     421881.757737
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area             Local cell area
+                                  --------------------  ------------------------------ 
+Hierarchical cell                 Absolute     Percent  Combi-      Noncombi-   Black-
+                                  Total        Total    national    national    boxes   Design
+--------------------------------  -----------  -------  ----------  ----------  ------  --------------------------------
+Core                              122446.1434    100.0     40.5816     61.8048  0.0000  Core
+apb3Router_1                          43.9116      0.0     41.6916      2.2200  0.0000  Apb3Router
+io_apb_decoder                         8.3916      0.0      8.3916      0.0000  0.0000  Apb3Decoder
+io_axi_arbiter                        52.3920      0.0      7.3260      2.2200  0.0000  Axi4SharedArbiter
+io_axi_arbiter/cmdArbiter             29.2152      0.0     25.9740      3.2412  0.0000  StreamArbiter
+io_axi_arbiter/cmdRouteFork_thrown_translated_fifo
+                                      13.6308      0.0      8.3028      5.3280  0.0000  StreamFifoLowLatency_2_0
+pipeline                          121644.2794     99.3   1730.0460    280.6080  0.0000  Pipeline
+pipeline/AESCntrlSelector            204.8616      0.2    204.8616      0.0000  0.0000  AESCntrlSelector
+pipeline/AESTopWrapper             32103.9087     26.2      0.2664      0.0000  0.0000  AESTopWrapper
+pipeline/AESTopWrapper/AES_DEC_d   10554.0577      8.6   2252.1900   1927.7149  0.0000  AES_Dec_1
+pipeline/AESTopWrapper/AES_DEC_d/AES
+                                    4409.9412      3.6    495.3708    427.3500  0.0000  AES_engine_2
+pipeline/AESTopWrapper/AES_DEC_d/AES/AES_ENC_1
+                                    3487.2204      2.8   3487.2204      0.0000  0.0000  AESCore_Std_2
+pipeline/AESTopWrapper/AES_DEC_d/GFMUL
+                                    1611.1428      1.3   1611.1428      0.0000  0.0000  gfm128_16_2
+pipeline/AESTopWrapper/AES_DEC_d/add_56825
+                                      52.1256      0.0     52.1256      0.0000  0.0000  AES_Dec_1_DW01_add_1
+pipeline/AESTopWrapper/AES_DEC_d/add_56827
+                                      52.1256      0.0     52.1256      0.0000  0.0000  AES_Dec_1_DW01_add_0
+pipeline/AESTopWrapper/AES_DEC_d/add_57440
+                                      41.9580      0.0     41.9580      0.0000  0.0000  AES_Dec_1_DW01_inc_2
+pipeline/AESTopWrapper/AES_DEC_d/add_57444
+                                      41.9580      0.0     41.9580      0.0000  0.0000  AES_Dec_1_DW01_inc_1
+pipeline/AESTopWrapper/AES_DEC_d/eq_57311
+                                      80.3196      0.1     80.3196      0.0000  0.0000  AES_Dec_1_DW01_cmp6_0
+pipeline/AESTopWrapper/AES_DEC_d/r199
+                                      84.5820      0.1     84.5820      0.0000  0.0000  AES_Dec_1_DW01_inc_0
+pipeline/AESTopWrapper/AES_DEC_i   10553.2585      8.6   2251.9236   1927.7149  0.0000  AES_Dec
+pipeline/AESTopWrapper/AES_DEC_i/AES
+                                    4409.4084      3.6    494.8380    427.3500  0.0000  AES_engine_1
+pipeline/AESTopWrapper/AES_DEC_i/AES/AES_ENC_1
+                                    3487.2204      2.8   3487.2204      0.0000  0.0000  AESCore_Std_1
+pipeline/AESTopWrapper/AES_DEC_i/GFMUL
+                                    1611.1428      1.3   1611.1428      0.0000  0.0000  gfm128_16_0
+pipeline/AESTopWrapper/AES_DEC_i/add_57758
+                                      52.1256      0.0     52.1256      0.0000  0.0000  AES_Dec_DW01_add_1
+pipeline/AESTopWrapper/AES_DEC_i/add_57760
+                                      52.1256      0.0     52.1256      0.0000  0.0000  AES_Dec_DW01_add_0
+pipeline/AESTopWrapper/AES_DEC_i/add_58373
+                                      41.9580      0.0     41.9580      0.0000  0.0000  AES_Dec_DW01_inc_2
+pipeline/AESTopWrapper/AES_DEC_i/add_58377
+                                      41.9580      0.0     41.9580      0.0000  0.0000  AES_Dec_DW01_inc_1
+pipeline/AESTopWrapper/AES_DEC_i/eq_58244
+                                      80.3196      0.1     80.3196      0.0000  0.0000  AES_Dec_DW01_cmp6_0
+pipeline/AESTopWrapper/AES_DEC_i/r199
+                                      84.5820      0.1     84.5820      0.0000  0.0000  AES_Dec_DW01_inc_0
+pipeline/AESTopWrapper/AES_ENC_d   10996.3261      9.0   2517.6132   2183.4589  0.0000  AES_Enc
+pipeline/AESTopWrapper/AES_ENC_d/AES
+                                    4412.3388      3.6    497.7684    427.3500  0.0000  AES_engine_3
+pipeline/AESTopWrapper/AES_ENC_d/AES/AES_ENC_1
+                                    3487.2204      2.8   3487.2204      0.0000  0.0000  AESCore_Std_3
+pipeline/AESTopWrapper/AES_ENC_d/GFMUL
+                                    1611.6756      1.3   1611.6756      0.0000  0.0000  gfm128_16_1
+pipeline/AESTopWrapper/AES_ENC_d/add_55821
+                                      51.4596      0.0     51.4596      0.0000  0.0000  AES_Enc_DW01_add_1
+pipeline/AESTopWrapper/AES_ENC_d/add_55823
+                                      51.4596      0.0     51.4596      0.0000  0.0000  AES_Enc_DW01_add_0
+pipeline/AESTopWrapper/AES_ENC_d/add_56483
+                                      41.9580      0.0     41.9580      0.0000  0.0000  AES_Enc_DW01_inc_2
+pipeline/AESTopWrapper/AES_ENC_d/add_56487
+                                      41.7804      0.0     41.7804      0.0000  0.0000  AES_Enc_DW01_inc_1
+pipeline/AESTopWrapper/AES_ENC_d/r206
+                                      84.5820      0.1     84.5820      0.0000  0.0000  AES_Enc_DW01_inc_0
+pipeline/CSealEReadWrite            5711.1720      4.7    717.5484    633.3660  0.0000  CSealEReadWrite
+pipeline/CSealEReadWrite/add_15249
+                                      23.3544      0.0     23.3544      0.0000  0.0000  CSealEReadWrite_DW01_add_0
+pipeline/CSealEReadWrite/inputFifo
+                                    2139.8580      1.7   1023.6420   1116.2160  0.0000  StreamFifo_2_0
+pipeline/CSealEReadWrite/outputFifo
+                                    2101.4076      1.7   1001.9748   1099.4328  0.0000  StreamFifo_1_0
+pipeline/CSealEReadWrite/r190         24.1980      0.0     24.1980      0.0000  0.0000  CSealEReadWrite_DW01_sub_2
+pipeline/CSealEReadWrite/r196         23.0436      0.0     23.0436      0.0000  0.0000  CSealEReadWrite_DW01_add_1
+pipeline/CSealEReadWrite/sub_15250
+                                      24.1980      0.0     24.1980      0.0000  0.0000  CSealEReadWrite_DW01_sub_1
+pipeline/CSealEReadWrite/sub_15270
+                                      24.1980      0.0     24.1980      0.0000  0.0000  CSealEReadWrite_DW01_sub_0
+pipeline/CsrFile                     596.6916      0.5    295.6596    217.1160  0.0000  CsrFile
+pipeline/CsrFile/add_19014            41.9580      0.0     41.9580      0.0000  0.0000  CsrFile_DW01_inc_1
+pipeline/CsrFile/add_19016            41.9580      0.0     41.9580      0.0000  0.0000  CsrFile_DW01_inc_0
+pipeline/DataCacheEncrypt          14802.7825     12.1      0.8880      0.0000  0.0000  DataCacheEncrypt
+pipeline/DataCacheEncrypt/cacheControl
+                                   14801.8945     12.1    558.2412    219.6024  0.0000  cacheController3_1
+pipeline/DataCacheEncrypt/cacheControl/add_55560
+                                       4.6620      0.0      4.6620      0.0000  0.0000  cacheController3_1_DW01_inc_0
+pipeline/DataCacheEncrypt/cacheControl/boundsChecker
+                                     372.7380      0.3    161.1276    170.4960  0.0000  cacheBoundsChecker_1
+pipeline/DataCacheEncrypt/cacheControl/boundsChecker/ne_65346
+                                      20.5572      0.0     20.5572      0.0000  0.0000  cacheBoundsChecker_1_DW01_cmp6_1
+pipeline/DataCacheEncrypt/cacheControl/boundsChecker/ne_65359
+                                      20.5572      0.0     20.5572      0.0000  0.0000  cacheBoundsChecker_1_DW01_cmp6_0
+pipeline/DataCacheEncrypt/cacheControl/cacheCmdInput
+                                      93.2400      0.1     93.2400      0.0000  0.0000  cacheInputSelector_1
+pipeline/DataCacheEncrypt/cacheControl/icache
+                                    2160.0156      1.8    959.3508   1200.6648  0.0000  cache_1
+pipeline/DataCacheEncrypt/cacheControl/r176
+                                      41.9580      0.0     41.9580      0.0000  0.0000  cacheController3_1_DW01_inc_1
+pipeline/DataCacheEncrypt/cacheControl/readBatch
+                                    5623.5264      4.6    556.9536    616.3164  0.0000  cacheReadWriteBatch_1
+pipeline/DataCacheEncrypt/cacheControl/readBatch/add_62278
+                                      20.9568      0.0     20.9568      0.0000  0.0000  cacheReadWriteBatch_1_DW01_add_4
+pipeline/DataCacheEncrypt/cacheControl/readBatch/add_62280
+                                      32.4564      0.0     32.4564      0.0000  0.0000  cacheReadWriteBatch_1_DW01_add_3
+pipeline/DataCacheEncrypt/cacheControl/readBatch/add_62799
+                                      23.0436      0.0     23.0436      0.0000  0.0000  cacheReadWriteBatch_1_DW01_add_1
+pipeline/DataCacheEncrypt/cacheControl/readBatch/add_62910
+                                      22.9992      0.0     22.9992      0.0000  0.0000  cacheReadWriteBatch_1_DW01_add_0
+pipeline/DataCacheEncrypt/cacheControl/readBatch/inputFifo
+                                    2141.7228      1.7   1025.5068   1116.2160  0.0000  StreamFifo_3
+pipeline/DataCacheEncrypt/cacheControl/readBatch/outputFifo
+                                    2110.1988      1.7   1010.7660   1099.4328  0.0000  StreamFifo_1_2
+pipeline/DataCacheEncrypt/cacheControl/readBatch/r194
+                                      23.3544      0.0     23.3544      0.0000  0.0000  cacheReadWriteBatch_1_DW01_add_2
+pipeline/DataCacheEncrypt/cacheControl/readBatch/sub_62277
+                                      38.1840      0.0     38.1840      0.0000  0.0000  cacheReadWriteBatch_1_DW01_sub_4
+pipeline/DataCacheEncrypt/cacheControl/readBatch/sub_62518
+                                      37.3404      0.0     37.3404      0.0000  0.0000  cacheReadWriteBatch_1_DW01_sub_3
+pipeline/DataCacheEncrypt/cacheControl/writeBatch
+                                    5727.9108      4.7    623.1984    614.1408  0.0000  cacheWriteBackLine_1
+pipeline/DataCacheEncrypt/cacheControl/writeBatch/add_61396
+                                      20.6016      0.0     20.6016      0.0000  0.0000  cacheWriteBackLine_1_DW01_add_3
+pipeline/DataCacheEncrypt/cacheControl/writeBatch/add_61398
+                                      32.4564      0.0     32.4564      0.0000  0.0000  cacheWriteBackLine_1_DW01_add_2
+pipeline/DataCacheEncrypt/cacheControl/writeBatch/add_61991
+                                      22.9992      0.0     22.9992      0.0000  0.0000  cacheWriteBackLine_1_DW01_add_0
+pipeline/DataCacheEncrypt/cacheControl/writeBatch/inputFifo
+                                    2142.2556      1.7   1026.0396   1116.2160  0.0000  StreamFifo_2_1
+pipeline/DataCacheEncrypt/cacheControl/writeBatch/outputFifo
+                                    2101.1412      1.7   1001.7084   1099.4328  0.0000  StreamFifo_1_1
+pipeline/DataCacheEncrypt/cacheControl/writeBatch/r179
+                                      24.1980      0.0     24.1980      0.0000  0.0000  cacheWriteBackLine_1_DW01_sub_2
+pipeline/DataCacheEncrypt/cacheControl/writeBatch/r186
+                                      23.0436      0.0     23.0436      0.0000  0.0000  cacheWriteBackLine_1_DW01_add_1
+pipeline/DataCacheEncrypt/cacheControl/writeBatch/sub_61395
+                                      38.1840      0.0     38.1840      0.0000  0.0000  cacheWriteBackLine_1_DW01_sub_4
+pipeline/DataCacheEncrypt/cacheControl/writeBatch/sub_61791
+                                      37.3404      0.0     37.3404      0.0000  0.0000  cacheWriteBackLine_1_DW01_sub_3
+pipeline/DataCacheEncrypt/cacheControl/writeBatch/sub_61992
+                                      24.3312      0.0     24.3312      0.0000  0.0000  cacheWriteBackLine_1_DW01_sub_1
+pipeline/DataCacheEncrypt/cacheControl/writeBatch/sub_62038
+                                      24.0204      0.0     24.0204      0.0000  0.0000  cacheWriteBackLine_1_DW01_sub_0
+pipeline/InstructionCacheEncrypt   15631.2421     12.8      0.8880      0.0000  0.0000  InstructionCacheEncrypt
+pipeline/InstructionCacheEncrypt/cacheControl
+                                   15630.3541     12.8    570.5844    219.6024  0.0000  cacheController3
+pipeline/InstructionCacheEncrypt/cacheControl/add_60585
+                                       4.6620      0.0      4.6620      0.0000  0.0000  cacheController3_DW01_inc_0
+pipeline/InstructionCacheEncrypt/cacheControl/boundsChecker
+                                     439.7376      0.4    228.1272    170.4960  0.0000  cacheBoundsChecker_0
+pipeline/InstructionCacheEncrypt/cacheControl/boundsChecker/ne_65346
+                                      20.5572      0.0     20.5572      0.0000  0.0000  cacheBoundsChecker_0_DW01_cmp6_1
+pipeline/InstructionCacheEncrypt/cacheControl/boundsChecker/ne_65359
+                                      20.5572      0.0     20.5572      0.0000  0.0000  cacheBoundsChecker_0_DW01_cmp6_0
+pipeline/InstructionCacheEncrypt/cacheControl/cacheCmdInput
+                                      96.1260      0.1     96.1260      0.0000  0.0000  cacheInputSelector_0
+pipeline/InstructionCacheEncrypt/cacheControl/icache
+                                    2885.3340      2.4   1683.9144   1201.4196  0.0000  cache_0
+pipeline/InstructionCacheEncrypt/cacheControl/r176
+                                      41.9580      0.0     41.9580      0.0000  0.0000  cacheController3_DW01_inc_1
+pipeline/InstructionCacheEncrypt/cacheControl/readBatch
+                                    5625.4356      4.6    558.8184    616.3164  0.0000  cacheReadWriteBatch
+pipeline/InstructionCacheEncrypt/cacheControl/readBatch/add_64594
+                                      20.9568      0.0     20.9568      0.0000  0.0000  cacheReadWriteBatch_DW01_add_4
+pipeline/InstructionCacheEncrypt/cacheControl/readBatch/add_64596
+                                      32.4564      0.0     32.4564      0.0000  0.0000  cacheReadWriteBatch_DW01_add_3
+pipeline/InstructionCacheEncrypt/cacheControl/readBatch/add_65115
+                                      23.3544      0.0     23.3544      0.0000  0.0000  cacheReadWriteBatch_DW01_add_1
+pipeline/InstructionCacheEncrypt/cacheControl/readBatch/add_65226
+                                      22.9992      0.0     22.9992      0.0000  0.0000  cacheReadWriteBatch_DW01_add_0
+pipeline/InstructionCacheEncrypt/cacheControl/readBatch/inputFifo
+                                    2141.7228      1.7   1025.5068   1116.2160  0.0000  StreamFifo_0
+pipeline/InstructionCacheEncrypt/cacheControl/readBatch/outputFifo
+                                    2109.9324      1.7   1010.4996   1099.4328  0.0000  StreamFifo_1_4
+pipeline/InstructionCacheEncrypt/cacheControl/readBatch/r194
+                                      23.3544      0.0     23.3544      0.0000  0.0000  cacheReadWriteBatch_DW01_add_2
+pipeline/InstructionCacheEncrypt/cacheControl/readBatch/sub_64593
+                                      38.1840      0.0     38.1840      0.0000  0.0000  cacheReadWriteBatch_DW01_sub_4
+pipeline/InstructionCacheEncrypt/cacheControl/readBatch/sub_64834
+                                      37.3404      0.0     37.3404      0.0000  0.0000  cacheReadWriteBatch_DW01_sub_3
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch
+                                    5746.9140      4.7    620.8008    614.1408  0.0000  cacheWriteBackLine
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch/add_63712
+                                      20.6016      0.0     20.6016      0.0000  0.0000  cacheWriteBackLine_DW01_add_3
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch/add_63714
+                                      32.4564      0.0     32.4564      0.0000  0.0000  cacheWriteBackLine_DW01_add_2
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch/add_64307
+                                      22.9992      0.0     22.9992      0.0000  0.0000  cacheWriteBackLine_DW01_add_0
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch/inputFifo
+                                    2142.2556      1.7   1026.0396   1116.2160  0.0000  StreamFifo_2_2
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch/outputFifo
+                                    2122.4532      1.7   1023.0204   1099.4328  0.0000  StreamFifo_1_3
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch/r179
+                                      24.1980      0.0     24.1980      0.0000  0.0000  cacheWriteBackLine_DW01_sub_2
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch/r186
+                                      22.9992      0.0     22.9992      0.0000  0.0000  cacheWriteBackLine_DW01_add_1
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch/sub_63711
+                                      38.1840      0.0     38.1840      0.0000  0.0000  cacheWriteBackLine_DW01_sub_4
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch/sub_64107
+                                      37.3404      0.0     37.3404      0.0000  0.0000  cacheWriteBackLine_DW01_sub_3
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch/sub_64308
+                                      24.3312      0.0     24.3312      0.0000  0.0000  cacheWriteBackLine_DW01_sub_1
+pipeline/InstructionCacheEncrypt/cacheControl/writeBatch/sub_64354
+                                      24.1536      0.0     24.1536      0.0000  0.0000  cacheWriteBackLine_DW01_sub_0
+pipeline/KeyGenWrapper2             7014.6673      5.7     52.9248      0.0000  0.0000  KeyGenWrapper2
+pipeline/KeyGenWrapper2/tableKeyGenTop_1
+                                    6961.7425      5.7      0.2664      0.0000  0.0000  TableKeyGenTop
+pipeline/KeyGenWrapper2/tableKeyGenTop_1/keyGenerator
+                                    5006.8105      4.1    207.3924    289.8432  0.0000  KeyGenerator
+pipeline/KeyGenWrapper2/tableKeyGenTop_1/keyGenerator/AES
+                                    4412.9604      3.6    498.0348    427.3500  0.0000  AES_engine
+pipeline/KeyGenWrapper2/tableKeyGenTop_1/keyGenerator/AES/AES_ENC_1
+                                    3487.5756      2.8   3487.5756      0.0000  0.0000  AESCore_Std
+pipeline/KeyGenWrapper2/tableKeyGenTop_1/keyGenerator/add_65647
+                                      12.0324      0.0     12.0324      0.0000  0.0000  KeyGenerator_DW01_add_0
+pipeline/KeyGenWrapper2/tableKeyGenTop_1/keyGenerator/add_65837
+                                      84.5820      0.1     84.5820      0.0000  0.0000  KeyGenerator_DW01_inc_0
+pipeline/KeyGenWrapper2/tableKeyGenTop_1/table_1
+                                    1954.6656      1.6   1170.2508    784.4148  0.0000  Table
+pipeline/MemoryEncrypt2               95.8152      0.1      0.0000      0.0000  0.0000  DbusCntrlSelectorTop
+pipeline/MemoryEncrypt2/dbusSelector
+                                      95.8152      0.1     95.8152      0.0000  0.0000  dbusCntrlSelector
+pipeline/MemoryEncrypt2_tagger     18036.0793     14.7  10175.4590   7795.6187  0.0000  Tagger
+pipeline/MemoryEncrypt2_tagger/add_12884
+                                      23.8872      0.0     23.8872      0.0000  0.0000  Tagger_DW01_add_0
+pipeline/MemoryEncrypt2_tagger/r16652
+                                      20.5572      0.0     20.5572      0.0000  0.0000  Tagger_DW01_cmp6_1
+pipeline/MemoryEncrypt2_tagger/r16653
+                                      20.5572      0.0     20.5572      0.0000  0.0000  Tagger_DW01_cmp6_0
+pipeline/RegisterFileAccessor       2332.6428      1.9   1377.8652    954.7776  0.0000  RegisterFile
+pipeline/RegisterFile_1             9318.7609      7.6   5469.8138   3848.9472  0.0000  CapabilityRegisterFile
+pipeline/ScrFile                    1616.7372      1.3    974.3136    642.4236  0.0000  ScrComponent
+pipeline/decode                      173.5152      0.1    173.5152      0.0000  0.0000  Stage_ID
+pipeline/execute                    3170.2044      2.6   2048.6604    137.2848  0.0000  Stage_EX
+pipeline/execute/add_34097            29.9700      0.0     29.9700      0.0000  0.0000  Stage_EX_DW01_add_4
+pipeline/execute/add_34130            32.4564      0.0     32.4564      0.0000  0.0000  Stage_EX_DW01_add_3
+pipeline/execute/add_38168            32.4564      0.0     32.4564      0.0000  0.0000  Stage_EX_DW01_add_6
+pipeline/execute/add_38267            42.5352      0.0     42.5352      0.0000  0.0000  Stage_EX_DW01_add_5
+pipeline/execute/add_38358_aco        33.4776      0.0     33.4776      0.0000  0.0000  Stage_EX_DW01_add_14
+pipeline/execute/add_38413            20.6460      0.0     20.6460      0.0000  0.0000  Stage_EX_DW01_inc_1
+pipeline/execute/add_38420            20.6460      0.0     20.6460      0.0000  0.0000  Stage_EX_DW01_inc_0
+pipeline/execute/add_38498_aco        32.4564      0.0     32.4564      0.0000  0.0000  Stage_EX_DW01_add_15
+pipeline/execute/add_38555            33.1668      0.0     33.1668      0.0000  0.0000  Stage_EX_DW01_add_0
+pipeline/execute/add_38854            32.4564      0.0     32.4564      0.0000  0.0000  Stage_EX_DW01_add_8
+pipeline/execute/mult_add_38358_aco
+                                      11.5884      0.0     11.5884      0.0000  0.0000  Stage_EX_DW02_mult_0
+pipeline/execute/mult_add_38498_aco
+                                      11.2776      0.0     11.2776      0.0000  0.0000  Stage_EX_DW02_mult_1
+pipeline/execute/r1398                42.0468      0.0     42.0468      0.0000  0.0000  Stage_EX_DW01_add_11
+pipeline/execute/r1400                20.6460      0.0     20.6460      0.0000  0.0000  Stage_EX_DW01_inc_3
+pipeline/execute/r1401                20.6460      0.0     20.6460      0.0000  0.0000  Stage_EX_DW01_inc_2
+pipeline/execute/r1403                45.0660      0.0     45.0660      0.0000  0.0000  Stage_EX_DW01_add_12
+pipeline/execute/r1404                37.0296      0.0     37.0296      0.0000  0.0000  Stage_EX_DW01_add_13
+pipeline/execute/r1407                32.4564      0.0     32.4564      0.0000  0.0000  Stage_EX_DW01_add_10
+pipeline/execute/r1413                33.3000      0.0     33.3000      0.0000  0.0000  Stage_EX_DW01_cmp6_1
+pipeline/execute/r1434                38.8056      0.0     38.8056      0.0000  0.0000  Stage_EX_DW01_add_9
+pipeline/execute/r1455                37.1184      0.0     37.1184      0.0000  0.0000  Stage_EX_DW01_add_7
+pipeline/execute/sla_38209            71.8836      0.1     71.8836      0.0000  0.0000  Stage_EX_DW01_ash_0
+pipeline/execute/sra_34088            80.7192      0.1     80.7192      0.0000  0.0000  Stage_EX_DW_rash_1
+pipeline/execute/sra_38212            77.1672      0.1     77.1672      0.0000  0.0000  Stage_EX_DW_rash_0
+pipeline/execute/sub_38171            38.2284      0.0     38.2284      0.0000  0.0000  Stage_EX_DW01_sub_2
+pipeline/execute/sub_38834            38.1840      0.0     38.1840      0.0000  0.0000  Stage_EX_DW01_sub_1
+pipeline/execute/sub_39481            37.8288      0.0     37.8288      0.0000  0.0000  Stage_EX_DW01_sub_0
+pipeline/fetch                      1183.9704      1.0    234.0324     31.6128  0.0000  Stage_IF
+pipeline/fetch/FetcherEncrypt_ibusCSelect
+                                      52.3032      0.0     52.3032      0.0000  0.0000  ibusCntrlSelector
+pipeline/fetch/FetcherEncrypt_ibusCtrl_cmdFifo
+                                     194.0280      0.2    107.5812     86.4468  0.0000  StreamFifoLowLatency
+pipeline/fetch/FetcherEncrypt_ibusCtrl_rspFifo
+                                     496.4364      0.4    252.4140    244.0224  0.0000  StreamFifoLowLatency_1
+pipeline/fetch/add_52417              23.0436      0.0     23.0436      0.0000  0.0000  Stage_IF_DW01_add_2
+pipeline/fetch/add_52883              23.0436      0.0     23.0436      0.0000  0.0000  Stage_IF_DW01_add_1
+pipeline/fetch/add_52924              23.3544      0.0     23.3544      0.0000  0.0000  Stage_IF_DW01_add_0
+pipeline/fetch/eq_52999               20.6460      0.0     20.6460      0.0000  0.0000  Stage_IF_DW01_cmp6_1
+pipeline/fetch/ne_53000               20.5572      0.0     20.5572      0.0000  0.0000  Stage_IF_DW01_cmp6_0
+pipeline/fetch/r122                   32.4564      0.0     32.4564      0.0000  0.0000  Stage_IF_DW01_add_4
+pipeline/fetch/r124                   32.4564      0.0     32.4564      0.0000  0.0000  Stage_IF_DW01_add_3
+pipeline/memory                     2748.1380      2.2   1611.0540    370.9176  0.0000  Stage_MEM
+pipeline/memory/add_26273             39.5604      0.0     39.5604      0.0000  0.0000  Stage_MEM_DW01_add_6
+pipeline/memory/add_26274             32.9892      0.0     32.9892      0.0000  0.0000  Stage_MEM_DW01_add_5
+pipeline/memory/add_26280             32.4564      0.0     32.4564      0.0000  0.0000  Stage_MEM_DW01_add_14
+pipeline/memory/add_26297             33.1668      0.0     33.1668      0.0000  0.0000  Stage_MEM_DW01_add_15
+pipeline/memory/add_30946_aco         32.7228      0.0     32.7228      0.0000  0.0000  Stage_MEM_DW01_add_16
+pipeline/memory/add_31600             32.4564      0.0     32.4564      0.0000  0.0000  Stage_MEM_DW01_add_13
+pipeline/memory/add_33225             41.9580      0.0     41.9580      0.0000  0.0000  Stage_MEM_DW01_inc_0
+pipeline/memory/add_33227             20.6016      0.0     20.6016      0.0000  0.0000  Stage_MEM_DW01_add_1
+pipeline/memory/add_33284             20.6460      0.0     20.6460      0.0000  0.0000  Stage_MEM_DW01_add_0
+pipeline/memory/eq_32158              20.6460      0.0     20.6460      0.0000  0.0000  Stage_MEM_DW01_cmp6_0
+pipeline/memory/mult_add_30946_aco
+                                      11.8104      0.0     11.8104      0.0000  0.0000  Stage_MEM_DW02_mult_0
+pipeline/memory/r1707                 32.4564      0.0     32.4564      0.0000  0.0000  Stage_MEM_DW01_add_12
+pipeline/memory/r1709                 32.4564      0.0     32.4564      0.0000  0.0000  Stage_MEM_DW01_add_11
+pipeline/memory/r1712                 20.9568      0.0     20.9568      0.0000  0.0000  Stage_MEM_DW01_add_10
+pipeline/memory/r1714                 22.5108      0.0     22.5108      0.0000  0.0000  Stage_MEM_DW01_sub_3
+pipeline/memory/r1715                 32.4564      0.0     32.4564      0.0000  0.0000  Stage_MEM_DW01_add_7
+pipeline/memory/r1717                 33.3888      0.0     33.3888      0.0000  0.0000  Stage_MEM_DW01_add_9
+pipeline/memory/r1724                 19.4916      0.0     19.4916      0.0000  0.0000  Stage_MEM_DW01_cmp6_1
+pipeline/memory/r1726                 36.0528      0.0     36.0528      0.0000  0.0000  Stage_MEM_DW01_add_8
+pipeline/memory/r1727                 32.7228      0.0     32.7228      0.0000  0.0000  Stage_MEM_DW01_add_4
+pipeline/memory/r1737                 32.7228      0.0     32.7228      0.0000  0.0000  Stage_MEM_DW01_add_3
+pipeline/memory/r1757                 23.4432      0.0     23.4432      0.0000  0.0000  Stage_MEM_DW01_add_2
+pipeline/memory/sub_26296             22.5108      0.0     22.5108      0.0000  0.0000  Stage_MEM_DW01_sub_4
+pipeline/memory/sub_26299             22.5108      0.0     22.5108      0.0000  0.0000  Stage_MEM_DW01_sub_2
+pipeline/memory/sub_26853             38.1840      0.0     38.1840      0.0000  0.0000  Stage_MEM_DW01_sub_1
+pipeline/memory/sub_33213             22.6440      0.0     22.6440      0.0000  0.0000  Stage_MEM_DW01_sub_5
+pipeline/memory/sub_33228             22.6440      0.0     22.6440      0.0000  0.0000  Stage_MEM_DW01_sub_0
+pipeline/pipelineRegs_EX_1          1515.9049      1.2    610.1448    905.7600  0.0000  PipelineRegs_EX
+pipeline/pipelineRegs_ID_1          1469.0628      1.2    592.0740    876.9888  0.0000  PipelineRegs_ID
+pipeline/pipelineRegs_IF_1           467.9316      0.4    186.6132    281.3184  0.0000  PipelineRegs_IF
+pipeline/pipelineRegs_MEM_1         1095.3036      0.9    441.3360    653.9676  0.0000  PipelineRegs_MEM
+pipeline/writeback                   344.2332      0.3    344.2332      0.0000  0.0000  Stage_WB
+soc_apbBridge                         66.0228      0.1     29.3928     36.6300  0.0000  Axi4SharedToApb3Bridge
+soc_apbBridge_io_axi_arbiter          26.0184      0.0      6.1272      2.2200  0.0000  Axi4SharedArbiter_1
+soc_apbBridge_io_axi_arbiter/cmdArbiter
+                                       3.9960      0.0      2.9304      1.0656  0.0000  StreamArbiter_1
+soc_apbBridge_io_axi_arbiter/cmdRouteFork_thrown_translated_fifo
+                                      13.6752      0.0      8.3472      5.3280  0.0000  StreamFifoLowLatency_2_1
+soc_byteDev                           22.9548      0.0     13.3644      9.5904  0.0000  Apb3ByteDev
+soc_charDev                            1.7760      0.0      1.7760      0.0000  0.0000  Apb3CharDev
+soc_dbusAxi_decoder                   89.4660      0.1     53.5020     10.7004  0.0000  Axi4SharedDecoder
+soc_dbusAxi_decoder/errorSlave        25.2636      0.0     15.3180      9.9456  0.0000  Axi4SharedErrorSlave
+soc_ibusAxi_decoder                   38.1840      0.0     12.3876      5.3280  0.0000  Axi4ReadOnlyDecoder
+soc_ibusAxi_decoder/errorSlave        20.4684      0.0     12.6540      7.8144  0.0000  Axi4ReadOnlyErrorSlave
+soc_machineTimers                    348.5844      0.3    127.5168    136.3968  0.0000  Apb3MachineTimers
+soc_machineTimers/add_1194            41.9580      0.0     41.9580      0.0000  0.0000  Apb3MachineTimers_DW01_inc_0
+soc_machineTimers/lte_1160            42.7128      0.0     42.7128      0.0000  0.0000  Apb3MachineTimers_DW01_cmp2_0
+soc_testDev                            1.7760      0.0      1.7760      0.0000  0.0000  Apb3TestDev
+--------------------------------  -----------  -------  ----------  ----------  ------  --------------------------------
+Total                                                   78641.1477  43804.9958  0.0000
+
+1

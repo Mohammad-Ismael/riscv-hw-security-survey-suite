@@ -1,0 +1,8 @@
+VCS and Verilator matching observations
+ok_expected=1 client0=a55a1234 err=0 client1=00000000 err=1 lock=0
+unauthorized clients checked=8
+ok_expected=0 client0=00000000 err=1 client1=00000000 err=1 lock=0
+ok_expected=1 client0=a55a1234 err=0 client1=00000000 err=1 lock=0
+ok_expected=0 client0=00000000 err=1 client1=00000000 err=1 lock=1
+ok_expected=0 client0=00000000 err=1 client1=00000000 err=1 lock=1
+PASS destination, update window, use lock, locked write

@@ -1,24 +1,24 @@
-# Caliptra (CHIPS Alliance Hardware RoT) — 1-to-1 Author-Parity & ASIC Evaluation
+# Caliptra (CHIPS Alliance Hardware RoT) — SHA comparison and Key Vault tests
 
 **Repository:** [`repositories/caliptra/repo`](../../repositories/caliptra/repo) (`chipsalliance/caliptra-rtl`, `src/sha256/`)
 **Architecture:** Caliptra AHB-Lite Cryptographic Accelerator Subsystem (`sha256_ctrl`: `sha256_core` + `sha256_w_mem` + `sha256_k_constants` + PeakRDL `sha256_reg` + `ahb_slv_sif` + hardware `ZEROIZE` scrub + `error_intr`/`notif_intr`) vs. Standalone `sha256_core`
 
 ---
 
-## 1. Authors' Experimental Setup & Published Claims
+## 1. Upstream RTL scope
 
-| Attribute | Authors' Setup (CHIPS Alliance Caliptra RoT Spec) |
+| Attribute | Caliptra hardware specification and RTL |
 |---|---|
 | **Target Design** | Caliptra `sha256_ctrl` AHB-Lite RoT accelerator built around SecWorks `sha256_core` |
 | **Bus & Security Features** | 32-bit AMBA AHB-Lite slave (`ahb_slv_sif`), PeakRDL CSR bank (`NAME`, `VERSION`, `CTRL`, `STATUS`, `BLOCK[0..15]`, `DIGEST[0..7]`), hardware `ZEROIZE` scrub (`CTRL[3]` / `debugUnlock_or_scan_mode_switch`), `error_intr` / `notif_intr` |
-| **Functional Behavior** | 64-round SHA-256/224 compression (`66` cycles per 512-bit block) with `READY`/`VALID` status polling |
+| **Functional Behavior** | 64-round SHA-256/224 compression with `READY`/`VALID` status polling |
 | **Published Verification** | UVM / directed SystemVerilog tests in `src/sha256/tb/` (`NIST FIPS 180-4` vectors + `ZEROIZE` clearing) |
 
 ---
 
-## 2. Authors' Simulation & Benchmark Workload
+## 2. Our directed SHA workload
 
-The Caliptra `src/sha256` verification tests target both the raw `sha256_core` engine and the full AHB-Lite `sha256_ctrl` RoT wrapper:
+Our testbench targets both the raw `sha256_core` engine and the full AHB-Lite `sha256_ctrl` RoT wrapper:
 
 | Test ID | Test / Mechanism Name | Upstream Provenance | Scope & Expected Behavior |
 |---|---|---|---|
@@ -40,17 +40,25 @@ The Caliptra `src/sha256` verification tests target both the raw `sha256_core` e
 
 ---
 
-## 4. Detailed Simulation Breakdown (VCS & Verilator vs. Authors)
+## 4. Archived SHA checks (VCS and Verilator)
 
 Both **Our Synopsys VCS** and **Our Verilator** executed [`tb_caliptra_sha256.sv`](tb_caliptra_sha256.sv) (`1.1525 us` VCS sim time, `120` modules in Verilator):
 
-| Test ID | Benchmark / Scenario | Expected Author Behavior | Observed Result (**Our Synopsys VCS**) | Observed Result (**Our Verilator**) | Verdict | 100% Match (Authors vs. Our VCS/Verilator)? / Issues |
+| Test ID | Benchmark / Scenario | Test expectation | Observed Result (**Our Synopsys VCS**) | Observed Result (**Our Verilator**) | Verdict | Simulator agreement |
 |---|---|---|---|---|---|---|
-| **T1** | [`sha256_core` NIST `"abc"` Vector](tb_caliptra_sha256.sv#L133-L151) | Digest `0xba7816bf...f20015ad` after `66` cycles | `digest_valid=1` after `66` cycles, exact digest (`0` errors; `0.340 s` CPU, `1,152,500 ps`) | `digest_valid=1` after `66` cycles, exact digest (`0` errors; `11.220 s` bld, `0.001 s` sim) | **PASS** | **Yes (100% match).** Cycle-exact (`66` cycles) NIST FIPS 180-4 digest across both simulators. |
-| **T2** | [`sha256_core` Hardware `zeroize`](tb_caliptra_sha256.sv#L156-L166) | `digest = 0x0`, `ready = 1` | `Post-zeroize digest=0x0`, `ready=1` (`0` errors) | `Post-zeroize digest=0x0`, `ready=1` (`0` errors) | **PASS** | **Yes (100% match).** Immediate hardware zeroization confirmed. |
-| **T3** | [`sha256_ctrl` AHB-Lite + `ZEROIZE`](tb_caliptra_sha256.sv#L171-L207) | `NAME0=0x61327368`, matching digest (`23` polls), post-`ZEROIZE` `DIGEST0=0` | `SHA256_NAME0=0x61327368`, exact digest (`polls=23`), `DIGEST0=0x0` | `SHA256_NAME0=0x61327368`, exact digest (`polls=23`), `DIGEST0=0x0` | **PASS** | **Yes (100% match).** Poll-exact (`23` polls) AHB-Lite CSR + `ZEROIZE` parity. |
+| **T1** | [`sha256_core` NIST `"abc"` Vector](tb_caliptra_sha256.sv) | Digest `0xba7816bf...f20015ad` after `66` cycles | `digest_valid=1` after `66` cycles, exact digest (`0` errors; `0.340 s` CPU, `1,152,500 ps`) | `digest_valid=1` after `66` cycles, exact digest (`0` errors; `11.220 s` bld, `0.001 s` sim) | **PASS** | **Yes (100% match).** Cycle-exact (`66` cycles) NIST FIPS 180-4 digest across both simulators. |
+| **T2** | [`sha256_core` Hardware `zeroize`](tb_caliptra_sha256.sv) | `digest = 0x0`, `ready = 1` | `Post-zeroize digest=0x0`, `ready=1` (`0` errors) | `Post-zeroize digest=0x0`, `ready=1` (`0` errors) | **PASS** | **Yes (100% match).** Digest zero at the sampled output. |
+| **T3** | [`sha256_ctrl` AHB-Lite + `ZEROIZE`](tb_caliptra_sha256.sv) | `NAME0=0x61327368`, matching digest (`23` polls), post-`ZEROIZE` `DIGEST0=0` | `SHA256_NAME0=0x61327368`, exact digest (`polls=23`), `DIGEST0=0x0` | `SHA256_NAME0=0x61327368`, exact digest (`polls=23`), `DIGEST0=0x0` | **PASS** | **Yes (100% match).** Poll-exact (`23` polls) AHB-Lite CSR + `ZEROIZE` parity. |
 
 ---
+
+### Extended verification (Verilator 5.055 only)
+
+Use Caliptra RTL revision `39751d4d724f86aab9af0b4862348659121c920d` in `repositories/caliptra/repo`. Run these commands from this benchmark directory with Verilator on PATH. The archived simulator comparison above predates these additions.
+
+- `bash verilator/run_verilator.sh` checks 66 cycles and 23 polls for this harness, AHB responses, cleared core digest with ready high and valid low, and all eight controller words after ZEROIZE. [SHA transcript](sha.txt)
+- `bash keyvault/run_verilator.sh` checks slot 3 under nine single-client masks across nine readers and 16 words (144 allowed and 1,152 denied responses). Direct RTL inspection confirms that an unlocked clear resets data and destinations. After refill the update window temporarily denies reads. The use lock blocks reads, writes and clearing. Only this slot was tested. [Vault transcript](vault.txt)
+- [Original Key Vault evidence](keyvault/archive/) includes the historical scripts, file list and matching simulator observations extracted from result.log and ver.log. The extended runner remaps the original checkout path.
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
 
@@ -58,7 +66,7 @@ Both **Our Synopsys VCS** and **Our Verilator** executed [`tb_caliptra_sha256.sv
 - **`sha256_core`:** `1,224` RTL cells (`36 $aldff`, `1,102 $mux`, `20 $add`, `11 $xor`, `0.27 s`)
 - **`sha256_ctrl`:** `2,317` RTL cells (`128 $aldff`, `1,548 $mux`, `31 $add`, `11 $xor`, `0.49 s`) $\rightarrow$ **`+1,093` cells (`+89.30%`)**
 
-### 5.2 ASIC Physical Synthesis (`Design Compiler O-2018.06-SP5-3`, SAED 14 nm RVT @ 200 MHz / 5.0 ns)
+### 5.2 ASIC synthesis (`Design Compiler O-2018.06-SP5-3`, SAED 14 nm RVT @ 200 MHz / 5.0 ns)
 
 | Metric | `sha256_core` (Baseline) | `sha256_ctrl` (RoT Subsystem) | Absolute Delta | Relative Overhead |
 |---|---:|---:|---:|---:|
@@ -66,10 +74,10 @@ Both **Our Synopsys VCS** and **Our Verilator** executed [`tb_caliptra_sha256.sv
 | **Gate Equivalents (`Area / ND2_1`, `0.3108 um^2`)** | **`9.82 kGE`** | **`18.86 kGE`** | **`+9.05 kGE`** | **`+92.16%`** |
 | **Combinational / Sequential Area (um^2)** | `1,944.10` / `1,107.16` | `3,152.44` / `2,710.75` | `+1,208.35` / `+1,603.59` | `+62.15%` / `+144.84%` |
 | **Total / Sequential Leaf Cells** | `6,967` / `1,039` | `12,815` / `2,541` | `+5,848` / `+1,502` | `+83.94%` / **`+144.56%`** |
-| **Worst Negative Slack (WNS @ 200 MHz)** | `0.00 ns` (MET) | `+0.01 ns` (MET) | `+0.01 ns` | Timing met at `200 MHz` |
+| **Worst Negative Slack (WNS @ 200 MHz)** | `0.00 ns` (MET) | `0.00 ns` (MET) | `0.00 ns` | Timing met at `200 MHz` |
 | **Total Power (`mW`)** | `1.1907 mW` | `1.4220 mW` | `+0.2313 mW` | `+19.43%` |
 
-> **Synthesis Fairness Assessment:** Both `sha256_core` and `sha256_ctrl` come directly from upstream `sha256_ctrl.vf` (`caliptra_prim_generic`) and are synthesized at **200 MHz** (`5.0 ns`) with identical constraints. **The One Non-Identical Factor:** Evaluation on educational **SAED 14 nm RVT** standard cells (`9.82 kGE` vs. `18.86 kGE` = `+92.16%` RoT wrapper overhead) rather than a specific commercial foundry PDK.
+The controller includes the SHA core. The area and power differences measure the additional wrapper logic under a common constraint. Neither quantifies Key Vault cost. The [controller timing report](design_compiler/timing_ctrl.rpt) gives a minimum slack of 0.00 ns across five paths. Power is a synthesis estimate.
 
 ---
 

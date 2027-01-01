@@ -1,0 +1,474 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : sha256_core
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 15:55:45 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+  Startpoint: b_reg_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: H1_reg_reg[31]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sha256_core        8000                  saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  b_reg_reg[0]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)             0.00 #     0.00 r
+  b_reg_reg[0]/Q (SAEDRVT14_FDPRBQ_V2LP_0P5)              0.11       0.11 f
+  U4394/X (SAEDRVT14_INV_S_3)                             0.08       0.18 r
+  U4391/X (SAEDRVT14_NR2_1P5)                             0.05       0.24 f
+  U4384/X (SAEDRVT14_ND2_CDC_1)                           0.03       0.27 r
+  U8668/X (SAEDRVT14_AOI21_0P5)                           0.09       0.37 f
+  U4613/X (SAEDRVT14_NR2_MM_1)                            0.08       0.45 r
+  U5167/X (SAEDRVT14_AOI21_0P5)                           0.13       0.58 f
+  U9479/X (SAEDRVT14_OAI21_0P5)                           0.06       0.63 r
+  U9480/X (SAEDRVT14_AO21B_0P5)                           0.05       0.69 f
+  U9646/CO (SAEDRVT14_ADDF_V1_1)                          0.07       0.76 f
+  U4590/X (SAEDRVT14_NR2_MM_1)                            0.07       0.83 r
+  U4478/X (SAEDRVT14_AOI21_1P5)                           0.09       0.91 f
+  U9483/X (SAEDRVT14_NR2_MM_1)                            0.08       0.99 r
+  U4477/X (SAEDRVT14_AOI21_1P5)                           0.08       1.07 f
+  U9485/X (SAEDRVT14_NR2_MM_1)                            0.08       1.15 r
+  U4475/X (SAEDRVT14_AOI21_1P5)                           0.09       1.24 f
+  U5261/X (SAEDRVT14_NR2_MM_1)                            0.08       1.32 r
+  U4474/X (SAEDRVT14_AOI21_1P5)                           0.09       1.40 f
+  U9488/X (SAEDRVT14_NR2_MM_1)                            0.08       1.48 r
+  U4472/X (SAEDRVT14_AOI21_1P5)                           0.09       1.57 f
+  U4573/X (SAEDRVT14_NR2_MM_1)                            0.08       1.65 r
+  U4471/X (SAEDRVT14_AOI21_1P5)                           0.09       1.74 f
+  U9491/X (SAEDRVT14_NR2_MM_1)                            0.08       1.82 r
+  U4470/X (SAEDRVT14_AOI21_1P5)                           0.09       1.90 f
+  U5291/X (SAEDRVT14_NR2_MM_1)                            0.08       1.98 r
+  U4467/X (SAEDRVT14_AOI21_1P5)                           0.09       2.07 f
+  U9494/X (SAEDRVT14_NR2_MM_1)                            0.08       2.14 r
+  U4341/X (SAEDRVT14_AOI21_0P5)                           0.13       2.27 f
+  U4369/X (SAEDRVT14_NR2_MM_1)                            0.09       2.36 r
+  U4465/X (SAEDRVT14_AOI21_1P5)                           0.09       2.45 f
+  U9495/X (SAEDRVT14_NR2_MM_1)                            0.08       2.53 r
+  U4555/X (SAEDRVT14_AOI21_1P5)                           0.09       2.61 f
+  U9499/X (SAEDRVT14_NR2_MM_1)                            0.08       2.69 r
+  U4553/X (SAEDRVT14_AOI21_1P5)                           0.09       2.78 f
+  U4550/X (SAEDRVT14_NR2_MM_1)                            0.08       2.86 r
+  U4546/X (SAEDRVT14_AOI21_1P5)                           0.09       2.95 f
+  U6749/X (SAEDRVT14_NR2_MM_1)                            0.08       3.02 r
+  U4460/X (SAEDRVT14_AOI21_1P5)                           0.09       3.11 f
+  U5335/X (SAEDRVT14_NR2_MM_1)                            0.08       3.19 r
+  U4457/X (SAEDRVT14_AOI21_1P5)                           0.09       3.28 f
+  U5319/X (SAEDRVT14_NR2_MM_1)                            0.08       3.36 r
+  U4454/X (SAEDRVT14_AOI21_1P5)                           0.09       3.44 f
+  U4452/X (SAEDRVT14_NR2_MM_1)                            0.08       3.52 r
+  U4451/X (SAEDRVT14_AOI21_1P5)                           0.09       3.61 f
+  U4449/X (SAEDRVT14_NR2_MM_1)                            0.08       3.69 r
+  U4358/X (SAEDRVT14_AOI21_1P5)                           0.09       3.77 f
+  U4448/X (SAEDRVT14_NR2_MM_1)                            0.08       3.85 r
+  U4446/X (SAEDRVT14_AOI21_1P5)                           0.08       3.94 f
+  U4445/X (SAEDRVT14_NR2_MM_1)                            0.08       4.02 r
+  U4441/X (SAEDRVT14_AOI21_1P5)                           0.09       4.10 f
+  U4438/X (SAEDRVT14_NR2_MM_1)                            0.08       4.18 r
+  U4353/X (SAEDRVT14_AOI21_3)                             0.07       4.26 f
+  U4350/X (SAEDRVT14_NR2_1P5)                             0.06       4.31 r
+  U4433/X (SAEDRVT14_AOI21_1P5)                           0.08       4.39 f
+  U4431/X (SAEDRVT14_NR2_MM_1)                            0.08       4.47 r
+  U4426/X (SAEDRVT14_AOI21_1P5)                           0.09       4.56 f
+  U4425/X (SAEDRVT14_NR2_MM_1)                            0.08       4.64 r
+  U4424/X (SAEDRVT14_AOI21_1P5)                           0.09       4.73 f
+  U9899/X (SAEDRVT14_OAI21_0P5)                           0.05       4.78 r
+  U9900/X (SAEDRVT14_AO21B_0P5)                           0.06       4.83 f
+  U4343/CO (SAEDRVT14_ADDF_V1_1)                          0.05       4.88 f
+  U4419/X (SAEDRVT14_EN3_1)                               0.05       4.93 f
+  U4342/X (SAEDRVT14_OAI21_1)                             0.03       4.96 r
+  H1_reg_reg[31]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)            0.00       4.96 r
+  data arrival time                                                  4.96
+
+  clock clk (rise edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  H1_reg_reg[31]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)           0.00       5.00 r
+  library setup time                                     -0.04       4.96
+  data required time                                                 4.96
+  --------------------------------------------------------------------------
+  data required time                                                 4.96
+  data arrival time                                                 -4.96
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: d_reg_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: H3_reg_reg[30]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sha256_core        8000                  saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  d_reg_reg[0]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)             0.00 #     0.00 r
+  d_reg_reg[0]/Q (SAEDRVT14_FDPRBQ_V2LP_0P5)              0.15       0.15 r
+  U4335/X (SAEDRVT14_AN2_MM_1)                            0.06       0.21 r
+  U8472/CO (SAEDRVT14_ADDF_V1_1)                          0.08       0.28 r
+  U4493/X (SAEDRVT14_AN2_MM_1)                            0.05       0.33 r
+  U6948/X (SAEDRVT14_OAI22_1)                             0.09       0.42 f
+  U4614/X (SAEDRVT14_NR2_MM_1)                            0.09       0.51 r
+  U6950/X (SAEDRVT14_OAI21_0P5)                           0.11       0.63 f
+  U4610/X (SAEDRVT14_NR2_MM_1)                            0.09       0.72 r
+  U6952/X (SAEDRVT14_OAI21_0P5)                           0.11       0.83 f
+  U4600/X (SAEDRVT14_NR2_MM_1)                            0.09       0.92 r
+  U6954/X (SAEDRVT14_OAI21_0P5)                           0.11       1.03 f
+  U6955/X (SAEDRVT14_NR2_MM_1)                            0.09       1.12 r
+  U6957/X (SAEDRVT14_OAI21_0P5)                           0.08       1.21 f
+  U6960/X (SAEDRVT14_OAI22_1)                             0.05       1.26 r
+  U6996/CO (SAEDRVT14_ADDF_V1_1)                          0.05       1.31 r
+  U9362/CO (SAEDRVT14_ADDF_V1_1)                          0.07       1.38 r
+  U4584/X (SAEDRVT14_NR2_MM_1)                            0.06       1.44 f
+  U6998/X (SAEDRVT14_OAI21_0P5)                           0.05       1.50 r
+  U9185/CO (SAEDRVT14_ADDF_V1_1)                          0.08       1.57 r
+  U6999/X (SAEDRVT14_NR2_MM_1)                            0.06       1.63 f
+  U4570/X (SAEDRVT14_OAI21_0P5)                           0.11       1.74 r
+  U7001/X (SAEDRVT14_NR2_MM_1)                            0.08       1.82 f
+  U7002/X (SAEDRVT14_AOI21_0P5)                           0.13       1.95 r
+  U6744/X (SAEDRVT14_NR2_MM_1)                            0.09       2.04 f
+  U7003/X (SAEDRVT14_AOI21_0P5)                           0.13       2.17 r
+  U4566/X (SAEDRVT14_NR2_MM_1)                            0.09       2.26 f
+  U7004/X (SAEDRVT14_AOI21_0P5)                           0.13       2.39 r
+  U4563/X (SAEDRVT14_NR2_MM_1)                            0.09       2.48 f
+  U7005/X (SAEDRVT14_AOI21_0P5)                           0.13       2.61 r
+  U4560/X (SAEDRVT14_NR2_MM_1)                            0.09       2.70 f
+  U7006/X (SAEDRVT14_AOI21_0P5)                           0.13       2.83 r
+  U4557/X (SAEDRVT14_NR2_MM_1)                            0.09       2.92 f
+  U7007/X (SAEDRVT14_AOI21_0P5)                           0.13       3.05 r
+  U4554/X (SAEDRVT14_NR2_MM_1)                            0.09       3.13 f
+  U7008/X (SAEDRVT14_AOI21_0P5)                           0.13       3.27 r
+  U4548/X (SAEDRVT14_NR2_MM_1)                            0.09       3.35 f
+  U4462/X (SAEDRVT14_AOI21_0P5)                           0.13       3.48 r
+  U4461/X (SAEDRVT14_NR2_MM_1)                            0.09       3.57 f
+  U7009/X (SAEDRVT14_AOI21_1)                             0.12       3.68 r
+  U4458/X (SAEDRVT14_NR2_MM_1)                            0.08       3.77 f
+  U7010/X (SAEDRVT14_AOI21_1)                             0.12       3.89 r
+  U7011/X (SAEDRVT14_NR2_1P5)                             0.07       3.96 f
+  U7012/X (SAEDRVT14_AOI21_1)                             0.12       4.08 r
+  U7013/X (SAEDRVT14_NR2_1P5)                             0.07       4.15 f
+  U7014/X (SAEDRVT14_AOI21_1)                             0.12       4.27 r
+  U6725/X (SAEDRVT14_OAI21_0P5)                           0.06       4.32 f
+  U7015/X (SAEDRVT14_AO21B_0P5)                           0.06       4.38 r
+  U7018/CO (SAEDRVT14_ADDF_V1_1)                          0.08       4.46 r
+  U7019/X (SAEDRVT14_AN2_MM_1)                            0.05       4.51 r
+  U4444/X (SAEDRVT14_OAI22_1P5)                           0.07       4.58 f
+  U4523/X (SAEDRVT14_AN2_1)                               0.04       4.62 f
+  U4522/X (SAEDRVT14_OAI22_1)                             0.03       4.65 r
+  U9990/CO (SAEDRVT14_ADDF_V1_1)                          0.08       4.73 r
+  U9991/X (SAEDRVT14_AN2_MM_1)                            0.05       4.78 r
+  U4432/X (SAEDRVT14_NR2_MM_1)                            0.03       4.81 f
+  U4704/X (SAEDRVT14_MUXI2_1)                             0.04       4.86 f
+  U4699/X (SAEDRVT14_AOI21_0P5)                           0.04       4.89 r
+  U5216/X (SAEDRVT14_OAI21_0P5)                           0.07       4.97 f
+  H3_reg_reg[30]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)            0.00       4.97 f
+  data arrival time                                                  4.97
+
+  clock clk (rise edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  H3_reg_reg[30]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)           0.00       5.00 r
+  library setup time                                     -0.03       4.97
+  data required time                                                 4.97
+  --------------------------------------------------------------------------
+  data required time                                                 4.97
+  data arrival time                                                 -4.97
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: g_reg_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: H6_reg_reg[31]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sha256_core        8000                  saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  g_reg_reg[0]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)             0.00 #     0.00 r
+  g_reg_reg[0]/Q (SAEDRVT14_FDPRBQ_V2LP_0P5)              0.09       0.09 r
+  U6964/X (SAEDRVT14_INV_S_1)                             0.12       0.21 f
+  U6965/X (SAEDRVT14_NR2_1P5)                             0.07       0.28 r
+  U5243/X (SAEDRVT14_ND2_CDC_1)                           0.04       0.32 f
+  U6966/X (SAEDRVT14_AOI21_0P5)                           0.06       0.38 r
+  U9338/CO (SAEDRVT14_ADDF_V1_1)                          0.08       0.46 r
+  U5164/X (SAEDRVT14_NR2_MM_1)                            0.06       0.52 f
+  U6967/X (SAEDRVT14_AOI21_1)                             0.12       0.65 r
+  U6968/X (SAEDRVT14_NR2_1P5)                             0.07       0.72 f
+  U5240/X (SAEDRVT14_AOI21_0P5)                           0.12       0.84 r
+  U5242/X (SAEDRVT14_NR2_MM_1)                            0.09       0.93 f
+  U5272/X (SAEDRVT14_AOI21_0P5)                           0.13       1.06 r
+  U5274/X (SAEDRVT14_NR2_MM_1)                            0.09       1.15 f
+  U5268/X (SAEDRVT14_AOI21_0P5)                           0.13       1.27 r
+  U5270/X (SAEDRVT14_NR2_MM_1)                            0.09       1.36 f
+  U5262/X (SAEDRVT14_AOI21_0P5)                           0.13       1.49 r
+  U5264/X (SAEDRVT14_NR2_MM_1)                            0.09       1.58 f
+  U5249/X (SAEDRVT14_AOI21_0P5)                           0.13       1.71 r
+  U5251/X (SAEDRVT14_NR2_MM_1)                            0.09       1.81 f
+  U4738/X (SAEDRVT14_AOI21_V1_4)                          0.05       1.86 r
+  U5192/X (SAEDRVT14_OAI21_3)                             0.03       1.89 f
+  U6969/X (SAEDRVT14_AO21B_0P5)                           0.05       1.94 r
+  U8390/CO (SAEDRVT14_ADDF_V1_1)                          0.05       1.98 r
+  U8406/CO (SAEDRVT14_ADDF_V1_1)                          0.07       2.05 r
+  U8407/X (SAEDRVT14_NR2_1P5)                             0.05       2.11 f
+  U5283/X (SAEDRVT14_AOI21_0P5)                           0.13       2.23 r
+  U5285/X (SAEDRVT14_NR2_MM_1)                            0.09       2.32 f
+  U5279/X (SAEDRVT14_AOI21_0P5)                           0.13       2.45 r
+  U8408/X (SAEDRVT14_NR2_1P5)                             0.07       2.53 f
+  U8409/X (SAEDRVT14_OAI21_1)                             0.10       2.63 r
+  U8410/X (SAEDRVT14_NR2_1P5)                             0.08       2.71 f
+  U5194/X (SAEDRVT14_OAI21_V1_8)                          0.04       2.75 r
+  U4368/X (SAEDRVT14_ND2_CDC_4)                           0.02       2.77 f
+  U8411/X (SAEDRVT14_OAI21_1)                             0.10       2.87 r
+  U8412/X (SAEDRVT14_NR2_1P5)                             0.08       2.95 f
+  U5195/X (SAEDRVT14_OAI21_V1_8)                          0.04       2.99 r
+  U4365/X (SAEDRVT14_ND2_CDC_4)                           0.02       3.01 f
+  U8413/X (SAEDRVT14_OAI21_1)                             0.10       3.11 r
+  U8414/X (SAEDRVT14_NR2_1P5)                             0.07       3.18 f
+  U4314/X (SAEDRVT14_OAI21_0P5)                           0.11       3.28 r
+  U8415/X (SAEDRVT14_NR2_1P5)                             0.07       3.35 f
+  U8416/X (SAEDRVT14_OAI21_1)                             0.10       3.45 r
+  U8417/X (SAEDRVT14_NR2_1P5)                             0.07       3.52 f
+  U8418/X (SAEDRVT14_AOI21_1)                             0.12       3.64 r
+  U8419/X (SAEDRVT14_NR2_1P5)                             0.07       3.72 f
+  U5238/X (SAEDRVT14_AOI21_0P5)                           0.13       3.84 r
+  U8420/X (SAEDRVT14_NR2_1P5)                             0.07       3.92 f
+  U8421/X (SAEDRVT14_OAI21_1)                             0.10       4.02 r
+  U5342/X (SAEDRVT14_OAI21_0P5)                           0.06       4.08 f
+  U8422/X (SAEDRVT14_AO21B_0P5)                           0.06       4.13 r
+  U10218/CO (SAEDRVT14_ADDF_V1_1)                         0.08       4.21 r
+  U8423/X (SAEDRVT14_NR2_1P5)                             0.05       4.26 f
+  U8424/X (SAEDRVT14_AOI21_1)                             0.12       4.38 r
+  U8425/X (SAEDRVT14_NR2_1P5)                             0.07       4.45 f
+  U8426/X (SAEDRVT14_AOI21_1)                             0.12       4.57 r
+  U8427/X (SAEDRVT14_NR2_1P5)                             0.07       4.64 f
+  U8428/X (SAEDRVT14_AOI21_1)                             0.12       4.76 r
+  U8429/X (SAEDRVT14_NR2_1P5)                             0.07       4.84 f
+  U10094/X (SAEDRVT14_AOI21_0P5)                          0.06       4.90 r
+  U5193/X (SAEDRVT14_EN3_3)                               0.05       4.95 f
+  U4421/X (SAEDRVT14_OAI22_3)                             0.01       4.97 r
+  H6_reg_reg[31]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)            0.00       4.97 r
+  data arrival time                                                  4.97
+
+  clock clk (rise edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  H6_reg_reg[31]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)           0.00       5.00 r
+  library setup time                                     -0.03       4.97
+  data required time                                                 4.97
+  --------------------------------------------------------------------------
+  data required time                                                 4.97
+  data arrival time                                                 -4.97
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: g_reg_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: H6_reg_reg[30]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sha256_core        8000                  saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  g_reg_reg[0]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)             0.00 #     0.00 r
+  g_reg_reg[0]/Q (SAEDRVT14_FDPRBQ_V2LP_0P5)              0.09       0.09 r
+  U6964/X (SAEDRVT14_INV_S_1)                             0.12       0.21 f
+  U6965/X (SAEDRVT14_NR2_1P5)                             0.07       0.28 r
+  U5243/X (SAEDRVT14_ND2_CDC_1)                           0.04       0.32 f
+  U6966/X (SAEDRVT14_AOI21_0P5)                           0.06       0.38 r
+  U9338/CO (SAEDRVT14_ADDF_V1_1)                          0.08       0.46 r
+  U5164/X (SAEDRVT14_NR2_MM_1)                            0.06       0.52 f
+  U6967/X (SAEDRVT14_AOI21_1)                             0.12       0.65 r
+  U6968/X (SAEDRVT14_NR2_1P5)                             0.07       0.72 f
+  U5240/X (SAEDRVT14_AOI21_0P5)                           0.12       0.84 r
+  U5242/X (SAEDRVT14_NR2_MM_1)                            0.09       0.93 f
+  U5272/X (SAEDRVT14_AOI21_0P5)                           0.13       1.06 r
+  U5274/X (SAEDRVT14_NR2_MM_1)                            0.09       1.15 f
+  U5268/X (SAEDRVT14_AOI21_0P5)                           0.13       1.27 r
+  U5270/X (SAEDRVT14_NR2_MM_1)                            0.09       1.36 f
+  U5262/X (SAEDRVT14_AOI21_0P5)                           0.13       1.49 r
+  U5264/X (SAEDRVT14_NR2_MM_1)                            0.09       1.58 f
+  U5249/X (SAEDRVT14_AOI21_0P5)                           0.13       1.71 r
+  U5251/X (SAEDRVT14_NR2_MM_1)                            0.09       1.81 f
+  U4738/X (SAEDRVT14_AOI21_V1_4)                          0.05       1.86 r
+  U5192/X (SAEDRVT14_OAI21_3)                             0.03       1.89 f
+  U6969/X (SAEDRVT14_AO21B_0P5)                           0.05       1.94 r
+  U8390/CO (SAEDRVT14_ADDF_V1_1)                          0.05       1.98 r
+  U8406/CO (SAEDRVT14_ADDF_V1_1)                          0.07       2.05 r
+  U8407/X (SAEDRVT14_NR2_1P5)                             0.05       2.11 f
+  U5283/X (SAEDRVT14_AOI21_0P5)                           0.13       2.23 r
+  U5285/X (SAEDRVT14_NR2_MM_1)                            0.09       2.32 f
+  U5279/X (SAEDRVT14_AOI21_0P5)                           0.13       2.45 r
+  U8408/X (SAEDRVT14_NR2_1P5)                             0.07       2.53 f
+  U8409/X (SAEDRVT14_OAI21_1)                             0.10       2.63 r
+  U8410/X (SAEDRVT14_NR2_1P5)                             0.08       2.71 f
+  U5194/X (SAEDRVT14_OAI21_V1_8)                          0.04       2.75 r
+  U4368/X (SAEDRVT14_ND2_CDC_4)                           0.02       2.77 f
+  U8411/X (SAEDRVT14_OAI21_1)                             0.10       2.87 r
+  U8412/X (SAEDRVT14_NR2_1P5)                             0.08       2.95 f
+  U5195/X (SAEDRVT14_OAI21_V1_8)                          0.04       2.99 r
+  U4365/X (SAEDRVT14_ND2_CDC_4)                           0.02       3.01 f
+  U8413/X (SAEDRVT14_OAI21_1)                             0.10       3.11 r
+  U8414/X (SAEDRVT14_NR2_1P5)                             0.07       3.18 f
+  U4314/X (SAEDRVT14_OAI21_0P5)                           0.11       3.28 r
+  U8415/X (SAEDRVT14_NR2_1P5)                             0.07       3.35 f
+  U8416/X (SAEDRVT14_OAI21_1)                             0.10       3.45 r
+  U8417/X (SAEDRVT14_NR2_1P5)                             0.07       3.52 f
+  U8418/X (SAEDRVT14_AOI21_1)                             0.12       3.64 r
+  U8419/X (SAEDRVT14_NR2_1P5)                             0.07       3.72 f
+  U5238/X (SAEDRVT14_AOI21_0P5)                           0.13       3.84 r
+  U8420/X (SAEDRVT14_NR2_1P5)                             0.07       3.92 f
+  U8421/X (SAEDRVT14_OAI21_1)                             0.10       4.02 r
+  U5342/X (SAEDRVT14_OAI21_0P5)                           0.06       4.08 f
+  U8422/X (SAEDRVT14_AO21B_0P5)                           0.06       4.13 r
+  U10218/CO (SAEDRVT14_ADDF_V1_1)                         0.08       4.21 r
+  U8423/X (SAEDRVT14_NR2_1P5)                             0.05       4.26 f
+  U8424/X (SAEDRVT14_AOI21_1)                             0.12       4.38 r
+  U8425/X (SAEDRVT14_NR2_1P5)                             0.07       4.45 f
+  U8426/X (SAEDRVT14_AOI21_1)                             0.12       4.57 r
+  U8427/X (SAEDRVT14_NR2_1P5)                             0.07       4.64 f
+  U8428/X (SAEDRVT14_AOI21_1)                             0.12       4.76 r
+  U8429/X (SAEDRVT14_NR2_1P5)                             0.07       4.84 f
+  U4511/X (SAEDRVT14_AOI21_0P5)                           0.06       4.90 r
+  U4510/X (SAEDRVT14_MUXI2_1)                             0.05       4.95 r
+  U4344/X (SAEDRVT14_OAI21_2)                             0.02       4.97 f
+  H6_reg_reg[30]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)            0.00       4.97 f
+  data arrival time                                                  4.97
+
+  clock clk (rise edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  H6_reg_reg[30]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)           0.00       5.00 r
+  library setup time                                     -0.03       4.97
+  data required time                                                 4.97
+  --------------------------------------------------------------------------
+  data required time                                                 4.97
+  data arrival time                                                 -4.97
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: a_reg_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: H0_reg_reg[30]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sha256_core        8000                  saed14rvt_base_tt0p8v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  a_reg_reg[0]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)             0.00 #     0.00 r
+  a_reg_reg[0]/Q (SAEDRVT14_FDPRBQ_V2LP_0P5)              0.19       0.19 r
+  U5199/CKOUTB (SAEDRVT14_CLKSPLT_8)                      0.07       0.26 f
+  U4389/X (SAEDRVT14_NR2_MM_3)                            0.04       0.30 r
+  U4382/X (SAEDRVT14_INV_0P75)                            0.05       0.35 f
+  U5246/X (SAEDRVT14_NR2_MM_1)                            0.06       0.42 r
+  U5237/X (SAEDRVT14_OAI22_1)                             0.08       0.50 f
+  U4378/X (SAEDRVT14_OAI22_2)                             0.05       0.55 r
+  U9391/CO (SAEDRVT14_ADDF_V1_1)                          0.08       0.63 r
+  U4375/X (SAEDRVT14_AN2_2)                               0.04       0.66 r
+  U4374/X (SAEDRVT14_OAI22_1P5)                           0.05       0.71 f
+  U4373/X (SAEDRVT14_OAI22_2)                             0.05       0.75 r
+  U8651/CO (SAEDRVT14_ADDF_V1_1)                          0.08       0.84 r
+  U4587/X (SAEDRVT14_NR2_MM_1)                            0.06       0.90 f
+  U8653/X (SAEDRVT14_AOI21_0P5)                           0.13       1.03 r
+  U5275/X (SAEDRVT14_NR2_MM_1)                            0.09       1.12 f
+  U8654/X (SAEDRVT14_AOI21_0P5)                           0.13       1.24 r
+  U5256/X (SAEDRVT14_NR2_MM_1)                            0.09       1.34 f
+  U5253/X (SAEDRVT14_AOI21_0P5)                           0.13       1.47 r
+  U5254/X (SAEDRVT14_NR2_MM_1)                            0.09       1.56 f
+  U6740/X (SAEDRVT14_AOI21_0P5)                           0.13       1.69 r
+  U5252/X (SAEDRVT14_NR2_MM_1)                            0.09       1.78 f
+  U5266/X (SAEDRVT14_AOI21_0P5)                           0.13       1.92 r
+  U5267/X (SAEDRVT14_NR2_MM_1)                            0.09       2.01 f
+  U8659/X (SAEDRVT14_AOI21_0P5)                           0.13       2.14 r
+  U5265/X (SAEDRVT14_NR2_MM_1)                            0.09       2.23 f
+  U8660/X (SAEDRVT14_AOI21_0P5)                           0.13       2.36 r
+  U4565/X (SAEDRVT14_NR2_MM_1)                            0.09       2.46 f
+  U5286/X (SAEDRVT14_AOI21_0P5)                           0.13       2.59 r
+  U5288/X (SAEDRVT14_NR2_MM_1)                            0.09       2.68 f
+  U6745/X (SAEDRVT14_AOI21_0P5)                           0.13       2.81 r
+  U4558/X (SAEDRVT14_NR2_MM_1)                            0.09       2.90 f
+  U5296/X (SAEDRVT14_AOI21_0P5)                           0.13       3.03 r
+  U4556/X (SAEDRVT14_NR2_MM_1)                            0.09       3.13 f
+  U5292/X (SAEDRVT14_AOI21_0P5)                           0.13       3.25 r
+  U4552/X (SAEDRVT14_NR2_MM_1)                            0.10       3.35 f
+  U4367/X (SAEDRVT14_AOI21_V1_4)                          0.05       3.40 r
+  U4364/X (SAEDRVT14_NR2_MM_1)                            0.08       3.48 f
+  U4363/X (SAEDRVT14_AOI21_V1_4)                          0.05       3.53 r
+  U4362/X (SAEDRVT14_OAI21_1)                             0.05       3.58 f
+  U9625/X (SAEDRVT14_AO21B_0P5)                           0.06       3.64 r
+  U9684/CO (SAEDRVT14_ADDF_V1_1)                          0.08       3.72 r
+  U4361/X (SAEDRVT14_NR2_1P5)                             0.06       3.78 f
+  U4360/X (SAEDRVT14_AOI21_V1_4)                          0.05       3.82 r
+  U5337/X (SAEDRVT14_NR2_MM_1)                            0.07       3.89 f
+  U6750/X (SAEDRVT14_AOI21_0P5)                           0.13       4.02 r
+  U4532/X (SAEDRVT14_NR2_MM_1)                            0.09       4.11 f
+  U5322/X (SAEDRVT14_AOI21_0P5)                           0.13       4.24 r
+  U4527/X (SAEDRVT14_NR2_MM_1)                            0.10       4.34 f
+  U4356/X (SAEDRVT14_AOI21_3)                             0.07       4.41 r
+  U4326/X (SAEDRVT14_ND2_CDC_1)                           0.06       4.47 f
+  U4354/X (SAEDRVT14_AOI21_V1_4)                          0.05       4.52 r
+  U5321/X (SAEDRVT14_NR2_MM_1)                            0.07       4.59 f
+  U4352/X (SAEDRVT14_AOI21_3)                             0.07       4.66 r
+  U4351/X (SAEDRVT14_OAI21_2)                             0.04       4.69 f
+  U10163/X (SAEDRVT14_AO21B_0P5)                          0.06       4.75 r
+  U10209/CO (SAEDRVT14_ADDF_V1_1)                         0.05       4.80 r
+  U10212/S (SAEDRVT14_ADDF_V1_1)                          0.06       4.86 f
+  U10210/X (SAEDRVT14_AOI21_0P5)                          0.04       4.90 r
+  U10211/X (SAEDRVT14_OAI21_0P5)                          0.07       4.97 f
+  H0_reg_reg[30]/D (SAEDRVT14_FDPRBQ_V2LP_0P5)            0.00       4.97 f
+  data arrival time                                                  4.97
+
+  clock clk (rise edge)                                   5.00       5.00
+  clock network delay (ideal)                             0.00       5.00
+  H0_reg_reg[30]/CK (SAEDRVT14_FDPRBQ_V2LP_0P5)           0.00       5.00 r
+  library setup time                                     -0.03       4.97
+  data required time                                                 4.97
+  --------------------------------------------------------------------------
+  data required time                                                 4.97
+  data arrival time                                                 -4.97
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

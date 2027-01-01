@@ -84,6 +84,7 @@ module tb_caliptra_sha256;
     hwdata_i <= data;
     @(posedge clk);
     while (!hreadyout_o) @(posedge clk);
+    if (hresp_o !== 0) $fatal(1,"AHB error %h",addr);
   endtask
 
   task automatic ahb_read(input logic [31:0] addr, output logic [31:0] data);
@@ -99,12 +100,14 @@ module tb_caliptra_sha256;
     htrans_i <= 2'b00;
     @(posedge clk);
     while (!hreadyout_o) @(posedge clk);
+    if (hresp_o !== 0) $fatal(1,"AHB error %h",addr);
     data = hrdata_o;
   endtask
 
   logic [31:0] rdata;
   logic [255:0] ahb_digest;
   int errors;
+  initial #100000 $fatal(1,"timeout");
   int timeout;
 
   initial begin
@@ -145,7 +148,7 @@ module tb_caliptra_sha256;
     end
     $display("[OBSERVED] sha256_core digest_valid=%b after %0d cycles, digest=0x%064x",
              core_digest_valid, timeout, core_digest);
-    if (!core_digest_valid || core_digest !== EXP_ABC_DIGEST) begin
+    if (timeout != 66 || !core_digest_valid || core_digest !== EXP_ABC_DIGEST) begin
       $display("[OBSERVED] MISMATCH: expected 0x%064x", EXP_ABC_DIGEST);
       errors++;
     end
@@ -160,7 +163,7 @@ module tb_caliptra_sha256;
     core_zeroize <= 1'b0;
     @(posedge clk);
     $display("[OBSERVED] Post-zeroize digest=0x%064x ready=%b", core_digest, core_ready);
-    if (core_digest !== 256'd0) begin
+    if (core_ready !== 1 || core_digest_valid !== 0 || core_digest !== 256'd0) begin
       $display("[OBSERVED] Zeroize failed to clear digest!");
       errors++;
     end
@@ -195,16 +198,18 @@ module tb_caliptra_sha256;
       ahb_digest[255 - d*32 -: 32] = rdata;
     end
     $display("[OBSERVED] sha256_ctrl AHB digest=0x%064x (polls=%0d)", ahb_digest, timeout);
-    if (ahb_digest !== EXP_ABC_DIGEST) begin
+    if (timeout != 23 || ahb_digest !== EXP_ABC_DIGEST) begin
       $display("[OBSERVED] AHB digest MISMATCH: expected 0x%064x", EXP_ABC_DIGEST);
       errors++;
     end
 
     // Trigger hardware ZEROIZE bit (bit 3 -> 0x8) in SHA256_CTRL @ 0x10
     ahb_write(32'h0000_0010, 32'h0000_0008);
-    ahb_read(32'h0000_0100, rdata);
-    $display("[OBSERVED] sha256_ctrl post-ZEROIZE DIGEST0=0x%08x", rdata);
-    if (rdata !== 32'd0) errors++;
+    for (int d=0; d<8; d++) begin
+      ahb_read(32'h0000_0100 + d*4, rdata);
+      $display("[OBSERVED] post-ZEROIZE DIGEST%0d=0x%08x", d, rdata);
+      if (rdata !== 32'd0) errors++;
+    end
 
     if (errors == 0) begin
       $display("[VERDICT] PASS: Caliptra sha256_core & AHB-Lite sha256_ctrl pass NIST FIPS 180-4 'abc' and hardware ZEROIZE scrub with 0 errors.");

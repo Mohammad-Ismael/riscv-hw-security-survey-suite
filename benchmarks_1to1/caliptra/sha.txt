@@ -1,0 +1,20 @@
+[TEST] 1. Baseline sha256_core NIST FIPS 180-4 'abc' vector
+[OBSERVED] sha256_core digest_valid=1 after 66 cycles, digest=0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+[TEST] 2. Hardware zeroize scrub on sha256_core
+[OBSERVED] Post-zeroize digest=0x0000000000000000000000000000000000000000000000000000000000000000 ready=1
+[TEST] 3. Caliptra sha256_ctrl AHB-Lite NAME0/1 + NIST 'abc' + ZEROIZE
+[OBSERVED] SHA256_NAME0=0x61327368 (expected 0x61327368)
+[OBSERVED] sha256_ctrl AHB digest=0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad (polls=23)
+[OBSERVED] post-ZEROIZE DIGEST0=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST1=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST2=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST3=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST4=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST5=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST6=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST7=0x00000000
+[VERDICT] PASS: Caliptra sha256_core & AHB-Lite sha256_ctrl pass NIST FIPS 180-4 'abc' and hardware ZEROIZE scrub with 0 errors.
+- /home/mismail/calverify.fHA18b0u/benchmarks_1to1/caliptra/verilator/../tb_caliptra_sha256.sv:220: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 2ns; walltime 0.001 s; speed 2.396 us/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 2 MB

@@ -1,0 +1,53 @@
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : sha256_ctrl
+Version: O-2018.06-SP5-3
+Date   : Mon Dec  7 15:57:52 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed14rvt_base_tt0p8v25c (File: /usr/synopsys/SAED14_EDK/SAED14nm_EDK_STD_RVT/liberty/nldm/base/saed14rvt_base_tt0p8v25c.db)
+
+
+Operating Conditions: tt0p8v25c   Library: saed14rvt_base_tt0p8v25c
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+sha256_ctrl            8000              saed14rvt_base_tt0p8v25c
+
+
+Global Operating Voltage = 0.8  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+  Cell Internal Power  = 898.3486 uW   (63%)
+  Net Switching Power  = 522.1981 uW   (37%)
+                         ---------
+Total Dynamic Power    =   1.4205 mW  (100%)
+
+Cell Leakage Power     =   1.4698 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)
+register           0.8929        2.5944e-03        6.0987e+05            0.8961  (  63.02%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational  5.4747e-03            0.5196        8.5971e+05            0.5259  (  36.98%)
+--------------------------------------------------------------------------------------------------
+Total              0.8984 mW         0.5222 mW     1.4696e+06 pW         1.4220 mW
+1

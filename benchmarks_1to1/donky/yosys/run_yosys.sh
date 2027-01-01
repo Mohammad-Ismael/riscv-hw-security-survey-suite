@@ -25,8 +25,8 @@ if ! command -v yosys >/dev/null 2>&1; then
 fi
 
 cd "$REPO_DIR"
-sed "421s/'{default: 0}/'0/" src/issue_read_operands.sv > /tmp/issue_read_operands_yosys.sv
-sed "341s/mem_q.*<= '{default: 0};/for (int i = 0; i < NR_ENTRIES; i++) mem_q[i] <= '0;/" src/scoreboard.sv > /tmp/scoreboard_yosys.sv
+sed "421s/'{default: 0}/'0/" src/issue_read_operands.sv > "$SCRIPT_DIR/issue_read_operands_yosys.sv"
+sed "341s/mem_q.*<= '{default: 0};/for (int i = 0; i < NR_ENTRIES; i++) mem_q[i] <= '0;/" src/scoreboard.sv > "$SCRIPT_DIR/scoreboard_yosys.sv"
 set +e
 yosys -m slang -p "
 read_slang -DWT_DCACHE -DSYNTHESIS \
@@ -98,7 +98,7 @@ read_slang -DWT_DCACHE -DSYNTHESIS \
   src/frontend/instr_queue.sv \
   src/frontend/frontend.sv \
   src/id_stage.sv \
-  /tmp/issue_read_operands_yosys.sv \
+  $SCRIPT_DIR/issue_read_operands_yosys.sv \
   src/issue_stage.sv \
   src/load_unit.sv \
   src/load_store_unit.sv \
@@ -110,7 +110,7 @@ read_slang -DWT_DCACHE -DSYNTHESIS \
   src/ptw.sv \
   src/ariane_regfile_ff.sv \
   src/re_name.sv \
-  /tmp/scoreboard_yosys.sv \
+  $SCRIPT_DIR/scoreboard_yosys.sv \
   src/store_buffer.sv \
   src/amo_buffer.sv \
   src/store_unit.sv \

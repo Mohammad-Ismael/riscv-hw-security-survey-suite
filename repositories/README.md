@@ -52,7 +52,7 @@ bash run_all_simulations.sh
 | 5 | **Servas!** | OpenHW CVA6 (RV64) | `bash run_servas.sh` | RTL Inspector | Validates CVA6 authenticryption shield RTL patches, AES-128 and Ascon-128a cryptographic engines, confirming zero-copy shared memory ABI without TLB flushes. |
 | 6 | **SPEAR-V** | OpenHW CVA6 (RV64) | `bash run_spearv.sh` | RTL Inspector | Validates page-granular memory tagging in CVA6 PTW/TLB and SATP monitor. |
 | 7 | **JARVIS** | OpenHW CVA6 / Artix-7 | `bash run_jarvis.sh` | Netlist Inspector | Parses post-synthesis netlist on Artix-7 (`11,544` LUTs, `7,484` FFs, `3` MMCM). |
-| 8 | **Donky** | OpenHW CVA6 (RV64) | `bash run_donky.sh` | RTL Inspector | Inspects CVA6 hardware domain key CSR bank and LSU permission comparators, confirming in-process memory domain isolation without TLB flushes ($<2.5\%$ core area). |
+| 8 | **Donky** | Ariane/CVA6 (RV64) | bash run_donky.sh | Verilator 5.055 | [CSR readback, delegated call and three store cases](../benchmarks_1to1/donky/LINUX.md) |
 | 9 | **OpenTitan** | Dual-Ibex (RV32) | `bash run_opentitan.sh` | RTL Inspector | Validates dual-core lockstep Ibex comparator, PRINCE 64-bit real-time SRAM scrambler, and OTBN PQC coprocessor, confirming hardware RoT silicon security boundary. |
 | 10 | **PULP Cheshire**| OpenHW CVA6 (RV64) | `bash run_cheshire.sh` | RTL Inspector | Validates CVA6 64-bit SoC wrapper, secure boot ROM, and AXI4 PMP address slicing filters, confirming modular lightweight peripheral isolation ($<5\%$ SoC area). |
 | 11 | **FTR-SE** | Security Engine (RoT) | `bash run_ftr_se.sh` | **Verilator** + **Yosys** | Synthesizes `PUF_Top` + `PUF_wrapper` and executes co-simulation of the PUF/ECC key-reconstruction controller alongside POCA FSM, TRNG, and crypto RTL. |

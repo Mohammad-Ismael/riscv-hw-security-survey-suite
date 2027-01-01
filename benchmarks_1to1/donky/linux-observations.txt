@@ -1,0 +1,17 @@
+Selected output from bash reproduce.sh all
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+[OBSERVED] T1: AR=2 AW=1 written_dkru=0x5
+[OBSERVED] T2: utvec_sentinel=0xd0 (expected 0xd0 via U-mode trap gate)
+[OBSERVED] T2: ucause=8 uepc=0000000080000030
+[OBSERVED] T3: slot=203 writes=1 data=0000000000000099 strobe=ff mcause=0 mepc=0000000080000040 handler=0
+[OBSERVED] T3: slot=003 writes=0 data=0000000000000000 strobe=00 mcause=14 mepc=0000000080000048 handler=14
+[OBSERVED] T3: slot=603 writes=0 data=0000000000000000 strobe=00 mcause=14 mepc=0000000080000048 handler=14
+[VERDICT] PASS: 5 directed Donky cases
+    27832 wires
+  1166928 wire bits
+       10 ports
+      495 port bits
+    29844 cells
+       18   sram
+Warnings: 14 unique messages, 14 total

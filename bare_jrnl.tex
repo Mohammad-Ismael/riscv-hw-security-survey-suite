@@ -326,9 +326,9 @@ With the background revoker, the authors report 61.42~kGE in TSMC 28~nm HPC+, $2
 CHERI-Crypt~\cite{jackson2025chericrypt} extends the 32-bit CHERI-Proteus processor with an encryption permission. Software bounds the code and data capabilities of an enclave and seals them with a common object type. When encryption is enabled, the hardware encrypts the designated regions during sealing and mediates access during invocation. For their seal-and-invoke example with 32-byte batches, Jackson et al. report 626 additional cycles over a 17-cycle unencrypted baseline~\cite{jackson2025chericrypt}. On the FPGA with 128~KiB of memory, LUT use rose from 7,790 to 25,512 and FFs from 3,905 to 15,831. Both designs used 32 blocks of random-access memory (RAM). Maximum frequency fell from 63 to 57~MHz.
 
 \subsection{Donky and Page Keys}
-Donky~\cite{schilling2020donky} isolates domains within a process on Ariane (CVA6). Its RISC-V prototype uses ten bits of each page-table entry for a protection key. The 64-bit policy register DKRU (\texttt{CSR\_MPK}) holds four keys, each with a write-disable bit. The MMU checks user data accesses against the active slots. A trusted monitor can switch keys without remapping the pages. The monitor bit restricts user-mode changes to DKRU.
+Donky~\cite{schilling2020donky} isolates domains within a process on Ariane (CVA6). Its RISC-V prototype uses ten bits of each page-table entry for a protection key. The 64-bit policy register DKRU (\texttt{CSR\_MPK}) holds four keys, each with a write-disable bit. Outside monitor mode, the MMU checks user data accesses against active slots. The paper exempts key zero. The tested RTL also excludes key 1,023 from the mismatch check. A trusted monitor can switch keys without remapping the pages. The monitor bit restricts user-mode changes to DKRU.
 
-On the 50~MHz KC705 platform, the authors measured 160 cycles for a simple DonkyLib call and 2,136 cycles for a complete isolated function call (\texttt{dcall}). They report 96\% geometric mean throughput for protected Mbed TLS relative to the unprotected library. Their SPECint measurements cover x86 only.
+On the 50~MHz KC705 platform, the authors measured 160 cycles for a simple DonkyLib call and 2,136 cycles for a complete isolated function call (\texttt{dcall}). Their multi-platform Mbed TLS study reports 96\% of unprotected throughput (geometric mean, 1~KiB blocks). Their SPECint measurements cover x86 only.
 
 DonkyLib reserves a 64~KiB exception stack per thread and a separate stack for each active thread--domain pair. The authors report 2~MiB of static metadata for 256 domains with up to 4,096 regions each, 1,024 keys and 256 threads. A gateway designer must budget for the runtime as well as the hardware key slots.
 
@@ -697,7 +697,7 @@ Cheshire~\cite{cheshire2023pulp} & A user store targets a read-only range. & PMP
 DASICS~\cite{jin2025dasics} & A library accesses a buffer outside its bounds. & The checker should deny access. & Both simulators passed 1,100 checks. Verilator passed 2,496 more. Pipeline effects untested. \\
 \midrule
 CHERIoT-Ibex~\cite{amar2023cheriot} & A store uses a forged capability or a load exceeds bounds. & No prohibited transfer should reach memory. & No prohibited transfer. Revised Verilator test also observed faults at both instructions. \\
-Donky~\cite{schilling2020donky} & A store lacks a matching writable key. & Fault before the unauthorized write. & Verilator saw cause 14 for both denials and one write for the allowed case. \\
+Donky~\cite{schilling2020donky} & A store lacks write access to a page keyed 0x203. & Fault before the unauthorized write. & Verilator saw cause 14 for both denials and one write for the allowed case. \\
 Protego~\cite{wistoff2023protego} & A modeled DMA request targets a forbidden page. & Return an error without forwarding. & \texttt{SLVERR} with no downstream read or write in Verilator. \\
 CHERI-Crypt~\cite{jackson2025chericrypt} & An observer reads off-chip enclave data. & Protected contents should remain confidential. & Encrypted execution depended on initialization. Disclosure untested. \\
 \midrule

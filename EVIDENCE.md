@@ -169,7 +169,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## Donky
 
-[Upstream implementation](https://github.com/IAIK/Donky). Source locator - pp. 9 and 11, resources and call latency.
+[Pinned implementation](https://github.com/IAIK/Donky/tree/d97ca2ab2d80437af023c92542ae0ff3657bfc12). See pp. 1683-1684 and 1686-1689. The RTL key-mismatch comparison excludes page keys 0 and 1023. Write-disable is separate.
 
 | Attribute | Evidence or deployment judgment |
 |---|---|
@@ -188,7 +188,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 **Trust and limits.** OS, startup code, Donky Monitor and DonkyLib / Configure keys, call interfaces and system-call filters correctly. / Confused deputies, side channels and fault injection are excluded.
 
-**Scenario.** A store lacks a matching writable key. Fault before the unauthorized write.
+**Scenario.** A store lacks write access to a page keyed 0x203. Fault before the unauthorized write.
 
 **Sharing and clearing.** Domains can hold the same key with different rights [P] / Unmap memory or release unused keys. Payload wipe unverified [P]
 

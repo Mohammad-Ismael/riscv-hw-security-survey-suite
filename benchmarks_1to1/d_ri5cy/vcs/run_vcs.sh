@@ -1,27 +1,15 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Compiles and simulates the D-RI5CY core (`riscv_core` with
-#               `DIFT=1`, flip-flop regfile + tag regfile) in Synopsys VCS
-#               using `tb_dri5cy.sv`.
-# The Test    : (1) Writes DIFT Tag Propagation Register `TPR` (CSR `0x700`) =
-#               `0x149`, reads it back, and stores it to `0x00010000`.
-#               (2) Loads a tainted word (`0x41`, `data_rdata_i_tag=4'b1111`),
-#               executes `addi x6, x5, 1` (`0x42`), and stores it to `0x00010008`.
-# What Results Indicate:
-#               - `stored_tpr == 0x149`: D-RI5CY `TPR` CSR is writable/readable.
-#               - `stored_prop_val == 0x42` & `data_wdata_o_tag == 1`: Hardware
-#                 DIFT tag propagation works in parallel across load -> ALU ->
-#                 store without pipeline stalls.
-#               Output is saved to `vcs_sim.log`.
-# Usage       : bash run_vcs.sh
-# ==============================================================================
+# Directed DIFT controls and tag-mask sweep. See ../result.md.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/d-ri5cy/pulpino/ips/ri5cy" && pwd)"
 
 cd "$SCRIPT_DIR"
-sed '430,446{/CS[[:space:]]*<=/d}' "$REPO_DIR/load_store_unit.sv" > /tmp/load_store_unit_dri5cy.sv
+test "$(cd "$REPO_DIR" && git rev-parse HEAD)" = "9c5e037716713c77beb9b4bbc3cac693bfa55c71"
+(cd "$REPO_DIR" && git diff --quiet HEAD -- . ../../rtl/components/cluster_clock_gating.sv)
+shim=$(mktemp -d)
+trap 'rm -f "$shim/load_store_unit_dri5cy.sv"; rmdir "$shim"' EXIT
+sed '430,446{/CS[[:space:]]*<=/d}' "$REPO_DIR/load_store_unit.sv" > "$shim/load_store_unit_dri5cy.sv"
 vcs -full64 -sverilog +define+PULP_FPGA_EMUL +define+SYNTHESIS -timescale=1ns/1ps -top tb_dri5cy \
   +incdir+"$REPO_DIR/include" \
   "$REPO_DIR/include/riscv_defines.sv" \
@@ -44,7 +32,7 @@ vcs -full64 -sverilog +define+PULP_FPGA_EMUL +define+SYNTHESIS -timescale=1ns/1p
   "$REPO_DIR/if_stage.sv" \
   "$REPO_DIR/load_propagation.sv" \
   "$REPO_DIR/load_check.sv" \
-  /tmp/load_store_unit_dri5cy.sv \
+  "$shim/load_store_unit_dri5cy.sv" \
   "$REPO_DIR/mode_tag.sv" \
   "$REPO_DIR/mult.sv" \
   "$REPO_DIR/prefetch_buffer.sv" \

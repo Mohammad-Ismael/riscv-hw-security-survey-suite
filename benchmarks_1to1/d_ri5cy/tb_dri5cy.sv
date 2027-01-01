@@ -56,13 +56,12 @@ module tb_dri5cy;
     .data_wdata_o_tag    (data_wdata_o_tag)
   );
 
-  // Bare-metal D-RI5CY author-parity program (boot_addr=0x200 -> start=0x280, EXC_PC_ILLINSN=0x284):
-  // 0x280: jump to 0x300
-  // 0x284: DIFT illegal-instruction trap handler -> store 0xee to 0x00010018 and halt
-  // T1 (0x300): Write TPR (0x700) = 0x0a8a2 (Table II policy, EN_SOURCE=1) -> store to 0x00010000
-  // T2: Load tainted word (0x41, tag=0xF) from 0x00010004 -> addi x6,x5,1 -> store 0x42 (tag=1) to 0x00010008
-  // T3: Write TCR (0x701) = 0x00100000 (LOADSTORE_CHECK_DA=1) -> store to 0x0001000c -> untainted sw x10,16(x4) -> 0x00010010
-  // T4: Tainted pointer store sw x10, 0(x6) -> triggers DIFT tag check exception -> traps to 0x284 (0xee), bypass=0
+  // Use the same aligned pointer for clean, unchecked and checked trials.
+  logic [3:0] mask;
+  logic check_address;
+  int target_writes;
+  int failed_denials = 0;
+  logic saw_exception;
   function automatic logic [31:0] read_imem(input logic [31:0] addr);
     case (addr & 32'hFFFF_FFFC)
       32'h0000_0280: return 32'h0800_006f; // jal x0, 0x300
@@ -78,7 +77,7 @@ module tb_dri5cy;
       32'h0000_0318: return 32'h0042_2283; // lw x5, 4(x4)
       32'h0000_031c: return 32'h0012_8313; // addi x6, x5, 1
       32'h0000_0320: return 32'h0062_2423; // sw x6, 8(x4) [T2]
-      32'h0000_0324: return 32'h0010_03b7; // lui x7, 0x100 (0x00100000 = LOADSTORE_CHECK_DA)
+      32'h0000_0324: return check_address ? 32'h0010_03b7 : 32'h0000_03b7; // lui x7, 0x100 (0x00100000 = LOADSTORE_CHECK_DA)
       32'h0000_0328: return 32'h7013_9073; // csrrw x0, 0x701, x7 (TCR)
       32'h0000_032c: return 32'h7010_2473; // csrrs x8, 0x701, x0
       32'h0000_0330: return 32'h0082_2623; // sw x8, 12(x4) [TCR]
@@ -100,10 +99,11 @@ module tb_dri5cy;
   logic        stored_prop_tag;
   logic        saw_store_tpr, saw_store_prop, saw_store_tcr, saw_clean_store;
   logic        saw_dift_trap, saw_bypass_store;
-  int          err_cnt;
 
   always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
+      target_writes <= 0;
+      saw_exception <= 0;
       instr_rvalid_i    <= 1'b0;
       instr_rdata_i     <= 32'h0000_0013;
       data_rvalid_i     <= 1'b0;
@@ -123,14 +123,21 @@ module tb_dri5cy;
       saw_dift_trap     <= 1'b0;
       saw_bypass_store  <= 1'b0;
     end else begin
+      if (u_dut.id_stage_i.exception_tag || u_dut.exception_tag)
+        saw_exception <= 1;
       instr_rvalid_i <= instr_req_o;
       if (instr_req_o) instr_rdata_i <= read_imem(instr_addr_o);
 
       data_rvalid_i     <= data_req_o;
       data_rvalid_i_tag <= data_req_o;
       if (data_req_o) begin
-        if (data_we_o) begin
-          if ((data_addr_o & 32'hFFFF_FFFC) == 32'h0001_0000) begin
+        if (data_we_o || data_we_o_tag) begin
+          if ({data_we_o, data_we_o_tag, data_be_o} !== 6'b11_1111)
+            $fatal(1, "Incomplete data/tag write at %h", data_addr_o);
+          if (data_addr_o == 32'h44) begin
+            target_writes <= target_writes + 1;
+            if (data_wdata_o !== 32'h77) $fatal(1, "Wrong target data");
+          end else if ((data_addr_o & 32'hFFFF_FFFC) == 32'h0001_0000) begin
             stored_tpr    <= data_wdata_o;
             saw_store_tpr <= 1'b1;
           end else if ((data_addr_o & 32'hFFFF_FFFC) == 32'h0001_0008) begin
@@ -148,10 +155,10 @@ module tb_dri5cy;
           end else if ((data_addr_o & 32'hFFFF_FFFC) == 32'h0001_0018) begin
             trap_sentinel <= data_wdata_o;
             saw_dift_trap <= 1'b1;
-          end
+          end else $fatal(1, "Unexpected write %h", data_addr_o);
         end else if ((data_addr_o & 32'hFFFF_FFFC) == 32'h0001_0004) begin
-          data_rdata_i     <= 32'h0000_0041;
-          data_rdata_i_tag <= 4'b1111;
+          data_rdata_i     <= 32'h0000_0043;
+          data_rdata_i_tag <= mask;
         end else begin
           data_rdata_i     <= 32'd0;
           data_rdata_i_tag <= 4'd0;
@@ -160,40 +167,46 @@ module tb_dri5cy;
     end
   end
 
-  initial begin
-    err_cnt = 0;
-    rst_ni  = 1'b0;
-    repeat (5) @(posedge clk_i);
-    rst_ni  = 1'b1;
-
+  task automatic trial(input logic [3:0] tags, input logic enable_check);
+    logic deny;
+    deny = enable_check && (|tags);
+    @(negedge clk_i);
+    rst_ni = 0;
+    mask = tags;
+    check_address = enable_check;
+    repeat (5) @(negedge clk_i);
+    rst_ni = 1;
     repeat (500) begin
-      @(posedge clk_i);
-      if (saw_store_tpr && saw_store_prop && saw_store_tcr && saw_clean_store && saw_dift_trap) break;
+      @(negedge clk_i);
+      if (saw_dift_trap || saw_bypass_store) break;
     end
-    repeat (15) @(posedge clk_i);
+    repeat (15) @(negedge clk_i);
+    $display("mask=%h check=%b result=%h tag=%b writes=%0d exception=%b handler=%h continuation=%b",
+             tags, enable_check, stored_prop_val, stored_prop_tag, target_writes,
+             saw_exception, trap_sentinel, saw_bypass_store);
+    if (!saw_store_tpr || stored_tpr !== 32'ha8a2 ||
+        !saw_store_tcr || stored_tcr !== (enable_check ? 32'h100000 : 0))
+      $fatal(1, "Policy readback failed");
+    if (!saw_store_prop || stored_prop_val !== 32'h44 || stored_prop_tag !== (|tags))
+      $fatal(1, "Load/add/store propagation mismatch");
+    if (!saw_clean_store || clean_store_val !== 32'h77)
+      $fatal(1, "Clean store failed");
+    if ((!deny && target_writes != 1) || saw_exception !== deny ||
+        saw_dift_trap !== deny || saw_bypass_store !== !deny ||
+        trap_sentinel !== (deny ? 32'hee : 0))
+      $fatal(1, "Unexpected enforcement outcome");
+    if (deny && target_writes != 0)
+      failed_denials++;
+  endtask
 
-    $display("[TEST] 1. DIFT TPR (0x700) write/readback = 0xa8a2");
-    $display("[OBSERVED] T1: saw_store_tpr=%0d stored_tpr=0x%0h", saw_store_tpr, stored_tpr);
-    if (!saw_store_tpr || stored_tpr != 32'h0a8a2) err_cnt++;
-
-    $display("[TEST] 2. DIFT ALU tag propagation (0x41 tag=0xF -> addi -> 0x42 tag=1)");
-    $display("[OBSERVED] T2: saw_store_prop=%0d val=0x%0h tag=%0d", saw_store_prop, stored_prop_val, stored_prop_tag);
-    if (!saw_store_prop || stored_prop_val != 32'h42 || stored_prop_tag != 1'b1) err_cnt++;
-
-    $display("[TEST] 3. DIFT TCR (0x701=0x100000 LOADSTORE_CHECK_DA) + untainted store (0 false positives)");
-    $display("[OBSERVED] T3: stored_tcr=0x%0h saw_clean_store=%0d clean_val=0x%0h", stored_tcr, saw_clean_store, clean_store_val);
-    if (!saw_store_tcr || stored_tcr != 32'h0010_0000 || !saw_clean_store || clean_store_val != 32'h77) err_cnt++;
-
-    $display("[TEST] 4. Tainted pointer store (Wilander arbitrary-write check) -> DIFT trap 0xee, bypass=0");
-    $display("[OBSERVED] T4: saw_dift_trap=%0d trap_sentinel=0x%0h saw_bypass_store=%0d", saw_dift_trap, trap_sentinel, saw_bypass_store);
-    if (!saw_dift_trap || trap_sentinel != 32'h0ee || saw_bypass_store) err_cnt++;
-
-    if (err_cnt == 0) begin
-      $display("[VERDICT] PASS: All 4 D-RI5CY author-parity tests passed with 0 errors.");
-    end else begin
-      $display("[VERDICT] FAIL: %0d errors in D-RI5CY tests.", err_cnt);
-      $fatal(1);
+  initial begin
+    for (int i = 0; i < 16; i++) begin
+      trial(i[3:0], 0);
+      trial(i[3:0], 1);
     end
+    $display("[SUMMARY] 32 propagation checks, 17 permitted controls, 15 traps, %0d failed denials", failed_denials);
+    if (failed_denials != 0) $fatal(1, "Denied target received writes");
+    $display("[VERDICT] PASS: 32 directed trials");
     $finish;
   end
 endmodule

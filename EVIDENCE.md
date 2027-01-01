@@ -4,6 +4,8 @@ Companion to the survey. The rows follow Table II. Each record answers the same 
 
 Use the linked report for original sources, the exact test scope and reproduction instructions. Links to tool directories describe archived work. Revised tests are not necessarily available for both simulators. See [pending licensed checks](VCS_DC_CHECKLIST.md). [MEMSEC](benchmarks_1to1/memsec_replay/result.md) is a supporting experiment.
 
+See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for the distinction between 15 designs and two evaluation platforms.
+
 ## Index
 
 - [Servas!](#servas)
@@ -155,7 +157,7 @@ Use the linked report for original sources, the exact test scope and reproductio
 | Hardware path | Ibex pipeline and revoker / Register tag cleared in revised Verilator test [E] |
 | Software action | Allocator delays reuse |
 | OS, compiler or trusted runtime | Compiler derives bounds and allocator tracks revocation |
-| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - TSMC 28nm HPC+ / Ibex / Unmodified Ibex (RV32E) / 61.42 kGE (2.28x core) / 300 MHz (330 MHz F_{max}) / 13.18% and 21.28% (Ibex) / 5.73% (Flute) / 1 tag bit / 32b word (3.1% of data bits), 64b cap, 1.56% heap bitmap. Published power or energy - CoreMark at 300 MHz, 1.437 to 2.73 mW (estimated). Our mapping - 45.51 kGE / -2.43 ns @ 300 MHz. Our power scope / A (mW) / B (mW) / change - CHERIoT-Ibex / 4.9808 / - / - |
+| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - TSMC 28nm HPC+ / Ibex / Unmodified Ibex (RV32E) / 61.42 kGE (2.28x core) / 300 MHz (330 MHz F_{max}) / CoreMark score reductions of 13.18% and 21.28% (Ibex) and 5.73% (Flute) / 1 tag bit / 32b word (3.1% of data bits), 64b cap, 1.56% heap bitmap. Published power or energy - CoreMark at 300 MHz, 1.437 to 2.73 mW (estimated). Our mapping - 45.51 kGE / -2.43 ns @ 300 MHz. Our power scope / A (mW) / B (mW) / change - CHERIoT-Ibex / 4.9808 / - / - |
 | IoT relevance | Constrained node. Budget pointer width, heap quarantine and sweep time |
 | Reproducibility and verification | [Report and source context](benchmarks_1to1/cheriot_ibex/result.md) / [design_compiler](benchmarks_1to1/cheriot_ibex/design_compiler) / [vcs](benchmarks_1to1/cheriot_ibex/vcs) / [verilator](benchmarks_1to1/cheriot_ibex/verilator) / [yosys](benchmarks_1to1/cheriot_ibex/yosys). No prohibited transfer. Revised Verilator test also observed faults at both instructions. |
 

@@ -16,10 +16,10 @@
 
 \hypersetup{
     colorlinks=true,
-    linkcolor=blue,
+    linkcolor=black,
     filecolor=magenta,
-    urlcolor=cyan,
-    citecolor=blue,
+    urlcolor=black,
+    citecolor=black,
 }
 
 \hyphenation{op-tical net-works semi-conduc-tor}
@@ -38,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-An Internet of Things (IoT) gateway can restrict a processor's access to sensor readings while leaving the same data accessible to a peripheral. Where should designers enforce a policy, and how can they tell whether a failed check actually prevents access? We survey 17 hardware cases relevant to open-source RISC-V for IoT, edge, and embedded systems. We trace sensitive data from identification to clearing and compare enforcement points, trusted components, and hardware and software costs. We separate published measurements from directed hardware tests and synthesis estimates for 12 primary benchmarks and five partial reproductions. In an extended test, all 186 loads with mismatched tags raised an alarm but still updated their destination registers. In contrast, a peripheral filter blocked the tested unauthorized transfers before they reached memory. In one gateway design, enabling eight memory protection entries increased mapped area by 6.42\% and estimated power by 0.44\%, yet the design missed its timing target. These results show why designers should verify the final effect of each access and compare costs at achievable operating points.
+An Internet of Things (IoT) gateway can restrict processor access to sensor readings while leaving the same data accessible to a peripheral. We examine where hardware should enforce access rules and how to verify that a denied operation has no effect. We compare 15 processor or subsystem designs and two evaluation platforms for open-source RISC-V systems. For each case, we trace sensitive data from identification to clearing and identify the assumptions that protection requires. We distinguish published costs from our directed tests and synthesis estimates across 12 primary benchmarks and five partial reproductions. In a Rocket core with checked loads, all 186 tag mismatches in an extended test raised an alarm, yet every load updated its destination register. The Protego peripheral filter blocked the tested unauthorized transfers before they reached memory. In Cheshire, enabling eight memory protection entries increased mapped logic area by 6.42\% and estimated power by 0.44\%, but the design missed its timing target. These results support two deployment checks. Observe the destination after a denial and compare costs at operating points that meet the application deadline.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -89,7 +89,7 @@ J.~Wang et al.~\cite{wang2026sca} (2026) & Open RISC-V cores & Side-channel defe
 \end{table*}
 
 \subsection{Contributions}
-We compare six lifecycle stages for 17 cases, identify the assumptions behind each guarantee, and test specific operations in a \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite}{public verification suite}. We distinguish published measurements on field-programmable gate arrays (FPGAs) and application-specific integrated circuits (ASICs) from our Yosys counts and Synopsys Design Compiler (DC) estimates. Seven power comparisons hold the clock constraint fixed within each pair. We translate these findings into deployment checks for IoT systems.
+We connect six stages of the data lifecycle to a concrete threat scenario for each case. We compare the expected response with what we observed in a \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite}{public verification suite}. We distinguish published measurements on field-programmable gate arrays (FPGAs) and application-specific integrated circuits (ASICs) from our Yosys counts and Synopsys Design Compiler (DC) estimates. We compare seven pairs of builds under matched clock constraints and derive selection criteria for seven deployment needs, from sensor nodes to cryptographic services.
 
 %==============================================================================
 \section{Survey Scope and Evaluation Methodology}
@@ -245,9 +245,9 @@ Table~\ref{tab:master_comparison} summarizes the hardware and software roles acr
 \draw[thick,socDeny,->] (cmp)--(fail);
 \node[reject,text width=5.92cm] (stop) at (10.41,-4.97) {\textbf{Required for rejection}\\Suppress the write and raise the specified trap};
 \draw[deny] (fail) |- (stop);
-\node[unit,text width=7.58cm] at (2.59,-4.97) {\textbf{HDFI observation} \quad Both mismatched loads\\raised an alarm but wrote the register without trapping.};
+\node[unit,text width=7.58cm] at (2.59,-4.97) {\textbf{HDFI extended test} \quad All 186 mismatches\\raised alarms, but every load wrote the register.};
 \end{tikzpicture}
-\caption{Logical functions for a checked load. Solid arrows carry values or decisions, dashed arrows show metadata and the dotted branch represents optional offload. Arithmetic tag propagation and load-tag comparison are distinct examples. The barred path shows the required rejection behavior, which the tested HDFI core did not exhibit.}
+\caption{Logical functions for a checked load. Solid arrows carry values or decisions, dashed arrows show metadata and the dotted branch represents optional offload. Arithmetic tag propagation and load-tag comparison are distinct examples. The red path shows the required response to a mismatch. The tested HDFI core signaled the error but allowed writeback.}
 \label{fig:pipeline_interception}
 \end{figure*}
 
@@ -258,26 +258,26 @@ Figure~\ref{fig:pipeline_interception} follows a load. A page-table walker (PTW)
 \caption{Where Protection Operates and What Software Must Provide Across 17 Cases}
 \label{tab:master_comparison}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.119\textwidth}>{\raggedright\arraybackslash}p{0.193\textwidth}>{\raggedright\arraybackslash}p{0.224\textwidth}>{\raggedright\arraybackslash}p{0.204\textwidth}>{\raggedright\arraybackslash}p{0.219\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.153\textwidth}>{\raggedright\arraybackslash}p{0.179\textwidth}>{\raggedright\arraybackslash}p{0.204\textwidth}>{\raggedright\arraybackslash}p{0.204\textwidth}>{\raggedright\arraybackslash}p{0.219\textwidth}@{}}
 \toprule
 \textbf{Design} & \textbf{Asset and unit} & \textbf{Hardware location} & \textbf{Check or observation} & \textbf{Software responsibility} \\ \midrule
-Servas! & Enclave cache line & CVA6 and memory shield & Bind line to context & Monitor sets ranges and colors \\
-SPEAR-V & Enclave page & PTW and TLB & Match ownership tags & Monitor protects page tables \\
-Cheshire & Physical range & CVA6 PMP & Check access type & Firmware programs entries \\
-DASICS & Library buffer & NutShell range checker & Check caller and bounds & Caller limits library rights \\
-CHERIoT & Object capability & Ibex pipeline and revoker & Bounds and validity & Allocator delays reuse \\
-Donky & Page domain & MMU and key register & Match active key & Monitor switches keys \\
-Protego & Peripheral buffer & AXI filter & Check burst and region & Configure every master \\
-CHERI-Crypt & Enclave region & Capability processor & Seal and encrypt & Set bounds and permission \\
-D-RI5CY & Register or byte & RI5CY tag logic & Track and check tags & Set sources and policies \\
-CellIFT & Signal bit & Instrumented RTL & Observe dependencies & Choose labels and stimuli \\
-HDFI & Machine word & Rocket load path & Compare tag & Select checked operations \\
-RVDFI & Writer of a value & Coprocessor and buffer & Check writer set & Compiler identifies stores \\
-Raft & Register or memory tag & Hardware monitor & Check taint at sinks & Compiler inserts events \\
-JARVIS & Workload trace & FPGA clock logic & Evaluate leakage & Schedule workload and chaff \\
-OpenTitan & Derived key & Key manager & Select destination & Request hardware delivery \\
-Caliptra & Key slot & Key Vault & Check recipient mask & Set permissions and locks \\
-FTR-SE & Device response & Identity engine & Enroll and decode & Manage helper data \\
+Servas!~\cite{steinegger2021servas} & Enclave cache line & CVA6 and memory shield & Bind line to context & Monitor sets ranges and colors \\
+SPEAR-V~\cite{schrammel2023spear} & Enclave page & PTW and TLB & Match ownership tags & Monitor protects page tables \\
+Cheshire~\cite{cheshire2023pulp} & Physical range & CVA6 PMP & Check access type & Firmware programs entries \\
+DASICS~\cite{jin2025dasics} & Library buffer & NutShell range checker & Check caller and bounds & Caller limits library rights \\
+CHERIoT~\cite{amar2023cheriot} & Object capability & Ibex pipeline and revoker & Bounds and validity & Allocator delays reuse \\
+Donky~\cite{schilling2020donky} & Page domain & MMU and key register & Match active key & Monitor switches keys \\
+Protego~\cite{wistoff2023protego} & Peripheral buffer & AXI filter & Check burst and region & Configure every master \\
+CHERI-Crypt~\cite{jackson2025chericrypt} & Enclave region & Capability processor & Seal and encrypt & Set bounds and permission \\
+D-RI5CY~\cite{palmiero2018design} & Register or byte & RI5CY tag logic & Track and check tags & Set sources and policies \\
+CellIFT~\cite{solt2022cellift} & Signal bit & Instrumented RTL & Observe dependencies & Choose labels and stimuli \\
+HDFI~\cite{song2016hdfi} & Machine word & Rocket load path & Compare tag & Select checked operations \\
+RVDFI~\cite{feng2022rvdfi} & Writer of a value & Coprocessor and buffer & Check writer set & Compiler identifies stores \\
+Raft~\cite{wang2023raft} & Register or memory tag & Hardware monitor & Check taint at sinks & Compiler inserts events \\
+JARVIS~\cite{zoniJarvis2025} & Workload trace & FPGA clock logic & Evaluate leakage & Schedule workload and chaff \\
+OpenTitan~\cite{otkeymgr} & Derived key & Key manager & Select destination & Request hardware delivery \\
+Caliptra~\cite{caliptrahwspec} & Key slot & Key Vault & Check recipient mask & Set permissions and locks \\
+FTR-SE~\cite{ftrSystem,ftrRTL} & Device response & Identity engine & Enroll and decode & Manage helper data \\
 
 \bottomrule
 \end{tabular}
@@ -340,17 +340,17 @@ DonkyLib reserves a 64~KiB exception stack per thread and a separate stack for e
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr.14\textwidth-3.36pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.15\textwidth-3.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.14\textwidth-3.36pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.14\textwidth-3.36pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.12\textwidth-2.88pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.15\textwidth-3.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.16\textwidth-3.84pt\relax}@{}}
 \toprule
-\textbf{Architecture} & \textbf{Target Implementation} & \textbf{Baseline Compared Against} & \textbf{Area or resource use} & \textbf{Clock or frequency change} & \textbf{Runtime or simulation result} & \textbf{Memory / Storage Overhead} \\ \midrule
-\textbf{CHERIoT}~\cite{amar2023cheriot} & TSMC 28nm HPC+ / Ibex & Unmodified Ibex (RV32E) & 61.42 kGE (2.28$\times$ core) & 300 MHz (330 MHz $F_{\max}$) & 13.18\% and 21.28\% (Ibex) / 5.73\% (Flute) & 1 tag bit / 32b word (3.1\% of data bits), 64b cap, 1.56\% heap bitmap \\
+\textbf{Architecture} & \textbf{Target Implementation} & \textbf{Baseline} & \textbf{Area or resource use} & \textbf{Clock} & \textbf{Performance} & \textbf{Storage} \\ \midrule
+\textbf{CHERIoT}~\cite{amar2023cheriot} & TSMC 28~nm HPC+ / Ibex & Unmodified Ibex (RV32E) & 61.42 kGE (2.28$\times$ core) & 300 MHz (330 MHz $F_{\max}$) & CoreMark score drops: 13.18\% and 21.28\% (Ibex), 5.73\% (Flute) & 1 tag bit per 32-bit word, 64-bit capability, 1.56\% heap bitmap \\
 \textbf{Protego}~\cite{wistoff2023protego} & GlobalFoundries 22FDX & Standalone filter & 36--42 kGE ($\sim$37 kGE at 700 ps) & 0.5--2 GHz (700 ps ref.) & No added cycles for all-allowed traffic & 16 entries, storage cost NR \\
-\textbf{D-RI5CY}~\cite{palmiero2018design} & Xilinx ZedBoard (Zynq-7000) & Unmodified RI5CY / PULPino & $\leq 0.82\%$ LUT increase & NR & Parallel tag processing & $+12.5\%$ data memory (1b/byte) \\
+\textbf{D-RI5CY}~\cite{palmiero2018design} & Xilinx ZedBoard (Zynq-7000) & Unmodified RI5CY / PULPino & $\leq 0.82\%$ LUT increase & NR & Parallel tag processing & $+12.5\%$ data memory (1 bit/byte) \\
 \textbf{Donky}~\cite{schilling2020donky} & Xilinx KC705 FPGA / CVA6 & Unmodified Ariane/CVA6 (RV64) & $+1.85\%$ LUTs, $+0.94\%$ FFs & 50 MHz & 160 cycles per library call, 2,136 cycles \texttt{dcall} & 64~KiB per thread plus domain stacks and static data \\
 \textbf{Servas!}~\cite{steinegger2021servas} & Xilinx KC705 FPGA / CVA6 & CVA6 (area), MEMSEC (runtime) & $+20.27\%$ LUTs, $+19.13\%$ FFs & 50 MHz & $+16.7\%$ CoreMark / $+24.5\%$ BEEBS (over MEMSEC) & 125 bits per 512-bit line (about 25\%) \\
 \textbf{JARVIS}~\cite{zoniJarvis2025} & Artix-7 (CW305) & Whole SoC & P: 10,667 LUTs, 7,563 FFs & CPU 100 MHz, other logic 50 MHz (targets) & NR & 66 RAM blocks, 4 digital signal processing blocks (P) \\
 \textbf{OpenTitan}~\cite{opentitan2024,ciani2025unleashing} & GlobalFoundries (GF) 22FDX / extended Earl Grey & Baseline Earl Grey datapath & 1.7~mm$^2$ (secure element) & 500 MHz target & Up to $2.7\times$ SHA/HMAC, $1.6\times$ AES speedup & 39/32 ECC (corrects one bit, detects two) \\
-\textbf{CellIFT}~\cite{solt2022cellift} & Ibex, CVA6, Rocket, BOOM, PULPissimo & Gate-level tracking (speed) & NR for matched ASIC area & Up to $+39\%$ FPGA frequency & $21\times$--$61\times$ faster sim & 1-bit shadow per state bit \\
-\textbf{SPEAR-V}~\cite{schrammel2023spear} & Xilinx FPGA (repo: Genesys 2) / CVA6 & Unmodified Ariane/CVA6 (RV64) & $+1.01\%$ LUTs, $+0.72\%$ FFs & 50 MHz (paper) & $1.1\%$ tagging on Embench, up to $1.5\%$ memory latency & Page tag DRAM store (24b req.) \\
-\textbf{Cheshire}~\cite{cheshire2023pulp} & TSMC 65nm (\emph{Neo}) / CVA6 & 0--8 accelerator port pairs & Crossbar share $3.6$--$10.6\%$ & 200 MHz (325 MHz at 1.2 V) & NR & Configurable PMP (R) \\
+\textbf{CellIFT}~\cite{solt2022cellift} & Ibex, CVA6, Rocket, BOOM, PULPissimo & Gate-level tracking (speed) & NR for matched ASIC area & Up to $+39\%$ FPGA frequency & $21\times$--$61\times$ faster simulation & 1-bit shadow per state bit \\
+\textbf{SPEAR-V}~\cite{schrammel2023spear} & Xilinx FPGA (repo: Genesys 2) / CVA6 & Unmodified Ariane/CVA6 (RV64) & $+1.01\%$ LUTs, $+0.72\%$ FFs & 50 MHz (paper) & $1.1\%$ tagging on Embench, up to $1.5\%$ memory latency & 24 bits per page required \\
+\textbf{Cheshire}~\cite{cheshire2023pulp} & TSMC 65~nm (\emph{Neo}) / CVA6 & 0--8 accelerator port pairs & Crossbar share $3.6$--$10.6\%$ & 200 MHz (325 MHz at 1.2 V) & NR & Configurable PMP (R) \\
 \textbf{Caliptra}~\cite{caliptrahwspec} & Caliptra RTL (R) & NA & NR & NR & NR & Key slots (R) \\
 \textbf{FTR-SE}~\cite{ftrRTL} & FTR-SE RTL (R) & NA & NR & NR & NR & PUF response (R) \\ \bottomrule
 \end{tabular}
@@ -452,17 +452,17 @@ Table~\ref{tab:threat_coverage} classifies design goals, not test verdicts. We c
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.16}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr.16\textwidth-3.2pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.13\textwidth-2.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.22\textwidth-4.4pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.13\textwidth-2.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.13\textwidth-2.6pt\relax}>{\raggedright\arraybackslash}p{\dimexpr.23\textwidth-4.6pt\relax}@{}}
 \toprule
-\textbf{Architecture} & \textbf{Test basis} & \textbf{Behavior checked} & \textbf{Our Synopsys VCS} & \textbf{Our Verilator} & \textbf{Scope or exception} \\ \midrule
+\textbf{Architecture} & \textbf{Test basis} & \textbf{Behavior checked} & \textbf{VCS} & \textbf{Verilator} & \textbf{Scope or exception} \\ \midrule
 \textbf{Protego}~\cite{wistoff2023protego} & Adapted AXI tests & Forwarding, priority and denial & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/protego/vcs}{6/6 original} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/protego/verilator}{6/6 revised} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/protego/result.md}{Modeled DMA, no DMA engine} \\
 \textbf{CHERIoT-Ibex}~\cite{amar2023cheriot} & ISA and RTL & Bounds, load filter, sweep and fetch & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheriot_ibex/vcs}{5/5 original} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheriot_ibex/verilator}{5/5 revised} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/cheriot_ibex/result.md}{Different checks. No application} \\
 \textbf{Donky}~\cite{schilling2020donky} & CVA6 RTL & DKRU, delegated \texttt{ecall}, Sv39 stores & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/donky/vcs}{3/3 original} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/donky/verilator}{5/5 revised} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/donky/result.md}{Bare metal, different checks} \\
 \textbf{Servas!}~\cite{steinegger2021servas} & CVA6 RTL & CSR, range and AXI tweak fields & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/servas/vcs}{4/4 original} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/servas/verilator}{0/6 released, 6/6 adjusted} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/servas/result.md}{Different checks, no MEE} \\
 \textbf{D-RI5CY}~\cite{palmiero2018design} & RI5CY RTL & \texttt{TPR}/\texttt{TCR} CSRs, tag propagation, pointer trap & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/d_ri5cy/vcs}{4/4 earlier} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/d_ri5cy/verilator}{15 traps, 15 writes} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/d_ri5cy/result.md}{Revised VCS pending} \\
-\textbf{OpenTitan}~\cite{opentitan2024} & Ibex RTL & Dual-lockstep, 16-PMP (\texttt{mcause=7}), bus ECC & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/opentitan/vcs}{3/3 earlier} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/opentitan/verilator}{3 groups passed} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/opentitan/result.md}{Revised VCS pending} \\
+\textbf{OpenTitan}~\cite{opentitan2024} & Ibex RTL & Lockstep, 16 PMP entries (\texttt{mcause=7}), bus ECC & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/opentitan/vcs}{3/3 earlier} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/opentitan/verilator}{3 groups passed} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/opentitan/result.md}{Revised VCS pending} \\
 \textbf{CellIFT}~\cite{solt2022cellift} & Instrumented RTL & Carry, masking and address dependencies & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cellift/vcs}{4/4 earlier} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cellift/verilator}{87/97 exact} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/cellift/result.md}{10 overtainted addresses} \\
 \textbf{JARVIS}~\cite{zoniJarvis2025} & FPGA netlist & Reset, idle pins and modeled clock at 50 MHz & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/jarvis/vcs}{2/2 earlier} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/jarvis/verilator}{4/4 revised} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/jarvis/result.md}{Idle only. Revised VCS pending.} \\
 \textbf{SPEAR-V}~\cite{schrammel2023spear} & CVA6 RTL & Tag CSRs and Sv39 loads and stores & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/spearv/vcs}{3/3 earlier} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/spearv/verilator}{57/63 passed} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/spearv/result.md}{6 timeouts. Revised VCS pending.} \\
-\textbf{Cheshire}~\cite{cheshire2023pulp} & Two SoC builds & PMP off/on, 200 post-reset cycles & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheshire/vcs}{Both sampled} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheshire/verilator}{Both sampled} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/cheshire/result.md}{Reset only. Boot unverified.} \\
+\textbf{Cheshire}~\cite{cheshire2023pulp} & Two SoC builds & PMP off/on, 200 post-reset cycles & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheshire/vcs}{Reset sampled} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/cheshire/verilator}{Reset sampled} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/cheshire/result.md}{Reset only. Boot unverified.} \\
 \textbf{Caliptra}~\cite{caliptrahwspec} & SHA RTL & SHA-256 \texttt{abc} (66 cycles), bus access and clearing & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/caliptra/vcs}{3/3 PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/caliptra/verilator}{3/3 PASS} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/caliptra/result.md}{SHA only} \\
 \textbf{FTR-SE}~\cite{ftrRTL} & PUF RTL & PUF enrollment and decode completion & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/ftr_se/vcs}{2/2 completed, decode 30 cycles} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1/ftr_se/verilator}{2/2 completed, decode 286 cycles} & \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/main/benchmarks_1to1/ftr_se/result.md}{Decode outputs differ} \\ \bottomrule
 \end{tabular}
@@ -721,7 +721,7 @@ Table~\ref{tab:trust} identifies dependencies for each claim. A hostile OS can m
 
 Of the 102 design--stage assessments, 41 include a simulation observation, 42 rely on publications or implementation inspection alone, 12 remain unresolved, and seven fall outside the selected mechanism. These counts describe evidence coverage. In particular, the six clearing assessments with experimental evidence include metadata changes and local resets. None demonstrates erasure of all copies of a sensitive value.
 
-\begin{table*}[!t]
+\begin{table*}[p]
 \centering
 \caption{Published Power and Energy Results and Our SAED 14 nm Power Estimates for 17 Cases}
 \label{tab:power_energy}
@@ -769,9 +769,9 @@ Three Verilator tests isolated enforcement points. Cheshire's eight-entry PMP bl
 
 Caliptra delivered each of 16 words to the selected client and rejected the other eight. Clearing an unlocked slot erased its words and mask. A use lock denied reads while preserving the stored data across a rejected write and clear request. Blocking access therefore differs from erasing the secret.
 
-In OpenTitan we tested the \texttt{keymgr\_dpe} sideload controller at revision \texttt{269ce1b}. Clearing AES preserved HMAC shares. Wipe invalidated both outputs. The test used deterministic entropy inputs. We did not inspect copies inside the consumers.
+In OpenTitan we tested the \texttt{keymgr\_dpe} sideload controller at revision \texttt{269ce1b}. Clearing AES preserved HMAC shares. Wipe invalidated both outputs. We used fixed entropy inputs and did not inspect consumer copies.
 
-\begin{table*}[!t]
+\begin{table*}[p]
 \centering
 \caption{Selecting Sensitive Data Protection by Application and Threat}
 \label{tab:selection}
@@ -796,7 +796,7 @@ Leakage-sensitive design & Assess signal dependencies and physical leakage & Use
 \label{sec:power_evidence}
 Table~\ref{tab:power_energy} separates published results from estimates. Raft's published power covers an FPGA system. Our estimate covers only wrapped update logic. OpenTitan and Caliptra estimates exclude the separate key-delivery tests.
 
-For seven pairs with the same constraint within each pair we compute $100(B-A)/A$ percent. We use grouped totals at 0.8~V and $25\,^{\circ}$C, except that D-RI5CY sums dynamic and leakage power. Switching assumptions include default activity. A common target does not ensure equal throughput, as Cheshire illustrates. CHERI-Crypt uses adapted memory logic. The change from 3.7051 to 9.2329~mW applies to these builds at a common 100~MHz target. It cannot validate the published FPGA power change at different maximum frequencies.
+We compute the percentage change as $100(B-A)/A$, where $A$ is the baseline power and $B$ is the comparison power under the same clock constraint. We use grouped totals at 0.8~V and $25\,^{\circ}$C, except that D-RI5CY sums dynamic and leakage power. Switching assumptions include default activity. A common target does not ensure equal throughput, as Cheshire illustrates. CHERI-Crypt uses adapted memory logic. The change from 3.7051 to 9.2329~mW applies to these builds at a common 100~MHz target. It cannot validate the published FPGA power change at different maximum frequencies.
 
 The seven pairs measure different changes. The SPEAR-V, D-RI5CY and Cheshire pairs compare a processor or system with a feature modified or enabled. CHERI-Crypt compares two related designs. CellIFT adds instrumentation for verification. OpenTitan compares Ibex configurations, while Caliptra compares a hash core with a controller that includes that core. A single mean percentage would mix all seven questions. The Cheshire totals also differ by about 0.006~mW from the sums of separately printed dynamic and leakage values in each configuration.
 
@@ -811,18 +811,26 @@ For a sensor gateway, check the entire transfer from a peripheral to a library. 
 
 For example, a 64-byte record in an otherwise shared 4~KiB page occupies just $1/64$ of that page. With a 4~KiB filter window, the other 4,032 bytes remain inside the window. A dedicated page avoids exposing adjacent records but leaves that space unavailable to unrelated clients. Alternatively, a trusted driver can copy the record into a private buffer and grant the library narrower bounds. The copy costs time and creates another copy to clear. These sizes follow from the assumed layout.
 
+\subsection{Choosing a protection boundary}
+Consider a gateway that runs a third-party decoder. If a trusted OS can isolate the decoder on separate pages, the main costs are page allocation and transitions between domains. If the decoder must read only one field in a shared record, a page grant is too broad. A bounded capability can describe the field, provided the runtime removes wider references. A caller can also use a library range checker if it sets bounds on entry and revokes them on return. None of these choices alone constrains an independent peripheral.
+
+The decision changes if the OS itself is untrusted. A policy that the OS can rewrite cannot protect a record from that OS. The designer must identify a trusted component that owns the mappings or validates changes. If the adversary can also observe external memory, page ownership alone is insufficient. A design must protect data beyond the chip boundary and state whether it detects replay.
+
 \subsection{Evidence needed before deployment}
 For periodic sampling, record the worst delay across policy updates, revocation and rejected bursts as well as the average energy. A key service needs a different test. Attempt delivery to an unauthorized engine, verify that the intended engine still works, then clear the slot and check whether either engine can reuse earlier material. A zero in the source register alone cannot answer that question.
 
 \section{Open Questions}
-How long must a CHERIoT allocator quarantine memory under sustained load~\cite{amar2023cheriot}? Can a bridge preserve tags for authorized DMA while invalidating them for ordinary writes? Both questions require system tests beyond our component observations.
+Two end-to-end questions remain. How long must a CHERIoT allocator quarantine memory under sustained load~\cite{amar2023cheriot}? Can a bridge preserve tags for authorized DMA while invalidating them for ordinary writes? A useful experiment would transfer a buffer between two principals, revoke access during a pending transaction and observe both memory and metadata before reuse. It would need to distinguish a request authorized before revocation from a new request made afterward.
+
 
 \clearpage
 \section{Conclusion}
 \label{sec:conclusion}
 %==============================================================================
 
-A processor check, a bus filter and a key manager protect different steps in an IoT data path. Choose the smallest enforceable unit that separates the required recipients, then check the final state after a violation. HDFI and D-RI5CY show why alarms alone are insufficient. Across 17 cases, our tests have yet to trace a complete transfer of authority or establish erasure of all copies. Those gaps limit deployment claims even when a component passes every directed check.
+The choice of mechanism depends on which agent can reach the data and who controls the policy. A processor can check object bounds or page permissions, a bus filter can confine peripheral requests, and a key manager can restrict delivery to specific engines. A sensor gateway may need all three.
+
+The HDFI and D-RI5CY experiments show why a violation signal alone is weak evidence. HDFI updated the register. The D-RI5CY memory model accepted the write. The Cheshire results show a related limit on cost comparisons. A small increase in estimated power does not establish that the protected design can meet the same deadline. Across the 17 cases, no test traced a complete transfer of authority or established erasure of every copy. These remain open deployment questions.
 
 %==============================================================================
 \section*{Acknowledgment}
@@ -832,7 +840,7 @@ The authors used Google Gemini for English copyediting~\cite{google_gemini}. Ope
 %==============================================================================
 % References
 %==============================================================================
-% \IEEEtriggeratref{20}
+\IEEEtriggeratref{40}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 

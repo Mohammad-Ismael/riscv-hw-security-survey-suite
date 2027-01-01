@@ -8,9 +8,9 @@ How do hardware-assisted mechanisms protect sensitive data in RISC-V edge proces
 
 Apply this question to IoT and embedded systems as well. Follow the [18 supervisor comments](roadmap.md) where they revise the original brief. Keep the approved technical survey title and scope. Allow custom verification, require a concrete implementation and explain what is publicly inspectable. Neither an existing testbench nor a public repository proves that a system enforces its policy.
 
-**Current answer.** A processor can check a capability, page, region or data label. An independent bus master needs its own check. A memory engine can bind ciphertext to its context, and a key manager can limit recipients. Check the destination after a denial. In the extended HDFI experiment, 186 mismatches still led to writes. In the tested Protego path, denied transfers did not reach the downstream interface. Compare cost only within the specified builds. The eight-entry Cheshire configuration cost 6.42% more mapped logic area and 0.44% more estimated power but missed the 200 MHz target. These results do not establish energy per operation or a universal ranking.
+**Current answer.** A processor can check a capability, page, region or data label. An independent bus master needs its own check. A memory engine can bind ciphertext to its context, and a key manager can limit recipients. Check the destination after a denial. In the extended HDFI experiment, 186 mismatches still led to writes. In the tested Protego path, denied transfers did not reach the downstream interface. Compare cost only within the specified builds. The earlier Cheshire mappings used resized SRAM ports. Their area, power and timing remain provisional. Only the generic counts were regenerated with the corrected widths. These results do not establish energy per operation or a universal ranking.
 
-## Eight-stage release check
+## Original release checklist including deferred experiments
 
 The supervisor's revised requirements govern eligibility. The scope includes embedded and IoT processors, custom tests are allowed, and the paper makes no claim of exhaustive screening. The term "eligible" below means that a mechanism can inform this survey within its stated boundary. It does not mean the mechanism passed every test.
 
@@ -18,7 +18,7 @@ The supervisor's revised requirements govern eligibility. The scope includes emb
 - [x] **2. Extraction.** All 17 cases have the same 12 fields in [EVIDENCE.md](EVIDENCE.md), a tracked report and test scripts. Unknown costs remain unknown. All 17 Table II rows have citations.
 - [x] **3. IoT scope.** Sections I and XII connect sensor traffic, library confinement, the OS trust decision and key delivery. Table XIII gives checks for seven application needs.
 - [x] **4. Comparison.** Recompute the seven paired changes, separate power from energy and retain unresolved or provisional results. See the second review pass below.
-- [x] **5. Writing.** The abstract names the tested components and the missing timing margin. The introduction connects the data lifecycle to the observation point. The conclusion identifies remaining authority-transfer and erasure gaps.
+- [x] **5. Writing.** The abstract compares observed effects on the released and modified paths. It leaves provisional mapped results out of the headline claims. The introduction connects the data lifecycle to the observation point. The conclusion identifies remaining authority-transfer and erasure gaps.
 - [x] **6. Critical review.** Apply the five simulated perspectives below. These are separate readings by one assistant. No external votes or acceptance decisions were obtained.
 - [x] **7. Manuscript checks.** Inspect the rendered 16-page article and the journal instructions. Author declarations, publisher screening and administrative checks are separate open items below.
 - [ ] **8. Tool verification.** Follow [the saved list](VCS_DC_CHECKLIST.md) in isolated workspaces. No new Synopsys run informed this revision.
@@ -49,6 +49,32 @@ Apply five tests to processor and subsystem designs. Require a RISC-V context, a
 
 Each design counts once. Multiple tests, hardware revisions, a specification and an associated paper do not create separate entries. Exclude MEMSEC as a standalone RISC-V case, while retaining the supporting replay experiment. Exclude unrelated pure software, attack-only, conceptual and server-only work from the hardware cohort. Retain background citations separately. The complete historical candidate pool is unknown.
 
+### Retrospective selection audit
+
+This is a check of the retained literature and public artifacts, not a database search log. Start with the named cases in Table II, match each to its [evidence record](EVIDENCE.md) and linked benchmark, then apply the five criteria above. Use the source description to identify the intended policy and the harness to identify the actual observable. Preserve a case when a test fails. Mark unsupported lifecycle claims NR. Use NA only where the question does not apply.
+
+| Candidate or evidence | Decision in this revision | Reason |
+|---|---|---|
+| [Keystone security monitor](https://docs.keystone-enclave.org/en/latest/Security-Monitor/) | Relevant alternative outside this sample | The monitor programs PMP regions for enclaves. The suite tests the PMP interface in Cheshire but does not run Keystone's monitor or its transitions. This is a coverage gap. No Keystone result can be inferred. |
+| [MEMSEC](benchmarks_1to1/memsec_replay/result.md) | Supporting framework | The isolated replay harness does not supply an independent RISC-V processor case. The observation remains inconclusive. |
+| [OpenTitan](benchmarks_1to1/opentitan/result.md) | One case with separate scopes | The Ibex configuration comparison does not price the key delivery controller. |
+| [FTR-SE](benchmarks_1to1/ftr_se/result.md) | One subsystem | The digital identity implementation does not constitute a second independently evaluated system. |
+| [CellIFT](benchmarks_1to1/cellift/result.md) and [JARVIS](benchmarks_1to1/jarvis/result.md) | Two evaluation cases outside the 15 protection designs | Dependency analysis and idle netlist checks cannot establish deployed prevention. |
+| Nine reviews in Table I | Context only | Secondary sources compare prior coverage. They do not add hardware cases. |
+
+The sample favors inspectable interfaces. It can underrepresent monitor software, closed hardware, full applications and physical leakage testing. Original database hit counts, rejected titles and search dates cannot be recovered from this record. The Keystone comparison is a retrospective scope check, not a claim about the original selection process.
+
+### Latest eight-item revision
+
+- [x] 1. Clarify case selection, exclusions and retrospective limits in Section II and this record.
+- [x] 2. Remove provisional Cheshire numbers from the abstract and avoid inferring the cost of PMP from earlier mappings.
+- [x] 3. Add the six baseline comparisons to Table VII, panel B. Preserve the observed CellIFT imprecision.
+- [x] 4. Separate feature comparisons, configuration comparisons, instrumentation and subsystem boundaries. Recalculate seven power changes.
+- [x] 5. Specify buffer and energy checks for battery nodes, interrupt and denial timing for industrial controllers, and peripheral and key ownership checks for gateways.
+- [x] 6. Revisit comments 6, 11, 13, 17 and 18. Remove the two general control-flow columns, label experimental changes, specify the energy denominator, enlarge Tables II?VI and consolidate repeated outcomes.
+- [x] 7. Review English, abbreviations, reference resolution and page layout. Check the 199-word abstract, 45 cited sources, 13 tables, three figures and 16 pages including references.
+- [x] 8. Review all 18 comments again. The revised claims support a scoped technical survey. The article cannot establish exhaustive coverage, native CellIFT precision, full-system enforcement or energy per workload. Retain author checks and deferred experiments separately.
+
 ### Five simulated reviewer perspectives
 
 | Perspective | Strongest objection | Resolution and remaining judgment |
@@ -61,17 +87,17 @@ Each design counts once. Multiple tests, hardware revisions, a specification and
 
 ### Rendered page inspection
 
-The local Overleaf installation produced 16 pages including references. The reviewed PDF is a build output, not a tracked source file. All fonts were embedded. No unresolved references or overfull boxes remained.
+An isolated LaTeX build produced 16 pages including references. The repository tracks both the PDF and its source. All fonts were embedded. No unresolved references or overfull boxes remained.
 
 | Pages | Visual review |
 |---|---|
 | 1-2 | Title, author footnote, single-paragraph abstract, Table I and method |
 | 3-4 | All three architectural figures, arrow endpoints, color contrast, metadata paths and corrected HDFI extended-test label |
-| 5-7 | All Table II citations link to references on pages 15-16. Table III distinguishes score drops from overhead. Checked trade-offs and equation. |
-| 8-9 | Tables IV-VII, legend, denominators, simulator columns, synthesis scopes and timing signs |
-| 10-13 | Tables VIII-XI, evidence codes, row boundaries, scenarios, application analysis and open questions |
+| 5-7 | All Table II citations link to references on pages 15-16. Table III distinguishes score drops from overhead. Checked architectural descriptions. |
+| 8-9 | Tables IV-VII, legend, equation, simulator columns, timing signs and both panels of Table VII |
+| 10-13 | Tables VIII-XI, evidence codes, row boundaries, scenarios, and application analysis |
 | 14 | Tables XII and XIII together on one page before the conclusion |
-| 15-16 | Conclusion, tool disclosure, bibliography order, wrapping and final-column balance |
+| 15-16 | Open questions, conclusion, tool disclosure, bibliography order, wrapping and final-column balance |
 
 ## Pass 1 - Scope, contribution and selection
 
@@ -106,7 +132,7 @@ The local Overleaf installation produced 16 pages including references. The revi
 - [ ] Authors confirm originality and exclusive submission. Current files use [publication links](PUBLICATIONS.md) and [verified summaries](PUBLICATION_REVIEW.md). Review historical distribution and any additional tool outputs with the institution.
 - [ ] Confirm budget for mandatory overlength charges. The posted rate is USD 175 per published page beyond eight, or USD 1,400 if the published version has 16 pages. Recheck the rate and final typeset count.
 
-**Reviewer finding.** The source meets the tested length and structure checks. Author declarations and final visual quality remain open. These three passes are self-reviews, not independent external peer reviews.
+**Reviewer finding.** The source meets the tested length and structure checks. Author declarations and publisher proofs remain open. These three passes are self-reviews, not independent external peer reviews.
 
 ## Repeat before release
 

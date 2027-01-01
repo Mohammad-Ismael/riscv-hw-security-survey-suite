@@ -1,89 +1,43 @@
-# JARVIS (IEEE TC '25) — 1-to-1 Author-Parity & ASIC/FPGA Evaluation
+# JARVIS FPGA netlist verification
 
-**Repository:** [`repositories/JARVIS`](../../repositories/JARVIS) (`hardware-fab/JARVIS` @ `76f9029`, `hardware_flow/hdl_src/netlist/jarvisTop_synth.v`)
-**Architecture:** Artix-7 RISC-V Side-Channel Analysis SoC (`jarvisTop`: RV32 core + debug unit + Dual-MMCM DFS + 64-instance `nlfiroTRNG_impl`)
+## 1. Published system and released design
 
-> **Important Upstream Artifact Disclaimer:** Upstream `hardware-fab/JARVIS` releases **only a post-Vivado Artix-7 gate-level netlist** (`jarvisTop_synth.v`), not pre-synthesis SystemVerilog/Verilog RTL, and provides no unmodified baseline comparison pair.
+Zoni, Galimberti and Galli, [IEEE Transactions on Computers, 2025](https://doi.org/10.1109/TC.2025.3551936), evaluate a RISC-V SoC on the CW305 Artix-7 platform. [Table I and the experimental setup](https://arxiv.org/pdf/2407.17432#page=9) report resource utilization after placement and routing. The CPU target is 100 MHz and the rest of the SoC targets 50 MHz. The frequency actuator uses two MMCMs. The released netlist contains three across the whole design.
 
----
+| Evidence | LUTs | Flip-flops | DSPs | Memory |
+| --- | ---: | ---: | ---: | --- |
+| Paper, Table I (whole SoC) | 10,667 | 7,563 | 4 | 66 BRAMs |
+| [Supplied netlist](https://github.com/hardware-fab/JARVIS/blob/76f90293958ad85afbd7c261ed45bcc99e8add7e/hardware_flow/hdl_src/netlist/jarvisTop_synth.v), textual declarations | 11,544 | 7,484 | 4 | 65 RAMB36E1 and 1 RAMB18E1 |
+| Yosys 0.71+211, final hierarchy | 11,532 | 6,920 | 4 | 65 RAMB36E1 and 1 RAMB18E1 |
 
-## 1. Authors' Experimental Setup & Published Claims
+The [counter](count_resources.py) counts each matching declaration in the file once. Yosys counts instances in the elaborated design after optimization. The source tally includes 1,133 LUT5, 3,825 LUT6 and 6,745 FDRE declarations. Yosys lists 1,127, 3,819 and 6,181 respectively. The other counted LUT and FF types agree. RAMB counts exclude FIFO18E1 and distributed RAM. These measures do not provide an unprotected baseline or a percentage cost for countermeasures.
 
-| Attribute | Authors' Setup (JARVIS, IEEE TC '25 — Galimberti et al.) |
-|---|---|
-| **Simulators / Evaluators** | **Xilinx Vivado** behavioral simulation (`tb_jarvisSCA.sv` + `unisim` models) & Artix-7 FPGA bitstream |
-| **Target Platform & Clock** | **Xilinx Artix-7** (`xc7a100tftg256-1`) @ **50 MHz** (`WORKING_FREQ = 50`, `20.0 ns` period) |
-| **Distributed Hardware Artifact** | Post-Vivado netlist `jarvisTop_synth.v` (RV32 SoC + debug unit + Dual-MMCM DFS + `nlfiroTRNG_impl`) |
-| **Published FPGA Resource Footprint** | `11,544` LUTs, `7,484` FFs, `3` `MMCME2_ADV`, `66` BRAMs (`65` `RAMB36E1` + `1` `RAMB18E1`), `4` `DSP48E1` |
+## 2. Reproduction
 
----
+Run `bash repositories/run_jarvis.sh` from the survey root with the OSS CAD Suite and Python 3. The runner pins upstream revision 76f90293958ad85afbd7c261ed45bcc99e8add7e, verifies the netlist SHA-256, runs [Yosys](yosys/run_yosys.sh), compares counts and invokes [Verilator](verilator/run_verilator.sh). The netlist digest is f2d15fabc63892aa869ef1ddd6f9b6173b37bb7ef509acf4220ba04fa2f69969.
 
-## 2. Authors' Simulation & Benchmark Workload
+## 3. Simulation scope
 
-The JARVIS repository contains a single top-level testbench (`hardware_flow/hdl_src/tb/tb_jarvisSCA.sv`) targeting `jarvisTop`:
+The [bench](tb_jarvis.sv) drives a 50 MHz input. It checks reset and RX at the input buffers, allows 50 settling cycles after each reset release and counts rising edges on the modeled internal clock. It samples TX high and trigger low on both phases, and separately watches for simulated transitions during the observation windows. Short RX pulses exercise the input path without sending a valid UART frame.
 
-| Test ID | Test / Mechanism Name | Upstream Provenance | Scope & Expected Behavior |
-|---|---|---|---|
-| **T1** | `50 MHz` Reset Release & SoC Boot (`sysUartTx` / `TRIGGER_PIN_0`) | [`hardware_flow/hdl_src/tb/tb_jarvisSCA.sv#L54-L88`](https://github.com/hardware-fab/JARVIS/blob/76f9029/hardware_flow/hdl_src/tb/tb_jarvisSCA.sv#L54-L88) | Driving `CLK_PIN` at `50 MHz` and releasing `NRST_PIN` initializes `jarvisTop` cleanly with `sysUartTx === 1'b1` (UART idle) and `TRIGGER_PIN_0 === 1'b0` (trigger quiescent). |
-| **T2** | Sustained Quiescent Clock Stability (`200` Cycles) | [`hardware_flow/hdl_src/tb/tb_jarvisSCA.sv#L120-L150`](https://github.com/hardware-fab/JARVIS/blob/76f9029/hardware_flow/hdl_src/tb/tb_jarvisSCA.sv#L120-L150) | Over `200` `50 MHz` clock cycles with `sysUartRx=1`, `jarvisTop` exhibits zero spurious UART or trigger glitches (`glitch_cnt == 0`). |
-| **T3** | Full `tb_jarvisSCA` AES-128 UART Load & SCA Trace | [`hardware_flow/hdl_src/tb/tb_jarvisSCA.sv#L14-L48`](https://github.com/hardware-fab/JARVIS/blob/76f9029/hardware_flow/hdl_src/tb/tb_jarvisSCA.sv#L14-L48) | Streams `aes.vmem` over `sysUartRx` via `DEBUG_UNIT`, executes AES-128 with `TRIGGER_PIN_0` windowing, and collects power-trace VCDs. |
+The [primitive models](vcs/xil_extra_prims.sv) forward the input clock through the MMCM and simplify lock and FIFO behavior. The model cannot validate physical clock changes, startup timing or entropy. These pin checks establish neither CPU boot nor program execution. No key-dependent workload, power traces or countermeasure efficacy was tested.
 
----
+## 4. Simulation evidence
 
-## 3. Our Experimental Setup
+Archived VCS and Verilator runs passed the earlier two checks (one post-reset sample and 200 rising-edge idle samples). Revised VCS verification is pending.
 
-| Attribute | Our Simulation & Synthesis Setup (`BZU_Account`) |
-|---|---|
-| **HDL Simulators** | **Our Synopsys VCS** `T-2022.06-SP2` (`-full64 -sverilog +vcs+loopdetect`) and **Our Verilator** `5.055 devel` (`--binary --timing`) |
-| **Testbench** | Our identical SystemVerilog testbench [`tb_jarvis.sv`](tb_jarvis.sv) with Xilinx `cells_sim.v` + [`vcs/xil_extra_prims.sv`](vcs/xil_extra_prims.sv) (`1 ns` RO delay on `nlfiroTRNG_impl`) |
-| **RTL Synthesis & Timing** | **Yosys** `0.71+211` (`+/xilinx/cells_sim.v`) and **Synopsys Design Compiler** `O-2018.06-SP5-3` |
-| **Target Technology / PDK** | **SAED 14 nm RVT** (`saed14rvt_base_tt0p8v25c.db`, `0.8 V`, `25 C`, `ND2_1` = `0.3108 um^2`) @ **50 MHz** (`20.0 ns`), FPGA hard macros (`MMCME2_ADV`, BRAM, DSP48E1) black-boxed |
-| **Baseline Reference** | Upstream published Artix-7 Vivado utilization (`11,544` LUTs, `7,484` FFs; no unmodified baseline core provided) |
+Verilator 5.055 observed 3,784 modeled clock edges over four idle windows. No output transition was detected during those windows.
 
----
-
-## 4. Detailed Simulation Breakdown (VCS & Verilator vs. Authors)
-
-Both **Our Synopsys VCS** and **Our Verilator** executed [`tb_jarvis.sv`](tb_jarvis.sv) (`5.190 us` / `5 us` sim time) against `jarvisTop_synth.v`:
-
-| Test ID | Benchmark / Scenario | Expected Author Behavior | Observed Result (**Our Synopsys VCS**) | Observed Result (**Our Verilator**) | Verdict | 100% Match (Authors vs. Our VCS/Verilator)? / Issues |
-|---|---|---|---|---|---|---|
-| **T1** | [`50 MHz` Reset Release & SoC Boot](tb_jarvis.sv#L36-L38) | `sysUartTx === 1`, `TRIGGER_PIN_0 === 0` after reset | `init_ok=1`, `sysUartTx=1`, `TRIGGER_PIN_0=0` (`0` errors; `1.130 s` CPU, `5,190,000 ps`) | `init_ok=1`, `sysUartTx=1`, `TRIGGER_PIN_0=0` (`0` errors; `389.371 s` bld, `0.058 s` sim, `5 us`) | **PASS** | **Yes (100% match).** Bit-exact post-reset idle state without X-propagation. |
-| **T2** | [Sustained `200`-Cycle Stability @ 50 MHz](tb_jarvis.sv#L40-L42) | Zero spurious UART/trigger transitions during idle | `glitch_cnt=0` (`0` errors) | `glitch_cnt=0` (`0` errors) | **PASS** | **Yes (100% match).** Zero glitches across 200 cycles in both simulators. |
-| **T3** | Full `tb_jarvisSCA` AES-128 UART & SCA Trace | Load `aes.vmem` via `sysUartRx`, toggle `TRIGGER_PIN_0` | **N/A** (Vivado `unisim` `MMCME2_ADV`/BRAM black-boxed) | **N/A** (Vivado `unisim` `MMCME2_ADV`/BRAM black-boxed) | **N/A** | **No (Post-Vivado netlist / `unisim` gap).** Because upstream ships only `jarvisTop_synth.v` with proprietary Xilinx `MMCME2_ADV` and `RAMB36E1` primitives stubbed in `xil_extra_prims.sv`, internal clock/BRAM execution of `aes.vmem` requires Vivado `unisim`. |
-
----
+~~~text
+PASS reset=10 idle=200 RX_low=0 clock_edges=200
+PASS reset=100 idle=512 RX_low=1 clock_edges=512
+PASS reset=4 idle=1024 RX_low=2 clock_edges=1024
+PASS reset=16 idle=2048 RX_low=4 clock_edges=2048
+PASS JARVIS: 7568 idle samples
+~~~
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
 
-### 5.1 Yosys Post-Vivado Netlist Inspection (`jarvisTop`, hard macros black-boxed)
-- **Fabric primitives:** `11,532` LUTs (authors: `11,544`), `7,484` FFs (authors: `7,484` — **100% FF match**), `387` `CARRY4`, `342` `MUXF7`, `4` `MUXF8`, `96` `SRL16E`, `3` `MMCME2_ADV`, `66` BRAMs, `4` `DSP48E1`
+The archived [area report](design_compiler/jarvis_area.rpt) lists 34,231 cells and 15,203.714252 square micrometers, or 48.92 kGE using 310.8 square micrometers per kGE. [Worst slack](design_compiler/jarvis_timing.rpt) was +4.07 ns at a 20 ns input constraint. Macro area is zero. These are partial fabric estimates after lowering an FPGA netlist, with memory, DSP and clocking macros excluded.
 
-### 5.2 ASIC Physical Synthesis (`Design Compiler O-2018.06-SP5-3`, SAED 14 nm RVT @ 50 MHz / 20.0 ns)
-
-| Metric (Logic Fabric, Hard Macros Black-Boxed) | Measured Value (`jarvisTop`) |
-|---|---|
-| **Total Cell Area (um^2)** | `15,203.71` (`8,241.22` combinational + `6,962.50` sequential) |
-| **Gate Equivalents (`Area / ND2_1`, `0.3108 um^2`)** | **48.92 kGE** |
-| **Cells (Comb / Seq / Total)** | `26,611` / `7,541` / `34,231` |
-| **Worst Negative Slack (WNS @ 50 MHz)** | **`+4.07 ns` (`MET`)** |
-| **Dynamic / Leakage Power** | `37.79 mW` / `4.27 uW` |
-
-> **Synthesis Fairness Assessment:** Target frequency (`50 MHz`) and hard-macro exclusion (`MMCME2_ADV`, BRAM, `DSP48E1` black-boxed) match the authors' Artix-7 footprint. **The One Non-Identical Factor:** Upstream releases only a post-Vivado Artix-7 netlist (`jarvisTop_synth.v`) rather than pre-synthesis RTL, so our SAED 14 nm RVT synthesis (**48.92 kGE**, WNS `+4.07 ns`) reflects Yosys-lowered FPGA LUT/FF logic mapped to ASIC standard cells with no unmodified baseline core.
-
----
-
-## 6. Issues We Faced
-
-1. **Post-Vivado Netlist Only (`jarvisTop_synth.v`):** Upstream `hardware-fab/JARVIS` does not publish pre-synthesis RTL, requiring `cells_sim.v` lowering for Yosys/Design Compiler and `xil_extra_prims.sv` stubs for `MMCME2_ADV`/`RAMB36E1`/`DSP48E1`, which also prevents full `aes.vmem` execution (`T3`) outside Xilinx Vivado.
-2. **Combinational Ring-Oscillator Loop in `nlfiroTRNG_impl`:** The 64-instance TRNG uses zero-delay combinational LUT feedback loops that hang zero-delay event simulators; `run_vcs.sh` maps `nlfiroTRNG_impl` LUTs to `1 ns`-delayed `LUT*_RO` wrappers with `+vcs+loopdetect`, and `run_verilator.sh` runs `449` modules with `--timing` (`389.371 s` C++ build).
-
----
-
-## 7. Exact Scripts Used
-
-- **Shared SystemVerilog Testbench:** [`tb_jarvis.sv`](tb_jarvis.sv) (`xil_extra_prims.sv`: [`vcs/xil_extra_prims.sv`](vcs/xil_extra_prims.sv))
-- **Synopsys VCS:** [`vcs/run_vcs.sh`](vcs/run_vcs.sh) (`vcs -full64 -sverilog +vcs+loopdetect +define+NO_PLACEMENT -top tb_jarvis`)
-- **Verilator (`5.055 devel`):** [`verilator/run_verilator.sh`](verilator/run_verilator.sh) (`verilator --binary -j 4 --no-assert --timing --top-module tb_jarvis`)
-- **Yosys:** [`yosys/run_yosys.sh`](yosys/run_yosys.sh) (`+/xilinx/cells_sim.v`)
-- **Design Compiler (`O-2018.06-SP5-3`):** [`design_compiler/run_dc.sh`](design_compiler/run_dc.sh) (`20.0 ns` / `50 MHz`)
+The [power report](design_compiler/jarvis_power.rpt) prints 37.7888 mW dynamic and 4.2737 microwatts leakage, implying approximately 37.7931 mW. Its grouped total is 36.3759 mW. Switching power alone differs between the two sections (37.5245 versus 36.1072 mW). We leave aggregate power unresolved. This estimate cannot substitute for a board measurement or a leakage trace.

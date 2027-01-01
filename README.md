@@ -23,7 +23,7 @@ Full per-test breakdowns, GitHub provenance links, author-parity matrices, synth
 | **5** | **D-RI5CY** | In-pipeline 1-bit DIFT (`TPR`/`TCR` CSRs) on RI5CY / PULPino | [`benchmarks_1to1/d_ri5cy/result.md`](benchmarks_1to1/d_ri5cy/result.md) |
 | **6** | **OpenTitan** | Lockstep Ibex, SECDED, 16-entry PMP and DPE sideload controller | [`benchmarks_1to1/opentitan/result.md`](benchmarks_1to1/opentitan/result.md) |
 | **7** | **CellIFT** | Ibex RTL dependency tracking (10 of 97 address masks include extra bits) | [`benchmarks_1to1/cellift/result.md`](benchmarks_1to1/cellift/result.md) |
-| **8** | **JARVIS** | Artix-7 SCA SoC (`jarvisTop` post-Vivado netlist + Dual-MMCM DFS + TRNG) | [`benchmarks_1to1/jarvis/result.md`](benchmarks_1to1/jarvis/result.md) |
+| **8** | **JARVIS** | Artix-7 netlist counts and modeled reset/idle checks only | [`benchmarks_1to1/jarvis/result.md`](benchmarks_1to1/jarvis/result.md) |
 | **9** | **SPEAR-V** | Page-granular memory tagging (`MTAG128` CSRs + extended PTW/TLB) on CVA6 | [`benchmarks_1to1/spearv/result.md`](benchmarks_1to1/spearv/result.md) |
 | **10** | **Cheshire** | Linux-capable RV64GC CVA6 SoC (`PMP=0` vs. `PMP=8`) | [`benchmarks_1to1/cheshire/result.md`](benchmarks_1to1/cheshire/result.md) |
 | **11** | **Caliptra** | AHB-Lite SHA-256 RoT subsystem (`sha256_ctrl` + `ZEROIZE`) | [`benchmarks_1to1/caliptra/result.md`](benchmarks_1to1/caliptra/result.md) |

@@ -1,21 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Synthesizes JARVIS (`jarvisTop`, 11,532 LUTs + 7,484 FFs, with
-#               FPGA hard macros `MMCME2_ADV`, `BUFGCTRL`, `FIFO18E1`, `RAMB*`,
-#               `DSP48E1`, `RAM32M`, `RAM32X1D` black-boxed) in Synopsys Design
-#               Compiler targeting SAED 14 nm RVT (0.8 V, 25 C) at 50 MHz.
-# The Test    : Uses Yosys (`synth -top jarvisTop; write_verilog -noattr`) to
-#               lower Xilinx LUT/CARRY4/MUXF/FD primitives into generic logic,
-#               then runs `compile_ultra` at 50 MHz (20.0 ns period, matching
-#               `WORKING_FREQ = 50` in `tb_jarvisSCA.sv`).
-# What Results Indicate:
-#               - Reports exact SAED 14 nm logic/FF area (kGE), timing WNS, and
-#                 power for the JARVIS SoC + DFS + TRNG fabric.
-#               Output is saved to `jarvis_area.rpt`, `jarvis_timing.rpt`,
-#               `jarvis_power.rpt`.
-# Usage       : bash run_dc.sh
-# ==============================================================================
+# See ../result.md for modeling limitations and historical results.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 JARVIS_NETLIST="$SCRIPT_DIR/../../../repositories/JARVIS/hardware_flow/hdl_src/netlist/jarvisTop_synth.v"

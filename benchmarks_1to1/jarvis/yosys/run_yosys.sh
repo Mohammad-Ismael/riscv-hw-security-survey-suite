@@ -1,29 +1,17 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Author      : mismael
-# What It Does: Elaborates and synthesizes JARVIS's post-Vivado Artix-7 netlist
-#               (`jarvisTop_synth.v`, 11,544 LUTs, 7,484 FFs, 3 MMCME2_ADV,
-#               66 BRAMs, 4 DSPs) in Yosys (`0.71+211`) using Xilinx `cells_sim.v`
-#               with hard macros (`MMCME2_ADV`, `RAMB*`, `DSP48E1`) black-boxed.
-# The Test    : Reads `+/xilinx/cells_sim.v` as a cell library, reads
-#               `jarvisTop_synth.v`, black-boxes FPGA hard macros, runs
-#               `synth -top jarvisTop` and `stat`.
-# What Results Indicate:
-#               - Reports technology-independent generic gate & flip-flop counts
-#                 for the entire JARVIS RISC-V SCA SoC + DFS/TRNG fabric.
-#               Output is saved to `yosys.log`.
-# Usage       : bash run_yosys.sh
-# ==============================================================================
+# Count retained FPGA primitives in the final hierarchical statistics.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 JARVIS_NETLIST="$SCRIPT_DIR/../../../repositories/JARVIS/hardware_flow/hdl_src/netlist/jarvisTop_synth.v"
 
 export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
 cd "$SCRIPT_DIR"
+mkdir -p build
+echo "f2d15fabc63892aa869ef1ddd6f9b6173b37bb7ef509acf4220ba04fa2f69969  $JARVIS_NETLIST" | sha256sum -c -
 
-sed '/`ifndef GLBL/,$d' "$JARVIS_NETLIST" > /tmp/jarvisTop_synth_noglbl.v
+sed '/`ifndef GLBL/,$d' "$JARVIS_NETLIST" > build/jarvisTop_synth_noglbl.v
 
-cat > /tmp/jarvis_xil_bb.v <<'EOF'
+cat > build/jarvis_xil_bb.v <<'EOF'
 (* blackbox *)
 module BUFGCTRL #(
   parameter integer INIT_OUT = 0,
@@ -139,8 +127,8 @@ EOF
 
 yosys -p "
 read_verilog -lib +/xilinx/cells_sim.v
-read_verilog -overwrite -lib /tmp/jarvis_xil_bb.v
-read_verilog -defer /tmp/jarvisTop_synth_noglbl.v
+read_verilog -overwrite -lib build/jarvis_xil_bb.v
+read_verilog -defer build/jarvisTop_synth_noglbl.v
 blackbox MMCME2_ADV RAMB36E1 RAMB18E1 DSP48E1 xil_internal_svlib_BRAM_SINGLE_MACRO xil_internal_svlib_BRAM_SINGLE_MACRO__parameterized0
 hierarchy -top jarvisTop
 proc

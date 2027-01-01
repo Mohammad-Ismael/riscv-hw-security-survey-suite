@@ -1,20 +1,16 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# What It Does: Compiles and simulates the Donky-modified Ariane/CVA6 RV64IMAC
-#               core (`ariane` with `WT_DCACHE`) in Synopsys VCS using
-#               `../tb_donky.sv` with a 64-bit AXI4 memory model.
-# The Test    : Runs 3 1-to-1 tests: (1) `CSR_MPK` (0x046) write/read/commit,
-#               (2) N-extension `utvec` (0x005) U-mode `ecall` trap gate, and
-#               (3) Sv39 PTE `MPKEY=3` vs `DKRU=0` `MPKEY_MISMATCH_FAULT` (14).
-# What Results Indicate:
-#               - `[VERDICT] PASS` confirms Donky DKRU, N-extension call gate,
-#                 and MMU protection-key fault enforcement in 64-bit CVA6 RTL.
+# Directed CSR, delegated ecall and three Sv39 store cases. No Linux workload.
 # Usage       : bash run_vcs.sh
 # ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/Donky/cva6" && pwd)"
+if ! (cd "$REPO_DIR" && test "$(git rev-parse HEAD)" = fa398218e7bb6cf95cbc7fc4d38680822a4550da && git diff --quiet HEAD -- src include); then
+  echo "Expected clean Donky CVA6 sources at fa398218. See result.md." >&2
+  exit 1
+fi
 
 cd "$SCRIPT_DIR"
 vcs -full64 -sverilog +define+WT_DCACHE +define+SYNTHESIS +define+VERILATOR -timescale=1ns/1ps -top tb_donky \

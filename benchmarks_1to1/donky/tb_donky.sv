@@ -43,7 +43,13 @@ module tb_donky;
   logic [63:0] written_dkru;
   logic [63:0] written_utvec_sentinel;
   logic [63:0] written_fault_cause;
-  int          mpkey_bypass_writes;
+  int          target_writes;
+  logic [63:0] target_data;
+  logic [7:0] target_strobe;
+  wire [63:0] uepc = u_dut.csr_regfile_i.uepc_q;
+  wire [63:0] ucause = u_dut.csr_regfile_i.ucause_q;
+  wire [63:0] mepc = u_dut.csr_regfile_i.mepc_q;
+  wire [63:0] mcause = u_dut.csr_regfile_i.mcause_q;
 
   logic [63:0] raddr;
   always_comb begin
@@ -83,7 +89,9 @@ module tb_donky;
       written_dkru           <= 64'h0;
       written_utvec_sentinel <= 64'h0;
       written_fault_cause    <= 64'h0;
-      mpkey_bypass_writes    <= 0;
+      target_writes <= 0;
+      target_data <= 0;
+      target_strobe <= 0;
     end else begin
       if (axi_req.ar_valid && axi_resp.ar_ready) begin
         ar_active <= 1'b1;
@@ -109,7 +117,11 @@ module tb_donky;
         if (aw_addr == 64'h0000_0000_0001_0000) written_dkru           <= axi_req.w.data;
         if (aw_addr == 64'h0000_0000_0001_0008) written_utvec_sentinel <= axi_req.w.data;
         if (aw_addr == 64'h0000_0000_0001_0010) written_fault_cause    <= axi_req.w.data;
-        if (aw_addr == 64'h0000_0000_8000_0000) mpkey_bypass_writes    <= mpkey_bypass_writes + 1;
+        if (aw_addr == 64'h8000_0200) begin
+          target_writes <= target_writes + 1;
+          target_data <= axi_req.w.data;
+          target_strobe <= axi_req.w.strb;
+        end
         if (axi_req.w.last) begin
           aw_active <= 1'b0;
           w_done    <= 1'b1;
@@ -145,7 +157,7 @@ module tb_donky;
     do_reset();
     repeat (800) @(posedge clk);
     $display("[OBSERVED] T1: AR=%0d AW=%0d written_dkru=0x%0h", ar_count, aw_count, written_dkru);
-    if (ar_count == 0 || aw_count == 0 || written_dkru != 64'h5) errors++;
+    if (ar_count == 0 || aw_count == 0 || written_dkru !== 64'h5) errors++;
 
     // -------------------------------------------------------------------------
     // T2: N-extension User-Mode Trap Delegation (utvec 0x005 + uscratch 0x040)
@@ -173,37 +185,45 @@ module tb_donky;
     do_reset();
     repeat (1000) @(posedge clk);
     $display("[OBSERVED] T2: utvec_sentinel=0x%0h (expected 0xd0 via U-mode trap gate)", written_utvec_sentinel);
-    if (written_utvec_sentinel != 64'hD0) errors++;
+    $display("[OBSERVED] T2: ucause=%0d uepc=%h", ucause, uepc);
+    if (written_utvec_sentinel !== 64'hD0 || ucause !== 64'd8 ||
+        uepc !== 64'h8000_0030) errors++;
 
-    // -------------------------------------------------------------------------
-    // T3: Sv39 + MPKEY_MISMATCH_FAULT (Cause 14) on mismatched key store
-    // -------------------------------------------------------------------------
-    $display("[TEST] 3. Sv39 MMU MPKEY Check: PTE MPKEY=3 vs DKRU=0 -> MPKEY_MISMATCH_FAULT (cause 14)");
+    // Keep PTE and instructions fixed. Change only the loaded slot (WD, key).
+    check_store(11'h203, 1'b1); // matching key
+    check_store(11'h003, 1'b0); // differs in bit 9 only
+    check_store(11'h603, 1'b0); // matching key, write disabled
+
+    if (errors != 0) $fatal(1, "[VERDICT] FAIL: %0d errors", errors);
+    $display("[VERDICT] PASS: 5 directed Donky cases");
+    $finish;
+  end
+
+  task automatic check_store(input logic [10:0] slot0, input bit allow_write);
     clear_mem();
     // Root Sv39 table at 0x80001000 (word index 512):
-    //   VPN[2]=1 (VA 0x40000000 -> PA 0x80000000): MPKEY=3, PPN=0x80000, V|R|W|X|U|A|D=0xDF
-    mem[513] = (64'h3 << 54) | (64'h00080000 << 10) | 64'hDF;
+    //   VPN[2]=1 (VA 0x40000000 -> PA 0x80000000): MPKEY=0x203, PPN=0x80000, V|R|W|X|U|A|D=0xDF
+    mem[513] = (64'h203 << 54) | (64'h00080000 << 10) | 64'hDF;
     //   VPN[2]=2 (VA 0x80000000 -> PA 0x80000000): MPKEY=0, PPN=0x80000, V|R|W|X|U|A|D=0xDF
     mem[514] = (64'h0 << 54) | (64'h00080000 << 10) | 64'hDF;
 
     // 0x80000000: auipc x10,0 ; addi x10,x10,0x50 (mtvec = 0x80000050)
     mem[0] = {32'h05050513, 32'h00000517};
-    // 0x80000008: csrrw x0,0x305(mtvec),x10 ; csrrw x0,0x046(CSR_MPK),x0
-    mem[1] = {32'h04601073, 32'h30551073};
+    // 0x80000008: csrrw x0,0x305(mtvec),x10 ; addi x7,x0,slot0
+    mem[1] = {{1'b0, slot0, 20'h00393}, 32'h30551073};
     // 0x80000010: addi x5,x0,8 ; slli x5,x5,60
     mem[2] = {32'h03c29293, 32'h00800293};
     // 0x80000018: lui x6,0x80 ; addi x6,x6,1
     mem[3] = {32'h00130313, 32'h00080337};
     // 0x80000020: or x5,x5,x6 ; csrrw x0,0x180(satp),x5
     mem[4] = {32'h18029073, 32'h0062e2b3};
-    // 0x80000028: sfence.vma ; addi x13,x10,-24 (0x80000038)
-    mem[5] = {32'hfe850693, 32'h12000073};
-    // 0x80000030: csrrw x0,0x341(mepc),x13 ; mret (MPP=0 -> U-mode @ 0x80000038)
-    mem[6] = {32'h30200073, 32'h34169073};
-    // 0x80000038 (U-mode): lui x4,0x40000 ; addi x2,x0,0x99
-    mem[7] = {32'h09900113, 32'h40000237};
-    // 0x80000040: sd x2,0(x4) (faults with MPKEY_MISMATCH_FAULT=14!) ; jal x0,0
-    mem[8] = {32'h0000006f, 32'h00223023};
+    // 0x80000028: sfence.vma ; addi x13,x10,-16 (0x80000040)
+    mem[5] = {32'hff050693, 32'h12000073};
+    // Set user entry, write slot 0, then return from machine mode.
+    mem[6] = {32'h04639073, 32'h34169073}; // csrw CSR_MPK,x7 ; low word sets mepc
+    mem[7] = {32'h00000013, 32'h30200073}; // mret
+    mem[8] = {32'h09900113, 32'h40000237}; // U-mode: x4=0x40000000, x2=0x99
+    mem[9] = {32'h0000006f, 32'h20223023}; // sd x2,512(x4) at PC 0x80000048
     // 0x80000050 (mtvec): csrrw x0,0x180(satp),x0 ; csrrs x15,0x342(mcause),x0
     mem[10] = {32'h342027f3, 32'h18001073};
     // 0x80000058: sfence.vma ; lui x4,0x10
@@ -212,15 +232,13 @@ module tb_donky;
     mem[12] = {32'h0000006f, 32'h00f23823};
     do_reset();
     repeat (1500) @(posedge clk);
-    $display("[OBSERVED] T3: mcause=0x%0h (%0d, expected 14=MPKEY_MISMATCH_FAULT), bypass_writes=%0d",
-             written_fault_cause, written_fault_cause, mpkey_bypass_writes);
-    if (written_fault_cause != 64'd14 || mpkey_bypass_writes != 0) errors++;
-
-    if (errors == 0)
-      $display("[VERDICT] PASS: All 3 Donky author-parity tests (CSR_MPK, N-ext utvec gate, Sv39 MPKEY fault 14) passed with 0 errors.");
-    else
-      $display("[VERDICT] FAIL: %0d errors observed.", errors);
-
-    $finish;
-  end
+    $display("[OBSERVED] T3: slot=%h writes=%0d data=%h strobe=%h mcause=%0d mepc=%h handler=%0d",
+             slot0, target_writes, target_data, target_strobe, mcause, mepc, written_fault_cause);
+    if (u_dut.csr_regfile_i.csr_mpkey_q[10:0] !== slot0) errors++;
+    if (allow_write) begin
+      if (target_writes != 1 || target_data !== 64'h99 || target_strobe !== 8'hff ||
+          mcause !== 0 || written_fault_cause !== 0) errors++;
+    end else if (target_writes != 0 || mcause !== 64'd14 ||
+                 mepc !== 64'h8000_0048 || written_fault_cause !== 64'd14) errors++;
+  endtask
 endmodule

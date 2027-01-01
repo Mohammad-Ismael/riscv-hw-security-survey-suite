@@ -1,4 +1,4 @@
-// Blackbox stub for Ariane L1 cache SRAMs (matching FPGA BRAM exclusion in Donky paper)
+// Blackbox stub for Ariane L1 cache SRAMs
 (* blackbox *)
 module sram #(
   parameter int DATA_WIDTH = 64,

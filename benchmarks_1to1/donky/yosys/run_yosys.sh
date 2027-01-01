@@ -4,17 +4,17 @@
 # What It Does: Elaborates and synthesizes the Donky-modified Ariane/CVA6 core
 #               (`donky_top`, RV64IMAC + WT_DCACHE + CSR_MPK + N-extension) in
 #               Yosys (`0.71+211`) via `read_slang` with `sram_blackbox.sv`.
-# The Test    : Synthesizes the full Ariane logic core (excluding L1 cache SRAM
-#               arrays, matching FPGA BRAM exclusion) into generic Yosys gates.
-# What Results Indicate:
-#               Prints `=== donky_top ===` wire/port/cell counts in
-#               `yosys_donky.log`, verifying full SV synthesizability and
-#               cross-checking Design Compiler logic/FF counts.
+# SRAM instances use stubs. Counts describe the modified core only.
+# No matched baseline or FPGA resource delta is inferred here.
 # Usage       : bash run_yosys.sh
 # ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/Donky/cva6" && pwd)"
+if ! (cd "$REPO_DIR" && test "$(git rev-parse HEAD)" = fa398218e7bb6cf95cbc7fc4d38680822a4550da && git diff --quiet HEAD -- src include); then
+  echo "Expected clean Donky CVA6 sources at fa398218. See result.md." >&2
+  exit 1
+fi
 SRAM_BB="$(cd "$SCRIPT_DIR/.." && pwd)/sram_blackbox.sv"
 TOP_SV="$(cd "$SCRIPT_DIR/../design_compiler" && pwd)/donky_top.sv"
 

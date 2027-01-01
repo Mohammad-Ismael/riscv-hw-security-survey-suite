@@ -1,21 +1,14 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# What It Does: Compiles and simulates CHERIoT-Ibex (`ibex_top` from
-#               `rtl/ibexc_top.sv` with RV32E=1, CHERIoTEn=1, CheriPPLBC=1,
-#               CheriTBRE=1, DataWidth=33) in Synopsys VCS using `../tb_cheriot.sv`.
-# The Test    : Executes 5 1-to-1 author-parity tests: (1) valid PCC cap load vs.
-#               forged untagged store, (2) `CSetBoundsImm` 4B bounds trap,
-#               (3) `CheriPPLBC` load-filter `tsmap` tag stripping, (4) `CheriTBRE`
-#               background revoker sweep, and (5) `instr_stream_example.vhx`.
-# What Results Indicate:
-#               - `[VERDICT] PASS` confirms spatial safety, bounds, temporal
-#                 load filter, background revoker, and CHERIoT ISA stream execution.
+# Five directed groups. T3 uses paired controls. T5 checks fetch activity only.
+# A pass applies only to this simulator and testbench revision.
 # Usage       : bash run_vcs.sh
 # ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/cheriot-ibex" && pwd)"
+bash "$SCRIPT_DIR/../check_revision.sh" "$REPO_DIR"
 PRIM_WRAP="$(cd "$SCRIPT_DIR/.." && pwd)/prim_wrappers.sv"
 
 cd "$SCRIPT_DIR"

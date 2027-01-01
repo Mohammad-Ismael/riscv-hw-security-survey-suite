@@ -1,20 +1,14 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# What It Does: Compiles and simulates CHERIoT-Ibex (`ibex_top`) in Verilator
-#               (`--binary --timing`) using the identical `../tb_cheriot.sv`
-#               testbench used in Synopsys VCS.
-# The Test    : Executes the identical 5 1-to-1 author-parity tests (spatial cap,
-#               `CSetBoundsImm` bounds, `CheriPPLBC` load filter, `CheriTBRE`
-#               background revoker, and `instr_stream_example.vhx`).
-# What Results Indicate:
-#               - `[VERDICT] PASS` confirms bit-exact simulator parity between
-#                 Verilator and Synopsys VCS on `ibex_top`.
+# Five directed groups. T3 uses paired controls. T5 checks fetch activity only.
+# A pass applies only to this simulator and testbench revision.
 # Usage       : bash run_verilator.sh
 # ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/cheriot-ibex" && pwd)"
+bash "$SCRIPT_DIR/../check_revision.sh" "$REPO_DIR"
 PRIM_WRAP="$(cd "$SCRIPT_DIR/.." && pwd)/prim_wrappers.sv"
 export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
 

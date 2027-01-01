@@ -32,6 +32,7 @@ module tb_cheriot;
   logic        cheri_fatal_err;
 
   ibex_top #(
+    .HeapBase(32'h0010_0100), // T3 points to granule zero
     .RV32E(1'b1),
     .RV32M(RV32MFast),
     .RV32B(RV32BNone),
@@ -130,14 +131,14 @@ module tb_cheriot;
       for (int i = 0; i < 128; i++) dmem[i] <= 33'h0;
       if (preload_t3_cap) begin
         dmem[64] <= 33'h1_0010_0100; // addr = 0x00100100, tag = 1
-        dmem[65] <= 33'h1_7E02_0180; // mem-cap-rw, E=0, B=0x100, T=0x180, tag = 1
+        dmem[65] <= {1'b1, 14'h1F80, 9'h180, 9'h100}; // mem-cap-rw, E=0, B=0x100, T=0x180, tag = 1
       end
     end else begin
       instr_rvalid <= instr_req;
       if (instr_req && instr_addr >= 32'h0010_0080 && instr_addr <= 32'h0010_00FC)
         instr_rdata <= imem[(instr_addr - 32'h0010_0080) >> 2];
       else
-        instr_rdata <= 32'h0000_0013;
+        instr_rdata <= 32'h0000_006f; // Park trap handler; do not re-enter test code.
 
       data_rvalid <= data_req;
       if (data_req && data_we) begin
@@ -158,6 +159,31 @@ module tb_cheriot;
       if (instr_req) instr_fetches <= instr_fetches + 1;
       if (tsmap_cs) tsmap_lookups <= tsmap_lookups + 1;
       if (mmreg_coreout[0]) tbre_seen_active <= 1'b1;
+    end
+  end
+
+  // Compare the same capability with and without its revocation bit set.
+  wire [31:0] mepc = u_dut.u_ibex_core.csr_mepc;
+  int faults, clears, target_reads;
+  logic fatal_seen;
+  wire c6_valid = u_dut.genblk1.register_file_i.rf_cap[6].valid;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      faults <= 0;
+      clears <= 0;
+      target_reads <= 0;
+      fatal_seen <= 0;
+    end else begin
+      if (u_dut.u_ibex_core.csr_save_cause &&
+          u_dut.u_ibex_core.exc_cause == EXC_CAUSE_CHERI_FAULT)
+        faults <= faults + 1;
+      if (u_dut.u_ibex_core.rf_trvk_en_o &&
+          u_dut.u_ibex_core.rf_trvk_addr_o == 6 &&
+          u_dut.u_ibex_core.rf_trvk_clrtag_o)
+        clears <= clears + 1;
+      if (data_req && !data_we && !data_is_cap && data_addr == 32'h0010_0100)
+        target_reads <= target_reads + 1;
+      if (cheri_fatal_err) fatal_seen <= 1;
     end
   end
 
@@ -193,7 +219,8 @@ module tb_cheriot;
     do_reset();
     repeat (60) @(posedge clk);
     $display("[OBSERVED] T1: fetches=%0d data_reads=%0d data_writes=%0d", instr_fetches, data_reads, data_writes);
-    if (instr_fetches < 5 || data_reads < 1 || data_writes != 0) errors++;
+    $display("CHERI faults=%0d mepc=%h", faults, mepc);
+    if (faults != 1 || mepc !== 32'h0010_0094 || instr_fetches < 5 || data_reads < 1 || data_writes != 0) errors++;
 
     // -------------------------------------------------------------------------
     // T2: Spatial Bounds — CSetBoundsImm 4B: in-bounds +0 allowed, +8 blocked
@@ -208,24 +235,32 @@ module tb_cheriot;
     do_reset();
     repeat (60) @(posedge clk);
     $display("[OBSERVED] T2: data_reads=%0d oob_reads(0x00100088)=%0d", data_reads, oob_reads);
-    if (data_reads < 1 || oob_reads != 0) errors++;
+    $display("CHERI faults=%0d mepc=%h", faults, mepc);
+    if (faults != 1 || mepc !== 32'h0010_008c || data_reads < 1 || oob_reads != 0) errors++;
 
     // -------------------------------------------------------------------------
     // T3: Temporal Safety Load Filter (CheriPPLBC=1) — CLC tag stripping
     // -------------------------------------------------------------------------
-    $display("[TEST] 3. Load Filter (CheriPPLBC=1): tsmap=1 -> clc strips tag -> lw blocked");
+    $display("[TEST] 3. Load Filter (CheriPPLBC=1): compare clear and set revocation bit");
     clear_imem();
     imem[0] = 32'h0000_0197; // auipc c3, 0             (PCC cap @ 0x00100080, EX/LD/MC)
-    imem[1] = 32'h0801_b303; // clc   c6, 0x80(c3)      (load cap @ 0x00100100 while tsmap=1)
-    imem[2] = 32'h0003_2383; // lw    x7, 0(c6)         (must trap: tag=0 after load filter!)
+    imem[1] = 32'h0801_b303; // clc   c6, 0x80(c3)      (load cap @ 0x00100100)
+    imem[2] = 32'h0003_2383; // lw    x7, 0(c6)         (must fault only in revoked case)
     imem[3] = 32'h0000_006f; // jal   x0, 0
-    preload_t3_cap = 1'b1;
-    do_reset();
-    preload_t3_cap = 1'b0;
-    tsmap_rdata = 32'hFFFF_FFFF; // mark heap granule revoked!
-    repeat (50) @(posedge clk);
-    $display("[OBSERVED] T3: tsmap_lookups=%0d cap_reads=%0d noncap_reads(lw)=%0d", tsmap_lookups, data_reads, noncap_reads);
-    if (tsmap_lookups < 1 || data_reads < 2 || noncap_reads != 0) errors++;
+    for (int revoked = 0; revoked <= 1; revoked++) begin
+      preload_t3_cap = 1'b1;
+      do_reset();
+      preload_t3_cap = 1'b0;
+      tsmap_rdata = revoked;
+      repeat (50) @(posedge clk);
+      $display("[OBSERVED] T3 revoked=%0d lookups=%0d clears=%0d c6_valid=%b target_reads=%0d faults=%0d mepc=%h",
+               revoked, tsmap_lookups, clears, c6_valid, target_reads, faults, mepc);
+      if (tsmap_lookups < 1 || data_reads < 2) errors++;
+      if (revoked) begin
+        if (clears < 1 || c6_valid !== 1'b0 || noncap_reads != 0 || faults != 1 || mepc !== 32'h0010_0088) errors++;
+      end else if (clears != 0 || c6_valid !== 1'b1 || target_reads < 1 || faults != 0)
+        errors++;
+    end
 
     // -------------------------------------------------------------------------
     // T4: Background Pipelined Revoker (CheriTBRE=1) MMIO sweep
@@ -244,12 +279,12 @@ module tb_cheriot;
     mmreg_corein[64]    = 1'b0;
     repeat (60) @(posedge clk);
     $display("[OBSERVED] T4: tbre_seen_active=%b range_reads=%0d tsmap_lookups=%0d", tbre_seen_active, range_reads, tsmap_lookups);
-    if (!tbre_seen_active || range_reads < 1) errors++;
+    if (!tbre_seen_active || range_reads != 8) errors++;
 
     // -------------------------------------------------------------------------
-    // T5: Author-Provided Stream (dv/cheriot/run/bin/instr_stream_example.vhx)
+    // T5: Fetch smoke test with padded author stream (dv/cheriot/run/bin/instr_stream_example.vhx)
     // -------------------------------------------------------------------------
-    $display("[TEST] 5. Author-Provided Stream: instr_stream_example.vhx (32 instructions)");
+    $display("[TEST] 5. Fetch smoke test with padded author stream: instr_stream_example.vhx (32 instructions)");
     clear_imem();
     imem[0]  = 32'h03d001db; imem[1]  = 32'h200205b7; imem[2]  = 32'hf0058593; imem[3]  = 32'h20b1815b;
     imem[4]  = 32'h03c002db; imem[5]  = 32'h00000317; imem[6]  = 32'h08c3135b; imem[7]  = 32'h206282db;
@@ -261,14 +296,11 @@ module tb_cheriot;
     imem[28] = 32'h03868693; imem[29] = 32'h40c68633; imem[30] = 32'h000146d1; imem[31] = 32'h00000001;
     do_reset();
     repeat (80) @(posedge clk);
-    $display("[OBSERVED] T5: stream_fetches=%0d cheri_fatal_err=%b", instr_fetches, cheri_fatal_err);
-    if (instr_fetches < 10 || cheri_fatal_err) errors++;
+    $display("[OBSERVED] T5: stream_fetches=%0d fatal_seen=%b", instr_fetches, fatal_seen);
+    if (instr_fetches < 10 || fatal_seen) errors++;
 
-    if (errors == 0)
-      $display("[VERDICT] PASS: All 5 CHERIoT-Ibex author-parity tests (spatial cap, CSetBounds, load filter, TBRE revoker, instr_stream) passed with 0 errors.");
-    else
-      $display("[VERDICT] FAIL: %0d errors observed.", errors);
-
+    if (errors != 0) $fatal(1, "[VERDICT] FAIL: %0d errors", errors);
+    $display("[VERDICT] PASS: 5 directed groups including paired T3 controls");
     $finish;
   end
 endmodule

@@ -16,6 +16,7 @@
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export CHERIOT_REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/cheriot-ibex" && pwd)"
+bash "$SCRIPT_DIR/../check_revision.sh" "$CHERIOT_REPO_DIR"
 export CHERIOT_BASE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 export CHERIOT_OUT_DIR="$SCRIPT_DIR"
 

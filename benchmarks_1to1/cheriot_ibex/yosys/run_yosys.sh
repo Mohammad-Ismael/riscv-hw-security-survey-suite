@@ -15,6 +15,7 @@
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/cheriot-ibex" && pwd)"
+bash "$SCRIPT_DIR/../check_revision.sh" "$REPO_DIR"
 PRIM_WRAP="$(cd "$SCRIPT_DIR/.." && pwd)/prim_wrappers.sv"
 TOP_SV="$(cd "$SCRIPT_DIR/../design_compiler" && pwd)/cheriot_top.sv"
 

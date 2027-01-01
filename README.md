@@ -111,27 +111,22 @@ export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
 # export LM_LICENSE_FILE="27020@localhost"
 ```
 
-### Step 3 — Run Verilator 1-to-1 Author-Parity Simulation (Open-Source)
-```bash
+### Step 3 ? Run the directed Verilator tests
+
+~~~bash
 cd benchmarks_1to1/protego
 bash verilator/run_verilator.sh
-```
-This compiles [`repositories/protego-axi-iopmp`](repositories/protego-axi-iopmp) with [`benchmarks_1to1/protego/tb_protego.sv`](benchmarks_1to1/protego/tb_protego.sv) using `verilator --binary --timing` and executes all **6 author-parity tests** (`T1` granularity, `T2` NAPOT bounds, `T3` 16/16 priority arbitration, `T4` 9/9 RW sizes & bursts, `T5` Listing 1 DMA Allow, `T6` Listing 1 DMA Block). Expected tail output:
-```text
-[PASS] T1: Granularity (4 KiB=1, 8 KiB=1, misaligned=0)
-[PASS] T2: Bounds (inside=1, outside=0, crossing=0)
-[PASS] T3: Priority (16/16 slot winners matched)
-[PASS] T4: Write/Read sizes & bursts (9/9 transactions matched)
-[PASS] T5: Listing 1 DMA Allow (BRESP=OKAY, mem=0xCAFEBABE, 0-cycle stall)
-[PASS] T6: Listing 1 DMA Block (BRESP=SLVERR, mem preserved, RRESP=SLVERR)
-[VERDICT] PASS: All 6 Protego author-parity suites passed with 0 errors.
-```
+~~~
 
-### Step 4 — Run Synopsys VCS 1-to-1 Simulation (Commercial)
-```bash
+Expected verdict is **PASS: 6 directed Protego groups**. The [report](benchmarks_1to1/protego/result.md) details the 15 aligned lane cases, four burst lengths and modeled DMA checks.
+
+### Step 4 ? Optional licensed VCS simulation
+
+~~~bash
 bash vcs/run_vcs.sh
-```
-Uses the exact same [`tb_protego.sv`](benchmarks_1to1/protego/tb_protego.sv) in 4-state `vcs -full64 -sverilog` and writes [`vcs_sim.log`](benchmarks_1to1/protego/vcs/run_vcs.sh) with bit-exact `0`-error parity across all 6 tests.
+~~~
+
+The archived VCS pass applies to the earlier testbench. Verification of the strengthened tests under VCS is pending.
 
 ### Step 5 — Run Yosys Generic Synthesis & Synopsys Design Compiler (SAED 14 nm)
 ```bash

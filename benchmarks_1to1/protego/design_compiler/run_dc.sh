@@ -5,7 +5,7 @@
 #               parameters) in Synopsys Design Compiler targeting SAED 14 nm RVT
 #               (`saed14rvt_base_tt0p8v25c.db`, 0.8 V, 25 C) at 700 ps (1.4 GHz).
 # The Test    : Runs `compile_ultra -no_autoungroup` with 30% I/O delay budget
-#               (0.21 ns in/out) matching Protego Fig. 5's operating point.
+#               (0.21 ns in/out) targeting the period in Protego Fig. 5.
 # What Results Indicate:
 #               `area_hier.rpt` gives total area (~19,283.45 um^2 = 62.04 kGE
 #               using SAEDRVT14_ND2_1 = 0.3108 um^2) and per-block share;

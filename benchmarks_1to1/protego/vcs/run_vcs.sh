@@ -1,21 +1,17 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# What It Does: Compiles and simulates the full `axi_io_pmp` design in Synopsys
-#               VCS using `../tb_protego.sv` under Table I parameters (64-bit
-#               AXI4, ID=4, USER=1, MaxTxns=4, NR_ENTRIES=16).
-# The Test    : Executes 1-to-1 parity tests matching `tests/test_axi_io_pmp.py`
-#               (granularity, NAPOT bounds/crossing, 16-slot priority, RW sizes
-#               & bursts) plus Paper Listing 1 DMA Allow/Block scenarios.
-# What Results Indicate:
-#               - `[VERDICT] PASS` confirms 0-cycle authorized forwarding,
-#                 16-slot priority, 4 KiB granularity, and `SLVERR` isolation.
+# Directed AXI tests, including adapted upstream cases and a modeled DMA copy.
 # Usage       : bash run_vcs.sh
 # ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/protego-axi-iopmp" && pwd)"
 
+if ! (cd "$REPO_DIR" && test "$(git rev-parse HEAD)" = 900c65616cbe0519d636444df3493bcfa5e74ef8 && git diff --quiet HEAD -- src); then
+  echo "Expected clean Protego RTL at 900c656. See result.md." >&2
+  exit 1
+fi
 cd "$SCRIPT_DIR"
 vcs -full64 -sverilog +define+SYNTHESIS -timescale=1ns/1ps -top tb_protego \
     +incdir+"$REPO_DIR/src/common_cells/include" \

@@ -159,6 +159,22 @@ module tb_protego;
   end
 
   int errors = 0;
+  // Serialized probes keep the monitor active until after the response.
+  bit deny_window;
+  int down_aw = 0, down_ar = 0, down_w = 0;
+  logic [63:0] read_beats [0:255];
+  logic [1:0] read_status [0:255];
+  always @(posedge clk) if (rst_n) begin
+    if (deny_window && {mst_req.aw_valid,mst_req.w_valid,mst_req.ar_valid} !== 3'b000)
+      $fatal(1,"Downstream traffic during denial");
+    if (mst_req.aw_valid && mst_rsp.aw_ready) down_aw++;
+    if (mst_req.ar_valid && mst_rsp.ar_ready) down_ar++;
+    if (mst_req.w_valid && mst_rsp.w_ready) down_w++;
+  end
+
+  function automatic logic [7:0] lanes(input logic [63:0] addr, input logic [2:0] size);
+    return 8'(((1 << (1 << size))-1) << addr[2:0]);
+  endfunction
 
   task automatic reg_write(input logic [7:0] addr, input logic [63:0] data);
     @(negedge clk);
@@ -223,7 +239,7 @@ module tb_protego;
     for (int i = 0; i <= len; i++) begin
       slv_req.w_valid = 1'b1;
       slv_req.w.data  = data + 64'(i);
-      slv_req.w.strb  = 8'hFF;
+      slv_req.w.strb  = lanes(addr, size); // multi-beat transfers are full width
       slv_req.w.last  = (i == len);
       do @(posedge clk); while (!slv_rsp.w_ready);
       @(negedge clk);
@@ -232,6 +248,8 @@ module tb_protego;
 
     while (!slv_rsp.b_valid) @(posedge clk);
     bresp = slv_rsp.b.resp;
+    if (slv_rsp.b.id !== 4'h2 || bresp !== (deny_window ? 2'b10 : 2'b00))
+      $fatal(1,"Bad write response at %h: %b",addr,bresp);
     @(posedge clk);
   endtask
 
@@ -259,17 +277,20 @@ module tb_protego;
     rresp  = 2'b00;
     rdata0 = 64'h0;
     for (int i = 0; i <= len; i++) begin
-      while (!slv_rsp.r_valid) @(posedge clk);
+      do @(posedge clk); while (!slv_rsp.r_valid);
+      read_beats[i] = slv_rsp.r.data;
+      read_status[i] = slv_rsp.r.resp;
+      if (slv_rsp.r.id !== 4'h3 || slv_rsp.r.last !== (i == len) ||
+          read_status[i] !== (deny_window ? 2'b10 : 2'b00))
+        $fatal(1,"Bad read response at %h beat %0d",addr,i);
       if (i == 0) rdata0 = slv_rsp.r.data;
       if (slv_rsp.r.resp != 2'b00) rresp = slv_rsp.r.resp;
-      @(posedge clk);
     end
   endtask
 
   initial begin
     #200000;
-    $display("[VERDICT] FAIL: Watchdog timeout!");
-    $finish;
+    $fatal(1,"Watchdog timeout");
   end
 
   initial begin
@@ -317,6 +338,7 @@ module tb_protego;
     $display("[OBSERVED] 2b high_valid(0x0FF8): bresp=%b rresp=%b data=0x%016x", bresp, rresp, rdata0);
     if (bresp != 2'b00 || rresp != 2'b00 || rdata0 != 64'hDEAD_BEEF_0000_0FF8) errors++;
     // 2c: lowest invalid addr (0x1000)
+    deny_window = 1;
     axi_write(64'h1000, 8'd0, 3'b011, 64'hBAD0_BAD0_0000_1000, bresp, ft_aw);
     axi_read (64'h1000, 8'd0, 3'b011, rresp, rdata0, ft_ar);
     $display("[OBSERVED] 2c low_invalid(0x1000): bresp=%b rresp=%b ft_aw=%b ft_ar=%b", bresp, rresp, ft_aw, ft_ar);
@@ -332,11 +354,13 @@ module tb_protego;
     // -------------------------------------------------------------------------
     $display("[TEST] 3. run_test_prio: 16-slot overlapping priority (slot 15 -> slot 0)");
     clear_all_pmp();
+    deny_window = 0;
     prio_ok = 0;
     for (int s = 15; s >= 0; s--) begin
       logic expect_block;
       expect_block = ((15 - s) % 2 == 1);
       set_pmp_slot_napot(s, 64'h0000, 64'h1000, expect_block ? 3'b000 : 3'b011);
+      deny_window = expect_block;
       axi_read(64'h0000, 8'd0, 3'b011, rresp, rdata0, ft_ar);
       if ((expect_block && rresp == 2'b10 && !ft_ar) || (!expect_block && rresp == 2'b00 && ft_ar)) begin
         prio_ok++;
@@ -347,31 +371,63 @@ module tb_protego;
     $display("[OBSERVED] 16-slot priority checks passed: %0d/16", prio_ok);
 
     // -------------------------------------------------------------------------
-    // Test 4: run_test_write_read (Author repo test_axi_io_pmp.py)
-    // -------------------------------------------------------------------------
-    $display("[TEST] 4. run_test_write_read: size=1B/2B/4B/8B + 4-beat burst under Allow vs Block");
+    deny_window = 0;
+    // T4: exercise every naturally aligned byte lane, restoring a known
+    // background before each pair. Compare all bytes, including untouched ones.
     wr_ok = 0;
-    for (int blk = 0; blk <= 1; blk++) begin
-      clear_all_pmp();
-      set_pmp_slot_napot(0, 64'h0000, 64'h10000, blk ? 3'b000 : 3'b011);
-      for (int sz = 0; sz <= 3; sz++) begin
-        axi_write(64'h0100 + 64'(sz * 8), 8'd0, 3'(sz), 64'hA5A5_0000_0000_0000 | 64'(sz), bresp, ft_aw);
-        axi_read (64'h0100 + 64'(sz * 8), 8'd0, 3'(sz), rresp, rdata0, ft_ar);
-        if (blk == 0 && bresp == 2'b00 && rresp == 2'b00 && ft_aw && ft_ar) wr_ok++;
-        else if (blk == 1 && bresp == 2'b10 && rresp == 2'b10 && !ft_aw && !ft_ar) wr_ok++;
-        else errors++;
+    clear_all_pmp();
+    for (int sz = 0; sz <= 3; sz++) begin
+      for (int lane = 0; lane < 8; lane += (1 << sz)) begin
+        logic [63:0] expected, pattern, addr;
+        expected = 64'h0123_4567_89ab_cdef;
+        pattern = ~expected;
+        addr = 64'h100 + lane;
+        set_pmp_slot_napot(0,0,4096,3'b011);
+        axi_write('h100,0,3,expected,bresp,ft_aw);
+        axi_write(addr,0,3'(sz),pattern,bresp,ft_aw);
+        for (int j=lane; j<lane+(1<<sz); j++) expected[8*j+:8] = pattern[8*j+:8];
+        axi_read(addr,0,3'(sz),rresp,rdata0,ft_ar);
+        for (int j=lane; j<lane+(1<<sz); j++)
+          if (rdata0[8*j+:8] !== expected[8*j+:8]) $fatal(1,"Narrow read lane %0d",j);
+        axi_read('h100,0,3,rresp,rdata0,ft_ar);
+        if (rdata0 !== expected) $fatal(1,"Strobe corruption at %h",addr);
+        set_pmp_slot_napot(0,0,4096,3'b000);
+        deny_window = 1;
+        axi_write(addr,0,3'(sz),~pattern,bresp,ft_aw);
+        axi_read(addr,0,3'(sz),rresp,rdata0,ft_ar);
+        repeat (3) @(posedge clk);
+        deny_window = 0;
+        if (ram_read_word(addr) !== expected) $fatal(1,"Denied write changed RAM");
+        wr_ok++;
       end
     end
-    // 4-beat burst allow
-    clear_all_pmp();
-    set_pmp_slot_napot(0, 64'h0000, 64'h10000, 3'b011);
-    axi_write(64'h0200, 8'd3, 3'b011, 64'h5555_0000_0000_0010, bresp, ft_aw);
-    axi_read (64'h0200, 8'd3, 3'b011, rresp, rdata0, ft_ar);
-    if (bresp == 2'b00 && rresp == 2'b00 && rdata0 == 64'h5555_0000_0000_0010) wr_ok++; else errors++;
-    $display("[OBSERVED] Allow/Block size & burst checks passed: %0d/9", wr_ok);
+    $display("[OBSERVED] lane allow/deny pairs=%0d/15",wr_ok);
+    if (wr_ok != 15) errors++;
+    for (int beats=2; beats<=16; beats*=2) begin
+      logic [63:0] base, seed;
+      int aw0, ar0, w0;
+      base = 4096 - 8*beats; // last beat ends exactly at the 4 KiB boundary
+      seed = 64'h8123_4567_abcd_1000 + beats;
+      set_pmp_slot_napot(0,0,4096,3'b011);
+      aw0 = down_aw; ar0 = down_ar; w0 = down_w;
+      axi_write(base,8'(beats-1),3,seed,bresp,ft_aw);
+      axi_read(base,8'(beats-1),3,rresp,rdata0,ft_ar);
+      if (down_aw-aw0 != 1 || down_ar-ar0 != 1 || down_w-w0 != beats)
+        $fatal(1,"Unexpected downstream handshake counts");
+      for (int i=0; i<beats; i++)
+        if (read_beats[i] !== seed+i) $fatal(1,"Burst data beat %0d",i);
+      set_pmp_slot_napot(0,0,4096,3'b000);
+      deny_window = 1;
+      axi_write(base,8'(beats-1),3,~seed,bresp,ft_aw);
+      axi_read(base,8'(beats-1),3,rresp,rdata0,ft_ar);
+      repeat (3) @(posedge clk);
+      deny_window = 0;
+      for (int i=0; i<beats; i++)
+        if (ram_read_word(base+8*i) !== seed+i) $fatal(1,"Denied burst changed beat %0d",i);
+      $display("[OBSERVED] %0d-beat INCR allow/deny pair passed",beats);
+    end
 
-    // -------------------------------------------------------------------------
-    // Test 5 & 6: Paper Listing 1 DMA Attack (Reconstructed 1-to-1)
+    // Test 5 & 6: Paper Listing 1 DMA Attack (AXI stimulus only)
     // -------------------------------------------------------------------------
     $display("[TEST] 5. Listing 1 DMA Allow: match-all RWX=111 src(0x80FFE000)->dst(0x80FFD000)");
     clear_all_pmp();
@@ -382,20 +438,25 @@ module tb_protego;
     $display("[OBSERVED] Listing1 Allow: rresp=%b bresp=%b dst[0]=0x%016x ft_ar=%b ft_aw=%b", rresp, bresp, dma_dst_word, ft_ar, ft_aw);
     if (rresp != 2'b00 || bresp != 2'b00 || dma_dst_word != 64'h2A || !ft_ar || !ft_aw) errors++;
 
-    $display("[TEST] 6. Listing 1 DMA Block: lock 4 KiB src(0x80FFE000) RWX=000");
-    // Reset dst via permissive write, then lock src
+    $display("[TEST] 6. Listing 1 DMA Block: deny 4 KiB src(0x80FFE000) RWX=000");
+    // Reset dst via permissive write, then deny src
     axi_write(64'h80FFD000, 8'd0, 3'b011, 64'h0, bresp, ft_aw);
-    reg_write(8'h00, 64'h0000_0000_203F_F9FF);
-    reg_write(8'h80, 64'h0000_0000_0000_0018);
+    // A lower-priority permit rule makes an incorrectly targeted deny observable.
+    set_pmp_slot_napot(1,64'h80FFC000,64'h4000,3'b011);
+    set_pmp_slot_napot(0,64'h80FFE000,4096,3'b000);
+    axi_read(64'h80FFD000,0,3,rresp,rdata0,ft_ar);
+    if (!ft_ar || rdata0 !== 0) $fatal(1,"Neighboring page was not accessible");
+    deny_window = 1;
     axi_read (64'h80FFE000, 8'd0, 3'b011, rresp, rdata0, ft_ar);
     $display("[OBSERVED] Listing1 Block: rresp=%b mst_req.ar_valid=%b dst[0]=0x%016x", rresp, ft_ar, dma_dst_word);
     if (rresp != 2'b10 || ft_ar || dma_dst_word != 64'h0) errors++;
 
-    if (errors == 0)
-      $display("[VERDICT] PASS: All 6 Protego author-parity test groups (granularity, bounds, 16-prio, read/write, Listing1 allow/block) passed with 0 errors.");
-    else
-      $display("[VERDICT] FAIL: %0d errors observed.", errors);
-
+    axi_write(64'h80FFE000,0,3,64'hbad,bresp,ft_aw);
+    repeat (4) @(posedge clk);
+    if (dma_src_word !== 64'h2a || dma_dst_word !== 0) $fatal(1,"DMA memory changed");
+    $display("[OBSERVED] Neighbor allowed, source read/write denied, source and destination preserved");
+    if (errors != 0) $fatal(1,"[VERDICT] FAIL: %0d errors",errors);
+    $display("[VERDICT] PASS: 6 directed Protego groups");
     $finish;
   end
 endmodule

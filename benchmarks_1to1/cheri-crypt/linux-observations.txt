@@ -1,0 +1,85 @@
+Linux rerun from survey 9509530 with local launcher and checker. Upstream b8beb12bfcac0d1da16df26b84e8e6e7cacbab73
+SHA256 (LF)
+830eb5009d5e08938f80edec3e2dfb5caf11b88662b67989ec0e11ebf397de31  reproduce.sh
+2abc5a7364d7af6600184a19408b4c1da3ed4bc1c636d600adf12b17e1e25e15  verify.py
+3f53af590547a559a1d67061b05a3f9bb0e6f7cd83d30082f7e03a1fa46bf6e2  generate.sh
+1493b4f646684161752ac391390b92686356b0e35729c897f56da319d4f50633  elaborate.sh
+bc2a4e6b5064a9d0db3052be21379a0aa651e0fb727d2918e4f50e838f978d9a  Elaborate.scala
+6772792ccc49772f471b5b53b10d66a51e26ee1136c5a5ad073e3fa5a68a9a4d  program.py
+10f7555e2b2282aafa0a49a4021081b83f698b609e29c8d1b09938d4f23cd899  prepare.py
+e0d60eba198a3edd3b007877a82cbbdfd30d782b948f779669caa0f8d5c3ae0a  tb.sv
+0e1106bf93e6ceb4679bd2c000740c8dd55c08d652562c17574cb9135b875112  tb_extended.sv
+8352f796d3eb7f151b279503a58fdfb5cdf778c17ac60fb11f0237dfdd0b71a5  yosys/run_yosys.sh
+0763ea9a808c8608c64e6a63d7a6725ab56402867913030b091862ded495f2a5  verilator/run_verilator.sh
+f365b71fcfc5935860061b2ef777e0e93affe6a2f942b3471cfe0134e9734653  verilator/run_extended.sh
+
+Selected simulation and synthesis lines
+mode=0 cycles=91 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS
+mode=1 cycles=557 marker=0000005a code_writes=16 data_writes=32 code0=b625dc8b
+PASS
+mode=0 cycles=91 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS mode=0 variant=0 stall=0
+mode=1 cycles=557 marker=0000005a code_writes=16 data_writes=32 code0=b625dc8b
+PASS mode=1 variant=0 stall=0
+mode=0 cycles=130 marker=0000005a code_writes=0 data_writes=0 code0=05a00e13
+PASS mode=0 variant=0 stall=1
+mode=1 cycles=712 marker=0000005a code_writes=16 data_writes=32 code0=b625dc8b
+PASS mode=1 variant=0 stall=1
+mode=0 cycles=91 marker=00000155 code_writes=0 data_writes=0 code0=15500e13
+PASS mode=0 variant=1 stall=0
+mode=1 cycles=557 marker=00000155 code_writes=16 data_writes=32 code0=a6d5dc8b
+PASS mode=1 variant=1 stall=0
+mode=0 cycles=130 marker=00000155 code_writes=0 data_writes=0 code0=15500e13
+PASS mode=0 variant=1 stall=1
+mode=1 cycles=712 marker=00000155 code_writes=16 data_writes=32 code0=a6d5dc8b
+PASS mode=1 variant=1 stall=1
+mode=0 cycles=91 marker=000003ff code_writes=0 data_writes=0 code0=3ff00e13
+PASS mode=0 variant=2 stall=0
+mode=1 cycles=557 marker=000003ff code_writes=16 data_writes=32 code0=8c75dc8b
+PASS mode=1 variant=2 stall=0
+mode=0 cycles=130 marker=000003ff code_writes=0 data_writes=0 code0=3ff00e13
+PASS mode=0 variant=2 stall=1
+mode=1 cycles=712 marker=000003ff code_writes=16 data_writes=32 code0=8c75dc8b
+PASS mode=1 variant=2 stall=1
+yosys/base.log
+    14750 cells
+    17866 cells
+    34728 cells
+    87487 cells
+Warnings: 64 unique messages, 64 total
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+yosys/protected.log
+    14676 cells
+    17866 cells
+    26345 cells
+   240302 cells
+Warnings: 142 unique messages, 142 total
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+
+Matched design_compiler/base/area_hier.rpt
+Matched design_compiler/base/power.rpt
+Matched design_compiler/base/reference.rpt
+Matched design_compiler/base/timing.rpt
+Matched design_compiler/protected/area_hier.rpt
+Matched design_compiler/protected/power.rpt
+Matched design_compiler/protected/reference.rpt
+Matched design_compiler/protected/timing.rpt
+Historical VCS transcript unavailable. See vcs/SUMMARY.md.
+Matched vcs/initialization.log
+Matched verilator/sim.log
+Matched yosys/base.log
+Matched yosys/protected.log
+Matched sim.log trace
+Matched sim.log completion, timing and coverage
+Matched extended.log trace
+Matched extended.log completion, timing and coverage
+Matched base synthesis finished
+Baseline 87487 matches Linux rerun, 10 below archive 87497.
+base 87487 generic cells
+Matched base cells and archive
+Matched protected synthesis finished
+protected 240302 generic cells
+Matched protected cells and archive
+Matched generic cells, archived area and grouped power changes (%)
+Partial reproduction. Archived default VCS timeout remains unresolved.

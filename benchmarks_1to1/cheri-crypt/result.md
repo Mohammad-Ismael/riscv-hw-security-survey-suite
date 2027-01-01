@@ -49,7 +49,8 @@ Each run returned its requested marker and read the code base. Controls issued n
 
 | Yosys 0.71+211 hierarchy total | CHERI-Proteus | CHERI-Crypt | Change |
 |---|---:|---:|---:|
-| Generic cells | 87,497 | 240,302 | +174.64% |
+| Generic cells (archive) | 87,497 | 240,302 | +174.64% |
+| Generic cells (Linux rerun) | 87,487 | 240,302 | +174.67% |
 
 Archived [base](design_compiler/base/) and [protected](design_compiler/protected/) reports, SAED 14 nm RVT, 100 MHz, zero external delays:
 
@@ -60,11 +61,13 @@ Archived [base](design_compiler/base/) and [protected](design_compiler/protected
 | Worst reported slack (ns) | 0.00 | 0.00 | 0.00 |
 | Estimated total power (mW) | 3.7051 | 9.2329 | +149.19% |
 
-[Base](yosys/base.log.gz) and [protected](yosys/protected.log.gz) Yosys logs are gzip compressed. [Checksums](yosys/hashes.txt) refer to the original uncompressed files and archived reports. The protected log includes undriven-signal warnings. Their connection to the timeout has not been established.
+[Base](yosys/base.log.gz) and [protected](yosys/protected.log.gz) Yosys logs are gzip compressed. [Checksums](yosys/hashes.txt) refer to the original uncompressed files and archived reports. The baseline differs by ten cells despite matching Yosys versions. The cause is unresolved. The rerun reported 64 baseline and 142 protected undriven signals before optimization and zero problems in both final checks. Their connection to the timeout has not been established.
 
 [prepare.py](prepare.py) includes the upstream sim/gfm128_16.v multiplier in both protected tool flows. Simulation and Yosys use the generated memory initializers. For DC, the script converts read-only lookup tables to case functions, drops writable memory initialization and groups writes to each array into one clocked process in source order. Concurrent writes to the same address may have different priority. This is an ASIC estimate with unspecified writable memory power-up state. No netlist equivalence is claimed. The DC input RTL also passed both zero-initialized VCS programs. With all ones it timed out before any encrypted writes, unlike the initialized-memory simulation RTL.
 
 ## Reproduction
+
+Follow the [Linux guide](LINUX.md) and run the [checker](verify.py). Compare with the [recorded observations](linux-observations.txt).
 
 Use a clean Linux build directory. Place the pinned clone at ../../repositories/cheri-crypt/repo and run bash generate.sh with Java 8, Python 3 and curl. Ivy resolves Scala 2.11.12 and SpinalHDL 1.7.3 from Maven Central. The elaboration helper verifies and uses a local Temurin 11 runtime. Run the following scripts independently using bash.
 

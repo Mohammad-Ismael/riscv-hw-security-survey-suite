@@ -219,7 +219,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## CHERI-Crypt
 
-[Upstream implementation](https://github.com/cap-tee/cheri-crypt/tree/b8beb12bfcac0d1da16df26b84e8e6e7cacbab73/proteus). Source locator - p. 19, FPGA resource and power table.
+[Upstream implementation](https://github.com/cap-tee/cheri-crypt/tree/b8beb12bfcac0d1da16df26b84e8e6e7cacbab73/proteus). See Fig. 4 for exit, p. 16 for the example and Table 4 on p. 19 for FPGA results. [Linux](benchmarks_1to1/cheri-crypt/LINUX.md)
 
 | Attribute | Evidence or deployment judgment |
 |---|---|
@@ -232,7 +232,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 | Hardware path | Capability processor / Invocation supplies context to both caches [R] |
 | Software action | Set bounds and permission |
 | OS, compiler or trusted runtime | Software sets capability permissions and invokes sealing |
-| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - 7,790 to 25,512 LUTs. 63 to 57 MHz. 626 additional cycles over 17 in the published example.. Published power or energy - FPGA dynamic power, 143 to 257 mW. Our mapping - 142.07 to 393.97 kGE adapted builds. Our power scope / A (mW) / B (mW) / change - CHERI-Proteus / encrypted variant / 3.7051 / 9.2329 / +149.19% |
+| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - 7,790 to 25,512 LUTs. 63 to 57 MHz. 626 additional cycles over 17 in the published example. Published power or energy - FPGA dynamic power, 143 to 257 mW. Our mapping - 142.07 to 393.97 kGE adapted builds. Our power scope / A (mW) / B (mW) / change - CHERI-Proteus / encrypted variant / 3.7051 / 9.2329 / +149.19% |
 | IoT relevance | Capability platform with room for encryption logic. Resolve startup dependence |
 | Reproducibility and verification | [Report and source context](benchmarks_1to1/cheri-crypt/result.md) / [design_compiler](benchmarks_1to1/cheri-crypt/design_compiler) / [vcs](benchmarks_1to1/cheri-crypt/vcs) / [verilator](benchmarks_1to1/cheri-crypt/verilator) / [yosys](benchmarks_1to1/cheri-crypt/yosys). Encrypted execution depended on initialization. Disclosure untested. |
 
@@ -240,7 +240,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 **Scenario.** An observer reads off-chip enclave data. Protected contents should remain confidential.
 
-**Sharing and clearing.** NR Cross-enclave delegation of encrypted data / Exit flushes caches and clears key and register state [P]
+**Sharing and clearing.** NR Cross-enclave delegation of encrypted data / Exit flushes caches and clears the active key and registers [P]
 
 ## D-RI5CY
 

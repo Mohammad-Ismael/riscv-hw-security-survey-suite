@@ -19,7 +19,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 java -version
 ```
 
-Expect Verilator 5.055 (7d00ea0d7) and Yosys 0.71+211 (bc7e35f27). If the directory already exists, extraction is skipped. Check its version before proceeding. Select Java 8 (tested with OpenJDK 1.8.0_302). If the package is unavailable, install a [Temurin 8 JDK](https://adoptium.net/temurin/releases/?version=8) and point JAVA_HOME to it. The [elaboration script](elaborate.sh) separately downloads a checksum-verified Java 11 runtime.
+Expect Verilator 5.055 (7d00ea0d7) and Yosys 0.71+211 (bc7e35f27). If the directory already exists, extraction is skipped. Check its version before proceeding. Select Java 8 (reference Temurin 8u302). The generator sorts Scala paths and fixes identity hashing and processor count for its pinned Java 11 elaboration process. If a hash differs, retain the failing directory and report the JDK versions. Do not relax the checks. If the package is unavailable, install a [Temurin 8 JDK](https://adoptium.net/temurin/releases/?version=8) and point JAVA_HOME to it. The [elaboration script](elaborate.sh) separately downloads a checksum-verified Java 11 runtime.
 
 ## 2. Run the pinned build
 
@@ -56,5 +56,5 @@ To rerun one extended case after building, use the following command. MODE selec
 ```
 
 - Both simulation modes run on the protected core. Expect 91/557 cycles without added stalls and 130/712 with stalls. The test checks markers and external writes. It does not validate cryptographic correctness or establish confidentiality. Review verilator/compile.log and extended_compile.log for unconnected output and width warnings.
-- [Yosys](yosys/run_yosys.sh) synthesizes two separate Core designs with external AXI RAM excluded, SYNTHESIS defined and no technology or clock target. Read the last hierarchy count in yosys/base.log and yosys/protected.log. Both designs have undriven signals before optimization. The checker reports the observed baseline and accepts only the archive (87,497) or [Linux rerun](linux-observations.txt) (87,487), with 240,302 protected cells in both.
+- [Yosys](yosys/run_yosys.sh) synthesizes two separate Core designs with external AXI RAM excluded, SYNTHESIS defined and no technology or clock target. Read the last hierarchy count in yosys/base.log and yosys/protected.log. Both designs have undriven signals before optimization. Expect 87,493 baseline and 240,304 protected cells. The checker requires exact hashes for both full.v files and the memory images before checking counts. See [historical results](result.md) for earlier builds.
 - Optional separate flows from the generated output directory are `bash vcs/run_vcs.sh`, `bash vcs/check_init.sh` and `bash design_compiler/run_dc.sh`. Inspect tool paths before use. The default four-state encrypted run historically timed out. Examine the logs even if a process exits successfully. The archived 10 ns mappings use adapted memories without equivalence verification.

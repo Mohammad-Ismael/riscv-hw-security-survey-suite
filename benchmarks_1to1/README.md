@@ -1,28 +1,12 @@
-# 1-to-1 Hardware Benchmark & Comparison Tracker
+# Simulation and synthesis tracker
 
-**Environment:** `BZU_Account` (`synopsys.stbzu.edu`) — Synopsys VCS `T-2022.06-SP2`, Design Compiler `O-2018.06-SP5-3`, Verilator `5.055`, Yosys `0.71+211` (`slang` frontend), SAED 14 nm RVT (`saed14rvt_base_tt0p8v25c.db`, `1 GE = 0.3108 um^2`).
+Run `bash repositories/run_all_simulations.sh` from the repository root. See the [Linux setup and verdict guide](../repositories/README.md) and [individual walkthroughs](../REPRODUCTION_ROADMAP.md). The scripts use Bash and do not require executable file permissions.
 
-Each architecture folder (`benchmarks_1to1/<arch>/`) contains:
-- `verilator/` — executable `.sh` script (`run_verilator.sh`) + testbench
-- `vcs/` — executable `.sh` script (`run_vcs.sh`) + testbench
-- `yosys/` — executable `.sh` script (`run_yosys.sh`) for gate-level synthesis
-- `design_compiler/` (or `fusion_compiler/`) — executable `.sh` script (`run_dc.sh` / `run_fc.sh`) + TCL script targeting SAED 14nm
-- `result.md` — authors' published setup & numbers, our 1-to-1 simulation/synthesis results, discrepancy comments, and exact scripts.
+The tool columns record the reviewed configurations. An unchecked item may represent missing evidence, a failed check or a provisional result. Read the finding and individual report for the exact scope. A check mark for an older harness does not imply later extensions passed in both simulators. The open-source suite does not invoke VCS or Design Compiler.
 
----
+Reference tools were Verilator 5.055 and Yosys 0.71+211. Counts include RTL cells, generic gates or netlist primitives as specified for each case. Archived mappings use SAED 14 nm RVT with 0.3108 square micrometres per GE. Only matched configurations support overhead comparisons.
 
-## General Rules (Definition of Done for Every Paper)
-
-1. **Read the Primary Paper:** Extract the authors' exact baseline, configuration, security claims, and published PPA values (area, $F_{\max}$, latency/cycles, power, memory).
-2. **Run Independent Simulation & Synthesis via `.sh` Scripts:**
-   - **Simulation:** Run both `verilator/run_verilator.sh` and `vcs/run_vcs.sh` (verifying functional & security behavior, cycle counts, and traps).
-   - **Synthesis:** Run both `yosys/run_yosys.sh` (open-source generic cells) and `design_compiler/run_dc.sh` (Synopsys ASIC synthesis on SAED 14nm, comparing **unmodified baseline vs. security-extended design** 1-to-1).
-3. **Document Everything in `result.md`:** Record the authors' values vs. our measured values, comment on why they match or differ (e.g., 14nm SAED vs. 22nm FD-SOI, submodule vs. full SoC), and include the exact scripts used.
-4. **Mark `[x]` Only When Complete:** Update the tracker table below with `[x]` and a concise 1-to-1 finding only after all scripts run and `result.md` is verified.
-
----
-
-## Primary Open-Source Architectures (12 (System)Verilog / VHDL RTL + Netlist)
+## Primary benchmarks
 
 | Done | # | Architecture | Baseline Compared Against | Verilator | VCS | Yosys | DC / FC (14nm) | Key Findings / 1-to-1 Summary |
 | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -41,12 +25,12 @@ Each architecture folder (`benchmarks_1to1/<arch>/`) contains:
 
 ## Partial reproductions
 
-These five experiments are separate from the 12 primary benchmarks. A completed build or a zero simulator exit code alone does not establish functional parity. Run each candidate's `generate.sh` before its tool scripts.
+These five experiments are separate from the 12 primary benchmarks. A completed build or a zero simulator exit code alone does not establish functional parity. Each candidate's `bash reproduce.sh all` handles generation.
 
 | # | Design and report | VCS | Verilator | Yosys generic cells | DC SAED 14 nm |
 |---|---|---|---|---|---|
 | 13 | [HDFI](hdfi/result.md) / [Linux](hdfi/LINUX.md) | 4/4 tag comparisons correct, 0/2 mismatches trapped | Same original results. Extension: 186 controls passed, 186 mismatches flagged, 0 trapped, 186 committed (partial reproduction) | 32,381 | Rocket core only, 45.86 kGE, +9.14 ns at 50 MHz |
-| 14 | [CHERI-Crypt](cheri-crypt/result.md) / [Linux](cheri-crypt/LINUX.md) | Control 91 cycles. Encrypted timeout by default, 557 cycles with zero initialization | Control 91 cycles, encrypted 557 cycles. Extension 12/12 including stalls | 240,302 vs. 87,497 archived or 87,487 on rerun for CHERI-Proteus | Archived estimates at 100 MHz: 142.07 vs. 393.97 kGE (+177.31%), both 0.00 ns slack. Adapted RTL, external RAM excluded. |
+| 14 | [CHERI-Crypt](cheri-crypt/result.md) / [Linux](cheri-crypt/LINUX.md) | Control 91 cycles. Encrypted timeout by default, 557 cycles with zero initialization | Control 91 cycles, encrypted 557 cycles. Extension 12/12 including stalls | 240,304 vs. 87,493 with ordered generation. Earlier counts in report | Archived estimates at 100 MHz: 142.07 vs. 393.97 kGE (+177.31%), both 0.00 ns slack. Adapted RTL, external RAM excluded. |
 | 15 | [DASICS](dasics/result.md) / [Linux](dasics/LINUX.md) | 1,100/1,100 checker vectors passed | 1,100 original and 2,496 extended checks passed | 19,130 | Standalone checker, 8,415 mapped cells, 8.89 kGE, 3.43 ns delay under a 20 ns constraint, 3.7228 mW estimated total |
 | 16 | [RVDFI](rvdfi/result.md) / [Linux](rvdfi/LINUX.md) | 262/262 original buffer comparisons passed | 262/262 original, 22,813/22,815 extended. Two invalidation discrepancies | 21,283 | Load pruning buffer, 34.702 kGE, +6.19 ns at 100 MHz |
 | 17 | [Raft](raft/result.md) / [Linux](raft/LINUX.md) | 256/256 original taint updates passed | 256 original and 258,109 extended updates passed | 303 | Taint logic and test wrapper, 0.344 kGE, +7.09 ns at 100 MHz |

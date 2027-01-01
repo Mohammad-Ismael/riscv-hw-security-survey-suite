@@ -18,5 +18,5 @@ cat > ivy.xml <<'XML'
 </dependencies></ivy-module>
 XML
 java -jar ivy.jar -settings settings.xml -ivy ivy.xml -cache "$PWD/cache" -retrieve "jars/[artifact]-[revision].[ext]"
-find "$p/src/main/scala" -name '*.scala' -print0 | xargs -0 java -Xmx4g -Xss4m -cp 'jars/*' scala.tools.nsc.Main -usejavacp -Xplugin:jars/spinalhdl-idsl-plugin_2.11-1.7.3.jar -d classes
+find "$p/src/main/scala" -name '*.scala' -print0 | LC_ALL=C sort -z | xargs -0 java -Xmx4g -Xss4m -cp 'jars/*' scala.tools.nsc.Main -usejavacp -Xplugin:jars/spinalhdl-idsl-plugin_2.11-1.7.3.jar -d classes
 bash ../elaborate.sh

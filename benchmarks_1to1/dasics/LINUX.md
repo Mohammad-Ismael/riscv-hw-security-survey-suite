@@ -31,7 +31,7 @@ bash reproduce.sh all
 
 Keep the printed revision and Run directory. The [launcher](reproduce.sh) clones NutShell-DASICS at edea2d355a299afc0c99fbbf86b2ad9ea72a0fec and initializes difftest at b00463331366d4f13e21daebbeded44b192706e5. These are the tested revisions. The authors' exact build revision is unknown.
 
-[Generation](generate.sh) uses JDK 17, Mill 0.11.7 and firtool 1.62.0. It downloads a private runtime into the scratch directory and can reuse cached dependencies. It extracts DasicsChecker from the generated RV64 in-order Pynq Top.v without RTL edits. If generation fails, read generate.log and check GitHub, Debian and Maven Central connectivity. Check the firtool cache under ~/.cache/llvm-firtool/1.62.0/bin. Never replace a failed hash with a new expected value.
+[Generation](generate.sh) uses JDK 17, Mill 0.11.7 and firtool 1.62.0. It downloads a private runtime into the scratch directory and can reuse cached dependencies. It extracts DasicsChecker from the generated RV64 in-order Pynq Top.v without RTL edits. If generation fails, read generate.log and check GitHub, Debian and Maven Central connectivity. The launcher aligns Java user.home with HOME so the downloader and wrapper use the same cache. Check the firtool cache under ~/.cache/llvm-firtool/1.62.0/bin. Never replace a failed hash with a new expected value.
 
 For a single testbench replace `all` with `original` or `extended`. Use `verilator` for both, `yosys` for synthesis alone or `setup` for generation alone. Every invocation starts in a new directory. Each simulation build and run or synthesis has a 600-second limit. Exit 124 indicates a timeout.
 

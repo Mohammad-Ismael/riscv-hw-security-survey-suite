@@ -60,3 +60,6 @@ notebook_replay/
 /benchmarks_1to1/hdfi/vcs/sim.log
 /benchmarks_1to1/raft/vcs/sim.log
 /benchmarks_1to1/rvdfi/vcs/sim.log
+
+# Local audit output and generated manuscript
+/temp_test/

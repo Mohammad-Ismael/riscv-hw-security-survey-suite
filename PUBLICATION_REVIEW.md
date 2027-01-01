@@ -12,7 +12,7 @@ This is a bounded exact-text check. It cannot assess every paraphrase, unattribu
 
 Use the reviewed PDF or the two source files, bare_jrnl.tex and references.bib, as requested by the portal. The three figures are drawn in TikZ and all thirteen tables are typeset in the source. No external artwork is imported. The rendered PDF has no embedded raster illustrations. The comparison tables give literature citations and distinguish local observations. No directly reproduced publisher figure or complete publisher table was identified in the inspected article. Authors should confirm the provenance of any adapted material and clear it if needed under [IEEE policy](https://journals.ieeeauthorcenter.ieee.org/choose-a-publishing-agreement/avoid-infringement-upon-ieee-copyright/).
 
-The repository is a research workspace, not a submission bundle. Keep the paper archive, old figures, photographs, draw.io documents, generated reports, tool logs and external code outside the article package. Confirm rights independently for anything distributed through the repository. The tracked bare_jrnl.pdf is an earlier manuscript, not the current build.
+The repository is a research workspace, not a submission bundle. Keep the paper archive, old figures, photographs, draw.io documents, generated reports, tool logs and external code outside the article package. Confirm rights independently for anything distributed through the repository. The [manuscript PDF](bare_jrnl.pdf) is built from the current LaTeX, bibliography and images.
 
 ## Paper copies and credit
 

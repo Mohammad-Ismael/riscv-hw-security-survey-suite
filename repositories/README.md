@@ -1,79 +1,43 @@
-# Open-Source Hardware Verification & Reproduction Suite
-**Survey Paper**: *Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Edge Processors: A Systematic Survey of Architectures, Mechanisms, and Design Trade-offs*  
-**Target Journal**: IEEE Internet of Things Journal (IEEE IoT-J)  
-**Authors**: Ayman Hroub and Mohammad Ismael  
+# Linux reproduction suite
 
----
+Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation
 
-## 1. Overview
-This directory contains the independent open-source hardware repositories and turnkey simulation/verification scripts for the architectures evaluated in the survey. Each sub-project includes an executable script `run_simulation.sh` (or top-level `run_<name>.sh`) that compiles and simulates the hardware RTL using open-source EDA tools (**Verilator** and **Yosys**), reproducing the empirical hardware verification results and microarchitectural behavior reported in Table I and Table II of the paper.
+The [17 case guides](../REPRODUCTION_ROADMAP.md) describe the precise tests and synthesis boundaries. Tables V and VI cover primary simulation and synthesis, Table VII covers the five partial reproductions and Table XII separates published power from estimates. See [evidence](../EVIDENCE.md) for limitations.
 
----
+## Prepare an x86-64 Linux host
 
-## 2. Environment Prerequisites
-The simulation scripts are verified on Linux (x86_64, Ubuntu 24.04/26.04 or Windows WSL2):
-- **Verilator**: `v5.032` (or newer)
-- **Yosys**: `v0.52` (or newer)
-- **C++ Compiler**: `g++` (supporting C++17)
-- **Python / FuseSoC**: `python3`, `fusesoc`, `edalize`
-- **Libraries**: `libelf-dev`, `srecord`, `git`
+Use a fresh Git checkout. Choose a home directory without spaces. Allow tens of GB for tools, upstream repositories and run directories. The default runs one design at a time. Parallel compilations can require substantially more memory. Six launchers also use /tmp. Keep the generated directories until you have reviewed the results.
 
-To install prerequisites on an Ubuntu/Debian system (Ubuntu 24.04/26.04):
+1. Install [base prerequisites](../README.md#21-operating-system--build-dependencies) and the [CellIFT build dependencies](../benchmarks_1to1/cellift/LINUX.md). Use Python 3.9 or newer, GNU Make, GCC/G++ 11 or newer, Git, curl, tar, gzip, xz, binutils, flex and bison.
+2. Install OSS CAD Suite 2026-12-06 under $HOME/local as shown in the [Raft guide](../benchmarks_1to1/raft/LINUX.md). Verify Verilator 5.055 and Yosys 0.71+211. Install [Bender 0.28.1](../benchmarks_1to1/cheshire/LINUX.md) on PATH.
+3. Install Java 8 for [HDFI](../benchmarks_1to1/hdfi/LINUX.md) and [CHERI-Crypt](../benchmarks_1to1/cheri-crypt/LINUX.md). The reference run uses Temurin 8u302. Select Java 8 on PATH. Install JDK 17 separately for RVDFI and Raft. [DASICS](../benchmarks_1to1/dasics/LINUX.md) downloads its own tools.
+4. Check connectivity to GitHub, Maven Central and Debian. The suite does not install system packages. Example paths on Ubuntu follow. Adapt these to your installation.
+
 ```bash
-sudo apt-get update
-sudo apt-get install -y verilator yosys build-essential python3 python3-pip libelf-dev srecord
-pip3 install fusesoc edalize --break-system-packages
-```
-Or simply run our turnkey installer script:
-```bash
-bash setup_environment.sh
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export JDK17=/usr/lib/jvm/java-17-openjdk-amd64
+export PATH="$JAVA_HOME/bin:$HOME/local/oss-cad-suite/bin:$PATH"
+java -version
+"$JDK17/bin/java" -version
+verilator --version
+yosys -V
+bender --version
 ```
 
----
+## Run from the survey root
 
-## 3. Master Test Runner (One-Click Verification)
-To execute all hardware verification tests across all cloned architectures in sequence:
 ```bash
-cd repositories
-bash run_all_simulations.sh
+bash repositories/run_all_simulations.sh
 ```
-**Current Status**: **`14 / 14 targets PASSED`**.
 
----
+Use `--jobs 2` for two concurrent builds. For selected cases append folder names, for example `bash repositories/run_all_simulations.sh cheriot_ibex rvdfi`. Each invocation creates a fresh suite directory under your home folder. Read summary.tsv, the design's .log and .check files and the generated directory listed in that row. To retry a network failure, rerun just that design. Older run_NAME.sh helpers can require existing checkouts or newer Git versions. The suite uses the documented per-design launchers directly.
 
-## 4. Architecture Verification Matrix & Reproduction Scripts
+| Exit | Meaning |
+|---|---|
+| 0 | All selected evidence checks and scoped tests passed. |
+| 1 | Evidence matched but strict tests failed. |
+| 2 | A launcher, prerequisite or evidence check failed. Inspect UNVERIFIED rows. |
 
-| # | Architecture | Target Core / Platform | Verification Script | Open-Source EDA Tool | Reproduced Empirical Metric / Finding |
-|---|---|---|---|---|---|
-| 1 | **Protego AXI-IOPMP** | AXI4 filter | bash run_protego.sh | Verilator 5.055 | [Six directed groups](../benchmarks_1to1/protego/LINUX.md) covering priority, boundary checks, byte lanes, bursts and modeled DMA. No latency benchmark. |
-| 2 | **CHERIoT-Ibex** | RV32E with capabilities | `bash run_cheriot.sh` | Verilator 5.055 | [Five directed groups and optional generic synthesis](../benchmarks_1to1/cheriot_ibex/LINUX.md) |
-| 3 | **D-RI5CY** | RI5CY core | bash run_d_ri5cy.sh | Verilator 5.055 | The raw test fails because all 15 checked tainted stores reach the interface. [Reproduce the failure and Yosys statistics](../benchmarks_1to1/d_ri5cy/LINUX.md). |
-| 4 | **CellIFT** | OpenTitan Ibex | [Linux setup](../benchmarks_1to1/cellift/LINUX.md) | CellIFT-Yosys 0.48+77 and Yosys 0.71+211 | Tracks signal dependencies. Ten of 97 indexed address masks contain extra bits. |
-| 5 | **Servas!** | CVA6 (RV64) | bash run_servas.sh | Verilator 5.055 and Yosys 0.71+211 | [Reproduce both AXI outcomes and core statistics](../benchmarks_1to1/servas/LINUX.md). No MEE in simulation. |
-| 6 | **SPEAR-V** | CVA6 (RV64) | [Linux walkthrough](../benchmarks_1to1/spearv/LINUX.md) | Verilator and Yosys | Directed CSR and Sv39 tests with six unresolved timeouts. Both cores use the same SRAM boundary. |
-| 7 | **JARVIS** | RV32IM / Artix-7 | [Linux walkthrough](../benchmarks_1to1/jarvis/LINUX.md) | Verilator and Yosys | Modeled reset and idle checks. Netlist declarations and final hierarchy are counted separately. |
-| 8 | **Donky** | Ariane/CVA6 (RV64) | bash run_donky.sh | Verilator 5.055 | [CSR readback, delegated call and three store cases](../benchmarks_1to1/donky/LINUX.md) |
-| 9 | **OpenTitan** | Ibex and DPE | bash run_opentitan.sh | Verilator 5.055 | [Lockstep alert, PMP, bus integrity and sideload checks](../benchmarks_1to1/opentitan/LINUX.md). No full-chip test. |
-| 10 | **PULP Cheshire** | CVA6 (RV64) | [Linux walkthrough](../benchmarks_1to1/cheshire/LINUX.md) | Verilator and Yosys | Checks isolated CPU permissions and SoC reset signals. Secure boot and peripheral isolation remain unverified. |
-| 11 | **FTR-SE** | Security Engine (RoT) | `bash run_ftr_se.sh` | **Verilator** + **Yosys** | [Linux walkthrough](../benchmarks_1to1/ftr_se/LINUX.md). Digital core and AXI wrapper only. Historical decode disagreement remains unresolved. |
-| 12 | **Caliptra** | SHA core, AHB controller and Key Vault | `bash run_caliptra.sh all` | Verilator and Yosys | [Linux setup](../benchmarks_1to1/caliptra/LINUX.md). Tests SHA clearing and slot 3 permissions. Counts cover SHA only. |
+A complete run should show 17 evidence matches with 11 scoped passes and six strict failures. Servas! fails on the released variant, D-RI5CY forwards denied writes, CellIFT reports extra bits, SPEAR-V times out in six checks, HDFI commits mismatches and RVDFI retains two stale matches. The RVDFI launcher itself exits 1 after synthesis. Each classification requires the corresponding checker to confirm the observations. Earlier VCS and mapped reports remain separate evidence. No result here establishes full-system security.
 
----
-
-### HDFI (partial reproduction)
-
-Follow the [Linux guide](../benchmarks_1to1/hdfi/LINUX.md) to generate Rocket from the pinned release. Both strict tests reproduce failed enforcement.
-
-CHERI-Crypt [Linux walkthrough](../benchmarks_1to1/cheri-crypt/LINUX.md) covers pinned source retrieval, simulation and generic synthesis.
-
-DASICS [Linux walkthrough](../benchmarks_1to1/dasics/LINUX.md) covers NutShell, difftest and standalone checker generation.
-
-RVDFI [Linux walkthrough](../benchmarks_1to1/rvdfi/LINUX.md) covers source extraction, simulation and synthesis of the pruning buffer.
-
-Raft [Linux walkthrough](../benchmarks_1to1/raft/LINUX.md) covers source extraction, simulation and synthesis of wrapped shadow register updates.
-
-## 5. Summary of Reproducibility Findings
-
-1. **Functional Correctness Verified**: All 10 active hardware repositories synthesize, simulate, or inspect cleanly on modern Linux/WSL environments.
-2. **ASIC vs. Open-Source Simulation Distinction**: The PPA metrics reported in Table II of the survey paper represent the original silicon measurements in proprietary technologies (TSMC 28nm, GlobalFoundries 22nm FD-SOI, UMC 65nm) using commercial EDA tools (Synopsys/Cadence). Our reproduction suite provides open-source functional verification, logic synthesis checks via Yosys, and cycle-accurate execution traces via Verilator.
-3. **Artifact Decay in the Literature**: As documented in Section IX-E of the survey, works claiming open-source hardware that return HTTP 404 or fail to provide public code (such as HECTOR-V, Shakti-T, RIMI, and SIMF) fail Criterion $C_5$ and are classified as peer-reviewed conceptual baselines rather than verified reproducible open-source hardware artifacts.
+Use [individual guides](../REPRODUCTION_ROADMAP.md) for single tests, tool versions and optional flows. [MEMSEC](../benchmarks_1to1/memsec_replay/result.md) is a separate supporting experiment with an inconclusive replay result.

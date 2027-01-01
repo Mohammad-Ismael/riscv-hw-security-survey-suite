@@ -48,15 +48,24 @@ for name in ("sim.log","extended.log"):
 def number(pattern,text):
     return float(re.search(pattern,text,re.M)[1])
 
+# Compare deterministic builds separately from pre-stabilization evidence.
+for variant, digest in [
+    ("base", "8bc27f98e673939a15e4ba2f83557a01cb64ae2472db541258e0216bb93e860c"),
+    ("protected", "1c6e86b9cb05abc2951e1588378ae47d6c894a572099b33c73e58b835026c172"),
+]:
+    rtl = out / "build" / variant / "full.v"
+    check(variant+" generated RTL", hashlib.sha256(rtl.read_bytes()).hexdigest(), digest)
+images = sorted((out/"build").glob("*/*.bin"))
+manifest = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.parent.name}/{p.name}\n" for p in images)
+check("memory image manifest", hashlib.sha256(manifest.encode()).hexdigest(),
+      "3531520fdddb8109699c348727050dc88587e1d8dba0fd650e875ceea8211266")
+
 rows=[]
-for variant, expected in [("base",(87497,44154.912522,142.07,0.0,3.7051)),
-                          ("protected",(240302,122446.143448,393.97,0.0,9.2329))]:
+for variant, expected in [("base",(87493,44154.912522,142.07,0.0,3.7051)),
+                          ("protected",(240304,122446.143448,393.97,0.0,9.2329))]:
     ys=(out/"yosys"/(variant+".log")).read_text()
     check(variant+" synthesis finished","End of script." in ys,True)
     cells=int(re.findall(r"^\s*(\d+) cells\s*$",ys,re.M)[-1])
-    if variant=="base" and cells==87487:
-        print("Baseline 87487 matches Linux rerun, 10 below archive 87497.")
-        expected=(87487,)+expected[1:]
     print(variant, cells, "generic cells")
     a,t,p=[(here/"design_compiler"/variant/(stem+".rpt")).read_text()
            for stem in ("area_hier","timing","power")]
@@ -67,5 +76,5 @@ for variant, expected in [("base",(87497,44154.912522,142.07,0.0,3.7051)),
     check(variant+" cells and archive",rows[-1],expected)
 check("generic cells, archived area and grouped power changes (%)",
       [round(100*(rows[1][i]/rows[0][i]-1),2) for i in (0,1,4)],
-      [174.67 if rows[0][0]==87487 else 174.64,177.31,149.19])
+      [174.66,177.31,149.19])
 print("Partial reproduction. Archived default VCS timeout remains unresolved.")

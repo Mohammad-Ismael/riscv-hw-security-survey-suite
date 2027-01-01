@@ -1,6 +1,6 @@
 # Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation
 
-Use the current LaTeX and bibliography to build the survey. The tracked PDF is an earlier version. Use the [publication index](PUBLICATIONS.md) for external sources. See [publication and reuse notes](PUBLICATION_REVIEW.md) before redistributing any repository material.
+The current manuscript consists of [LaTeX](bare_jrnl.tex), [references](references.bib) and [figures](Images/). Build from these sources with IEEEtran and BibTeX. [Read the 16-page manuscript](bare_jrnl.pdf). Use the [publication index](PUBLICATIONS.md) for external sources. See [publication and reuse notes](PUBLICATION_REVIEW.md) before redistributing any repository material.
 
 This repository supports a technical survey of **17 cases** (15 processor or subsystem designs and two evaluation platforms) for embedded, IoT and edge systems. The [benchmark tracker](benchmarks_1to1/README.md) separates 12 primary benchmarks from five partial reproductions. Each report distinguishes published results from local observations and describes the tested hardware boundary. A passing component test alone does not establish system-level enforcement.
 
@@ -13,6 +13,18 @@ The primary evaluation uses four tools. Archived VCS results cover the original 
 4. **Synopsys Design Compiler (`O-2018.06-SP5-3`)** — ASIC logic synthesis targeting **SAED 14 nm RVT** (`saed14rvt_base_tt0p8v25c.db`, `0.8 V`, `25 C`, `1 GE = SAEDRVT14_ND2_1 = 0.3108 um^2`)
 
 ---
+
+## Run all 17 designs
+
+From the repository root on x86-64 Linux, install the dependencies in the [suite guide](repositories/README.md). Then run
+
+```bash
+bash repositories/run_all_simulations.sh
+```
+
+The runner uses Verilator and Yosys. It also reads archived reports. It writes one log per design and a summary.tsv file under the printed suite directory. A matching archive can include a failing test. Expect exit 1 for six reproduced strict failures. Exit 2 flags an execution or evidence error. Exit 0 requires all selected tests to pass.
+
+For a shorter run, use `bash repositories/run_all_simulations.sh raft dasics`. The [roadmap](REPRODUCTION_ROADMAP.md) links each design to its own guide.
 
 ## 1. Evaluated architectures
 
@@ -67,7 +79,7 @@ All open-source simulations (`verilator/run_verilator.sh`) and RTL elaborations 
 ```bash
 # Install OSS CAD Suite under $HOME/local/oss-cad-suite
 mkdir -p "$HOME/local" && cd "$HOME/local"
-# Download and extract the latest linux-x64 release from https://github.com/YosysHQ/oss-cad-suite-build/releases
+# Download the pinned 2026-12-06 linux-x64 release from https://github.com/YosysHQ/oss-cad-suite-build/releases
 tar -xf oss-cad-suite-linux-x64-*.tgz
 export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
 ```
@@ -93,7 +105,7 @@ To run `vcs/run_vcs.sh` and `design_compiler/run_dc.sh`:
 ```text
 .
 ├── PUBLICATIONS.md               # Original sources
-├── repositories/                 # Upstream RTL submodules & dependency setup scripts
+├── repositories/                 # Suite launcher and dependency setup scripts
 │   ├── setup_environment.sh
 │   └── clone_extra_repos.sh
 └── benchmarks_1to1/              # 1-to-1 evaluation suite (one folder per architecture)

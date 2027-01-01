@@ -13,7 +13,7 @@ if [[ ! -x jdk/bin/java ]]; then
 fi
 export JAVA_HOME=$PWD/jdk PATH=$PWD/jdk/bin:$PATH
 export COURSIER_REPOSITORIES=https://repo.maven.apache.org/maven2
-export JAVA_TOOL_OPTIONS="-Xmx4g -XX:ActiveProcessorCount=3"
+export JAVA_TOOL_OPTIONS="-Duser.home=$HOME -Xmx4g -XX:ActiveProcessorCount=3"
 test -s mill.jar || curl -fsSLo mill.jar https://repo.maven.apache.org/maven2/com/lihaoyi/mill-dist/0.11.7/mill-dist-0.11.7.jar
 if [[ ! -f runtime/lib/x86_64-linux-gnu/libc.so.6 ]]; then
   curl -fsSLo libc.deb https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.36-9+deb12u14_amd64.deb

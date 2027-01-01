@@ -8,6 +8,7 @@ if [[ ! -x jre11/bin/java ]]; then
   mkdir -p jre11
   tar -xzf java11.tar.gz --strip-components=1 -C jre11
 fi
-jre11/bin/java -Xmx4g -cp 'jars/*:classes' Elaborate
+# Fix identity-hash traversal order for this pinned generator only.
+jre11/bin/java -XX:+UnlockExperimentalVMOptions -XX:hashCode=2 -XX:ActiveProcessorCount=2 -Xmx4g -cp 'jars/*:classes' Elaborate
 python3 ../prepare.py
 python3 ../program.py

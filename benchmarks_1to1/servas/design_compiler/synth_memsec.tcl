@@ -92,9 +92,17 @@ for {set pass 0} {$pass < 4} {incr pass} {
 }
 analyze -format vhdl $vhd_files
 elaborate memsec_tectree_ascon -parameters "C_S_AXI_ID_WIDTH=4, C_S_AXI_DATA_WIDTH=64, C_S_AXI_ADDR_WIDTH=64, C_S_AXI_AWUSER_WIDTH=134, C_S_AXI_ARUSER_WIDTH=134, C_S_AXI_WUSER_WIDTH=134, C_S_AXI_RUSER_WIDTH=134, C_S_AXI_BUSER_WIDTH=134, C_M_AXI_ID_WIDTH=4, C_M_AXI_ADDR_WIDTH=64, C_M_AXI_DATA_WIDTH=64, C_M_AXI_AWUSER_WIDTH=134, C_M_AXI_ARUSER_WIDTH=134, C_M_AXI_WUSER_WIDTH=134, C_M_AXI_RUSER_WIDTH=134, C_M_AXI_BUSER_WIDTH=134, TREE_ARITY=4, TREE_ROOTS=4, TREE_NODE_CACHE_SIZE=1024, DATA_BLOCK_SIZE=64"
-current_design memsec_tectree_ascon
+# Parameterized elaboration may create a specialized design name.
+# Keep the current design selected by elaborate and require a successful link.
+if {![string match "memsec_tectree_ascon*" [get_object_name [current_design]]]} {
+  puts "Error: Unexpected MEMSEC top after elaboration"
+  exit 1
+}
 set_dont_touch [get_designs *xilinx_TDP_RAM*]
-link
+if {![link]} {
+  puts "Error: MEMSEC link failed, skipping synthesis"
+  exit 1
+}
 
 # 50 MHz (20.0 ns) constraint matching Servas! KC705 FPGA evaluation
 create_clock -name clk -period 20.0 [get_ports s_axi_aclk]

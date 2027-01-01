@@ -1,22 +1,16 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# What It Does: Elaborates and synthesizes the Servas!-modified CVA6/Ariane
-#               core (`servas_top`, RV64IMAC + RVAS + WT_DCACHE + extended
-#               tweak cache) in Yosys (`0.71+211`) via `read_slang` with
-#               `sram_blackbox.sv`.
-# The Test    : Synthesizes the full CVA6+RVAS logic core (excluding L1 cache
-#               SRAM arrays, matching FPGA BRAM exclusion) into generic Yosys
-#               RTL/coarse cells.
-# What Results Indicate:
-#               Prints `=== servas_top ===` wire/port/cell counts in
-#               `yosys_servas.log`, verifying full SV synthesizability and
-#               cross-checking Design Compiler logic/FF counts.
+# Hierarchical RTL counts with SRAM stubs, not incremental FPGA cost.
 # Usage       : bash run_yosys.sh
 # ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/servas/hardware/cva6" && pwd)"
+if ! (cd "$REPO_DIR" && test "$(git rev-parse HEAD^{tree})" = bef80dc75739a75c611b392d7348a59f82db5f62 && git diff --quiet HEAD -- src include fpga/src/memsec); then
+  echo "Expected clean patched CVA6 sources at 02ee98d. See result.md." >&2
+  exit 1
+fi
 SRAM_BB="$(cd "$SCRIPT_DIR/.." && pwd)/sram_blackbox.sv"
 TOP_SV="$(cd "$SCRIPT_DIR/../design_compiler" && pwd)/servas_top.sv"
 

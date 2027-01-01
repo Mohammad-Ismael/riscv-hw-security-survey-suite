@@ -1,25 +1,40 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# What It Does: Compiles and simulates the Servas!-modified CVA6 RV64IMAC core
-#               (`ariane` with `RVAS`, `WT_DCACHE`, and `CSR_E_MSID_0 = 12'h7C2`)
-#               in Verilator using `tb_servas.cpp` with a 64-bit AXI4 memory.
-# The Test    : Executes a bare-metal sequence at 0x80000000 that writes RTID 5
-#               into Servas!'s `CSR_E_MSID_0` (0x7c2), reads it back, and
-#               stores it to `0x00010000` over AXI4.
-# What Results Indicate:
-#               - `ar_count > 0`: CVA6 I-cache/frontend fetched instructions.
-#               - `aw_count > 0` & `written_rtid == 0x5`: Servas!'s `CSR_E_MSID_0`
-#                 RVAS register and extended tweak pipeline are functional and
-#                 commit without trapping.
+# Directed SystemVerilog AXI tests only. No memory encryption engine.
 # Usage       : bash run_verilator.sh
 # ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/servas/hardware/cva6" && pwd)"
+if ! (cd "$REPO_DIR" && test "$(git rev-parse HEAD^{tree})" = bef80dc75739a75c611b392d7348a59f82db5f62 && git diff --quiet HEAD -- src include fpga/src/memsec); then
+  echo "Expected clean patched CVA6 sources at 02ee98d. See result.md." >&2
+  exit 1
+fi
+export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
 
 cd "$REPO_DIR"
-mkdir -p "$SCRIPT_DIR/build"
+variant=upstream
+if (( $# )); then variant="$1"; fi
+build="$SCRIPT_DIR/build/$variant"
+tweak=src/enclave_effective_tweak.sv
+case "$variant" in
+  upstream) mkdir -p "$build" ;;
+  adjusted)
+    # Only this build sees the adjusted source.
+    mkdir -p "$build"
+    sed -E \
+      -e 's/\$clog2\(ariane_pkg::([DI]CACHE_LINE_WIDTH)\)/$clog2(ariane_pkg::\1 \/ 8)/g' \
+      -e 's/data_vaddr & ~\((enclave_config_i\.[msu]range\.vsize)\) ==/(data_vaddr \& ~(\1)) ==/g' \
+      "$tweak" > "$build/enclave_effective_tweak.sv"
+    tweak="$build/enclave_effective_tweak.sv"
+    test "$(grep -Fc '(data_vaddr & ~(' "$tweak")" -eq 3
+    test "$(grep -Fc 'LINE_WIDTH / 8' "$tweak")" -eq 2
+    ;;
+  *) echo 'Usage: run_verilator.sh [upstream|adjusted]' >&2; exit 2 ;;
+esac
+echo "Servas! variant=$variant"
+ulimit -c 0
 
 verilator --binary --timing -j 4 \
   -DRVAS -DWT_DCACHE -DSYNTHESIS \
@@ -27,7 +42,7 @@ verilator --binary --timing -j 4 \
   -Wno-UNOPTFLAT -Wno-UNSIGNED -Wno-CMPCONST -Wno-CASEINCOMPLETE -Wno-PINMISSING \
   -Wno-DECLFILENAME -Wno-BLKANDNBLK -Wno-VARHIDDEN -Wno-LITENDIAN -Wno-ENUMVALUE -Wno-WIDTHCONCAT \
   -Isrc/common_cells/include -Isrc/util -Iinclude \
-  --Mdir "$SCRIPT_DIR/build" -o Vservas \
+  --Mdir "$build" -o Vservas \
   "$SCRIPT_DIR/../tb_servas.sv" \
   src/common_cells/src/deprecated/rrarbiter.sv \
   src/common_cells/src/deprecated/fifo_v1.sv \
@@ -77,7 +92,7 @@ verilator --binary --timing -j 4 \
   src/tech_cells_generic/src/pulp_clock_mux2.sv \
   src/axi_adapter.sv \
   src/axi_shim.sv \
-  src/enclave_effective_tweak.sv \
+  "$tweak" \
   src/alu.sv \
   src/fpu_wrap.sv \
   src/branch_unit.sv \
@@ -128,4 +143,4 @@ verilator --binary --timing -j 4 \
   src/ariane.sv \
   --top-module tb_servas
 
-"$SCRIPT_DIR/build/Vservas"
+"$build/Vservas"

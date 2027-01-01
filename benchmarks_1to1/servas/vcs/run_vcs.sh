@@ -1,23 +1,16 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Author      : mismael
-# What It Does: Compiles and simulates the Servas!-modified CVA6 RV64IMAC core
-#               (`ariane` with `RVAS`, `WT_DCACHE`, and `CSR_E_MSID_0 = 12'h7C2`)
-#               in Synopsys VCS using `tb_servas.sv` with a 64-bit AXI4 memory.
-# The Test    : Executes a bare-metal sequence at 0x80000000 that writes RTID 5
-#               into Servas!'s `CSR_E_MSID_0` (0x7c2), reads it back, and
-#               stores it to `0x00010000` over AXI4.
-# What Results Indicate:
-#               - `ar_count > 0`: CVA6 I-cache/frontend fetched instructions.
-#               - `aw_count > 0` & `written_rtid == 0x5`: Servas!'s `CSR_E_MSID_0`
-#                 RVAS register and extended tweak pipeline are functional and
-#                 commit without trapping.
-#               Output is saved to `vcs_sim.log`.
+# Directed SystemVerilog AXI tests only. Revised VCS run pending.
 # Usage       : bash run_vcs.sh
 # ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../../../repositories/servas/hardware/cva6" && pwd)"
+if ! (cd "$REPO_DIR" && test "$(git rev-parse HEAD^{tree})" = bef80dc75739a75c611b392d7348a59f82db5f62 && git diff --quiet HEAD -- src include fpga/src/memsec); then
+  echo "Expected clean patched CVA6 sources at 02ee98d. See result.md." >&2
+  exit 1
+fi
 
 cd "$SCRIPT_DIR"
 vcs -full64 -sverilog +define+RVAS +define+WT_DCACHE +define+SYNTHESIS +define+VERILATOR -timescale=1ns/1ps -top tb_servas \

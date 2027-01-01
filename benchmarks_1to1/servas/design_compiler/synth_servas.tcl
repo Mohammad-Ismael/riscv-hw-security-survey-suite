@@ -15,7 +15,7 @@ set inc_dirs [list \
 ]
 set_app_var search_path [concat $inc_dirs $search_path]
 
-exec sed {48s/\[DCACHE_ET_WIDTH-1:0\]/[NumPorts-1:0][DCACHE_ET_WIDTH-1:0]/} "$repo_dir/src/cache_subsystem/wt_dcache_mem.sv" > /tmp/wt_dcache_mem_dc.sv
+exec sed {48s/\[DCACHE_ET_WIDTH-1:0\]/[NumPorts-1:0][DCACHE_ET_WIDTH-1:0]/} "$repo_dir/src/cache_subsystem/wt_dcache_mem.sv" > $out_dir/wt_dcache_mem_dc.sv
 
 set sv_files [list \
   "$repo_dir/src/common_cells/src/deprecated/rrarbiter.sv" \
@@ -104,7 +104,7 @@ set sv_files [list \
   "$repo_dir/src/tlb.sv" \
   "$repo_dir/src/commit_stage.sv" \
   "$repo_dir/src/cache_subsystem/wt_dcache_ctrl.sv" \
-  "/tmp/wt_dcache_mem_dc.sv" \
+  "$out_dir/wt_dcache_mem_dc.sv" \
   "$repo_dir/src/cache_subsystem/wt_dcache_missunit.sv" \
   "$repo_dir/src/cache_subsystem/wt_dcache_wbuffer.sv" \
   "$repo_dir/src/cache_subsystem/wt_dcache.sv" \

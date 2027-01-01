@@ -119,7 +119,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## DASICS
 
-[Upstream implementation](https://github.com/DASICS-ICT/NutShell-DASICS/tree/edea2d355a299afc0c99fbbf86b2ad9ea72a0fec). Source locator - white paper pp. 9-11 for the implementation. Checker costs are our estimates.
+[Upstream implementation](https://github.com/DASICS-ICT/NutShell-DASICS/tree/edea2d355a299afc0c99fbbf86b2ad9ea72a0fec). Source locator - white paper pp. 7-8 for permission lifetime, pp. 9-11 for implementation and p. 16 for the repository. Checker costs are our estimates. [Linux](benchmarks_1to1/dasics/LINUX.md)
 
 | Attribute | Evidence or deployment judgment |
 |---|---|
@@ -132,7 +132,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 | Hardware path | NutShell range checker / Program counter and address select permissions [E+R] |
 | Software action | Caller limits library rights |
 | OS, compiler or trusted runtime | Trusted caller programs rights. Direct checker test bypasses runtime |
-| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - No paired whole-core cost established here.. Published power or energy - NR. Our mapping - 8.89 kGE standalone checker. Our power scope / A (mW) / B (mW) / change - Permission checker / 3.7228 / - / - |
+| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - No paired whole-core cost established here. Published power or energy - NR. Our mapping - 8.89 kGE standalone checker. Our power scope / A (mW) / B (mW) / change - Permission checker / 3.7228 / - / - |
 | IoT relevance | Library sandbox on an embedded processor. Check overlap, return and revocation |
 | Reproducibility and verification | [Report and source context](benchmarks_1to1/dasics/result.md) / [design_compiler](benchmarks_1to1/dasics/design_compiler) / [vcs](benchmarks_1to1/dasics/vcs) / [verilator](benchmarks_1to1/dasics/verilator) / [yosys](benchmarks_1to1/dasics/yosys). Both simulators passed 1,100 checks. Verilator passed 2,496 more. Pipeline effects untested. |
 

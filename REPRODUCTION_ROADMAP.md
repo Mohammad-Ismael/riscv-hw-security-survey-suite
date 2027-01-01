@@ -46,7 +46,7 @@ The order below is the reading order. Use directory names when comparing against
 - [x] 12. [FTR-SE](benchmarks_1to1/ftr_se/result.md) / [Linux](benchmarks_1to1/ftr_se/LINUX.md). Reproduced digital checks and seed mapping. Historical decode discrepancy and wrapper mapping remain open.
 - [x] 13. [HDFI](benchmarks_1to1/hdfi/result.md) / [Linux](benchmarks_1to1/hdfi/LINUX.md). Partial reproduction. All 186 mismatches raised alarms but still wrote back.
 - [x] 14. [CHERI-Crypt](benchmarks_1to1/cheri-crypt/result.md) [Linux](benchmarks_1to1/cheri-crypt/LINUX.md) Partial. 12/12 extended cases passed. Baseline differed by ten cells. Default VCS timeout remains unresolved.
-- [ ] 15. [DASICS](benchmarks_1to1/dasics/result.md)
+- [x] 15. [DASICS](benchmarks_1to1/dasics/result.md) [Linux](benchmarks_1to1/dasics/LINUX.md) Partial. Standalone checker only, 3,596 Verilator checks and 19,130 generic cells.
 - [ ] 16. [RVDFI](benchmarks_1to1/rvdfi/result.md)
 - [ ] 17. [Raft](benchmarks_1to1/raft/result.md)
 

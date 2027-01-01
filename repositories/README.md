@@ -66,6 +66,8 @@ Follow the [Linux guide](../benchmarks_1to1/hdfi/LINUX.md) to generate Rocket fr
 
 CHERI-Crypt [Linux walkthrough](../benchmarks_1to1/cheri-crypt/LINUX.md) covers pinned source retrieval, simulation and generic synthesis.
 
+DASICS [Linux walkthrough](../benchmarks_1to1/dasics/LINUX.md) covers NutShell, difftest and standalone checker generation.
+
 ## 5. Summary of Reproducibility Findings
 
 1. **Functional Correctness Verified**: All 10 active hardware repositories synthesize, simulate, or inspect cleanly on modern Linux/WSL environments.

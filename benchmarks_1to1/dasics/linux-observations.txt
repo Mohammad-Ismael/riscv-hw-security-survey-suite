@@ -1,0 +1,42 @@
+Linux checkout ac00bcfffaec6357665446106af9b66daf002386 plus local launcher and checker
+NutShell edea2d355a299afc0c99fbbf86b2ad9ea72a0fec / difftest b00463331366d4f13e21daebbeded44b192706e5
+SHA256 (LF)
+a709cce4b6583800b757da3d14dc13266444e76ce07eb61f442a145d3f82a6c2  reproduce.sh
+5ec5cad3dfab57fc065d556badccb9ec05ab48faea5be29b5ab180ddc4790fd1  verify.py
+ebd5bd8d0f512d54a67a8949cb57f923a0cd88bc9062eb3696c990096f137824  generate.sh
+f6a21eca404f631f3279053362bac5bb5cd1ee3afffd6b43f44ad9bcb078400a  tb.sv
+7a43706bac7de5e12f9422b39e8d0888afce9b0c31315bad1d220ace871b8624  tb_extended.sv
+9e4d681f14bcf36e4ac9e628cff42a748151ada21203055031379bbb6b752f56  yosys/run_yosys.sh
+f8b6f6ffda866a3a6a7cf3364d6b266c876d56d3ca36b2342ec3276b36d48a4b  verilator/run_extended.sh
+4c31786e3341926368aeb41a39e595c1cade7c7f20e66b52d216183d4f63c253  verilator/run_verilator.sh
+
+     14 %Warning-PINMISSING
+Found and reported 0 problems.
+Found and reported 0 problems.
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+PASS 1100 checker vectors
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+PASS 2048 overlap and boundary checks
+PASS 128 privilege and independent enable checks
+PASS 320 grant, change, invalidate and restore checks
+PASS 2496 extended checker vectors
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+
+Archive then fresh run
+RTL SHA256 34179baab60e1d29cf1aba7081e46db7d26e1c5333a9e0ef97b878ba0212a1f8
+Original ['mode=0 cumulative checks=550', 'mode=1 cumulative checks=1100', 'PASS 1100 checker vectors']
+Extension ['PASS 2048 overlap and boundary checks', 'PASS 128 privilege and independent enable checks', 'PASS 320 grant, change, invalidate and restore checks', 'PASS 2496 extended checker vectors']
+Yosys complete True
+Generic cells 19130
+Primitive sum 19130
+Original ['mode=0 cumulative checks=550', 'mode=1 cumulative checks=1100', 'PASS 1100 checker vectors']
+Extension ['PASS 2048 overlap and boundary checks', 'PASS 128 privilege and independent enable checks', 'PASS 320 grant, change, invalidate and restore checks', 'PASS 2496 extended checker vectors']
+Yosys complete True
+Generic cells 19130
+Primitive sum 19130
+Cell mix [('1', '$_MUX_'), ('115', '$_OR_'), ('2', '$_NOT_'), ('442', '$_NOR_'), ('4526', '$_NAND_'), ('6136', '$_ORNOT_'), ('6331', '$_AND_'), ('769', '$_ANDNOT_'), ('808', '$_XNOR_')]
+Archived mapped cells [8415.0]
+Archived area um2 and kGE (2763.900036, 8.893)
+Archived delay and minimum slack ns (3.43, 16.57)
+Archived grouped power mW [3.7228]
+Standalone checker only. VCS evidence is an archived summary.

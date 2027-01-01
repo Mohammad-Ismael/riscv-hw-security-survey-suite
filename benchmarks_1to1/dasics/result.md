@@ -2,7 +2,11 @@
 
 The [NutShell-DASICS source](https://github.com/DASICS-ICT/NutShell-DASICS/tree/edea2d355a299afc0c99fbbf86b2ad9ea72a0fec) and [white paper](https://arxiv.org/abs/2310.06435) (v1.1.0.1, pp. 9-11) establish the implementation context. Only the white paper was reviewed in full. The checker implements selective load/store permissions.
 
-Run bash generate.sh with the pinned checkout in ../../repositories/dasics/repo and its difftest submodule initialized. The BZU script uses JDK 17, Mill 0.11.7 and firtool 1.62.0 to generate the in-order RV64 Pynq design. It extracts DasicsChecker verbatim from Top.v. Measured dut.v SHA-256 was 34179baab60e1d29cf1aba7081e46db7d26e1c5333a9e0ef97b878ba0212a1f8.
+Start with the [Linux guide](LINUX.md), [launcher](reproduce.sh), [checker](verify.py) and [fresh observations](linux-observations.txt). The white paper describes revocation on return on pp. 7-8 and lists NutShell on p. 16. The pinned [checker source](https://github.com/DASICS-ICT/NutShell-DASICS/blob/edea2d355a299afc0c99fbbf86b2ad9ea72a0fec/src/main/scala/nutcore/backend/fu/Dasics.scala#L75-L133) uses inclusive lower and exclusive upper bounds. Each operation can be granted by any matching valid entry. Trusted code or a disabled policy bypasses the library restriction.
+
+The Linux rerun matched the RTL digest, both simulation totals and the complete Yosys primitive counts. Yosys reported zero problems in both checks. Each Verilator build flagged seven unconnected CSR interface pins. The tests check denial and four load/store faults, without testing jump checks or CSR reporting.
+
+For manual generation, run bash generate.sh with the pinned checkout in ../../repositories/dasics/repo and its difftest submodule initialized. The BZU script uses JDK 17, Mill 0.11.7 and firtool 1.62.0 to generate the in-order RV64 Pynq design. It extracts DasicsChecker verbatim from Top.v. Measured dut.v SHA-256 was 34179baab60e1d29cf1aba7081e46db7d26e1c5333a9e0ef97b878ba0212a1f8.
 
 | Command | Observed result |
 | --- | --- |

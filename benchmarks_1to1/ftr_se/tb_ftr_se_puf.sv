@@ -132,7 +132,7 @@ module tb_ftr_se_puf;
     if (!PUF_Done || (^ecc_out === 1'bx)) errors++;
 
     if (errors == 0) begin
-      $display("[VERDICT] PASS: FTR-SE PUF_Top (Enroll & ECC Decode) and PUF_wrapper AXI4-Lite slave complete deterministically with 0 errors.");
+      $display("[VERDICT] PASS: Both standalone modes completed. AXI idle.");
     end else begin
       $display("[VERDICT] FAIL: %0d errors observed.", errors);
       $fatal(1, "FTR-SE PUF verification failed");

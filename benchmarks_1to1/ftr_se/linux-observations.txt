@@ -1,0 +1,89 @@
+FTR-SE | bash repositories/run_ftr_se.sh all | Verilator 5.055 | Yosys 0.71+211
+0580df8770cdff4aec22edd93ff9ff1dd094451b3beb2c20befdb4a02bfcd0fa  reproduce.sh
+f1b5c221f09b895a08529aed5907d8b80503f7f16a4b869863ea5002710d7bf6  verify.py
+fcab415614c525e25cf79e5af1d2fd79e39aaebfbbe7d34912aa7fc952e5a444  tb_ftr_se_puf.sv
+aeb0e84b38b532856bbcfd6ea849fef04818cca1bfcc4221158014a3f2a58454  tb_extended.sv
+ed7cfb0c7a0ab5eaa066ce233f1e1bfd8d38f2af64f54f7f5b0fc05728a7ab12  yosys/run_yosys.sh
+be0b56d9dec9387dc7ad90664dbbf2f9ce237b5bf505b0dc13dec93658472676  verilator/run_verilator.sh
+9d68d6156bd9fa8ad140596062f66afc99899ad42b00d50246870eddbb58432e  verilator/run_extended.sh
+fcf2d8c7defc93e64c7c1d2ed5436de0238ca0445518fcfae833eeb100eb82c0  ../../repositories/run_ftr_se.sh
+
+Original counts and completion
+[OBSERVED] Mode 00 PUF_Done=1 after 260 cycles, data_out[63:0]=0x395720baf8ddec05
+[OBSERVED] Mode 01 PUF_Done=1 after 286 cycles, data_out[63:0]=0x3da74ba18fae7000, axi_bvalid=0
+[VERDICT] PASS: Both standalone modes completed. AXI idle.
+yosys/yosys_puf_top.log
+=== PUF_Data_Path ===
+=== PUF_Controller ===
+       64 cells
+=== decoder_ECC ===
+       67 cells
+=== decoder_top ===
+       33 cells
+=== $paramod\Mux_N\WIDTH=s32'00000000000000000000000100000000 ===
+        1 cells
+=== $paramod$ef7bf2ffbaf27d2ad9bae9f8ea5b755a4174eacc\LFSR ===
+       26 cells
+=== PUF_Top ===
+=== design hierarchy ===
+      191 cells
+Warnings: 2 unique messages, 2 total
+yosys/yosys_puf_wrapper.log
+=== PUF_Top ===
+=== PUF_Data_Path ===
+=== PUF_Controller ===
+       64 cells
+=== decoder_ECC ===
+       67 cells
+=== decoder_top ===
+       33 cells
+=== $paramod$ef7bf2ffbaf27d2ad9bae9f8ea5b755a4174eacc\LFSR ===
+       26 cells
+=== $paramod\Mux_N\WIDTH=s32'00000000000000000000000100000000 ===
+        1 cells
+=== PUF_wrapper ===
+      399 cells
+=== design hierarchy ===
+      590 cells
+Warnings: 3 unique messages, 3 total
+
+Shared extended observations (original and explicit slice)
+direct mode=0 seed=a5 cycles_after_go_low=        261 busy_cycles=        260 response=6f32db772474a8b1e65a150ffc317f062517784ec715bfef395720baf8ddec05
+direct mode=0 seed=a5 cycles_after_go_low=        261 busy_cycles=        260 response=6f32db772474a8b1e65a150ffc317f062517784ec715bfef395720baf8ddec05
+direct mode=0 seed=5a cycles_after_go_low=        261 busy_cycles=        260 response=901394ddc4b1ceee5a87df9bb7770cc0e739c5f0dd7ed5e6e07127f21adf2ba4
+direct mode=1 seed=a5 cycles_after_go_low=        287 busy_cycles=        286 response=0679a6a775c68b8b1ad3151ff91807f48f70643f1bb51afd3da74ba18fae7000
+direct mode=1 seed=a5 cycles_after_go_low=        287 busy_cycles=        286 response=0679a6a775c68b8b1ad3151ff91807f48f70643f1bb51afd3da74ba18fae7000
+PASS repeatability and enrollment seed variation
+PASS 32 one-hot seed writes: low byte reaches core
+PASS mode=0 AXI readback: 8 ARPROT values x 8 words
+PASS mode=1 AXI readback: 8 ARPROT values x 8 words
+PASS byte strobe, busy/done and full response comparisons
+direct mode=0 seed=a5 cycles_after_go_low=        261 busy_cycles=        260 response=b69b45aefddd36693ff38bd42598e1dcfcbee6931ebc2133e0febe65217472db
+PASS mode=0 AXI readback: 8 ARPROT values x 8 words
+direct mode=1 seed=a5 cycles_after_go_low=        287 busy_cycles=        286 response=1cb741fba767b6796e7d7ab614335c1767ba92cbe686a64a0febf48f425c7800
+direct mode=1 seed=a5 cycles_after_go_low=        287 busy_cycles=        286 response=0cb7457ba77f1679277f7a3616137c37e7be92dbc68726522fabfccf525c5800
+helper variation changed response=1
+PASS mode=1 AXI readback: 8 ARPROT values x 8 words
+PASS distinct input and helper word ordering
+
+Matched original modes
+Matched only the seed connection changes
+Matched one-hot seed sweep
+Matched full responses and AXI checks
+Matched mode 0 AXI sweeps
+Matched mode 1 AXI sweeps
+Matched top hierarchical cells
+Matched wrapper hierarchical cells
+Matched wrapper local cells
+Matched seed resize warning
+Matched one-hot seed sweep
+Matched full responses and AXI checks
+Matched mode 0 AXI sweeps
+Matched mode 1 AXI sweeps
+Matched top hierarchical cells
+Matched wrapper hierarchical cells
+Matched wrapper local cells
+Matched seed resize warning
+Matched archived top
+Matched archived wrapper
+Historical VCS decode discrepancy unresolved. Archived wrapper mapping provisional.

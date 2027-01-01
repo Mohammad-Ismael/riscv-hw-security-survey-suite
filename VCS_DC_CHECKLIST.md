@@ -36,7 +36,7 @@ Use the design's `design_compiler/run_dc.sh` in an isolated copy. Check linking,
 - [ ] 04 Servas! — Resolve MEMSEC rate-converter port and parameterized top lookup errors (LINK-1, LINK-25, UID-109). Verify revised launcher checks, memories and engine hierarchy. Keep CVA6 and engine reports separate. Engine figures remain provisional.
 - [ ] 08 JARVIS — Repeat the 50 MHz fabric-only power report under matching activity and macro assumptions. Reconcile 37.7931 mW implied by dynamic plus leakage with 36.3759 mW grouped total. Retain unresolved status if they still disagree.
 - [ ] 10 Cheshire — Regenerate both netlists with preserved SRAM port widths. Run check_widths.py and confirm all 41 instances per build before mapping. Rerun the lowered reset test and both 5 ns mappings. Verify no port truncation, then compare area, slack and grouped power with the archived provisional values.
-- [ ] 12 FTR-SE — Resolve the 32-to-8-bit Challenge_Seed connection (LINK-3) in a documented build copy. Verify seed mapping in simulation, then map the linked wrapper and core at 100 MHz. Check inclusion of the core before comparing area or power. Do not sum the old separate reports.
+- [ ] 12 FTR-SE — Resolve the 32-to-8-bit Challenge_Seed connection (LINK-3) in a documented build copy. Verilator verified the low byte in both variants. Confirm this in VCS, then map the linked wrapper and core at 100 MHz. Check inclusion of the core before comparing area or power. Do not sum the old separate reports.
 
 No other DC rerun is currently identified for 01–03, 05–07, 09, 11 or 13–17. Preserve reported timing misses for Protego, CHERIoT-Ibex and Cheshire. A missed constraint is a measured result. MEMSEC replay is a separate supporting GHDL experiment.
 

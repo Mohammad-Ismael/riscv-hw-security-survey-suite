@@ -142,6 +142,12 @@ module tb_ftr_se_puf;
     direct(1,c);
     if(b!==c || b[63:0]!==64'h3da74ba18fae7000) $fatal(1,"decode repeat");
     $display("PASS repeatability and enrollment seed variation");
+    for (int bit_index=0; bit_index<32; bit_index++) begin
+      write_reg(2,32'b1 << bit_index);
+      if (dut_wrapper.UUT.Challenge_Seed !== 8'(32'b1 << bit_index))
+        $fatal(1,"seed mapping bit %0d",bit_index);
+    end
+    $display("PASS 32 one-hot seed writes: low byte reaches core");
     write_reg(2,32'h12345600);
     write_reg(2,32'hffffffa5,1);
     read_reg(2,r);

@@ -444,7 +444,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## FTR-SE
 
-[Upstream implementation](https://github.com/mashahedurrahman/Security-Engine). Source locator - policy paper p. 415 for the identity use case. Our response checks use the separate digital RTL.
+[Upstream implementation](https://github.com/mashahedurrahman/Security-Engine/tree/18fe8b261c6591db9b5fd179e0d46d8594ec98ae). See the policy paper on p. 415 for the identity use case. Our response checks use the separate digital RTL.
 
 | Attribute | Evidence or deployment judgment |
 |---|---|
@@ -457,7 +457,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 | Hardware path | Identity engine / Enrollment low 64 bits matched. Decode timing and low bits differed [E] |
 | Software action | Manage helper data |
 | OS, compiler or trusted runtime | Host provides seed and helper inputs. Digital test bypasses physical source |
-| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - FTR-SE RTL (R) / NA / NR / NR / NR / PUF response (R). Published power or energy - NR. Our mapping - 3.82 core, 3.48 wrapper kGE / separate maps @ 100 MHz. Our power scope / A (mW) / B (mW) / change - PUF core, provisional wrapper 0.6265 mW / 0.1447 / - / - |
+| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - FTR-SE RTL (R) / NA / NR / NR / NR / PUF response (R). Published power or energy - NR. Our mapping - 3.82 core, 3.48 provisional wrapper kGE / separate maps @ 100 MHz. Our power scope / A (mW) / B (mW) / change - PUF core, provisional wrapper 0.6265 mW / 0.1447 / - / - |
 | IoT relevance | Supporting identity component. Require physical characterization |
 | Reproducibility and verification | [Report and source context](benchmarks_1to1/ftr_se/result.md) / [design_compiler](benchmarks_1to1/ftr_se/design_compiler) / [vcs](benchmarks_1to1/ftr_se/vcs) / [verilator](benchmarks_1to1/ftr_se/verilator) / [yosys](benchmarks_1to1/ftr_se/yosys). In Verilator, all 256 response-word reads succeeded across eight ARPROT settings. SoC access controls remain untested. |
 

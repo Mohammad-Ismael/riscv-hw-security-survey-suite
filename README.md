@@ -33,7 +33,7 @@ Full per-test breakdowns, GitHub provenance links, comparison limits, synthesis 
 | **9** | [**SPEAR-V**](benchmarks_1to1/spearv/LINUX.md) | CVA6 tag CSRs and Sv39 access checks (six unresolved timeouts) | [`benchmarks_1to1/spearv/result.md`](benchmarks_1to1/spearv/result.md) |
 | **10** | [**Cheshire**](benchmarks_1to1/cheshire/LINUX.md) | Linux-capable RV64GC CVA6 SoC (`PMP=0` vs. `PMP=8`) | [`benchmarks_1to1/cheshire/result.md`](benchmarks_1to1/cheshire/result.md) |
 | **11** | [**Caliptra**](benchmarks_1to1/caliptra/LINUX.md) | Key Vault slot 3 and AHB-Lite SHA-256 blocks (`sha256_ctrl` + `ZEROIZE`) | [`benchmarks_1to1/caliptra/result.md`](benchmarks_1to1/caliptra/result.md) |
-| **12** | **FTR-SE** | Security Engine PUF/ECC core (`PUF_Top`) + AXI4-Lite `PUF_wrapper` | [`benchmarks_1to1/ftr_se/result.md`](benchmarks_1to1/ftr_se/result.md) |
+| **12** | [**FTR-SE**](benchmarks_1to1/ftr_se/LINUX.md) | Security Engine PUF/ECC core (`PUF_Top`) + AXI4-Lite `PUF_wrapper` | [`benchmarks_1to1/ftr_se/result.md`](benchmarks_1to1/ftr_se/result.md) |
 
 ### Partial reproductions (13-17)
 

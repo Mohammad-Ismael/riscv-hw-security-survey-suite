@@ -2,7 +2,7 @@
 # ==============================================================================
 # Author      : mismael
 # What It Does: Elaborates FTR-SE `PUF_Top` vs. AXI4-Lite `PUF_wrapper` in
-#               Yosys + slang and reports hierarchical cell statistics.
+#               Yosys read_verilog and reports hierarchical cell statistics.
 # The Test    : Reads `PUF_final/*.v`, elaborates `PUF_Top` and `PUF_wrapper`,
 #               runs `hierarchy; proc; opt_expr; opt_clean; memory; opt_clean`,
 #               and prints `stat -top`.

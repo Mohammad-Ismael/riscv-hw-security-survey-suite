@@ -71,3 +71,8 @@ cases=63 errors=6 timeouts=6
 | Grouped estimated power (mW) | 2.6087 | 2.6524 |
 
 The two revisions have matching src submodule commits but differ across multiple core files. These are whole-core differences. They cannot isolate the cost of one tag check. The changes are +6.24% in Yosys cell count, +1.89% in mapped area, +1.71% in sequential cells and +1.68% in estimated power.
+
+
+## Additional experiment
+
+The [variant study](../../repositories/variants/README.md) retains the original observations above. To reproduce both runs from the survey root, use `bash repositories/run_all_simulations.sh spearv`. Read the .variant log and both verdict columns. Exit 1 preserves the original strict failure.

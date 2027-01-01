@@ -547,11 +547,15 @@ Raft~\cite{wang2023raft} (\texttt{41b367f}) & Shadow taint updates & 256/256 pas
 \end{table*}
 
 \subsection{Primary benchmarks}
-Tables~\ref{tab:sim_parity} and~\ref{tab:synth_comparison} report local test groups and synthesis boundaries. Counts cannot rank designs. A Yosys cell is a logic primitive, while DC maps logic to a particular standard-cell library. Macros treated as black boxes contribute no internal cell area. The Cheshire and Donky mappings exclude static RAM (SRAM). A negative slack indicates a missed constraint. Even zero reported slack at synthesis does not establish timing after placement and routing.
+Tables~\ref{tab:sim_parity} and~\ref{tab:synth_comparison} report local test groups and synthesis boundaries. Counts cannot rank designs. Yosys counts depend on the synthesis stage. DC maps logic to a specific cell library. Macros treated as black boxes contribute no internal cell area. The Cheshire and Donky mappings exclude static RAM (SRAM). A negative slack indicates a missed constraint. Even zero reported slack at synthesis does not establish timing after placement and routing.
 
-We used paired controls where available. A convincing denial test needs an authorized operation to show that the path works. The observation point matters. A permission output reveals a decision. Monitoring the downstream request tests whether the transaction escaped. Reading back memory can reveal an effect even if a bus monitor missed a transfer. For example, the original CHERIoT stimulus lay outside the heap. The revised in-range test observed a read for a valid capability and a fault without that read after revocation. For Donky, changing the high key bit or disabling writes prevented a target write. CellIFT marked extra address bits in ten trials even though sums and masks were correct.
+Paired controls distinguish a denial from an inactive path. The revised CHERIoT test read a valid heap object and faulted without reading it after revocation. In Donky, changing the high key bit or disabling writes prevented a target write.
 
-For Servas!, data matched in six tests but the released core produced an unexpected tweak in each. A test-only copy grouped the masked address before comparison and computed the offset shift from bytes per line. It passed all six. Neither build exercised the memory engine. We exclude its separate provisional mapping from comparisons because the synthesis log contains 205 errors.
+We tested five proposed RTL changes and one verification refinement separately in Verilator. The tables retain the original observations and costs unless marked otherwise. The \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/repositories/variants}{variant study} reports Yosys counts for the modified builds. These directed tests do not establish full-system correctness.
+
+CellIFT marked extra address bits in ten trials. We replayed the RTL from reset with every alternative assignment to at most eight marked input bits. Across 559 additional executions, we compared corresponding store addresses and payloads bit by bit. The refined masks matched all 97 trials. This offline check assumes aligned traces and does not change CellIFT's native precision.
+
+Servas! returned correct data but unexpected tweaks in all six cases. Grouping the masked address before comparison and indexing 64-byte protection blocks passed all six. Neither build exercised the memory engine. Its separate mapping remains provisional. In D-RI5CY, gating the store request on the tag check suppressed all 15 denied writes while preserving all 17 permitted controls.
 
 \begin{table*}[!t]
 \centering
@@ -593,13 +597,13 @@ FTR-SE~\cite{mohammad2021ftrse} & A PUF can supply device identity\textsuperscri
 \label{sec:partial_reproductions}
 Table~\ref{tab:partial_reproductions} separates original tests of generated RTL from Verilator extensions. Our \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/main/benchmarks_1to1}{per-design reports} give revisions, harnesses and synthesis scope.
 
-In HDFI we drove the core directly. We varied all 31 writable destinations, both expected tags and three data values ($31\times2\times3=186$ cases per outcome). All matching controls committed without an alarm. All 186 mismatched loads raised the flag but wrote the supplied data. In this release the connection to the exception path is commented out. We did not test the external tagger. Both CHERI-Crypt modes used the protected core. Zero-initialized VCS matched Verilator's 557 encrypted cycles. Default VCS timed out. The protected and baseline mappings were 393.97 and 142.07~kGE. Memory adaptations lack equivalence checks, and the programs differ from the published workload.
+In HDFI we drove the core directly. We varied all 31 writable destinations, both expected tags and three data values ($31\times2\times3=186$ cases per outcome). All matching controls committed without an alarm. All 186 mismatched loads raised the flag but wrote the supplied data. The released exception path is disconnected. Routing an aligned mismatch to the exception logic and blocking retirement caused all 186 mismatches to trap without writeback. All 186 matching controls still committed. We did not test the external tagger. Both CHERI-Crypt modes used the protected core. Zero-initialized VCS matched Verilator's 557 encrypted cycles. Default VCS timed out. The protected and baseline mappings were 393.97 and 142.07~kGE. Memory adaptations lack equivalence checks, and the programs differ from the published workload.
 
 Our CHERI-Crypt experiment held the program and memory interface fixed across initialization settings. The unencrypted control completed in 91 cycles in every run. With encryption enabled, VCS also timed out with all-ones initialization and with seeds 42 and 123. Varying data, return markers and address timing in 12 additional Verilator runs produced the expected markers and write counts. Those observations cannot establish confidentiality or explain the timeouts.
 
 The standalone DASICS checker allowed an operation if either overlapping entry permitted it. All 2,496 extra checks passed, but driving the checker directly bypasses revocation on return. Its 8.89~kGE mapping excludes the pipeline. The longest input-to-output path took 3.43~ns under a 20~ns delay constraint.
 
-In two extended checks, a matching store left the newest RVDFI entry valid. The extracted buffer invalidates entries 1 through 63 but omits entry 0. We observed a redundancy signal, not an authorization decision. We tested one Raft taint bit per register. We compared all 32 bits after each update, including overlapping operands. The experiment omits memory tags, sink enforcement and application instrumentation. The RVDFI buffer mapped to 34.702~kGE and the wrapped Raft update logic to 0.344~kGE. These values cannot rank full systems.
+In two extended checks, a matching store left the newest RVDFI entry valid. The extracted buffer invalidates entries 1 through 63 but omits entry 0. Extending invalidation to entry 0 passed all 22,815 comparisons. We measured redundancy, not authorization. We tested one Raft taint bit per register. We compared all 32 bits after each update, including overlapping operands. The experiment omits memory tags, sink enforcement and application instrumentation. The RVDFI buffer mapped to 34.702~kGE and the wrapped Raft update logic to 0.344~kGE. These values cannot rank full systems.
 
 \begin{table*}[!t]
 \centering
@@ -763,7 +767,7 @@ FTR-SE~\cite{ftrRTL} & NR & PUF core, provisional wrapper 0.6265~mW & 0.1447 & -
 
 \subsection{Security Scenarios and Observed Responses}
 \label{sec:scenarios}
-Table~\ref{tab:scenarios} distinguishes detection from suppression. In SPEAR-V we kept the enclave identifier at 1 and enabled comparisons. With host address-space identifier (ASID) 1, all six prohibited accesses raised exception 26. With ASID 0 all six timed out after 10,000 cycles. Neither group produced a target AXI transfer. Exception delivery remains unresolved.
+Table~\ref{tab:scenarios} distinguishes detection from suppression. In SPEAR-V we kept the enclave identifier at 1 and enabled comparisons. With host address-space identifier (ASID) 1, all six prohibited accesses raised exception 26. With ASID 0 all six timed out after 10,000 cycles. Neither group produced a target AXI transfer. The released translation cache shares one field for the ASID and enclave identifier. Storing them separately and matching translations by address space restored all six exceptions. All 63 checks passed. Cross-context sharing remains untested.
 
 Three Verilator tests isolated enforcement points. Cheshire's eight-entry PMP block allowed 1,800 probes and denied 1,872 as expected. The zero-entry control allowed all 3,672. The suite divided into 2,160 boundary, permission and privilege probes and 1,512 checks of priority across all 28 entry pairs. We observed permission outputs only.
 
@@ -830,7 +834,7 @@ Two end-to-end questions remain. How long must a CHERIoT allocator quarantine me
 
 The choice of mechanism depends on which agent can reach the data and who controls the policy. A processor can check object bounds or page permissions, a bus filter can confine peripheral requests, and a key manager can restrict delivery to specific engines. A sensor gateway may need all three.
 
-The HDFI and D-RI5CY experiments show why a violation signal alone is weak evidence. HDFI updated the register. The D-RI5CY memory model accepted the write. The Cheshire results show a related limit on cost comparisons. A small increase in estimated power does not establish that the protected design can meet the same deadline. Across the 17 cases, no test traced a complete transfer of authority or established erasure of every copy. These remain open deployment questions.
+In the released HDFI and D-RI5CY designs, a violation signal coexisted with register writeback or an accepted store. The modified builds suppressed these effects in our tests. The Cheshire results show a related limit on cost comparisons. A small increase in estimated power does not establish that the protected design can meet the same deadline. Across the 17 cases, no test traced a complete transfer of authority or established erasure of every copy. These remain open deployment questions.
 
 %==============================================================================
 \section*{Acknowledgment}
@@ -840,7 +844,7 @@ The authors used Google Gemini for English copyediting~\cite{google_gemini}. Ope
 %==============================================================================
 % References
 %==============================================================================
-\IEEEtriggeratref{38}
+\IEEEtriggeratref{35}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 

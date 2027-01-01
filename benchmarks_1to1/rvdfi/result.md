@@ -47,3 +47,8 @@ Generated dut.v SHA-256 cab05c2268d2d236012715e3657c4bfb69ef9670347350eab61462f4
 Set JDK17 to a JDK 17 directory or use the existing local JDK under dasics/build. Run bash generate.sh then bash run.sh from this directory. The generator uses Mill 0.11.7, Scala 2.12.17 and Chisel 3.4.4 with a pinned source check. Check all four exit codes in the run output and both simulator PASS lines.
 
 VCS T-2022.06-SP2, Verilator 5.055, Yosys 0.71+211 and Design Compiler O-2018.06-SP5-3. SAED 14 nm RVT TT 0.8 V 25 C, 10 ns clock with 1 ns input and output delays. DC reported library sequential mapping warnings (OPT-1201). Power estimates use default activity with unannotated inputs and sequential outputs (PWR-414/415). No whole-system cost, application overhead, or security guarantee can be inferred from this component test.
+
+
+## Additional experiment
+
+The [variant study](../../repositories/variants/README.md) retains the original observations above. To reproduce both runs from the survey root, use `bash repositories/run_all_simulations.sh rvdfi`. Read the .variant log and both verdict columns. Exit 1 preserves the original strict failure.

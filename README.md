@@ -22,7 +22,7 @@ From the repository root on x86-64 Linux, install the dependencies in the [suite
 bash repositories/run_all_simulations.sh
 ```
 
-The runner uses Verilator and Yosys. It also reads archived reports. It writes one log per design and a summary.tsv file under the printed suite directory. A matching archive can include a failing test. Expect exit 1 for six reproduced strict failures. Exit 2 flags an execution or evidence error. Exit 0 requires all selected tests to pass.
+The runner uses Verilator and Yosys. After verifying the original observations it also tests [five proposed RTL corrections and one bounded CellIFT precision extension](repositories/variants/README.md). Check the Released and Variant columns separately. Expected variant outcomes are five PASS and one REFINED. The original failures remain visible. It also reads archived reports. It writes per-design logs and a summary.tsv file under the printed suite directory. A matching archive can include a failing test. Expect exit 1 for six reproduced strict failures. Exit 2 flags an execution or evidence error. Exit 0 requires all selected tests to pass.
 
 For a shorter run, use `bash repositories/run_all_simulations.sh raft dasics`. The [roadmap](REPRODUCTION_ROADMAP.md) links each design to its own guide.
 

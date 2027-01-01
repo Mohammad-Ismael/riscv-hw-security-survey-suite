@@ -84,3 +84,8 @@ The paired SAED 14 nm RVT reports use our 20 ns constraint (50 MHz). The paper d
 | Estimated sum (mW) | 0.5394436 | 0.5662736 | +4.97% |
 
 Power uses the component values in the [baseline](design_compiler/baseline_power.rpt) and [tagged](design_compiler/power.rpt) reports before rounding. The rounded summary totals give +4.99%. No application energy was measured.
+
+
+## Additional experiment
+
+The [variant study](../../repositories/variants/README.md) retains the original observations above. To reproduce both runs from the survey root, use `bash repositories/run_all_simulations.sh d_ri5cy`. Read the .variant log and both verdict columns. Exit 1 preserves the original strict failure.

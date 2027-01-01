@@ -59,3 +59,8 @@ Yosys 0.71+211 reproduced the generic counts. The [mapped reports](design_compil
 | Total estimated power (mW) | 61.8216 | 64.3506 |
 
 Generic cell count increased by a factor of 4.79, mapped area by 3.19 and estimated power by 4.09%. These measure the instrumented core relative to plain Ibex. They do not measure GLIFT or deployed silicon costs.
+
+
+## Additional experiment
+
+The [variant study](../../repositories/variants/README.md) retains the original observations above. To reproduce both runs from the survey root, use `bash repositories/run_all_simulations.sh cellift`. Read the .variant log and both verdict columns. Exit 1 preserves the original strict failure.

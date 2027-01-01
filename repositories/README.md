@@ -6,7 +6,7 @@ The [17 case guides](../REPRODUCTION_ROADMAP.md) describe the precise tests and 
 
 ## Prepare an x86-64 Linux host
 
-Use a fresh Git checkout. Choose a home directory without spaces. Allow tens of GB for tools, upstream repositories and run directories. The default runs one design at a time. Parallel compilations can require substantially more memory. Six launchers also use /tmp. Keep the generated directories until you have reviewed the results.
+Use a fresh Git checkout. Choose a home directory without spaces. Allow tens of GB for tools, upstream repositories and run directories. The default runs one design at a time. Parallel compilations can require substantially more memory. Six launchers use TMPDIR or /tmp. If space is limited, create a scratch directory and export TMPDIR to its absolute path before launch. Use paths without spaces. Keep the generated directories until you have reviewed the results.
 
 1. Install [base prerequisites](../README.md#21-operating-system--build-dependencies) and the [CellIFT build dependencies](../benchmarks_1to1/cellift/LINUX.md). Use Python 3.9 or newer, GNU Make, GCC/G++ 11 or newer, Git, curl, tar, gzip, xz, binutils, flex and bison.
 2. Install OSS CAD Suite 2026-12-06 under $HOME/local as shown in the [Raft guide](../benchmarks_1to1/raft/LINUX.md). Verify Verilator 5.055 and Yosys 0.71+211. Install [Bender 0.28.1](../benchmarks_1to1/cheshire/LINUX.md) on PATH.
@@ -36,7 +36,9 @@ Use `--jobs 2` for two concurrent builds. For selected cases append folder names
 |---|---|
 | 0 | All selected evidence checks and scoped tests passed. |
 | 1 | Evidence matched but strict tests failed. |
-| 2 | A launcher, prerequisite or evidence check failed. Inspect UNVERIFIED rows. |
+| 2 | A launcher, prerequisite, evidence check or variant failed. Inspect ERROR rows. |
+
+The [variant driver](variants/README.md) runs after each of the six relevant evidence checks. Its .variant log records the new build directory, simulation and synthesis. A variant error takes precedence over exit 1. Expect five PASS and one REFINED in the Variant column. The dash marks designs without a variant.
 
 A complete run should show 17 evidence matches with 11 scoped passes and six strict failures. Servas! fails on the released variant, D-RI5CY forwards denied writes, CellIFT reports extra bits, SPEAR-V times out in six checks, HDFI commits mismatches and RVDFI retains two stale matches. The RVDFI launcher itself exits 1 after synthesis. Each classification requires the corresponding checker to confirm the observations. Earlier VCS and mapped reports remain separate evidence. No result here establishes full-system security.
 

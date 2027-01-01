@@ -1,5 +1,7 @@
 # Reproducing the survey, one design at a time
 
+The [separate variant study](repositories/variants/README.md) tests five proposed RTL corrections and a bounded CellIFT refinement. The original observations below remain unchanged.
+
 This checklist tracks fresh Linux reproduction. Existing [results](EVIDENCE.md) remain evidence for the stated configurations. An unchecked row means this new independent walkthrough is open. A partial experiment can close only for its stated scope. A blank VCS or DC result means no verified value for that configuration. Keep measured failures and timeouts visible.
 
 ## Start on Ubuntu

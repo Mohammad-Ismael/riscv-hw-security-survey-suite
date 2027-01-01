@@ -1,11 +1,11 @@
-# Candidate 13 — HDFI
+# Candidate 13 â€” HDFI
 
 **Partial reproduction.** The released Rocket core detects tag mismatches but does not prevent writeback in these tests. The original four cases and the expanded Verilator run are reported separately. Do not count this run as full parity or as a verified security guarantee.
 
 ## Source and scope
 
-- Song et al., [HDFI, IEEE S&P 2016](https://doi.org/10.1109/SP.2016.9), PDF pp. 5, 8–9. The paper specifies a memory exception on mismatch.
-- [Upstream revision](https://github.com/sslab-gatech/hdfi/tree/b917c9e245ad1121549b300d9cb548d926a9cdeb). The [Rocket source](https://github.com/sslab-gatech/hdfi/blob/b917c9e245ad1121549b300d9cb548d926a9cdeb/chip/rocket/src/main/scala/rocket.scala#L345-L450) computes the mismatch flag at line 425. The DFI exception and cause assignments at lines 353, 362–363, 379 and 383 are commented out. The flag also drives simulation diagnostics.
+- Song et al., [HDFI, IEEE S&P 2016](https://doi.org/10.1109/SP.2016.9), PDF pp. 5, 8â€“9. The paper specifies a memory exception on mismatch.
+- [Upstream revision](https://github.com/sslab-gatech/hdfi/tree/b917c9e245ad1121549b300d9cb548d926a9cdeb). The [Rocket source](https://github.com/sslab-gatech/hdfi/blob/b917c9e245ad1121549b300d9cb548d926a9cdeb/chip/rocket/src/main/scala/rocket.scala#L345-L450) computes the mismatch flag at line 425. The DFI exception and cause assignments at lines 353, 362â€“363, 379 and 383 are commented out. The flag also drives simulation diagnostics.
 - The test instantiates Rocket from DefaultTaggerCPPConfig and supplies instruction and data responses directly. It covers the core's LDCHK instructions. It excludes the cache, DFITaggerTop, operating system, compiler and application workloads. It cannot establish system-level protection or incremental area. The default untagged configuration still shares the modified core, so no unmodified Rocket delta is claimed.
 
 ## Published overheads
@@ -46,13 +46,13 @@ Here a committed write means that the harness observed register writeback and ch
 |---|---:|
 | [Yosys 0.71+211](yosys/yosys.log), hierarchy total | 32,381 generic cells |
 | DC O-2018.06-SP5-3, reported cells | 33,281 |
-| [Total cell area](design_compiler/area_hier.rpt) | 14,253.909522 µm² |
+| [Total cell area](design_compiler/area_hier.rpt) | 14,253.909522 ÂµmÂ² |
 | Area divided by 310.8 | 45.862 kGE |
 | [Worst reported path slack](design_compiler/timing.rpt) at 20 ns | +9.14 ns |
-| [Dynamic / leakage power](design_compiler/power.rpt) | 954.7609 / 5.6579 µW |
+| [Dynamic / leakage power](design_compiler/power.rpt) | 954.7609 / 5.6579 ÂµW |
 | Power group total | 0.9604 mW |
 
-SAED 14 nm RVT TT 0.8 V 25 °C, 50 MHz exploratory constraint, zero external delays. Power is a vectorless estimate. Simulation-only diagnostics may be optimized away. These figures describe the released core and exclude the full memory system.
+SAED 14 nm RVT TT 0.8 V 25 Â°C, 50 MHz exploratory constraint, zero external delays. Power is a vectorless estimate. Simulation-only diagnostics may be optimized away. These figures describe the released core and exclude the full memory system.
 
 ## Reproduction on Linux
 
@@ -66,3 +66,8 @@ For manual generation, with the pinned clone at ../../repositories/hdfi/repo, ru
 - design_compiler/run_dc.sh
 
 The generated RTL used for the reported run had SHA-256 194f07dff0c2f85555e3a77c4c7f4224af855c1ce7d14060fd9eb975eb7c80b3. The probe of T837[30] is specific to this elaboration. Verify the register array mapping if the generator changes.
+
+
+## Additional experiment
+
+The [variant study](../../repositories/variants/README.md) retains the original observations above. To reproduce both runs from the survey root, use `bash repositories/run_all_simulations.sh hdfi`. Read the .variant log and both verdict columns. Exit 1 preserves the original strict failure.

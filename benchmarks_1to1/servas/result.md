@@ -102,3 +102,8 @@ The revised DC launcher isolates new output and rejects logged errors. The engin
 - **Verilator (`5.055 devel`):** [`verilator/run_verilator.sh`](verilator/run_verilator.sh) (`verilator --binary --timing -DRVAS -DWT_DCACHE -DSYNTHESIS --top-module tb_servas`)
 - **Yosys + `slang`:** [`yosys/run_yosys.sh`](yosys/run_yosys.sh)
 - **Design Compiler (`O-2018.06-SP5-3`):** [`design_compiler/run_dc.sh`](design_compiler/run_dc.sh), [`design_compiler/synth_servas.tcl`](design_compiler/synth_servas.tcl), & [`design_compiler/synth_memsec.tcl`](design_compiler/synth_memsec.tcl)
+
+
+## Additional experiment
+
+The [variant study](../../repositories/variants/README.md) retains the original observations above. To reproduce both runs from the survey root, use `bash repositories/run_all_simulations.sh servas`. Read the .variant log and both verdict columns. Exit 1 preserves the original strict failure.

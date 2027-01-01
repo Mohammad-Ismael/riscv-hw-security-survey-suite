@@ -16,7 +16,7 @@ if [[ $mode == all || $mode == yosys ]]; then
   need yosys; yosys -V
   yosys -Q -m slang -p 'help read_slang' | grep 'read_slang' >/dev/null
 fi
-run=$(mktemp -d /tmp/dri5cy.XXXXXXXX)
+run=$(mktemp -d "${TMPDIR:-/tmp}/dri5cy.XXXXXXXX")
 echo "Run directory: $run"
 mkdir -p "$run/repositories" "$run/benchmarks_1to1"
 bench="$run/benchmarks_1to1/d_ri5cy"

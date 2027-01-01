@@ -1,5 +1,7 @@
 # Sensitive data protection evidence matrix
 
+The [separate variant study](repositories/variants/README.md) tests five proposed RTL corrections and a bounded CellIFT refinement. The original observations below remain unchanged.
+
 Companion to the survey. The rows follow Table II. Each record answers the same twelve questions. Deployment entries are engineering judgments, not certifications. A paper, release, or test can describe a different boundary. P denotes a publication, R source inspection, E an experiment and D a calculation. NR means no supported value here. NA means outside scope. A dash indicates no matched comparison.
 
 Use the linked report for original sources, the exact test scope and reproduction instructions. Links to tool directories describe archived work. Revised tests are not necessarily available for both simulators. See [verification checklist](VCS_DC_CHECKLIST.md). [MEMSEC](benchmarks_1to1/memsec_replay/result.md) is a supporting experiment.

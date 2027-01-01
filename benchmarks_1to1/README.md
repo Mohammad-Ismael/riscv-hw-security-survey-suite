@@ -1,5 +1,7 @@
 # Simulation and synthesis tracker
 
+The [separate variant study](../repositories/variants/README.md) tests five proposed RTL corrections and a bounded CellIFT refinement. The original observations below remain unchanged.
+
 Run `bash repositories/run_all_simulations.sh` from the repository root. See the [Linux setup and verdict guide](../repositories/README.md) and [individual walkthroughs](../REPRODUCTION_ROADMAP.md). The scripts use Bash and do not require executable file permissions.
 
 The tool columns record the reviewed configurations. An unchecked item may represent missing evidence, a failed check or a provisional result. Read the finding and individual report for the exact scope. A check mark for an older harness does not imply later extensions passed in both simulators. The open-source suite does not invoke VCS or Design Compiler.

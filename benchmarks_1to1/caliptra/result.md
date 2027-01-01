@@ -1,6 +1,6 @@
 # Caliptra (CHIPS Alliance Hardware RoT) — SHA comparison and Key Vault tests
 
-**Repository:** [`repositories/caliptra/repo`](../../repositories/caliptra/repo) (`chipsalliance/caliptra-rtl`, `src/sha256/`)
+**Repository:** [Caliptra RTL at revision `39751d4`](https://github.com/chipsalliance/caliptra-rtl/tree/39751d4d724f86aab9af0b4862348659121c920d) (`chipsalliance/caliptra-rtl`, `src/sha256/`)
 **Architecture:** Caliptra AHB-Lite Cryptographic Accelerator Subsystem (`sha256_ctrl`: `sha256_core` + `sha256_w_mem` + `sha256_k_constants` + PeakRDL `sha256_reg` + `ahb_slv_sif` + hardware `ZEROIZE` scrub + `error_intr`/`notif_intr`) vs. Standalone `sha256_core`
 
 ---

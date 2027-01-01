@@ -613,7 +613,7 @@ D-RI5CY's authors report parallel tag processing without added instruction laten
 \label{sec:replication_study}
 %==============================================================================
 
-We ran directed tests for the 12 primary designs with Synopsys VCS T-2022.06-SP2 and Verilator 5.055. Both simulators target the same behaviors, with tool-specific adaptations where needed. Cheshire, for example, uses a separate VCS harness. We used Yosys 0.71+211 and Design Compiler O-2018.06-SP5-3 with SAED 14~nm RVT (\texttt{saed14rvt\_base\_tt0p8v25c.db}). Gate-equivalent counts reported in Table~\ref{tab:synth_comparison} are computed from Design Compiler's total cell area normalized by the unit 2-input NAND gate area ($A_{\text{ND2\_1}} = 0.3108~\mu\text{m}^2$ for \texttt{SAEDRVT14\_ND2\_1}) via Eq.~\eqref{eq:kge_formula}:
+We ran directed tests for the 12 primary designs with Synopsys VCS T-2022.06-SP2 and Verilator 5.055. The original runs targeted common behaviors, with tool-specific adaptations where needed. Revised Verilator results are reported separately from earlier VCS runs. Cheshire, for example, uses a separate VCS harness. We used Yosys 0.71+211 and Design Compiler O-2018.06-SP5-3 with SAED 14~nm RVT (\texttt{saed14rvt\_base\_tt0p8v25c.db}). Gate-equivalent counts reported in Table~\ref{tab:synth_comparison} are computed from Design Compiler's total cell area normalized by the unit 2-input NAND gate area ($A_{\text{ND2\_1}} = 0.3108~\mu\text{m}^2$ for \texttt{SAEDRVT14\_ND2\_1}) via Eq.~\eqref{eq:kge_formula}:
 \begin{equation}
 \text{kGE} = \frac{\text{Total Cell Area}~(\mu\text{m}^2)}{A_{\text{ND2\_1}}~(\mu\text{m}^2) \times 1000}.
 \label{eq:kge_formula}
@@ -677,11 +677,11 @@ For Table~\ref{tab:synth_comparison}, we use the minimum reported path slack. Ne
 
 \subsection{Partial Reproductions}
 \label{sec:partial_reproductions}
-For the experiments in Table~\ref{tab:partial_reproductions}, we generated Verilog from the released Chisel and SpinalHDL sources and used the same directed testbench in both simulators for each design. For RVDFI and Raft, we inspected the instrumentation sources and supplied inputs directly to extracted logic. Neither experiment compiled an application with the modified toolchain.
+For the experiments in Table~\ref{tab:partial_reproductions}, we generated Verilog from the released Chisel and SpinalHDL sources and used a common directed testbench for the original VCS and Verilator runs of each design. We ran the extensions in Verilator only. Each extended row reports additional cases separately from the original results. For RVDFI and Raft, we inspected the instrumentation sources and supplied inputs directly to extracted logic. Neither experiment compiled an application with the modified toolchain.
 
 \begin{table*}[t]
 \centering
-\caption{Partial Reproductions of Five Designs. Both Simulators Use the Same Directed Tests per Design.}
+\caption{Partial Reproductions of Five Designs: Original Tests and Verilator Extensions}
 \label{tab:partial_reproductions}
 \footnotesize
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{}}
@@ -690,9 +690,11 @@ For the experiments in Table~\ref{tab:partial_reproductions}, we generated Veril
 \midrule
 HDFI~\cite{song2016hdfi} (\texttt{b917c9e}) & Matching tags & 2/2 loads committed & 2/2 loads committed \\
  & Mismatched tags & 2/2 flagged, 0 traps, 2 writes & 2/2 flagged, 0 traps, 2 writes \\
+ & Extended matching tags & Not run & 186/186 loads committed \\
  & Extended mismatches & Not run & 186 flagged, 0 traps, 186 writes \\
 CHERI-Crypt~\cite{jackson2025chericrypt} (\texttt{b8beb12}) & Encryption disabled & Completed in 91 cycles & Completed in 91 cycles \\
  & Encryption enabled & Timeout after 20,000 cycles & Completed in 557 cycles \\
+ & Extended AXI tests & Not run & 12/12 passed \\
 DASICS~\cite{jin2025dasics} (\texttt{edea2d3}) & Load/store permissions & 1,100/1,100 passed & 1,100/1,100 passed \\
  & Extended permissions & Not run & 2,496/2,496 passed \\
 RVDFI~\cite{feng2022rvdfi} (\texttt{e09324d}) & Load pruning buffer & 262/262 passed & 262/262 passed \\
@@ -926,7 +928,7 @@ FTR-SE~\cite{ftrRTL} & An unauthorized reader requests an identity response. & A
 \end{tabular}
 \end{table*}
 
-We supplemented the primary tests in Table~\ref{tab:sim_parity} with three isolated RTL experiments. VCS and Verilator agreed on the following observations. Counts are per simulator. We used synthetic data and checked permitted operations alongside denials.
+We supplemented the primary tests in Table~\ref{tab:sim_parity} with three isolated RTL experiments. VCS and Verilator agreed on the original checks in each experiment. The expanded Cheshire and Caliptra checks ran in Verilator only. We used synthetic data and checked permitted operations alongside denials.
 
 \subsubsection{Cheshire: processor access decisions}
 We tested the CVA6 PMP block from Cheshire's dependency tree (CVA6 revision \texttt{4c02b24}) separately from the two SoC reset checks. In the original 16 probes, both simulators recorded seven allows and nine denials with eight entries. The zero-entry control allowed all 16. VCS used an equivalent port-width expression in a private copy.
@@ -1057,7 +1059,7 @@ Across the 17 designs, two gaps remain in our lifecycle tests. We have yet to tr
 %==============================================================================
 \section*{Acknowledgment}
 %==============================================================================
-To proofread and improve the English language, clarity, conciseness, flow, and technical style of this manuscript, the authors used the artificial intelligence assistant Google Gemini~\cite{google_gemini}. The tool was restricted strictly to copyediting (improving grammar, syntax, word choice, sentence transitions, and objective technical tone) without adding, removing, or altering any factual content, technical claims, data, results, figures, tables, references, or section structure. All scientific contributions, hardware verification results, analyses, figures, tables, and conclusions remain entirely the authors' own.
+The authors used Google Gemini for English copyediting~\cite{google_gemini}. They also used OpenAI Codex to help revise the text, tables and figures, compare claims with papers and hardware sources, develop directed testbenches, run simulations and check reported results. The authors are responsible for the analysis, interpretation and conclusions.
 
 %==============================================================================
 % References

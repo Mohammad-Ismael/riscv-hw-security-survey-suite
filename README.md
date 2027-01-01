@@ -26,6 +26,103 @@ The runner uses Verilator and Yosys. After verifying the original observations i
 
 For a shorter run, use `bash repositories/run_all_simulations.sh raft dasics`. The [roadmap](REPRODUCTION_ROADMAP.md) links each design to its own guide.
 
+## Fresh Linux audit
+
+**17/17 evidence matches, 0 execution errors.** We cloned [the audited revision](https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/commit/152de20cd879318eb0f9d23601bb177d2cee8c4b) into a new container without host mounts, preloaded development tools or build caches. The default serial runner completed the Verilator and Yosys workflows for all 17 cases. The checkout stayed clean. Only the open-source workflows ran.
+
+### Recorded environment
+
+| Component | Observed version or resources |
+|---|---|
+| Docker Engine and image | 29.9.2, Ubuntu 22.04.5 LTS, root user, image digest below |
+| Kernel and resources | x86-64, 6.18.58.1-microsoft-standard-WSL2, 12 logical CPUs, 7,947,020 KiB RAM visible, 2 GiB swap |
+| Build tools | GCC 11.4.0, GNU Make 4.3, Git 2.34.1, Python 3.10.12 |
+| Java | OpenJDK 8u514-b01 on PATH, OpenJDK 17.0.21+2 via JDK17 |
+| Hardware tools | OSS CAD Suite 2026-12-06, Verilator 5.055 devel (7d00ea0d7), Yosys 0.71+211 (bc7e35f27) with slang, Bender 0.28.1 |
+
+### Repeat the audit
+
+These are the observed resources, not minimum requirements. Allow tens of GB of disk space and internet access. The commands below pin the image and survey revision for replay and combine the installation steps into one sequence. Ubuntu package repositories can change. Compare the installed versions with the table above.
+
+Run on the Docker host with an unused container name.
+
+```bash
+docker run -d --name survey-audit ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f sleep infinity
+docker exec -it survey-audit bash
+```
+
+Run inside the container.
+
+```bash
+set -e
+export DEBIAN_FRONTEND=noninteractive
+apt-get update >/tmp/update.log 2>&1
+apt-get install -y git ca-certificates curl sudo >/tmp/base.log 2>&1
+cd /root
+git clone https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite.git
+cd riscv-hw-security-survey-suite
+git checkout --detach 152de20cd879318eb0f9d23601bb177d2cee8c4b
+git rev-parse HEAD
+
+apt-get install -y build-essential gawk pkg-config zlib1g-dev python3 git curl ca-certificates tar gzip binutils xz-utils openjdk-8-jdk-headless openjdk-17-jdk-headless cmake flex bison libelf-dev >/tmp/deps.log 2>&1 || { tail /tmp/deps.log;exit 1; }
+tail -2 /tmp/deps.log
+
+mkdir -p "$HOME/local"; cd "$HOME/local"
+curl -fsSL --retry 3 -o oss.tgz https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-06/oss-cad-suite-linux-x64-20261206.tgz
+tar xzf oss.tgz
+export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
+verilator --version;yosys -V;yosys -m slang -p 'help read_slang'|tail -4
+
+mkdir -p "$HOME/local/bender-0.28.1";cd "$HOME/local/bender-0.28.1"
+curl -fsSL --retry 3 -o bender.tgz https://github.com/pulp-platform/bender/releases/download/v0.28.1/bender-0.28.1-x86_64-linux-gnu-ubuntu22.04.tar.gz
+tar -xzf bender.tgz
+export PATH="$(dirname "$(find "$PWD" -type f -name bender -print -quit)"):$PATH"
+bender --version
+
+cd /root/riscv-hw-security-survey-suite
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export JDK17=/usr/lib/jvm/java-17-openjdk-amd64
+export PATH="$JAVA_HOME/bin:$HOME/local/oss-cad-suite/bin:$(dirname "$(find "$HOME/local/bender-0.28.1" -type f -name bender -print -quit)"):$PATH"
+java -version; "$JDK17/bin/java" -version;verilator --version;yosys -V;bender --version
+rc=0
+bash repositories/run_all_simulations.sh >/tmp/full.log 2>&1 || rc=$?
+tail -4 /tmp/full.log; echo "Exit $rc";git status --porcelain
+head -1 /tmp/full.log
+```
+
+The first log line gives the run directory. Ours was `/root/survey-hh920s1u`. Open that run's `summary.tsv` and the per-design `.log`, `.check` and, where applicable, `.variant` files. See the [suite guide](repositories/README.md) for individual retries.
+
+### Recorded results
+
+The launcher exit is the per-design script status. MATCH means the observed evidence agreed with the expected results, including known failures. The released column reports the original test verdict. A dash means no separate experiment ran.
+
+| Design folder | Launcher exit | Evidence | Released | Variant | Observation |
+|---|---:|---|---|---|---|
+| jarvis | 0 | MATCH | PASS | - | tested scope only |
+| cheri-crypt | 0 | MATCH | PASS | - | tested scope only |
+| cellift | 0 | MATCH | FAIL | REFINED | 10 imprecise masks |
+| cheshire | 0 | MATCH | PASS | - | tested scope only |
+| rvdfi | 1 | MATCH | FAIL | PASS | 2 invalidation mismatches |
+| dasics | 0 | MATCH | PASS | - | tested scope only |
+| hdfi | 0 | MATCH | FAIL | PASS | mismatches committed |
+| caliptra | 0 | MATCH | PASS | - | tested scope only |
+| ftr_se | 0 | MATCH | PASS | - | tested scope only |
+| opentitan | 0 | MATCH | PASS | - | tested scope only |
+| spearv | 0 | MATCH | FAIL | PASS | 6 timeouts |
+| cheriot_ibex | 0 | MATCH | PASS | - | tested scope only |
+| protego | 0 | MATCH | PASS | - | tested scope only |
+| donky | 0 | MATCH | PASS | - | tested scope only |
+| servas | 0 | MATCH | FAIL | PASS | upstream 0/6, adjusted 6/6 |
+| d_ri5cy | 0 | MATCH | FAIL | PASS | 15 denied writes reached target |
+| raft | 0 | MATCH | PASS | - | tested scope only |
+
+```text
+Variant passes: 5 bounded refinements: 1
+17/17 evidence matches, 11 passed, 6 strict failures, 0 errors
+```
+
+The expected overall exit is **1** because the suite preserves the six original failures. Exit **2** signals an execution, evidence or variant error. The [five modified RTL builds](repositories/variants/README.md) passed their directed checks. CellIFT reached 97/97 exact masks only after 559 extra executions. Its native result remains 87/97. These checks apply to the tested components and configurations.
+
 ## 1. Evaluated architectures
 
 ### Primary benchmarks (1-12)

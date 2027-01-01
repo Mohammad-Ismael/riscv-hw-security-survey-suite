@@ -60,9 +60,23 @@ This is a check of the retained literature and public artifacts, not a database 
 | [OpenTitan](benchmarks_1to1/opentitan/result.md) | One case with separate scopes | The Ibex configuration comparison does not price the key delivery controller. |
 | [FTR-SE](benchmarks_1to1/ftr_se/result.md) | One subsystem | The digital identity implementation does not constitute a second independently evaluated system. |
 | [CellIFT](benchmarks_1to1/cellift/result.md) and [JARVIS](benchmarks_1to1/jarvis/result.md) | Two evaluation cases outside the 15 protection designs | Dependency analysis and idle netlist checks cannot establish deployed prevention. |
-| Nine reviews in Table I | Context only | Secondary sources compare prior coverage. They do not add hardware cases. |
+| Ten reviews in Table I | Context only | Secondary sources compare prior coverage. They do not add hardware cases. |
 
 The sample favors inspectable interfaces. It can underrepresent monitor software, closed hardware, full applications and physical leakage testing. Original database hit counts, rejected titles and search dates cannot be recovered from this record. The Keystone comparison is a retrospective scope check, not a claim about the original selection process.
+
+### Stage 2 literature decisions
+
+These five additions inform the comparison without changing the 17 tested cases, five pillars or experimental results. The literature check was targeted. An unverified repository is not evidence that no implementation exists.
+
+| Work | Role in the paper | Decision |
+|---|---|---|
+| [Cetin and Bozkir](https://doi.org/10.1109/ICHORA69329.2026.11537069) | Tenth survey in Table I | The review compares isolation architectures, trusted components and benchmark overhead. Our tests separately observe whether a denial prevents an effect. |
+| [Tain et al.](https://doi.org/10.1007/s10836-025-06169-3) | Verification methodology | The focus is processor verification methods rather than selection of a protection mechanism. |
+| [Mishra et al., PACE](https://www.mdpi.com/2674-0729/5/3/25) | Memory encryption and cache placement | The data availability statement offers code on request. No public build was verified. |
+| [Cunha et al.](https://arxiv.org/abs/2602.05002) | Worst-case delay in industrial controllers | The paper announces an artifact release. We did not verify a corresponding build of the compared checkers. |
+| [Noori and Shepherd](https://arxiv.org/abs/2611.08380v2) | Sensor authenticity and freshness | The NEORV32 base processor is public. We did not verify a public build of the SensorGuard-RV extensions. |
+
+Table IV credits design capabilities separately from tested behavior. The new data-flow column includes conditional tag, writer and sink policies and CellIFT analysis. The five rows below the divider are partial reproductions. HDFI depends on checked loads, CHERI-Crypt protects bounded enclave regions and external traffic, and DASICS checks library ranges. RVDFI and Raft require compiler support. See Tables VII and XI for the limits of each test.
 
 ### Latest eight-item revision
 
@@ -72,7 +86,7 @@ The sample favors inspectable interfaces. It can underrepresent monitor software
 - [x] 4. Separate feature comparisons, configuration comparisons, instrumentation and subsystem boundaries. Recalculate seven power changes.
 - [x] 5. Specify buffer and energy checks for battery nodes, interrupt and denial timing for industrial controllers, and peripheral and key ownership checks for gateways.
 - [x] 6. Revisit comments 6, 11, 13, 17 and 18. Remove the two general control-flow columns, label experimental changes, specify the energy denominator, enlarge Tables II?VI and consolidate repeated outcomes.
-- [x] 7. Review English, abbreviations, reference resolution and page layout. Check the 199-word abstract, 45 cited sources, 13 tables, three figures and 16 pages including references.
+- [x] 7. Review English, abbreviations, reference resolution and page layout. Check the 199-word abstract, 50 cited sources, 13 tables, three figures and 16 pages including references.
 - [x] 8. Review all 18 comments again. The revised claims support a scoped technical survey. The article cannot establish exhaustive coverage, native CellIFT precision, full-system enforcement or energy per workload. Retain author checks and deferred experiments separately.
 
 ### Five simulated reviewer perspectives
@@ -91,17 +105,17 @@ An isolated LaTeX build produced 16 pages including references. The repository t
 
 | Pages | Visual review |
 |---|---|
-| 1-2 | Title, author footnote, single-paragraph abstract, Table I and method |
-| 3-4 | All three architectural figures, arrow endpoints, color contrast, metadata paths and corrected HDFI extended-test label |
-| 5-7 | All Table II citations link to references on pages 15-16. Table III distinguishes score drops from overhead. Checked architectural descriptions. |
-| 8-9 | Tables IV-VII, legend, equation, simulator columns, timing signs and both panels of Table VII |
+| 1-3 | Title, author footnote, single-paragraph abstract, Table I and method |
+| 4-5 | All three architectural figures, arrow endpoints, color contrast, metadata paths and corrected HDFI extended-test label |
+| 5-7 | All Table II citations link to references on pages 15-16. Table III distinguishes score drops from overhead. Checked architectural descriptions and the NA and NR legend. |
+| 8-9 | Tables IV-VII, 17-case matrix, legend, equation, simulator columns, timing signs and both panels of Table VII |
 | 10-13 | Tables VIII-XI, evidence codes, row boundaries, scenarios, and application analysis |
 | 14 | Tables XII and XIII together on one page before the conclusion |
 | 15-16 | Open questions, conclusion, tool disclosure, bibliography order, wrapping and final-column balance |
 
 ## Pass 1 - Scope, contribution and selection
 
-- [x] Revisit comments 1-6, 10 and 16. Compare nine surveys in Table I. Explain scope, exclusions and custom tests in Section II. Keep general control flow in the background and analyze key handling within roots of trust.
+- [x] Revisit comments 1-6, 10 and 16. Compare ten surveys in Table I. Explain scope, exclusions and custom tests in Section II. Keep general control flow in the background and analyze key handling within roots of trust.
 - [x] Separate 15 processor or subsystem cases from two evaluation platforms. Identify the FTR-SE host subsystem separately from the digital block tested. Keep MEMSEC outside the 17 cases.
 - [x] Treat the 12 primary benchmarks and five partial reproductions as a separate grouping by experiment. Use the same [12 attributes](EVIDENCE.md) for all 17 cases, including software, deployment constraints, source links and reproducibility limits.
 - [x] Retain five pillars and explain their relationship to architecture and the data path in Figures 1-3 (comment 9).

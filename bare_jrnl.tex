@@ -62,11 +62,11 @@ The RISC-V instruction set architecture (ISA) supports custom instructions and c
 
 \subsection{Related Work}
 \label{sec:related_surveys}
-Table~\ref{tab:related_surveys} compares nine surveys. Journal dates follow issue years. Prior work covers trusted execution environments (TEEs), input/output (I/O) protection and processor defenses. The closest RISC-V comparison, Brohet and Regazzoni~\cite{brohet2024memory}, documents source availability and published costs. Jin et al.~\cite{jin2025iasp} compare isolation within an address space. We connect each policy to the point where an unauthorized operation should stop, and compare that expectation with observations from released designs.
+Table~\ref{tab:related_surveys} compares ten surveys. Journal dates follow issue years. Brohet and Regazzoni~\cite{brohet2024memory} document source availability and costs. Jin et al.~\cite{jin2025iasp} compare isolation within an address space. Cetin and Bozkir~\cite{cetin2026landscape} compare trusted execution environments (TEEs), input/output (I/O) isolation and trusted components. Such comparisons leave a practical question open. When hardware signals a violation, does the destination still receive the data?
 
 \begin{table*}[!t]
 \centering
-\caption{Scope and Evidence in Nine Related Surveys and This Study}
+\caption{Scope and Evidence in Ten Related Surveys and This Study}
 \label{tab:related_surveys}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -82,6 +82,7 @@ Jin et al.~\cite{jin2025iasp} (2025) & Single address space & Memory safety and 
 Boubakri and Zouari~\cite{boubakri2025enclaves} (2025) & RISC-V TEEs & Enclave memory, I/O and cache defenses & Platform, software support and trusted code size & Implementation and validation classified \\
 C.~Wang et al.~\cite{wang2026accelerators} (2026) & Accelerator TEEs & Device memory and attestation & Security metadata and trusted computing base size & Source availability and driver analysis \\
 Kia et al.~\cite{kia2026embedded} (2026) & Embedded and IoT devices & Device secrets, TEEs and leakage & Reported processor, I/O and memory costs & Device feature comparison \\
+Cetin and Bozkir~\cite{cetin2026landscape} (2026) & RISC-V TEEs & Enclaves, virtual machines and I/O & Trust assumptions and benchmark overhead & Published designs compared \\
 J.~Wang et al.~\cite{wang2027sca} (2027) & Open RISC-V cores & Side-channel defenses & Reported costs and symmetry scores & Platform case studies and scoring \\ \midrule
 \textbf{This study} & 17 cases & Five pillars of sensitive data protection & Published costs plus our hardware tests and synthesis & 12 primary benchmarks and 5 partial reproductions \\
 \bottomrule
@@ -89,7 +90,7 @@ J.~Wang et al.~\cite{wang2027sca} (2027) & Open RISC-V cores & Side-channel defe
 \end{table*}
 
 \subsection{Contributions}
-We connect six stages of the data lifecycle to a concrete threat scenario for each case. We compare the expected response with what we observed in a \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite}{public verification suite}. We distinguish published measurements on field-programmable gate arrays (FPGAs) and application-specific integrated circuits (ASICs) from our Yosys counts and Synopsys Design Compiler (DC) estimates. We test five hardware changes, refine one trace analysis, compare seven build pairs under matched clock constraints and derive selection criteria for seven deployment needs, from sensor nodes to cryptographic services.
+We connect six stages of the data lifecycle to a concrete threat scenario for each case. We pair permitted and denied operations where feasible and inspect their effects in our \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite}{public verification suite}. We distinguish published measurements on field-programmable gate arrays (FPGAs) and application-specific integrated circuits (ASICs) from our Yosys counts and Synopsys Design Compiler (DC) estimates. We test five hardware changes, refine one trace analysis, compare seven build pairs under matched clock constraints and derive selection criteria for seven deployment needs, from sensor nodes to cryptographic services.
 
 %==============================================================================
 \section{Survey Scope and Evaluation Methodology}
@@ -103,7 +104,7 @@ For processor and subsystem designs we required a RISC-V target, a relevant embe
 
 FTR-SE is a RISC-V security subsystem~\cite{ftrSystem}. We tested only its digital identity block~\cite{ftrRTL}. In total, the 17 cases comprise 15 processor or subsystem designs and two evaluation platforms. A tool that reveals leakage or information flow does not by itself block disclosure. For programmable mechanisms, relevance to a gateway or controller is an application judgment, not evidence that a battery-powered device meets its budget.
 
-We chose contrasting observation points. For example, a core permission check and a peripheral filter can both protect the same buffer, but each sees different requesters. We kept both cases and recorded the interface visible to the test. Where a platform hosts more than one experiment, we attribute each result to the tested block. The cost of an OpenTitan processor configuration, for example, cannot quantify its key manager.
+Tain et al.~\cite{tain2025verification} survey processor verification methods. We choose the observation point from the threat. A core check and a bus filter may protect the same buffer but see different requesters. We also attribute costs to the tested block. Ibex costs exclude the OpenTitan key manager.
 
 We report 12 primary benchmarks and five narrower reproductions separately. The latter cover selected cores or extracted blocks (Table~\ref{tab:partial_reproductions}). These groups describe test scope. Neither implies full reproduction or successful enforcement.
 
@@ -356,6 +357,10 @@ DonkyLib reserves a 64~KiB exception stack per thread and a separate stack for e
 \textbf{Caliptra}~\cite{caliptrahwspec} & Caliptra RTL (R) & NA & NR & NR & NR & Key slots (R) \\
 \textbf{FTR-SE}~\cite{ftrRTL} & FTR-SE RTL (R) & NA & NR & NR & NR & PUF response (R) \\ \bottomrule
 \end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+\textbf{NA} = not applicable to this comparison. \textbf{NR} = insufficient evidence to report a value for the stated scope. Neither denotes zero.
+\end{minipage}
 \end{table*}
 
 \section{Tracking Data and Checking Its Origin}
@@ -410,42 +415,50 @@ We examine FTR-SE as a source of device identity~\cite{mohammad2021ftrse,ftrRTL}
 %==============================================================================
 \begin{table*}[!t]
 \centering
- \caption{Threat Coverage and Analysis Capabilities of the 12 Primary Benchmarks}
+\caption{Defensive Threat Coverage Matrix Across Surveyed Open-Source RISC-V Hardware Architectures}
 \label{tab:threat_coverage}
 \fontsize{8.5}{10}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.10}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l*{9}{c}@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
 \toprule
-Design & Spatial & Temporal & Domain & DMA & Bus & Cache/ & Power & Fault & Key \\
- & bounds & safety & isolation & access & snooping & timing & leakage & injection & use \\ \midrule
-\textbf{CHERIoT}~\cite{amar2023cheriot} & D & C & D & -- & -- & -- & -- & -- & -- \\
-\textbf{Donky}~\cite{schilling2020donky} & -- & -- & D & -- & -- & -- & -- & -- & -- \\
-\textbf{Servas!}~\cite{steinegger2021servas} & -- & -- & D & -- & D & -- & -- & -- & -- \\
-\textbf{Protego}~\cite{wistoff2023protego} & -- & -- & -- & D & -- & -- & -- & -- & -- \\
-\textbf{D-RI5CY}~\cite{palmiero2018design} & C & -- & -- & -- & -- & -- & -- & -- & -- \\
-\textbf{OpenTitan}~\cite{otkeymgr,ciani2025unleashing} & -- & -- & -- & -- & -- & -- & -- & C & D \\
-\textbf{CellIFT}~\cite{solt2022cellift} & A & -- & A & -- & -- & A & -- & -- & -- \\
-\textbf{JARVIS}~\cite{zoniJarvis2025} & -- & -- & -- & -- & -- & -- & C & -- & -- \\
-\textbf{SPEAR-V}~\cite{schrammel2023spear} & -- & -- & D & -- & -- & C & -- & -- & -- \\
-\textbf{Cheshire}~\cite{cheshire2023pulp} & -- & -- & C & -- & -- & -- & -- & -- & -- \\
-\textbf{Caliptra}~\cite{caliptrahwspec} & -- & -- & -- & -- & -- & -- & -- & -- & D \\
-\textbf{FTR-SE}~\cite{ftrRTL} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\ \bottomrule
+Design & Spatial & Temporal & Domain & Data & DMA & Bus & Cache/ & Power & Fault & Key \\
+ & bounds & safety & isolation & flow & access & snooping & timing & leakage & injection & use \\ \midrule
+\textbf{CHERIoT}~\cite{amar2023cheriot} & $\bullet$ & $\bullet^{\mathrm{c}}$ & $\bullet$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{Donky}~\cite{schilling2020donky} & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{Servas!}~\cite{steinegger2021servas} & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{Protego}~\cite{wistoff2023protego} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{D-RI5CY}~\cite{palmiero2018design} & $\bullet^{\mathrm{c}}$ & $\circ$ & $\circ$ & $\bullet^{\mathrm{c}}$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{OpenTitan}~\cite{otkeymgr,ciani2025unleashing} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\bullet^{\mathrm{c}}$ & $\bullet$ \\
+\textbf{CellIFT}~\cite{solt2022cellift} & $\bullet^{\mathrm{a}}$ & $\circ$ & $\bullet^{\mathrm{a}}$ & $\bullet^{\mathrm{a}}$ & $\circ$ & $\circ$ & $\bullet^{\mathrm{a}}$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{JARVIS}~\cite{zoniJarvis2025} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\bullet^{\mathrm{c}}$ & $\circ$ & $\circ$ \\
+\textbf{SPEAR-V}~\cite{schrammel2023spear} & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & $\circ$ & $\bullet^{\mathrm{c}}$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{Cheshire}~\cite{cheshire2023pulp} & $\circ$ & $\circ$ & $\bullet^{\mathrm{c}}$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{Caliptra}~\cite{caliptrahwspec} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\bullet$ \\
+\textbf{FTR-SE}~\cite{ftrRTL} & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\midrule
+\textbf{HDFI}~\cite{song2016hdfi} & $\circ$ & $\circ$ & $\bullet^{\mathrm{c}}$ & $\bullet^{\mathrm{c}}$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{CHERI-Crypt}~\cite{jackson2025chericrypt} & $\bullet$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{DASICS}~\cite{jin2025dasics} & $\bullet$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{RVDFI}~\cite{feng2022rvdfi} & $\circ$ & $\circ$ & $\circ$ & $\bullet^{\mathrm{c}}$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\
+\textbf{Raft}~\cite{wang2023raft} & $\circ$ & $\circ$ & $\circ$ & $\bullet^{\mathrm{c}}$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ & $\circ$ \\ \bottomrule
 \end{tabular*}
-\begin{flushleft}
-\footnotesize D = direct check on the specified path. C = conditional on policy, runtime support or auxiliary mitigation. A = analysis only. -- = no protection credited here, including unestablished claims. FTR-SE addresses identity, outside these columns.
-\end{flushleft}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+$\bullet$ direct hardware protection. $\bullet^{\mathrm{c}}$ conditional on policy, software or mitigation. $\bullet^{\mathrm{a}}$ analysis only. $\circ$ no coverage credited here. Data flow includes tag and writer checks. The last five rows are partial reproductions. FTR-SE provides device identity, outside these columns.
+\end{minipage}
+
 \end{table*}
 
 \section{Comparative Analysis and Design Trade-offs}
 \label{sec:comparative_analysis}
 %==============================================================================
 
-A small area increase can hide a large software cost. Donky adds few FPGA resources but allocates a separate exception stack per thread~\cite{schilling2020donky}. Conversely, hardening a processor does not cover every data path. The following comparisons separate storage, execution time and the scope of the check.
+A small area increase can hide a large software cost. Donky adds few FPGA resources but allocates a separate exception stack per thread~\cite{schilling2020donky}.
 
 \subsection{Published PPA Results}
-Table~\ref{tab:ppa_comparison} gives published results unless marked R for a repository observation. The reported percentages use each study's own baseline. For example, Servas! compares FPGA utilization with CVA6 but runtime with MEMSEC. CHERIoT's $2.28\times$ area ratio includes the background revoker, whereas its CoreMark figures distinguish capability and load-filter configurations. Our synthesis results appear separately in Table~\ref{tab:synth_comparison}.
+Table~\ref{tab:ppa_comparison} gives published results unless marked R for a repository observation. Servas! compares FPGA utilization with CVA6 but runtime with MEMSEC. CHERIoT's $2.28\times$ area ratio includes the background revoker, whereas its CoreMark figures distinguish capability and load-filter configurations. Our synthesis results appear separately in Table~\ref{tab:synth_comparison}.
 
 \subsection{Threat Defense Coverage Synthesis}
-Table~\ref{tab:threat_coverage} classifies design goals, not test verdicts. We credit conditional coverage only on a path where policy or runtime support can address the threat. CellIFT can expose dependencies under chosen stimuli. It cannot establish a runtime defense. The OpenTitan fault entry covers integrity alerts. Physical glitch resistance remains untested.
+Table~\ref{tab:threat_coverage} describes intended coverage. Table~\ref{tab:scenarios} reports observed effects. HDFI relies on checked loads, yet a flag did not stop writeback in the released core. CellIFT analyzes dependencies. OpenTitan's fault entry covers alerts. Physical glitch resistance remains untested.
 
 \begin{table*}[!t]
 \centering
@@ -470,26 +483,6 @@ Table~\ref{tab:threat_coverage} classifies design goals, not test verdicts. We c
 \end{tabular}
 \end{table*}
 
-\subsection{Architectural Trade-Off Analysis}
-\subsubsection{Selective and region-based protection}
-A library may need one field of a sensor record. DASICS can grant a bounded range. Donky requires separate pages to isolate fields with different permissions~\cite{jin2025dasics,schilling2020donky}. HDFI can select individual words but requires software to identify the relevant stores and loads.
-
-\subsubsection{Protection granularity}
-CHERIoT checks objects, while SPEAR-V makes one ownership decision per page. A peripheral filter must also check burst boundaries. Protego describes NA4 support~\cite{wistoff2023protego}, but the evaluated AXI release requires at least 4~KiB.
-
-\subsubsection{Metadata storage}
-A region policy consumes entries as the number of independently protected ranges grows. Per-word metadata scales with covered memory even if few values are sensitive. CHERIoT-Ibex stores one validity bit per 32-bit word, about $3.1\%$ of the data bits, excluding the effect of wider pointers~\cite{amar2023cheriot}. D-RI5CY uses one taint bit per data byte ($12.5\%$)~\cite{palmiero2018design}. Recording writer identities conveys more information. For complete DFI, the RVDFI authors report $50\%$ overhead at four-byte alignment and $25\%$ at eight-byte alignment~\cite{feng2022rvdfi}. These storage ratios exclude the logic that maintains the metadata.
-
-\subsubsection{Security coverage}
-Servas! covers external memory traffic. CHERI-Crypt ties encryption to capabilities but excludes full memory replay~\cite{steinegger2021servas,jackson2025chericrypt}. Neither provides evidence here about power leakage. Our JARVIS tests collected no traces.
-
-\subsubsection{Hardware and software complexity}
-Hardware checks depend on software policy. RVDFI needs valid writer sets and Raft needs correct source and sink instrumentation. Our tests bypass those compiler decisions. CellIFT instead incurs instrumentation costs during verification, where coverage depends on labels and stimuli.
-
-\subsubsection{Area, performance and power}
-D-RI5CY's authors report parallel tag processing without added instruction latency~\cite{palmiero2018design}. In our paired core builds, mapped area increased by $3.18\%$ and estimated power by $4.97\%$ (Tables~\ref{tab:synth_comparison} and~\ref{tab:power_energy}). These costs exclude the data tag RAM. The generic Yosys count is provisional because the final check found a logic loop in the jump-target tag. We summed dynamic and leakage power before rounding. The 50~MHz constraint is ours. In Cheshire the archived eight-entry build missed the 200~MHz target by 0.04~ns. We corrected SRAM port widths in Yosys only. The earlier mapped area, timing and power results remain provisional and cannot establish the cost of adding PMP.
-
-%==============================================================================
 \begin{table*}[p]
 \centering
 \caption{Published or Repository Figures Compared with Our Yosys Counts and SAED 14 nm Synthesis Estimates}
@@ -513,15 +506,6 @@ D-RI5CY's authors report parallel tag processing without added instruction laten
 \end{tabular}
 \end{table*}
 
-\section{Hardware Experiments and Limits}
-\label{sec:replication_study}
-%==============================================================================
-
-We used Synopsys VCS T-2022.06-SP2 and Verilator 5.055. The \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/9accf03/benchmarks_1to1/README.md}{archived suite} records the hardware configurations and test scripts. Revised Verilator tests differ from the original VCS tests. For synthesis we used Yosys 0.71+211 and DC O-2018.06-SP5-3 with SAED 14~nm regular-threshold cells. We used the area of a two-input NAND gate ($A_{\text{ND2\_1}}=0.3108~\mu\mathrm{m}^2$) as the reference.
-\begin{equation}
-\text{kGE} = \frac{\text{Total Cell Area}~(\mu\text{m}^2)}{A_{\text{ND2\_1}}~(\mu\text{m}^2) \times 1000}.
-\label{eq:kge_formula}
-\end{equation}
 \begin{table*}[p]
 \centering
 \caption{Five Partial Reproductions (A) and Six Paired Verilator Experiments Across Both Groups (B)}
@@ -597,6 +581,39 @@ FTR-SE~\cite{mohammad2021ftrse} & A PUF can supply device identity\textsuperscri
 \end{tabular}
 
 \end{table*}
+
+\subsection{Architectural Trade-Off Analysis}
+\subsubsection{Selective and region-based protection}
+A library may need one field of a sensor record. DASICS can grant a bounded range. Donky requires separate pages to isolate fields with different permissions~\cite{jin2025dasics,schilling2020donky}. HDFI can select individual words but requires software to identify the relevant stores and loads.
+
+\subsubsection{Protection granularity}
+CHERIoT checks objects, while SPEAR-V makes one ownership decision per page. A peripheral filter must also check burst boundaries. Protego describes NA4 support~\cite{wistoff2023protego}, but the evaluated AXI release requires at least 4~KiB.
+
+\subsubsection{Metadata storage}
+A region policy consumes entries as the number of independently protected ranges grows. Per-word metadata scales with covered memory even if few values are sensitive. CHERIoT-Ibex stores one validity bit per 32-bit word, about $3.1\%$ of the data bits, excluding the effect of wider pointers~\cite{amar2023cheriot}. D-RI5CY uses one taint bit per data byte ($12.5\%$)~\cite{palmiero2018design}. Recording writer identities conveys more information. For complete DFI, the RVDFI authors report $50\%$ overhead at four-byte alignment and $25\%$ at eight-byte alignment~\cite{feng2022rvdfi}. These storage ratios exclude the logic that maintains the metadata.
+
+\subsubsection{Security coverage}
+PACE~\cite{mishra2026pace} places selective encryption below the last-level cache, so its cost depends on how often requests reach memory. Servas! covers external memory traffic. CHERI-Crypt ties encryption to capabilities but excludes full memory replay~\cite{steinegger2021servas,jackson2025chericrypt}. Neither provides evidence here about power leakage. Our JARVIS tests collected no traces.
+
+\subsubsection{Hardware and software complexity}
+Hardware checks depend on software policy. RVDFI needs valid writer sets and Raft needs correct source and sink instrumentation. Our tests bypass those compiler decisions. CellIFT instead incurs instrumentation costs during verification, where coverage depends on labels and stimuli.
+
+\subsubsection{Area, performance and power}
+D-RI5CY's authors report parallel tag processing without added instruction latency~\cite{palmiero2018design}. In our paired core builds, mapped area increased by $3.18\%$ and estimated power by $4.97\%$ (Tables~\ref{tab:synth_comparison} and~\ref{tab:power_energy}). These costs exclude the data tag RAM. The generic Yosys count is provisional because the final check found a logic loop in the jump-target tag. We summed dynamic and leakage power before rounding. The 50~MHz constraint is ours. In Cheshire the archived eight-entry build missed the 200~MHz target by 0.04~ns. We corrected SRAM port widths in Yosys only. The earlier mapped area, timing and power results remain provisional and cannot establish the cost of adding PMP.
+
+%==============================================================================
+
+\section{Hardware Experiments and Limits}
+\label{sec:replication_study}
+%==============================================================================
+
+We used Synopsys VCS T-2022.06-SP2 and Verilator 5.055. The \href{https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/9accf03/benchmarks_1to1/README.md}{archived suite} records the hardware configurations and test scripts. Revised Verilator tests differ from the original VCS tests. For synthesis we used Yosys 0.71+211 and DC O-2018.06-SP5-3 with SAED 14~nm regular-threshold cells. We used the area of a two-input NAND gate ($A_{\text{ND2\_1}}=0.3108~\mu\mathrm{m}^2$) as the reference.
+\begin{equation}
+\text{kGE} = \frac{\text{Total Cell Area}~(\mu\text{m}^2)}{A_{\text{ND2\_1}}~(\mu\text{m}^2) \times 1000}.
+\label{eq:kge_formula}
+\end{equation}
+
+
 \subsection{Primary benchmarks}
 Tables~\ref{tab:sim_parity} and~\ref{tab:synth_comparison} report local test groups and synthesis boundaries. Counts cannot rank designs. Yosys counts depend on the synthesis stage. DC maps logic to a specific cell library. Macros treated as black boxes contribute no internal cell area. The Cheshire and Donky mappings exclude SRAM. A negative slack indicates a missed constraint. Even zero reported slack at synthesis does not establish timing after placement and routing.
 
@@ -607,8 +624,6 @@ Table~\ref{tab:partial_reproductions}, panel B, pairs each baseline with our exp
 We replayed CellIFT from reset for every alternative assignment to at most eight marked input bits. Comparing corresponding store addresses and payloads requires aligned traces. The ten conservative native address masks remain a precision limitation.
 
 The Servas! tests checked data-side tweaks. They did not test instruction fetch or the memory engine. The D-RI5CY memory model always accepted requests, so the tests leave behavior under backpressure open.
-
-
 
 \begin{table*}[!t]
 \centering
@@ -658,8 +673,6 @@ Our CHERI-Crypt experiment held the program and memory interface fixed across in
 The standalone DASICS checker allowed an operation if either overlapping entry permitted it. All 2,496 extra checks passed, but driving the checker directly bypasses revocation on return. Its 8.89~kGE mapping excludes the pipeline. The longest input-to-output path took 3.43~ns under a 20~ns delay constraint.
 
 The RVDFI buffer invalidated entries 1 through 63 but omitted entry 0. These checks measure pruning. They do not verify writer authorization. We tested one Raft taint bit per register. We compared all 32 bits after each update, including overlapping operands. The experiment omits memory tags, sink enforcement and application instrumentation. The RVDFI buffer mapped to 34.702~kGE and the wrapped Raft update logic to 0.344~kGE. These values cannot rank full systems.
-
-
 
 \subsection{Replay and timing limits}
 In a GHDL test of MEMSEC~\cite{werner2017memsec}, restoring an older external image triggered an internal error on the last beat. All eight responses indicated success, but no word matched the old plaintext. Startup assertions and an unverified error-response assumption leave replay protection unresolved.
@@ -831,7 +844,7 @@ Cheshire reports interface energy per byte~\cite{cheshire2023pulp}. To estimate 
 Start with a specific asset and an operation that must be denied. Identify every agent that can reach the asset, including peripherals and privileged software. Table~\ref{tab:selection} maps seven application needs to candidate mechanisms and a check to perform before deployment. The checks are recommendations. Table~\ref{tab:scenarios} records which behaviors we actually observed.
 
 \subsection{Worked example: sharing a sensor record}
-For a sensor gateway, check the entire transfer from a peripheral to a library. Bind the DMA request to the assigned buffer, drain outstanding transfers before reuse and restrict the library's view of adjacent records. Measure energy per delivered record with the same traffic and deadlines in both builds. Test an allowed transfer alongside each denial and inspect the destination.
+SensorGuard-RV~\cite{noori2026sensor} authenticates a sample and checks freshness before register delivery. A gateway that shares a buffer must protect the path from peripheral to library. Bind the DMA request to the assigned buffer, drain outstanding transfers before reuse and restrict the library's view of adjacent records. Measure energy per delivered record with the same traffic and deadlines in both builds. Test an allowed transfer alongside each denial and inspect the destination.
 
 For example, a 64-byte record in an otherwise shared 4~KiB page occupies just $1/64$ of that page. With a 4~KiB filter window, the other 4,032 bytes remain inside the window. A dedicated page avoids exposing adjacent records but leaves that space unavailable to unrelated clients. Alternatively, a trusted driver can copy the record into a private buffer and grant the library narrower bounds. The copy costs time and creates another copy to clear. These sizes follow from the assumed layout.
 
@@ -841,14 +854,12 @@ Consider a gateway that runs a third-party decoder. If a trusted OS can isolate 
 The decision changes if the OS itself is untrusted. A policy that the OS can rewrite cannot protect a record from that OS. The designer must identify a trusted component that owns the mappings or validates changes. If the adversary can also observe external memory, page ownership alone is insufficient. A design must protect data beyond the chip boundary and state whether it detects replay.
 
 \subsection{Evidence needed before deployment}
-On a battery-powered node, budget tag storage alongside sample buffers. Measure energy over a full wake, sample and sleep cycle, including any revocation work. For an industrial controller, test the worst delay when an interrupt coincides with a policy update and a denied burst. Reject a configuration that misses the control deadline even if its average power falls.
+On a battery-powered node, budget tag storage alongside sample buffers. Measure energy over a full wake, sample and sleep cycle, including any revocation work. Cunha et al.~\cite{cunha2026world} compare I/O protection and RISC-V World checkers, including worst-case delay. For an industrial controller, test the worst delay when an interrupt coincides with a policy update and a denied burst. Reject a configuration that misses the control deadline even if its average power falls.
 
 For a gateway key service, attempt delivery to an unauthorized engine, verify that the intended engine still works, then clear the slot and check both recipients for residual copies.
 
 \section{Open Questions}
 Two end-to-end questions remain. How long must a CHERIoT allocator quarantine memory under sustained load~\cite{amar2023cheriot}? Can a bridge preserve tags for authorized DMA while invalidating them for ordinary writes? A useful experiment would transfer a buffer between two principals, revoke access during a pending transaction and observe both memory and metadata before reuse. It would need to distinguish a request authorized before revocation from a new request made afterward.
-
-
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -866,7 +877,8 @@ The authors used Google Gemini for English copyediting~\cite{google_gemini}. Ope
 %==============================================================================
 % References
 %==============================================================================
-\IEEEtriggeratref{31}
+
+\IEEEtriggeratref{32}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 

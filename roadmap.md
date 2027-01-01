@@ -20,7 +20,7 @@ See the [submission roadmap](SUBMISSION_ROADMAP.md) for the three review passes 
   - **Verified locally.** Table X covers 51 assessments across 17 designs. Revised Tables II and IV and qualified the OpenTitan clearing entry in Table IX. Draft-mode TeX and BibTeX checks passed without PDF generation.
 - [x] **9.** Improve the existing architectural figures to illustrate sensitive data movement, metadata propagation, protection boundaries, and enforcement points wherever applicable.
   - **Verified locally.** Redrew Figures 1–3 in TikZ, separating CPU, DMA and key paths, mapping the five pillars to assets and controls, and distinguishing tag checks from writeback suppression. Inspected standalone figure previews and checked numbering, references and draft-mode TeX/BibTeX without PDF output.
-- [x] **10.** Consider including more recent and closely related surveys in Table I. Compared nine surveys and distinguished published costs, source inspection, and independent RTL evaluation. `44f5acb`
+- [x] **10.** Consider including more recent and closely related surveys in Table I. Compared ten surveys after the Stage 2 update. Distinguished published costs, source inspection and independent RTL evaluation.
 - [x] **11.** Distinguish literature-reported results from our obtained experimental results.
   - **Verified locally.** Separated published, repository, experimental and derived results. Revised Tables II, III and V–VII, documented conflicting measurements and removed an unsupported citation. Draft-mode TeX and BibTeX checks passed without PDF output.
 - [x] **12.** Conduct a security assessment of each architecture, at least through descriptive attack scenarios consistent with its threat model. Where feasible, complement this assessment with RTL experiments demonstrating successful protection against unauthorized operations.
@@ -42,7 +42,7 @@ See the [submission roadmap](SUBMISSION_ROADMAP.md) for the three review passes 
 Reviewed the Comment 18 revision against all 18 requests using published revision `abced73` as the baseline.
 
 - **1 through 6 and 16.** Checked the title, technical survey scope, custom verification option, selection of 12 primary designs and five partial reproductions, supporting MEMSEC experiment, five pillars, compiler assistance and limits on CFI and root-of-trust coverage.
-- **7 through 12.** Checked lifecycle, trust and scenario coverage for all 17 designs, three architectural figures, nine related surveys, evidence attribution and the three additional RTL observations.
+- **7 through 12.** Checked lifecycle, trust and scenario coverage for all 17 designs, three architectural figures, ten related surveys, evidence attribution and the three additional RTL observations.
 - **13 through 15.** Checked power and energy coverage, six trade-off dimensions and guidance for seven application needs.
 - **17 and 18.** Tables II through VI retain unscaled type. Draft-mode TeX and BibTeX passed with all 13 tables numbered, no unresolved references and no overfull boxes. No PDF was generated.
 

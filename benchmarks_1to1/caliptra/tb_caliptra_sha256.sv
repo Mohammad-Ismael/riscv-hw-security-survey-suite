@@ -1,4 +1,6 @@
 module tb_caliptra_sha256;
+  timeunit 1ns;
+  timeprecision 1ps;
   import sha256_params_pkg::*;
   import sha256_reg_pkg::*;
 
@@ -69,6 +71,14 @@ module tb_caliptra_sha256;
 
   initial clk = 1'b0;
   always #2.5 clk = ~clk; // 200 MHz (5.0 ns)
+  initial begin
+    realtime start_ns;
+    @(posedge clk);
+    start_ns = $realtime;
+    @(posedge clk);
+    if ($realtime - start_ns != 5.0) $fatal(1,"Expected 5 ns clock");
+    $display("[CLOCK] period=5 ns");
+  end
 
   task automatic ahb_write(input logic [31:0] addr, input logic [31:0] data);
     @(posedge clk);
@@ -171,7 +181,7 @@ module tb_caliptra_sha256;
     // ------------------------------------------------------------------
     // TEST 3: Full Caliptra sha256_ctrl AHB-Lite RoT Subsystem
     // ------------------------------------------------------------------
-    $display("[TEST] 3. Caliptra sha256_ctrl AHB-Lite NAME0/1 + NIST 'abc' + ZEROIZE");
+    $display("[TEST] 3. Caliptra sha256_ctrl AHB-Lite NAME0 + NIST 'abc' + ZEROIZE");
     ahb_read(32'h0000_0000, rdata);
     $display("[OBSERVED] SHA256_NAME0=0x%08x (expected 0x%08x)", rdata, SHA256_CORE_NAME0);
     if (rdata !== SHA256_CORE_NAME0) errors++;

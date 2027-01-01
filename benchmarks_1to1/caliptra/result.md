@@ -5,6 +5,10 @@
 
 ---
 
+[Linux instructions](LINUX.md) / [New observations](linux-observations.txt) / [Checker](verify.py)
+
+The source is the [hardware specification](https://github.com/chipsalliance/caliptra-rtl/blob/39751d4d724f86aab9af0b4862348659121c920d/docs/CaliptraHardwareSpecification.md) and pinned RTL. The measured counts and timings are survey results. The SHA bench now declares a 1 ns time unit and verifies a 5 ns clock. Earlier cycle counts alone did not establish this period.
+
 ## 1. Upstream RTL scope
 
 | Attribute | Caliptra hardware specification and RTL |
@@ -12,7 +16,7 @@
 | **Target Design** | Caliptra `sha256_ctrl` AHB-Lite RoT accelerator built around SecWorks `sha256_core` |
 | **Bus & Security Features** | 32-bit AMBA AHB-Lite slave (`ahb_slv_sif`), PeakRDL CSR bank (`NAME`, `VERSION`, `CTRL`, `STATUS`, `BLOCK[0..15]`, `DIGEST[0..7]`), hardware `ZEROIZE` scrub (`CTRL[3]` / `debugUnlock_or_scan_mode_switch`), `error_intr` / `notif_intr` |
 | **Functional Behavior** | 64-round SHA-256/224 compression with `READY`/`VALID` status polling |
-| **Published Verification** | UVM / directed SystemVerilog tests in `src/sha256/tb/` (`NIST FIPS 180-4` vectors + `ZEROIZE` clearing) |
+| **Published Verification** | Directed SystemVerilog tests in `src/sha256/tb/` (`NIST FIPS 180-4` vectors + `ZEROIZE` clearing) |
 
 ---
 
@@ -22,9 +26,9 @@ Our testbench targets both the raw `sha256_core` engine and the full AHB-Lite `s
 
 | Test ID | Test / Mechanism Name | Upstream Provenance | Scope & Expected Behavior |
 |---|---|---|---|
-| **T1** | `sha256_core` NIST FIPS 180-4 `"abc"` Vector | [`chipsalliance/caliptra-rtl/src/sha256/rtl/sha256_core.v`](https://github.com/chipsalliance/caliptra-rtl/blob/main/src/sha256/rtl/sha256_core.v) | Compressing padded `"abc"` block (`0x61626380...0018`) produces `0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad` in `66` cycles. |
-| **T2** | `sha256_core` Hardware `zeroize` Scrub | [`chipsalliance/caliptra-rtl/src/sha256/rtl/sha256_core.v`](https://github.com/chipsalliance/caliptra-rtl/blob/main/src/sha256/rtl/sha256_core.v) | Asserting `zeroize` clears the 256-bit `digest` register to `0x0` and returns `ready = 1`. |
-| **T3** | `sha256_ctrl` AHB-Lite `NAME0` + NIST `"abc"` + `ZEROIZE` | [`chipsalliance/caliptra-rtl/src/sha256/rtl/sha256_ctrl.sv`](https://github.com/chipsalliance/caliptra-rtl/blob/main/src/sha256/rtl/sha256_ctrl.sv) | AHB-Lite reads `SHA256_NAME0 = 0x61327368`, writes `BLOCK[0..15]`, triggers `CTRL = 0x5`, polls `STATUS` (`23` polls) for matching NIST digest, and clears `DIGEST0 = 0x0` via `CTRL = 0x8` (`ZEROIZE`). |
+| **T1** | `sha256_core` NIST FIPS 180-4 `"abc"` Vector | [`chipsalliance/caliptra-rtl/src/sha256/rtl/sha256_core.v`](https://github.com/chipsalliance/caliptra-rtl/blob/39751d4d724f86aab9af0b4862348659121c920d/src/sha256/rtl/sha256_core.v) | Compressing padded `"abc"` block (`0x61626380...0018`) produces `0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad` in `66` cycles. |
+| **T2** | `sha256_core` Hardware `zeroize` Scrub | [`chipsalliance/caliptra-rtl/src/sha256/rtl/sha256_core.v`](https://github.com/chipsalliance/caliptra-rtl/blob/39751d4d724f86aab9af0b4862348659121c920d/src/sha256/rtl/sha256_core.v) | Asserting `zeroize` clears the 256-bit `digest` register to `0x0` and returns `ready = 1`. |
+| **T3** | `sha256_ctrl` AHB-Lite `NAME0` + NIST `"abc"` + `ZEROIZE` | [`chipsalliance/caliptra-rtl/src/sha256/rtl/sha256_ctrl.sv`](https://github.com/chipsalliance/caliptra-rtl/blob/39751d4d724f86aab9af0b4862348659121c920d/src/sha256/rtl/sha256_ctrl.sv) | AHB-Lite reads `SHA256_NAME0 = 0x61327368`, writes `BLOCK[0..15]`, triggers `CTRL = 0x5`, polls `STATUS` (`23` polls) for matching NIST digest, and clears the digest (original check sampled only DIGEST0) via `CTRL = 0x8` (`ZEROIZE`). |
 
 ---
 
@@ -33,7 +37,7 @@ Our testbench targets both the raw `sha256_core` engine and the full AHB-Lite `s
 | Attribute | Our Simulation & Synthesis Setup (`BZU_Account`) |
 |---|---|
 | **HDL Simulators** | **Our Synopsys VCS** `T-2022.06-SP2` (`-full64 -sverilog`) and **Our Verilator** `5.055 devel` (`--binary --timing`) |
-| **Testbench** | Our identical SystemVerilog testbench [`tb_caliptra_sha256.sv`](tb_caliptra_sha256.sv) compiled from upstream `sha256_ctrl.vf` (`caliptra_prim_generic`) |
+| **Testbench** | Shared SystemVerilog testbench [`tb_caliptra_sha256.sv`](tb_caliptra_sha256.sv) compiled from upstream `sha256_ctrl.vf` (`caliptra_prim_generic`) |
 | **RTL Synthesis & Timing** | **Yosys** `0.71+211` (`read_slang`) and **Synopsys Design Compiler** `O-2018.06-SP5-3` (`compile_ultra`) |
 | **Target Technology / PDK** | **SAED 14 nm RVT** (`saed14rvt_base_tt0p8v25c.db`, `0.8 V`, `25 C`, `ND2_1` = `0.3108 um^2`) @ **200 MHz** (`5.0 ns` period, `1.5 ns` I/O delay) |
 | **Baseline Reference** | Standalone SecWorks `sha256_core` synthesized under identical SAED 14 nm RVT @ 200 MHz constraints vs. full `sha256_ctrl` |
@@ -42,7 +46,7 @@ Our testbench targets both the raw `sha256_core` engine and the full AHB-Lite `s
 
 ## 4. Archived SHA checks (VCS and Verilator)
 
-Both **Our Synopsys VCS** and **Our Verilator** executed [`tb_caliptra_sha256.sv`](tb_caliptra_sha256.sv) (`1.1525 us` VCS sim time, `120` modules in Verilator):
+Both archived simulators ran an earlier version of [`tb_caliptra_sha256.sv`](tb_caliptra_sha256.sv) (`1.1525 us` VCS sim time, `120` modules in Verilator):
 
 | Test ID | Benchmark / Scenario | Test expectation | Observed Result (**Our Synopsys VCS**) | Observed Result (**Our Verilator**) | Verdict | Simulator agreement |
 |---|---|---|---|---|---|---|
@@ -57,7 +61,7 @@ Both **Our Synopsys VCS** and **Our Verilator** executed [`tb_caliptra_sha256.sv
 Use Caliptra RTL revision `39751d4d724f86aab9af0b4862348659121c920d` in `repositories/caliptra/repo`. Run these commands from this benchmark directory with Verilator on PATH. The archived simulator comparison above predates these additions.
 
 - `bash verilator/run_verilator.sh` checks 66 cycles and 23 polls for this harness, AHB responses, cleared core digest with ready high and valid low, and all eight controller words after ZEROIZE. [SHA transcript](sha.txt)
-- `bash keyvault/run_verilator.sh` checks slot 3 under nine single-client masks across nine readers and 16 words (144 allowed and 1,152 denied responses). Direct RTL inspection confirms that an unlocked clear resets data and destinations. After refill the update window temporarily denies reads. The use lock blocks reads, writes and clearing. Only this slot was tested. [Vault transcript](vault.txt)
+- `bash keyvault/run_verilator.sh` checks slot 3 under nine one-hot masks across nine read indices and 16 words (144 allowed and 1,152 denied responses). Direct RTL inspection confirms that an unlocked clear resets data and destinations. After refill the update window temporarily denies reads. The use lock blocks reads, writes and clearing. Only this slot was tested. The [top level](https://github.com/chipsalliance/caliptra-rtl/blob/39751d4d724f86aab9af0b4862348659121c920d/src/integration/rtl/caliptra_top.sv#L1338-L1339) ties off reserved index 7. The bench drives it directly at the module boundary. The counts include this index. [Vault transcript](vault.txt)
 - [Original Key Vault evidence](keyvault/archive/) includes the historical scripts, file list and matching simulator observations extracted from result.log and ver.log. The extended runner remaps the original checkout path.
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
@@ -83,7 +87,7 @@ The controller includes the SHA core. The area and power differences measure the
 
 ## 6. Issues We Faced
 
-1. **Presto `O-2018.06` Frontend Adaptation:** `caliptra_prim_util_pkg.sv` contains SV-2012 non-constant `$clog2` expressions unsupported by Design Compiler `O-2018.06-SP5-3` Presto (`VER-720`). `run_dc.sh` lowers both `sha256_core` and `sha256_ctrl` via `yosys -m slang` to clean Verilog before `compile_ultra` without altering RTL behavior.
+1. **Presto `O-2018.06` Frontend Adaptation:** `caliptra_prim_util_pkg.sv` contains SV-2012 non-constant `$clog2` expressions unsupported by Design Compiler `O-2018.06-SP5-3` Presto (`VER-720`). `run_dc.sh` lowers both `sha256_core` and `sha256_ctrl` via `yosys -m slang` to clean Verilog before `compile_ultra`. Equivalence was not independently verified.
 
 ---
 

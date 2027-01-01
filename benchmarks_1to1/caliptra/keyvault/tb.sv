@@ -1,4 +1,7 @@
 module tb;
+timeunit 1ns;
+timeprecision 1ps;
+int allowed, denied;
 import kv_defines_pkg::*;
 import caliptra_prim_mubi_pkg::*;
 logic clk=0, rst=0, pw=0,wr=0,fw=0;
@@ -48,10 +51,13 @@ task automatic check_slot(input int permitted, input bit cleared);
     #1;
     if(dut.kv_reg_hwif_out.KEY_ENTRY[3][i].data.value !==
        (cleared ? 0 : 32'ha55a1234+i)) $fatal(1,"storage %d",i);
-    for(int j=0;j<KV_NUM_READ;j++)
+    for(int j=0;j<KV_NUM_READ;j++) begin
       if(ro[j].error!==(j!=permitted) ||
          ro[j].read_data!==(j==permitted ? 32'ha55a1234+i : 0))
         $fatal(1,"permission client=%d word=%d allowed=%d",j,i,permitted);
+      if (ro[j].error) denied++;
+      else allowed++;
+    end
   end
 endtask
 
@@ -64,8 +70,11 @@ initial begin
     fill(c);
     check_slot(c,0);
   end
-  $display("PASS slot 3: %0d one-hot destinations x %0d clients x %0d words",
+  if (allowed!=144 || denied!=1152 || KV_DEST_IDX_RSVD0!=7)
+    $fatal(1,"Unexpected permission sweep or reserved index");
+  $display("PASS slot 3: %0d one-hot masks x %0d read indices x %0d words",
            KV_NUM_READ,KV_NUM_READ,KV_NUM_DWORDS);
+  $display("PASS sweep: allowed=%0d denied=%0d reserved_index=%0d",allowed,denied,KV_DEST_IDX_RSVD0);
   control(4);
   check_slot(-1,1);
   if(dut.kv_reg_hwif_out.KEY_CTRL[3].dest_valid.value!=='0)

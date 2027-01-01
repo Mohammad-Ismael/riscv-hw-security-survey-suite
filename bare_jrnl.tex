@@ -400,7 +400,7 @@ A hardware root of trust (RoT) can restrict the destination of a key. A throughp
 OpenTitan can route a derived key to an Advanced Encryption Standard (AES) engine without a software copy~\cite{otkeymgr}. The hash-based message authentication code (HMAC) procedure in~\cite{ciani2025unleashing} includes loading a key. The Ibex hardening comparison and the key manager experiment cover different hardware. In Ibex, a comparator mismatch raised an alert. All 64 denied PMP accesses trapped without target requests and all 64 neighboring controls succeeded. The bus error-correcting code (ECC) check raised alerts for all 39 single-bit and 741 double-bit corruptions of one response. The tested Ibex read path uses the error flags and discards the corrected data output.
 
 \subsection{Caliptra: Restricting Key Use}
-Caliptra's Key Vault associates a stored value with permitted destinations. For example, the hardware distinguishes use as an HMAC key from use as an elliptic-curve private key~\cite{caliptrahwspec}. This lets a policy constrain the operation that consumes a secret. Our test of the 256-bit Secure Hash Algorithm (SHA-256) wrapper checks the clearing of local state through \texttt{ZEROIZE}. A separate test checks Key Vault destinations (Section~\ref{sec:scenarios}). Neither test establishes erasure of every copy.
+Caliptra's Key Vault associates a stored value with permitted destinations. For example, the hardware distinguishes use as an HMAC key from use as an elliptic-curve private key~\cite{caliptrahwspec}. This lets a policy constrain the operation that consumes a secret. Our test of the 256-bit Secure Hash Algorithm (SHA-256) wrapper checks that all eight digest words clear through \texttt{ZEROIZE}. A separate test checks Key Vault destinations (Section~\ref{sec:scenarios}). Neither test establishes erasure of every copy.
 
 \subsection{FTR-SE: Device Identity and Key Material}
 We examine FTR-SE as a source of device identity~\cite{mohammad2021ftrse,ftrRTL}. The harness uses a digital scrambler for enrollment. The logged low 64 enrollment bits agreed across simulators. Decoding took 30 cycles in VCS and 286 in Verilator, with low bits \texttt{0x503} and \texttt{0x000}, respectively. Repeatability in Verilator cannot establish physical uniqueness or secrecy.
@@ -710,7 +710,7 @@ Raft~\cite{wang2023raft} & Tainted input reaches a restricted sink. & The monito
 JARVIS~\cite{zoniJarvis2025} & An observer correlates power traces with secret data. & Evaluate leakage under countermeasures. & Reset and idle only. No leakage traces. \\
 \midrule
 OpenTitan~\cite{otkeymgr} & A request lacks hardware selection or targets another slot. & No new key should be delivered to an unselected slot. & Controller output validity matched all nine checkpoints. \\
-Caliptra~\cite{caliptrahwspec} & A client reads a slot outside its destination mask. & Return zero and signal an error. & Only the enabled client received data in each of nine configurations. \\
+Caliptra~\cite{caliptrahwspec} & A client reads a slot outside its destination mask. & Return zero and signal an error. & Only the selected read port returned data for each mask. \\
 FTR-SE~\cite{ftrRTL} & An unauthorized reader requests an identity response. & A deployment requiring secrecy needs a readout policy. & In Verilator, all 256 response-word reads succeeded across eight \texttt{ARPROT} settings. SoC access controls remain untested. \\
 \bottomrule
 \end{tabular}
@@ -767,7 +767,7 @@ Table~\ref{tab:scenarios} distinguishes detection from suppression. In SPEAR-V w
 
 Three Verilator tests isolated enforcement points. Cheshire's eight-entry PMP block allowed 1,800 probes and denied 1,872 as expected. The zero-entry control allowed all 3,672. The suite divided into 2,160 boundary, permission and privilege probes and 1,512 checks of priority across all 28 entry pairs. We observed permission outputs only.
 
-Caliptra delivered each of 16 words to the selected client and rejected the other eight. Clearing an unlocked slot erased its words and mask. A use lock denied reads while preserving the stored data across a rejected write and clear request. Blocking access therefore differs from erasing the secret.
+We drove all nine Key Vault read indices, including index 7, which the integrated design reserves. For each one-hot mask, only the selected index returned the 16 words. The others returned zero and signaled an error. Clearing an unlocked slot erased its words and mask. A use lock denied reads while preserving the stored data across a rejected write and clear request. Blocking access therefore differs from erasing the secret.
 
 In OpenTitan we tested the \texttt{keymgr\_dpe} sideload controller at revision \texttt{269ce1b}. Clearing AES preserved HMAC shares. Wipe invalidated both outputs. We used fixed entropy inputs and did not inspect consumer copies.
 

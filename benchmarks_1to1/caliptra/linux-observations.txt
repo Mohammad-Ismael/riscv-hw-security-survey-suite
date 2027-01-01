@@ -1,0 +1,40 @@
+Caliptra | bash repositories/run_caliptra.sh all | Verilator 5.055 | Yosys 0.71+211
+b944d44b7bef4e7d36570d0c2b2ab4de6363f14d3d9561e1ef1b204cc9fe520d  reproduce.sh
+9dd8e5dbe93d8a4f1b83651f9a15d0363a50b8f6d8cba00aa2c4fef818f28905  verify.py
+a00f8c93a8253b497f777ec73f4ae6c6912db8507b80073d861d824cb02c2692  tb_caliptra_sha256.sv
+4bc4138efdcbf8144b2d03663614815c4cefea4fa94cce774fd7898d6aaf1046  keyvault/tb.sv
+488619d29b753a6c1f70f494caa3fe7ac57b3d685c63ac8999c4b144490a3519  keyvault/run_verilator.sh
+366fe09b8fe1136671b055c6ee7383f9030f513cfc869267c236c0bd0cd7d326  keyvault/archive/inputs.f
+3b968e53e5b8ec55107e08b799af142fc114f0ae56c5906cdf372f697a9292ce  yosys/run_yosys.sh
+83c86086199107aa7add0703099b59d70860dac7668a8d8600add224a5604633  verilator/run_verilator.sh
+2ae48436c4997d554f20477c77053bab872f96c5b82a1f52a6b6a402632c3fd3  ../../repositories/run_caliptra.sh
+
+[CLOCK] period=5 ns
+[OBSERVED] sha256_core digest_valid=1 after 66 cycles, digest=0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+[OBSERVED] Post-zeroize digest=0x0000000000000000000000000000000000000000000000000000000000000000 ready=1
+[OBSERVED] SHA256_NAME0=0x61327368 (expected 0x61327368)
+[OBSERVED] sha256_ctrl AHB digest=0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad (polls=23)
+[OBSERVED] post-ZEROIZE DIGEST0=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST1=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST2=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST3=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST4=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST5=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST6=0x00000000
+[OBSERVED] post-ZEROIZE DIGEST7=0x00000000
+[VERDICT] PASS: Caliptra sha256_core & AHB-Lite sha256_ctrl pass NIST FIPS 180-4 'abc' and hardware ZEROIZE scrub with 0 errors.
+PASS slot 3: 9 one-hot masks x 9 read indices x 16 words
+PASS sweep: allowed=144 denied=1152 reserved_index=7
+PASS unlocked clear: storage, destination mask and denied reads
+PASS refill, firmware window, use lock, blocked write and blocked clear
+=== sha256_core ===
+     1224 cells
+=== sha256_ctrl ===
+     2317 cells
+
+Checks (area, timing and power from archived reports)
+Matched zeroed words: ['0', '1', '2', '3', '4', '5', '6', '7']
+Matched vault checks: ['PASS slot 3: 9 one-hot masks x 9 read indices x 16 words', 'PASS sweep: allowed=144 denied=1152 reserved_index=7', 'PASS unlocked clear: storage, destination mask and denied reads', 'PASS refill, firmware window, use lock, blocked write and blocked clear']
+Matched core: (1224, 36, 1102, 20, 11, 3051.256805, 9.82, 6967.0, 1039.0, 0.0, 1.1907)
+Matched ctrl: (2317, 128, 1548, 31, 11, 5863.197655, 18.86, 12815.0, 2541.0, 0.0, 1.422)
+Matched RTL cells, mapped area, mapped cells, sequential cells and power changes (%): [89.3, 92.16, 83.94, 144.56, 19.43]

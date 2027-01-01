@@ -56,7 +56,7 @@ bash run_all_simulations.sh
 | 9 | **OpenTitan** | Ibex and DPE | bash run_opentitan.sh | Verilator 5.055 | [Lockstep alert, PMP, bus integrity and sideload checks](../benchmarks_1to1/opentitan/LINUX.md). No full-chip test. |
 | 10 | **PULP Cheshire** | CVA6 (RV64) | [Linux walkthrough](../benchmarks_1to1/cheshire/LINUX.md) | Verilator and Yosys | Checks isolated CPU permissions and SoC reset signals. Secure boot and peripheral isolation remain unverified. |
 | 11 | **FTR-SE** | Security Engine (RoT) | `bash run_ftr_se.sh` | **Verilator** + **Yosys** | Synthesizes `PUF_Top` + `PUF_wrapper` and executes co-simulation of the PUF/ECC key-reconstruction controller alongside POCA FSM, TRNG, and crypto RTL. |
-| 12 | **Caliptra** | RoT Core (RV32) | `bash run_caliptra.sh` | **Verilator** + **Yosys** | Synthesizes `sha256_ctrl` and executes co-simulation of NIST SHA-256 + `ZEROIZE` over AHB-Lite. |
+| 12 | **Caliptra** | SHA core, AHB controller and Key Vault | `bash run_caliptra.sh all` | Verilator and Yosys | [Linux setup](../benchmarks_1to1/caliptra/LINUX.md). Tests SHA clearing and slot 3 permissions. Counts cover SHA only. |
 
 ---
 

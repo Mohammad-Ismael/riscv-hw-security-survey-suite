@@ -42,7 +42,7 @@ The order below is the reading order. Use directory names when comparing against
 - [x] 8. [JARVIS](benchmarks_1to1/jarvis/result.md) / [Linux](benchmarks_1to1/jarvis/LINUX.md). Four modeled idle windows and structural counts only. Archived power unresolved.
 - [x] 9. [SPEAR-V](benchmarks_1to1/spearv/result.md) / [Linux](benchmarks_1to1/spearv/LINUX.md). Reproduced both counts and 57/63 passes. Six ASID 0 timeouts remain unresolved.
 - [x] 10. [Cheshire](benchmarks_1to1/cheshire/result.md) / [Linux](benchmarks_1to1/cheshire/LINUX.md). Permission and reset tests reproduced. Corrected SRAM port widths in Yosys. Historical mapping remains provisional.
-- [ ] 11. [Caliptra](benchmarks_1to1/caliptra/result.md)
+- [x] 11. [Caliptra](benchmarks_1to1/caliptra/result.md) / [Linux](benchmarks_1to1/caliptra/LINUX.md). SHA tests, slot 3 permissions and both RTL counts reproduced. Read index 7 is reserved in the integrated system.
 - [ ] 12. [FTR-SE](benchmarks_1to1/ftr_se/result.md)
 - [ ] 13. [HDFI](benchmarks_1to1/hdfi/result.md)
 - [ ] 14. [CHERI-Crypt](benchmarks_1to1/cheri-crypt/result.md)

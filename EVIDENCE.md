@@ -419,7 +419,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## Caliptra
 
-[Upstream implementation](https://github.com/chipsalliance/caliptra-rtl). Source locator - hardware specification and RTL. The measured SHA wrapper is separate from the Key Vault.
+[Upstream implementation](https://github.com/chipsalliance/caliptra-rtl/tree/39751d4d724f86aab9af0b4862348659121c920d). See [read gating](https://github.com/chipsalliance/caliptra-rtl/blob/39751d4d724f86aab9af0b4862348659121c920d/src/keyvault/rtl/kv.sv#L304-L315) and [reserved index 7](https://github.com/chipsalliance/caliptra-rtl/blob/39751d4d724f86aab9af0b4862348659121c920d/src/integration/rtl/caliptra_top.sv#L1338-L1339). The measured SHA wrapper is separate from the Key Vault.
 
 | Attribute | Evidence or deployment judgment |
 |---|---|
@@ -434,7 +434,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 | OS, compiler or trusted runtime | Firmware controls destinations and locks |
 | Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - Caliptra RTL (R) / NA / NR / NR / NR / Key slots (R). Published power or energy - NR. Our mapping - 18.86 vs. 9.82 kGE (+92.16%) / 0.00 ns @ 200 MHz. Our power scope / A (mW) / B (mW) / change - SHA core / bus controller including core / 1.1907 / 1.4220 / +19.43% |
 | IoT relevance | Embedded key service. Check lock state before clearing |
-| Reproducibility and verification | [Report and source context](benchmarks_1to1/caliptra/result.md) / [design_compiler](benchmarks_1to1/caliptra/design_compiler) / [keyvault](benchmarks_1to1/caliptra/keyvault) / [vcs](benchmarks_1to1/caliptra/vcs) / [verilator](benchmarks_1to1/caliptra/verilator) / [yosys](benchmarks_1to1/caliptra/yosys). Only the enabled client received data in each of nine configurations. |
+| Reproducibility and verification | [Report and source context](benchmarks_1to1/caliptra/result.md) / [design_compiler](benchmarks_1to1/caliptra/design_compiler) / [keyvault](benchmarks_1to1/caliptra/keyvault) / [vcs](benchmarks_1to1/caliptra/vcs) / [verilator](benchmarks_1to1/caliptra/verilator) / [yosys](benchmarks_1to1/caliptra/yosys). Only the selected read port returned data for each mask. |
 
 **Trust and limits.** Key Vault, boot firmware and hardware clients / Set destinations and locks before exposing a slot. / Vault tests cover one slot and omit physical attacks.
 

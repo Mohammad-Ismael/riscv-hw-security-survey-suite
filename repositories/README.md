@@ -70,6 +70,8 @@ DASICS [Linux walkthrough](../benchmarks_1to1/dasics/LINUX.md) covers NutShell, 
 
 RVDFI [Linux walkthrough](../benchmarks_1to1/rvdfi/LINUX.md) covers source extraction, simulation and synthesis of the pruning buffer.
 
+Raft [Linux walkthrough](../benchmarks_1to1/raft/LINUX.md) covers source extraction, simulation and synthesis of wrapped shadow register updates.
+
 ## 5. Summary of Reproducibility Findings
 
 1. **Functional Correctness Verified**: All 10 active hardware repositories synthesize, simulate, or inspect cleanly on modern Linux/WSL environments.

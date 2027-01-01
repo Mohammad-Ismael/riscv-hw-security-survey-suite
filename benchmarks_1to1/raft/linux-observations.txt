@@ -1,0 +1,41 @@
+Linux checkout 9a4f57d0a35aa6a11efd0fcf7385996d8993d974 plus local launcher and checker
+Raft 41b367f6b096e98bfcdcaab19b1f4c43b23c29ff
+SHA256 (LF)
+71c1be5f5cb6d737d3845527b36ef7b46460917f63add38158d907d263a7cf8a  reproduce.sh
+439ceb4cb3cb130bf2f6dd425c245d87818d9989ae3355c77b1c8258f5fbf5d5  verify.py
+431e7be9e99fc856dce0e8ee50a52d5291d0ac73923f3ee7ac8597ce1af6e8ae  generate.sh
+8f4e194df8d4d303608f44bf74d621661ba44a5536079d69d689f3e2e8c531b3  tb.sv
+698d65863080aa56a8ec110333025cc764ca46e331ff4b34604d5b0b879c8133  tb_extended.sv
+adf59e1fbcd2d951e4471d256c3a077114b623aa4b0294d7ee3ee02dc1285b57  yosys/run_yosys.sh
+edeceb498d323a9038d163104b3e32204ae53bce0b46133f725f2dceade56db9  verilator/run_extended.sh
+ff468e5e8b43386f0595adac7444cf2086ea6d329d36e6fee3dd8c8cb88ab228  verilator/run_verilator.sh
+
+Found and reported 0 problems.
+Found and reported 0 problems.
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+PASS 256 tag updates
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+PASS 258048 operand and tag combinations
+PASS 61 dependent propagation and clearing updates
+PASS 258109 updates, idle and reset
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+
+Archive then fresh run
+RTL SHA256 8880dc5b5005e1008274e0fcdbffda8fb396be5b1fd2d5e7cb68dcf752dae553
+Original PASS 256 tag updates
+Extended ['PASS 258048 operand and tag combinations', 'PASS 61 dependent propagation and clearing updates', 'PASS 258109 updates, idle and reset']
+Yosys complete True
+Generic cells 303
+Primitive sum 303
+Original PASS 256 tag updates
+Extended ['PASS 258048 operand and tag combinations', 'PASS 61 dependent propagation and clearing updates', 'PASS 258109 updates, idle and reset']
+Yosys complete True
+Generic cells 303
+Primitive sum 303
+Cell mix [('10', '$_ORNOT_'), ('126', '$_OR_'), ('15', '$_NOT_'), ('18', '$_NOR_'), ('2', '$_AND_'), ('32', '$_ANDNOT_'), ('32', '$_SDFFE_PP0P_'), ('6', '$_NAND_'), ('62', '$_MUX_')]
+Archived mapped cells [323.0]
+Archived area um2 and kGE (106.826399, 0.344)
+Archived worst slack ns 7.09
+Archived grouped power mW [0.015343]
+Table 6 percentage increases [34.07, 93.17, 2.31]
+Wrapped tag updates only. VCS evidence is an archived summary.

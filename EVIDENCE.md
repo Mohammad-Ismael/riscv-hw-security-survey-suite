@@ -344,7 +344,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 
 ## Raft
 
-[Upstream implementation](https://github.com/Compass-All/Raft/blob/41b367f6b096e98bfcdcaab19b1f4c43b23c29ff/rocket-chip/varanus/Komodo.scala#L309-L312). Source locator - Figure 6 and Table 6, workload and system costs.
+[Upstream implementation](https://github.com/Compass-All/Raft/blob/41b367f6b096e98bfcdcaab19b1f4c43b23c29ff/rocket-chip/varanus/Komodo.scala#L309-L312). Source locator - Section 4 for assumptions, p. 7 for 64-bit metadata, Figure 6 and Table 6 for system results, p. 13 for implicit flows. [Linux](benchmarks_1to1/raft/LINUX.md)
 
 | Attribute | Evidence or deployment judgment |
 |---|---|
@@ -357,7 +357,7 @@ See the [eligibility decisions and reviewer checks](SUBMISSION_ROADMAP.md) for t
 | Hardware path | Hardware monitor / Shadow taint bit follows copy and OR operations [E] |
 | Software action | Compiler inserts events |
 | OS, compiler or trusted runtime | Compiler inserts instructions for the monitor |
-| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - 0.13% mean SPEC CINT 2006 runtime overhead. Whole FPGA LUTs +34.07%, slice registers +93.17%.. Published power or energy - Whole FPGA system, 3.46 to 3.54 W. Our mapping - 0.344 kGE wrapped update logic. Our power scope / A (mW) / B (mW) / change - Register update and wrapper / 0.015343 / - / - |
+| Cost and measurement scope | Published or repository scope, area, timing, performance and metadata where available - 0.13% mean SPEC CINT 2006 runtime overhead. Whole FPGA LUTs +34.07%, slice registers +93.17%. Published power or energy - Whole FPGA system, 3.46 to 3.54 W. Our mapping - 0.344 kGE wrapped update logic. Our power scope / A (mW) / B (mW) / change - Register update and wrapper / 0.015343 / - / - |
 | IoT relevance | Evaluate full monitor and sink policy. Extracted logic is insufficient |
 | Reproducibility and verification | [Report and source context](benchmarks_1to1/raft/result.md) / [design_compiler](benchmarks_1to1/raft/design_compiler) / [vcs](benchmarks_1to1/raft/vcs) / [verilator](benchmarks_1to1/raft/verilator) / [yosys](benchmarks_1to1/raft/yosys). 256 original and 258,109 extended updates passed. Sink checks untested. |
 

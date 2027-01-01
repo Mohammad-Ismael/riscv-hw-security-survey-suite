@@ -48,6 +48,6 @@ The order below is the reading order. Use directory names when comparing against
 - [x] 14. [CHERI-Crypt](benchmarks_1to1/cheri-crypt/result.md) [Linux](benchmarks_1to1/cheri-crypt/LINUX.md) Partial. 12/12 extended cases passed. Baseline differed by ten cells. Default VCS timeout remains unresolved.
 - [x] 15. [DASICS](benchmarks_1to1/dasics/result.md) [Linux](benchmarks_1to1/dasics/LINUX.md) Partial. Standalone checker only, 3,596 Verilator checks and 19,130 generic cells.
 - [x] 16. [RVDFI](benchmarks_1to1/rvdfi/result.md) [Linux](benchmarks_1to1/rvdfi/LINUX.md) Partial. 262 original comparisons passed, two of 22,815 extended comparisons failed as archived. Yosys matched 21,283 cells.
-- [ ] 17. [Raft](benchmarks_1to1/raft/result.md)
+- [x] 17. [Raft](benchmarks_1to1/raft/result.md) [Linux](benchmarks_1to1/raft/LINUX.md) Partial. All 256 original and 258,109 extended updates passed. Yosys matched 303 cells including the wrapper.
 
 Check [MEMSEC replay](benchmarks_1to1/memsec_replay/result.md) separately as supporting evidence. Preserve its inconclusive status unless a reproducible test resolves it. Finish by checking cross-design comparisons and publication links from a new clone.

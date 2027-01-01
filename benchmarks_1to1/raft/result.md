@@ -1,5 +1,9 @@
 # Raft (#17) - partial reproduction
 
+## Linux reproduction
+
+Start with the [Linux guide](LINUX.md), [launcher](reproduce.sh), [checker](verify.py) and [fresh observations](linux-observations.txt). The clean build matched the archived RTL digest, both simulation counts and the Yosys cell mix, including 32 flip-flops. Scala emitted deprecation and feature warnings. Neither Verilator build logged a warning. Both Yosys checks reported zero problems.
+
 ## Published overheads
 
 [Wang et al.](https://doi.org/10.1145/3607199.3607246) report below 0.1% runtime overhead on NBench and CoreMark and 0.13% mean overhead on SPEC CINT 2006 (Figure 6). We did not rerun those workloads. Table 6 compares the whole FPGA system with a Rocket core and peripherals.
@@ -10,7 +14,7 @@
 | Slice registers | 29,445 | 56,879 | 93.17% |
 | Power | 3.46 W | 3.54 W | 2.31% |
 
-The paper's prose gives 34.04% for LUTs. The raw counts yield 34.07%, matching Table 6. The local ASIC measurements below cover only the extracted logic and wrapper.
+The paper's prose gives 34.04% for LUTs. The raw counts yield 34.07%, matching Table 6. The authors assume trusted hardware and a single program on one core (Section 4). They exclude implicit flows (p. 13). The 64-bit shadow entries on p. 7 include a taint flag, a data/address flag and location information. Our test covers only the one-bit update in the released source. The archived ASIC estimates below cover only the extracted logic and wrapper.
 
 ## Scope
 
@@ -35,7 +39,7 @@ Generated dut.v SHA-256 8880dc5b5005e1008274e0fcdbffda8fb396be5b1fd2d5e7cb68dcf7
 - [Worst reported slack](design_compiler/timing.rpt) +7.09 ns.
 - [Estimated power](design_compiler/power.rpt) 15.3089 uW dynamic, 34.1034 nW leakage, 0.015343 mW total.
 
-## Reproduction on BZU
+## Historical four-tool workflow
 
 Set JDK17 to a JDK 17 directory or use the existing local JDK under dasics/build. Run bash generate.sh then bash run.sh from this directory. The generator uses Mill 0.11.7, Scala 2.12.17 and Chisel 3.4.4 with a pinned source check. Check all four exit codes in the run output and both simulator PASS lines.
 

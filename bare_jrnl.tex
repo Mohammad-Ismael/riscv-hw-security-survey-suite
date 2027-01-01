@@ -599,7 +599,7 @@ Our CHERI-Crypt experiment held the program and memory interface fixed across in
 
 The standalone DASICS checker allowed an operation if either overlapping entry permitted it. All 2,496 extra checks passed, but driving the checker directly bypasses revocation on return. Its 8.89~kGE mapping excludes the pipeline. The longest input-to-output path took 3.43~ns under a 20~ns delay constraint.
 
-In two extended checks, a matching store left the newest RVDFI entry valid. The extracted buffer invalidates entries 1 through 63 but omits entry 0. We observed a redundancy signal, not an authorization decision. Raft tests covered register updates only. We compared the whole register tag state after each update, including overlapping operands. The experiment omits memory tags, sink enforcement and application instrumentation. The RVDFI buffer mapped to 34.702~kGE and the wrapped Raft update logic to 0.344~kGE. These values cannot rank full systems.
+In two extended checks, a matching store left the newest RVDFI entry valid. The extracted buffer invalidates entries 1 through 63 but omits entry 0. We observed a redundancy signal, not an authorization decision. We tested one Raft taint bit per register. We compared all 32 bits after each update, including overlapping operands. The experiment omits memory tags, sink enforcement and application instrumentation. The RVDFI buffer mapped to 34.702~kGE and the wrapped Raft update logic to 0.344~kGE. These values cannot rank full systems.
 
 \begin{table*}[!t]
 \centering

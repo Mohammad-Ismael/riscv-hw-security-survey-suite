@@ -43,7 +43,7 @@ Full per-test breakdowns, GitHub provenance links, comparison limits, synthesis 
 | 14 | CHERI-Crypt [Linux](benchmarks_1to1/cheri-crypt/LINUX.md) | Encrypted invocation timed out under default VCS initialization. The 12 extended Verilator cases passed. | [CHERI-Crypt](benchmarks_1to1/cheri-crypt/result.md) |
 | 15 | DASICS [Linux](benchmarks_1to1/dasics/LINUX.md) | Standalone permission checker. Both simulators passed 1,100 checks. Verilator passed 2,496 more. | [DASICS](benchmarks_1to1/dasics/result.md) |
 | 16 | RVDFI [Linux](benchmarks_1to1/rvdfi/LINUX.md) | Load pruning buffer. Two of 22,815 extended comparisons failed after invalidation. | [RVDFI](benchmarks_1to1/rvdfi/result.md) |
-| 17 | Raft | Extracted register taint logic. All 258,109 extended updates passed. Sink enforcement remains untested. | [Raft](benchmarks_1to1/raft/result.md) |
+| 17 | Raft [Linux](benchmarks_1to1/raft/LINUX.md) | Extracted register taint logic. All 258,109 extended updates passed. Sink enforcement remains untested. | [Raft](benchmarks_1to1/raft/result.md) |
 
 ### Reader workflow
 

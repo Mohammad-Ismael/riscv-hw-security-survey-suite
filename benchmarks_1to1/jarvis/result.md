@@ -24,7 +24,7 @@ The [primitive models](vcs/xil_extra_prims.sv) forward the input clock through t
 
 ## 4. Simulation evidence
 
-Archived VCS and Verilator runs passed the earlier two checks (one post-reset sample and 200 rising-edge idle samples). Revised VCS verification is pending.
+Archived VCS and Verilator runs passed the earlier two checks (one post-reset sample and 200 rising-edge idle samples).
 
 Verilator 5.055 observed 3,784 modeled clock edges over four idle windows. No output transition was detected during those windows.
 

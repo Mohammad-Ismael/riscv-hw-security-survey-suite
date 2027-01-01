@@ -33,7 +33,7 @@ case=9 valid=0001 expected=0001
 PASS DPE routing, selective clear, wipe, valid lockout, restart
 ~~~
 
-Archived VCS and Verilator passed the earlier clean store, single TOR denial and single integrity-bit alert checks. Revised Ibex VCS is pending. Both archived DPE runs passed nine checkpoints.
+Archived VCS and Verilator passed the earlier clean store, single TOR denial and single integrity-bit alert checks. Both archived DPE runs passed nine checkpoints.
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
 

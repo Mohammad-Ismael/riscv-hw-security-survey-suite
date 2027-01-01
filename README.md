@@ -1,6 +1,6 @@
 # Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation
 
-Use the current LaTeX and bibliography to build the survey. The tracked PDF is an earlier version. Use the [publication index](Papers/README.md) for external sources. See [publication and reuse notes](PUBLICATION_REVIEW.md) before redistributing any repository material.
+Use the current LaTeX and bibliography to build the survey. The tracked PDF is an earlier version. Use the [publication index](PUBLICATIONS.md) for external sources. See [publication and reuse notes](PUBLICATION_REVIEW.md) before redistributing any repository material.
 
 This repository supports a technical survey of **17 cases** (15 processor or subsystem designs and two evaluation platforms) for embedded, IoT and edge systems. The [benchmark tracker](benchmarks_1to1/README.md) separates 12 primary benchmarks from five partial reproductions. Each report distinguishes published results from local observations and describes the tested hardware boundary. A passing component test alone does not establish system-level enforcement.
 
@@ -45,11 +45,9 @@ Full per-test breakdowns, GitHub provenance links, comparison limits, synthesis 
 | 16 | RVDFI | Load pruning buffer. Two of 22,815 extended comparisons failed after invalidation. | [RVDFI](benchmarks_1to1/rvdfi/result.md) |
 | 17 | Raft | Extracted register taint logic. All 258,109 extended updates passed. Sink enforcement remains untested. | [Raft](benchmarks_1to1/raft/result.md) |
 
-### Pending licensed verification
+### Reader workflow
 
-- **VCS:** Rerun revised and extended tests for designs 1-17 where only Verilator results are available. Use the matching harness and inputs, including separate component tests. Check the verdict and failure messages as well as the exit status. Investigate the default CHERI-Crypt timeout separately from initialized runs.
-- **Design Compiler:** Recheck the provisional Servas! memory encryption engine and FTR-SE wrapper after resolving their link errors. Reconcile the conflicting JARVIS power totals before reporting a single estimate. Keep the archived reports and record any changed RTL, constraints and results separately.
-- The original launchers remain available. Some extensions require adapting the VCS invocation to select the extended testbench. Run in separate working copies to preserve the archived evidence.
+Follow the [one-design-at-a-time reproduction roadmap](REPRODUCTION_ROADMAP.md). Blank tool results indicate no verified value for that exact test. Archived runs apply only to their original harness.
 
 ---
 
@@ -86,7 +84,6 @@ To run `vcs/run_vcs.sh` and `design_compiler/run_dc.sh`:
   export VCS_HOME=/usr/synopsys/vcs/T-2022.06-SP2
   export DC_HOME=/usr/synopsys/syn/O-2018.06-SP5-3
   export PATH="$HOME/local/oss-cad-suite/bin:$VCS_HOME/bin:$DC_HOME/bin:$PATH"
-  export LM_LICENSE_FILE="27020@localhost"   # Adjust to your Synopsys license server
   ```
 
 ---
@@ -95,7 +92,7 @@ To run `vcs/run_vcs.sh` and `design_compiler/run_dc.sh`:
 
 ```text
 .
-├── Papers/                       # Reference PDFs
+├── PUBLICATIONS.md               # Original sources
 ├── repositories/                 # Upstream RTL submodules & dependency setup scripts
 │   ├── setup_environment.sh
 │   └── clone_extra_repos.sh
@@ -130,7 +127,6 @@ bash repositories/clone_extra_repos.sh
 export PATH="$HOME/local/oss-cad-suite/bin:$PATH"
 # If Synopsys tools are installed on your server:
 # export PATH="$VCS_HOME/bin:$DC_HOME/bin:$PATH"
-# export LM_LICENSE_FILE="27020@localhost"
 ```
 
 ### Step 3 - Run the directed Verilator tests
@@ -142,13 +138,13 @@ bash verilator/run_verilator.sh
 
 Expected verdict is **PASS: 6 directed Protego groups**. The [report](benchmarks_1to1/protego/result.md) details the 15 aligned lane cases, four burst lengths and modeled DMA checks.
 
-### Step 4 - Optional licensed VCS simulation
+### Step 4 - Optional VCS simulation
 
 ~~~bash
 bash vcs/run_vcs.sh
 ~~~
 
-The archived VCS pass applies to the earlier testbench. Verification of the strengthened tests under VCS is pending.
+The archived VCS pass applies to the earlier testbench.
 
 ### Step 5 — Run Yosys Generic Synthesis & Synopsys Design Compiler (SAED 14 nm)
 ```bash

@@ -23,7 +23,7 @@ The [original test](pmp/original.sv) sets a read-only TOR range [0x1000, 0x2000)
 | Original TOR replay | 16 | 7 allowed, 9 denied | 16 allowed |
 | [Expanded sweep](pmp/expanded.sv) | 3,672 | 1,800 allowed, 1,872 denied | 3,672 allowed |
 
-All decisions matched the expected output. The original replay is separate from the expanded total. Revised VCS verification is pending.
+All decisions matched the expected output. The original replay is separate from the expanded total.
 
 - 2,160 interval checks cover a 4 KiB TOR range and 8-byte, 64-byte and 4 KiB NAPOT ranges, including a high physical address. Each tests five byte addresses, six permission masks excluding reserved write-without-read combinations, both lock states, three privilege levels and read, write and execute requests.
 - 1,512 overlap checks exercise all 28 ordered-by-index slot pairs, reversing allow and deny permissions. Both entries are locked. The lower-index 64-byte range takes priority over the 4 KiB range at both endpoints. The following byte uses the broader rule.

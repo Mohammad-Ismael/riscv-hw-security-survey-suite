@@ -1,6 +1,6 @@
 # Directed RTL and Synthesis Report: CHERIoT-Ibex (`microsoft/cheriot-ibex`)
 
-- **Paper:** *CHERIoT: Complete Memory Safety for Embedded Devices* (`CHERIoT_Paper.pdf`, MICRO '23)
+- **Paper:** *CHERIoT: Complete Memory Safety for Embedded Devices* ([paper](https://doi.org/10.1145/3613424.3614266), MICRO '23)
 - **Repository:** `repositories/cheriot-ibex` (`rtl/ibexc_top.sv`, `rtl/cheri_*.sv`, `rtl/ibex_*.sv`, `dv/cheriot/`)
 - **Baseline Compared Against in Paper:** Unmodified Ibex `RV32E` (`26,988 GE`, `1.437 mW`) and `RV32E + PMP16` (`55,905 GE`, `2.16 mW`)
 
@@ -43,7 +43,7 @@ The four launchers require [upstream revision 7263188](https://github.com/micros
 
 ### Archived results
 
-Both VCS and Verilator passed five groups with the [original harness](https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/458d4f39b51dfa3094991cd977716b1141b41d12/benchmarks_1to1/cheriot_ibex/tb_cheriot.sv). Both logged zero forged writes, zero reads at the out-of-bounds address, one map lookup with zero ordinary T3 reads, eight sweep reads and 72 stream fetches. These counters do not establish simulator equivalence or full ISA coverage.
+Both VCS and Verilator passed five groups with the [original harness](https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/e5e887390d4b5303c8a7a9c23fca8443596b29a7/benchmarks_1to1/cheriot_ibex/tb_cheriot.sv). Both logged zero forged writes, zero reads at the out-of-bounds address, one map lookup with zero ordinary T3 reads, eight sweep reads and 72 stream fetches. These counters do not establish simulator equivalence or full ISA coverage.
 
 The old T3 pointed below the default heap base (0x20010000) and swapped the compressed base and top fields. A lookup alone does not guarantee an in-range tag clear. Even with the heap relocated, the old encoding blocked the control load. Discard the old T3 as evidence of revocation.
 
@@ -59,7 +59,7 @@ Run bash verilator/run_verilator.sh from this directory. The revised [testbench]
 | T4 | Revoker active, eight range reads | Activity only, no proof of stale-reference removal |
 | T5 | 72 fetches, no sampled fatal error | Padded example stream, no retirement or final-state check |
 
-**5/5 revised groups passed in Verilator. Revised VCS validation is pending.** The original VCS result cannot establish parity with these stronger checks.
+**5/5 revised groups passed in Verilator.** The original VCS result cannot establish parity with these stronger checks.
 
 Selected simulator output follows.
 

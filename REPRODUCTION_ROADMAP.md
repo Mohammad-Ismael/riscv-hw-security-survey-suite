@@ -1,0 +1,53 @@
+# Reproducing the survey, one design at a time
+
+This checklist tracks fresh Linux reproduction. Existing [results](EVIDENCE.md) remain evidence for the stated configurations. An unchecked row means this new independent walkthrough is open. A partial experiment can close only for its stated scope. A blank VCS or DC result means no verified value for that configuration. Keep measured failures and timeouts visible.
+
+## Start on Ubuntu
+
+```bash
+sudo apt update
+sudo apt install git build-essential python3 curl ca-certificates
+git clone https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite.git
+cd riscv-hw-security-survey-suite
+git rev-parse HEAD
+```
+
+Record the printed revision. See the [tool setup](README.md) for the simulation and synthesis packages. Use a fresh workspace for each run so earlier reports cannot be mistaken for new output.
+
+## Acceptance checks for each row
+
+1. **Read the source.** Use the [publication index](PUBLICATIONS.md). Record the precise paper section, table or figure, protected asset, trust assumptions, enforcement point, limits, baseline and configuration. Label a specification or companion paper explicitly.
+2. **Pin and prepare.** Provide a Bash entry point that clones the actual upstream repository at a full verified commit, initializes pinned dependencies and checks for local changes. List required versions, install commands, input files, patches and disk or memory constraints. If the authors' exact revision is unknown, label the tested revision separately.
+3. **Simulate.** Document a single test and the full applicable suite. Check tool versions, commands, logs, exit codes, positive controls, forbidden operations and timeouts. Record the exact signal or output that determines success. Distinguish the original harness from extensions.
+4. **Synthesize.** Document the top, parameters, clocks, libraries and baseline. Provide launchers for applicable flows. Keep generic Yosys counts separate from mapped area. Record warnings, unmapped blocks and timing constraints. Never infer security or silicon performance from synthesis alone.
+5. **Trace every number.** For each survey cell record source location, raw value, unit, formula, rounding, and report path. For the survey's SAED comparison use kGE = area in square micrometres / 310.8. Compute percentage changes only against a compatible, nonzero baseline. Keep published measurements, estimates and reproduced results separate.
+6. **Test as a reader.** Run from a clean checkout on Linux using only the documented instructions. Show expected output, where fresh logs are saved, troubleshooting and how to rerun safely. Record actual differences even when a script exits successfully.
+7. **Reconcile and close.** Compare the authors' evidence, GitHub scripts and reports, and the survey row by row. Resolve discrepancies or narrow the claim and identify any unavailable inputs. Verify shared Overleaf files against the pushed commit. Record the evidence and close one row before starting another.
+
+| Survey claim and location | Author source and value | Tested commit and command | Verilator | VCS | Yosys | DC | Recalculation and decision |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+
+## Review queue
+
+The order below is the reading order. Use directory names when comparing against the benchmark tracker.
+
+- [ ] 1. [CHERIoT-Ibex](benchmarks_1to1/cheriot_ibex/result.md)
+- [ ] 2. [Donky](benchmarks_1to1/donky/result.md)
+- [ ] 3. [Servas!](benchmarks_1to1/servas/result.md)
+- [ ] 4. [Protego](benchmarks_1to1/protego/result.md)
+- [ ] 5. [D-RI5CY](benchmarks_1to1/d_ri5cy/result.md)
+- [ ] 6. [OpenTitan](benchmarks_1to1/opentitan/result.md)
+- [ ] 7. [CellIFT](benchmarks_1to1/cellift/result.md)
+- [ ] 8. [JARVIS](benchmarks_1to1/jarvis/result.md)
+- [ ] 9. [SPEAR-V](benchmarks_1to1/spearv/result.md)
+- [ ] 10. [Cheshire](benchmarks_1to1/cheshire/result.md)
+- [ ] 11. [Caliptra](benchmarks_1to1/caliptra/result.md)
+- [ ] 12. [FTR-SE](benchmarks_1to1/ftr_se/result.md)
+- [ ] 13. [HDFI](benchmarks_1to1/hdfi/result.md)
+- [ ] 14. [CHERI-Crypt](benchmarks_1to1/cheri-crypt/result.md)
+- [ ] 15. [DASICS](benchmarks_1to1/dasics/result.md)
+- [ ] 16. [RVDFI](benchmarks_1to1/rvdfi/result.md)
+- [ ] 17. [Raft](benchmarks_1to1/raft/result.md)
+
+Check [MEMSEC replay](benchmarks_1to1/memsec_replay/result.md) separately as supporting evidence. Preserve its inconclusive status unless a reproducible test resolves it. Finish by checking cross-design comparisons and publication links from a new clone.

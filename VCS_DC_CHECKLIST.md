@@ -1,10 +1,10 @@
 # Remaining VCS and Design Compiler checks
 
-Baseline [d8c4484](https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/d8c4484) · 17 designs · 17 VCS work items · 3 DC follow-ups. Numbers follow the [benchmark tracker](benchmarks_1to1/README.md). Each design links to its evidence and setup.
+Baseline [322836a](https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/tree/322836a) · 17 designs · 17 VCS work items · 3 DC follow-ups. Numbers follow the [benchmark tracker](benchmarks_1to1/README.md). Each design links to its evidence and setup.
 
 ## Before running
 
-- [ ] Confirm BZU licenses, VCS T-2022.06-SP2, DC O-2018.06-SP5-3 and SAED 14 nm RVT TT 0.8 V 25 °C. Use the pinned RTL, configuration and constraints from each report.
+- [ ] Confirm VCS T-2022.06-SP2, DC O-2018.06-SP5-3 and SAED 14 nm RVT TT 0.8 V 25 °C. Use the pinned RTL, configuration and constraints from each report.
 - [ ] Work in isolated copies. Preserve archived logs, reports, scripts and source revisions. Some launchers overwrite outputs. Use each design's `vcs/run_vcs.sh` as the starting point. For separate extensions, adapt a copy using the sources, top, defines and arguments in its Verilator runner. Running only the original harness does not cover extensions.
 
 ## VCS — revised or extended coverage

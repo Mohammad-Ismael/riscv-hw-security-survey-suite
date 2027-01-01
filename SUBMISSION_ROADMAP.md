@@ -21,7 +21,7 @@ The supervisor's revised requirements govern eligibility. The scope includes emb
 - [x] **5. Writing.** The abstract names the tested components and the missing timing margin. The introduction connects the data lifecycle to the observation point. The conclusion identifies remaining authority-transfer and erasure gaps.
 - [x] **6. Critical review.** Apply the five simulated perspectives below. These are separate readings by one assistant. No external votes or acceptance decisions were obtained.
 - [x] **7. Manuscript checks.** Inspect the rendered 16-page article and the journal instructions. Author declarations, publisher screening and administrative checks are separate open items below.
-- [ ] **8. Licensed follow-up.** Await license availability and permission to run the tools. Follow [the saved list](VCS_DC_CHECKLIST.md) in isolated workspaces. No new Synopsys run informed this revision.
+- [ ] **8. Tool verification.** Follow [the saved list](VCS_DC_CHECKLIST.md) in isolated workspaces. No new Synopsys run informed this revision.
 
 ### Eligibility and exclusions by case
 
@@ -57,7 +57,7 @@ Each design counts once. Multiple tests, hardware revisions, a specification and
 | Security | An alert or successful completion can hide an unauthorized effect. | Figure 3 and Tables V, VII and XI distinguish a signal from a committed effect. More work would be needed to claim complete system security. |
 | Quantitative evaluation | Common synthesis tools do not create equivalent workloads. | Table III labels score reductions. Table XII and Section XI describe baselines, constraints and missing activity. No meaningful cross-design power ranking is supported. |
 | IoT architecture | A deployment label alone does not establish fitness. | Section XII works through peripheral access, a decoder and an untrusted OS. The choices require workload-specific deadlines and energy checks. |
-| Reproducibility and presentation | Prior tests differed in scope and Table II lacked provenance. | The table cites all 17 rows, the reports distinguish earlier and revised tests, and the rendered pages were inspected. Extended licensed checks and author sign-off remain outstanding. |
+| Reproducibility and presentation | Prior tests differed in scope and Table II lacked provenance. | The table cites all 17 rows, the reports distinguish earlier and revised tests, and the rendered pages were inspected. Further checks and author sign-off remain outstanding. |
 
 ### Rendered page inspection
 
@@ -90,7 +90,7 @@ The local Overleaf installation produced 16 pages including references. The revi
 - [x] Inspect 26 area, 26 timing and 26 power reports. Link them in the evidence matrix. Use minimum printed slack and 310.8 square micrometers per kGE. Recalculate all seven paired power changes. Do not average dissimilar boundaries.
 - [x] Address comments 13-15 in Sections X-XII. Explain why a common clock constraint is insufficient for matched throughput. Preserve interface energy per byte separately from estimated power. Include an IoT buffer example and selection checks.
 - [x] Flag unexplained results, including the JARVIS power conflict, Servas! tweak mismatch, FTR-SE decode discrepancy, SPEAR-V timeouts, RVDFI invalidation discrepancy, CHERI-Crypt initialization dependence and inconclusive replay test. Keep provisional mappings separate.
-- [ ] When licensed, follow [VCS and DC checks](VCS_DC_CHECKLIST.md). Do not claim extended cross-simulator agreement or validated provisional mappings until supported. These follow-ups affect the strength of claims, not the journal's formatting requirements.
+- [ ] Follow [VCS and DC checks](VCS_DC_CHECKLIST.md). Do not claim extended cross-simulator agreement or validated provisional mappings until supported. These follow-ups affect the strength of claims, not the journal's formatting requirements.
 
 **Reviewer finding.** Directed tests establish local outcomes. They cannot demonstrate whole-system security, full compiler correctness, erasure of every copy or measured energy per workload. The comparisons remain useful within the stated limits.
 
@@ -103,7 +103,7 @@ The local Overleaf installation produced 16 pages including references. The revi
 - [x] Inspect all 16 rendered pages, including 13 tables and three figures. Recheck affected pages after layout changes.
 - [ ] Authors confirm current affiliation, membership grades, corresponding author and contact, author order, funding, disclosure completeness and approval of claims. Verify identifiers and declarations in the submission portal.
 - [x] Complete the [local overlap and publication rights review](PUBLICATION_REVIEW.md) for the manuscript and inventory repository material separately.
-- [ ] Authors confirm originality and exclusive submission. Current files use [publication links](Papers/README.md) and [verified summaries](PUBLICATION_REVIEW.md). Review historical distribution and any additional tool outputs with the institution.
+- [ ] Authors confirm originality and exclusive submission. Current files use [publication links](PUBLICATIONS.md) and [verified summaries](PUBLICATION_REVIEW.md). Review historical distribution and any additional tool outputs with the institution.
 - [ ] Confirm budget for mandatory overlength charges. The posted rate is USD 175 per published page beyond eight, or USD 1,400 if the published version has 16 pages. Recheck the rate and final typeset count.
 
 **Reviewer finding.** The source meets the tested length and structure checks. Author declarations and final visual quality remain open. These three passes are self-reviews, not independent external peer reviews.

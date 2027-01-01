@@ -24,7 +24,7 @@ The model grants each request immediately. It counts full-word target writes wit
 
 **FAIL for suppression.** All 32 propagation checks and 17 permitted controls passed. All 15 checked tainted trials reached the handler but each produced one accepted target write. The same observations occurred with the earlier simulation workaround that drops duplicate LSU state assignments. This establishes an interface effect in this harness. It does not establish final SoC memory contents or behavior under backpressure.
 
-The earlier VCS and Verilator runs passed four narrower checks. They watched a later marker at 0x10014 and missed the distinction between skipping that marker and preventing the target write. Revised VCS verification is pending.
+The earlier VCS and Verilator runs passed four narrower checks. They watched a later marker at 0x10014 and missed the distinction between skipping that marker and preventing the target write.
 
 <details><summary>Verilator trial output from upstream RTL</summary>
 

@@ -24,9 +24,9 @@ Use the Donky checkout under repositories/Donky with its CVA6 submodule initiali
 
 ## 4. Directed test results
 
-**Archived VCS T-2022.06-SP2 and Verilator 5.055:** Both passed the [original three cases](https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/6803f7f/benchmarks_1to1/donky/tb_donky.sv). Observations were a DKRU readback of 5, a handler sentinel of 0xd0 and cause 14 with zero target writes for PTE key 3 versus DKRU 0. These observations cover selected signals only.
+**Archived VCS T-2022.06-SP2 and Verilator 5.055:** Both passed the [original three cases](https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/48cbe2d/benchmarks_1to1/donky/tb_donky.sv). Observations were a DKRU readback of 5, a handler sentinel of 0xd0 and cause 14 with zero target writes for PTE key 3 versus DKRU 0. These observations cover selected signals only.
 
-**Revised Verilator 5.055:** Five cases passed. Revised VCS validation remains pending.
+**Revised Verilator 5.055:** Five cases passed.
 
 | Case | Check |
 | --- | --- |

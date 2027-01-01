@@ -2,7 +2,7 @@
 
 ## Published overheads
 
-[Wang et al.](../../Papers/raft.pdf) report below 0.1% runtime overhead on NBench and CoreMark and 0.13% mean overhead on SPEC CINT 2006 (Figure 6). We did not rerun those workloads. Table 6 compares the whole FPGA system with a Rocket core and peripherals.
+[Wang et al.](https://doi.org/10.1145/3607199.3607246) report below 0.1% runtime overhead on NBench and CoreMark and 0.13% mean overhead on SPEC CINT 2006 (Figure 6). We did not rerun those workloads. Table 6 compares the whole FPGA system with a Rocket core and peripherals.
 
 | FPGA metric | Without Raft | With Raft | Increase |
 |---|---:|---:|---:|

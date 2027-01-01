@@ -21,7 +21,7 @@ Run `bash repositories/run_spearv.sh` from the survey root. The [Verilator launc
 
 The program reads back mode, size, control, tag storage base and DRAM base. It checks a load result or stored payload, trap count, cause, AXI activity and a completion marker. The expected causes are 26 for enclave access or an immutable write and 28 for a mutable intermediate table on an enclave mapping. These are directed core tests. They exclude Linux, enclave entry, a running security monitor and the full sharing lifecycle.
 
-The earlier VCS and Verilator programs completed in 303 and 302 cycles, respectively. Both observed size 128, mode 3, base 0x10010000 and marker 0x5a. Neither read back control. Writing 1 sets disable_tag_compare_checks in [riscv_pkg.sv](https://github.com/davidschrammel/cva6/blob/19eaf312051db59453a0b30df04504cfab820ba3/include/riscv_pkg.sv). The earlier run provides no translated-access enforcement evidence. Revised VCS is pending.
+The earlier VCS and Verilator programs completed in 303 and 302 cycles, respectively. Both observed size 128, mode 3, base 0x10010000 and marker 0x5a. Neither read back control. Writing 1 sets disable_tag_compare_checks in [riscv_pkg.sv](https://github.com/davidschrammel/cva6/blob/19eaf312051db59453a0b30df04504cfab820ba3/include/riscv_pkg.sv). The earlier run provides no translated-access enforcement evidence.
 
 ## 4. Revised Verilator results
 

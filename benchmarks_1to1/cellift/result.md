@@ -42,7 +42,7 @@ trial=97 store=3 input=0000000f labels=0000000f expected=0001001c/0000005a/00000
 Trials=97 stores=388 mismatches=10
 ~~~
 
-Each tuple lists address, payload, address mask and payload mask in hexadecimal. The archived VCS and Verilator results passed four narrower checks at one input. The old pointer check required only a nonzero address mask. VCS has not run the new suite.
+Each tuple lists address, payload, address mask and payload mask in hexadecimal. The archived VCS and Verilator results passed four narrower checks at one input. The old pointer check required only a nonzero address mask.
 
 ## 5. Detailed Synthesis Breakdown (Yosys & Design Compiler SAED 14 nm)
 

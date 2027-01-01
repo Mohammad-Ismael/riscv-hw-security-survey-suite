@@ -27,7 +27,7 @@ The machine-mode program checks CSR_E_MSID_0 (0x7c2), store data, AXI address me
 
 ## 4. Directed observations
 
-Archived VCS and Verilator each passed [four original checks](https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/8b8feeb/benchmarks_1to1/servas/tb_servas.sv). Those checks used CSR readback and zero/nonzero fields. A forced U-range bit could produce a nonzero result even if the automatic M-range check failed. Revised VCS validation is pending.
+Archived VCS and Verilator each passed [four original checks](https://github.com/Mohammad-Ismael/riscv-hw-security-survey-suite/blob/9c0b8f2/benchmarks_1to1/servas/tb_servas.sv). Those checks used CSR readback and zero/nonzero fields. A forced U-range bit could produce a nonzero result even if the automatic M-range check failed.
 
 Verilator 5.055 ran six reset-separated cases against the same 64-byte-line reference. The three case bits select U-range overrides for the first store at 0x10008, the outside store at 0x20000 and the load at 0x20000 plus delta. The first store is inside the programmed M-range. With no override it should carry the M-range flag. The other accesses should have zero metadata unless overridden. The checks compare all 134 bits. The final two cases move the load by 64 and 512 bytes.
 

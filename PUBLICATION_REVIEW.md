@@ -16,7 +16,7 @@ The repository is a research workspace, not a submission bundle. Keep the paper 
 
 ## Paper copies and credit
 
-The working tree at the published branch tip contains five tracked third-party PDF paths for the four documents below. The [publication index](Papers/README.md) replaces the other 13 papers and five duplicate paths. The originals remain in the local research archive. A publicly readable paper or a citation does not itself grant hosting rights. The following notices were visible in the inspected copies. Copies retain their internal credits. No edits to the paper files were made in this review.
+The [publication index](PUBLICATIONS.md) links to external sources. The following notices were visible in locally archived copies.
 
 | Work and attribution | Notice | Scope to check |
 |---|---|---|
@@ -37,7 +37,7 @@ Five VCS transcripts carrying proprietary notices were replaced with verified su
 - [Raft](benchmarks_1to1/raft/vcs/SUMMARY.md)
 - [RVDFI](benchmarks_1to1/rvdfi/vcs/SUMMARY.md)
 
-The change does not purge earlier commits, existing clones or cached copies. Review prior distribution with the institution if removal from history is necessary. Check the applicable terms before sharing any additional vendor outputs.
+History cleanup cannot recall prior clones or cached copies. Check applicable terms before sharing any additional vendor outputs.
 
 Local upstream checkouts contain different licenses, including Apache 2.0, Solderpad, MIT, MulanPSL, ISC and GPL notices. These licenses do not apply uniformly to all submodules or grant rights to unrelated papers, design libraries or vendor outputs. No blanket repository license was established. Check copied and adapted files individually before offering a source distribution. No new license was applied on behalf of the authors.
 

@@ -39,7 +39,7 @@ Run `bash verilator/run_verilator.sh` from this directory. The [testbench](tb_pr
 [VERDICT] PASS: 6 directed Protego groups
 ~~~
 
-The archived VCS T-2022.06-SP2 and Verilator runs passed six earlier groups with full strobes and limited burst readback. The revised [VCS run](vcs/run_vcs.sh) is pending. These directed checks do not cover the full randomized upstream workload, concurrent masters or recovery latency.
+The archived VCS T-2022.06-SP2 and Verilator runs passed six earlier groups with full strobes and limited burst readback. [VCS launcher](vcs/run_vcs.sh). These directed checks do not cover the full randomized upstream workload, concurrent masters or recovery latency.
 
 ## 4. Archived synthesis
 

@@ -1,8 +1,10 @@
 # Hardware-Assisted Sensitive Data Protection in Open-Source RISC-V Processors: A Survey and Empirical Evaluation
 
-This repository supports a technical survey of **17 designs** for embedded, IoT and edge systems. The [benchmark tracker](benchmarks_1to1/README.md) separates 12 primary benchmarks from five partial reproductions. Each report distinguishes published results from local observations and describes the tested hardware boundary. A passing component test alone does not establish system-level enforcement.
+This repository supports a technical survey of **17 cases** (15 processor or subsystem designs and two evaluation platforms) for embedded, IoT and edge systems. The [benchmark tracker](benchmarks_1to1/README.md) separates 12 primary benchmarks from five partial reproductions. Each report distinguishes published results from local observations and describes the tested hardware boundary. A passing component test alone does not establish system-level enforcement.
 
-The evaluation uses four tools. Archived VCS results cover the original tests. Later Verilator extensions have separate results and may use different harnesses.
+See the [evidence matrix and archived measurements](EVIDENCE.md) and [submission roadmap](SUBMISSION_ROADMAP.md).
+
+The primary evaluation uses four tools. Archived VCS results cover the original tests. Later Verilator extensions have separate results and may use different harnesses.
 1. **Synopsys VCS (`T-2022.06-SP2`)** — 4-state cycle-accurate RTL simulation
 2. **Verilator (`5.055+`, `--binary --timing`)** — open-source C++ RTL simulation with original and extended directed tests
 3. **Yosys (`0.71+` + `slang`)** — open-source SystemVerilog elaboration and generic RTL cell counting

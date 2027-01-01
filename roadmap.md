@@ -4,7 +4,7 @@
 
 **18 of 18 complete** | **Ready for supervisor review**
 
-Work through the open comments in numerical order. After each approved revision, check the manuscript and run draft-mode TeX and BibTeX checks without generating PDFs. Record the change and verification, update the count and mark the comment complete. Record the commit once published. Keep partial work unchecked.
+See the [submission roadmap](SUBMISSION_ROADMAP.md) for the three review passes and remaining publication checks. After each approved revision, check the manuscript and run draft-mode TeX and BibTeX checks without generating PDFs. Record the change and verification, update the count and mark the comment complete. Record the commit once published. Keep partial work unchecked.
 
 ## The 18 supervisor comments
 

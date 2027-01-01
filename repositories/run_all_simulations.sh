@@ -74,7 +74,7 @@ run_test() {
 # 1. Protego AXI-IOPMP Hardware Permission Checking Engine (Verilator)
 run_test "Protego AXI-IOPMP" "." "run_protego.sh"
 
-# 2. CHERIoT-Ibex 33-bit Capability Processor Pipeline (Verilator)
+# 2. CHERIoT-Ibex directed capability checks (Verilator)
 run_test "CHERIoT-Ibex" "." "run_cheriot.sh"
 
 # 3. D-RI5CY Pipeline Dynamic Information Flow Tracking (RTL & Yosys)

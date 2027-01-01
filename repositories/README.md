@@ -46,7 +46,7 @@ bash run_all_simulations.sh
 | # | Architecture | Target Core / Platform | Verification Script | Open-Source EDA Tool | Reproduced Empirical Metric / Finding |
 |---|---|---|---|---|---|
 | 1 | **Protego AXI-IOPMP** | AXI4 Interconnect | `bash run_protego.sh` | **Verilator 5.032** | **6/6 Tests PASSED**: M-mode unconstrained pass, U-mode default deny, legal TOR read/write, DEP execute block, and OOB access violation. Verified 0-cycle latency for valid bursts. |
-| 2 | **CHERIoT-Ibex** | lowRISC Ibex (RV32E) | `bash run_cheriot.sh 500` | **Verilator 5.032** + **FuseSoC** | Executes 500 cycles of the 33-bit capability pipeline; produces retired instruction traces, memory revoker checks, and unmaskable capability exception on out-of-bounds access. |
+| 2 | **CHERIoT-Ibex** | RV32E with capabilities | `bash run_cheriot.sh` | Verilator 5.055 | [Five directed groups and optional generic synthesis](../benchmarks_1to1/cheriot_ibex/LINUX.md) |
 | 3 | **D-RI5CY** | PULPino RI5CY | `bash run_d_ri5cy.sh` | **Yosys 0.52** | Synthesizes DIFT tag mux and bus wrapper logic (`ram_mux.sv`, `periph_bus_wrap.sv`) generating 142 generic logic cells, verifying $<1\%$ core overhead ($+0.82\%$ LUTs). |
 | 4 | **CellIFT** | CVA6 / Ibex | `bash run_cellift.sh` | **Yosys 0.52** | Macrocell-level RTL automated taint tracking synthesis pass in Yosys. Confirms word-level macrocell taint propagation eliminating netlist gate flattening. |
 | 5 | **Servas!** | OpenHW CVA6 (RV64) | `bash run_servas.sh` | RTL Inspector | Validates CVA6 authenticryption shield RTL patches, AES-128 and Ascon-128a cryptographic engines, confirming zero-copy shared memory ABI without TLB flushes. |

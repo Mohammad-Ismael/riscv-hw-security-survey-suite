@@ -1,5 +1,7 @@
 # Directed RTL and Synthesis Report: CHERIoT-Ibex (`microsoft/cheriot-ibex`)
 
+[Start here for Linux setup, fresh tests and automated comparisons](LINUX.md)
+
 - **Paper:** *CHERIoT: Complete Memory Safety for Embedded Devices* ([paper](https://doi.org/10.1145/3613424.3614266), MICRO '23)
 - **Repository:** `repositories/cheriot-ibex` (`rtl/ibexc_top.sv`, `rtl/cheri_*.sv`, `rtl/ibex_*.sv`, `dv/cheriot/`)
 - **Baseline Compared Against in Paper:** Unmodified Ibex `RV32E` (`26,988 GE`, `1.437 mW`) and `RV32E + PMP16` (`55,905 GE`, `2.16 mW`)
@@ -20,7 +22,7 @@
 
 ## 2. Published workloads and scope
 
-[Amar et al., MICRO 2023](https://doi.org/10.1145/3613424.3614266), Tables 2 and 3, use different configuration sets. The 61,422 GE and preliminary 2.73 mW estimates include the background revoker. The performance table stops at the load filter. The reported Ibex score reduction of 21.28% conflicts with the printed scores, which give 100 x (2.086 - 1.624) / 2.086 = 22.15%. The other Ibex reduction is 13.18%. Flute reports 5.73% for both options. These percentages describe scores, not elapsed-time increases.
+[Amar et al., MICRO 2023](https://doi.org/10.1145/3613424.3614266), Tables 2 and 3, use different configuration sets. The 61,422 GE and preliminary 2.73 mW estimates include the background revoker. The performance table stops at the load filter. The reported Ibex score reduction of 21.28% conflicts with the printed scores, which give 100 x (2.086 - 1.624) / 2.086 = 22.15%. The other Ibex reduction is 13.18%. For both Flute options, Table 3 reports 5.73%, but 100 x (2.017 - 1.892) / 2.017 gives 6.20%. These percentages describe scores, not elapsed-time increases.
 
 We did not run the authors' bare-metal CoreMark (CHERIoT Clang 13, -Oz), allocator or RTOS workloads. The paper measures allocations totaling 1 MiB in sizes from 32 B to 128 KiB. With hardware revocation and stack high-water tracking, it reports better than baseline performance through 512 B on Flute and near-baseline performance for small allocations on Ibex. The end-to-end workload averaged 17.5% CPU load at 20 MHz. These are published results only.
 
@@ -33,7 +35,7 @@ We did not run the authors' bare-metal CoreMark (CHERIoT Clang 13, -Oz), allocat
 | **Open-Source RTL Synthesis** | **Yosys `0.71+211` + `slang`** (`read_slang` with `CHERIoTEn=1`, `CheriPPLBC=1`, `CheriTBRE=1`, `DataWidth=33`; `synth -top cheriot_top; stat`) |
 | **ASIC Technology & Synthesis Tool** | **SAED 14 nm RVT** (`saed14rvt_base_tt0p8v25c.db`, `0.8 V`, `25 C`, `SAEDRVT14_ND2_1 = 0.3108 um^2`); **Synopsys Design Compiler `O-2018.06-SP5-3`** (`compile_ultra -no_autoungroup`) |
 | **Timing & I/O Constraints** | `300 MHz` (`3.33 ns` clock period) nominal target from Table 2, 1 ns input and output delays |
-| **Synthesis Tool Compatibility Shims** | `-define XCELIUM` in DC (`prim_util_pkg.sv` `_clog2` fallback for `VER-720`); `/tmp/cheri_regfile_yosys.sv` `else` branch for Yosys `slang` |
+| **Synthesis Tool Compatibility Shims** | `-define XCELIUM` in DC (`prim_util_pkg.sv` `_clog2` fallback for `VER-720`); `yosys/cheri_regfile_yosys.sv` `else` branch for Yosys `slang` |
 
 ---
 
@@ -112,14 +114,14 @@ The archived environment lacked the CHERIoT compiler and RTOS stack needed for t
 
 **Design Compiler `O-2018.06` & Yosys `slang` Compatibility:**
    - DC Presto rejects `$clog2(value)` in `prim_util_pkg.sv:85` (`VER-720`); passing `-define XCELIUM` activates the built-in `_clog2()` fallback cleanly.
-   - Yosys `slang` flags missing `else` branches in `rtl/cheri_regfile.sv:170,188`; `yosys/run_yosys.sh` adds the equivalent `else` branch in `/tmp/cheri_regfile_yosys.sv` without altering `repositories/cheriot-ibex/`.
+   - Yosys `slang` flags missing `else` branches in `rtl/cheri_regfile.sv:170,188`; `yosys/run_yosys.sh` adds a post-reset constant-one `else` branch in `yosys/cheri_regfile_yosys.sv` without altering `repositories/cheriot-ibex/`.
 
 ---
 
-## 7. Exact Scripts Used
+## 7. Reproduction scripts
 
 - **Shared 1-to-1 Testbench:** [`tb_cheriot.sv`](tb_cheriot.sv)
 - **Synopsys VCS (`vcs/run_vcs.sh`):** [`vcs/run_vcs.sh`](vcs/run_vcs.sh) (`vcs -full64 -sverilog +define+SYNTHESIS -timescale=1ns/1ps -top tb_cheriot ...`)
 - **Verilator (`verilator/run_verilator.sh`):** [`verilator/run_verilator.sh`](verilator/run_verilator.sh) (`verilator --binary --timing -j 4 -DSYNTHESIS ... --top-module tb_cheriot`)
-- **Yosys (`yosys/run_yosys.sh`):** [`yosys/run_yosys.sh`](yosys/run_yosys.sh) (`yosys -m slang`, `read_slang` with `/tmp/cheri_regfile_yosys.sv`, `synth -top cheriot_top; stat`)
+- **Yosys (`yosys/run_yosys.sh`):** [`yosys/run_yosys.sh`](yosys/run_yosys.sh) (`yosys -m slang`, `read_slang` with `yosys/cheri_regfile_yosys.sv`, `synth -top cheriot_top; stat`)
 - **Synopsys Design Compiler (`design_compiler/run_dc.sh`, `synth_cheriot.tcl`):** [`design_compiler/run_dc.sh`](design_compiler/run_dc.sh) (`300 MHz` / `3.33 ns`, `saed14rvt_base_tt0p8v25c.db`, `-define XCELIUM`, `compile_ultra -no_autoungroup`)

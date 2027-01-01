@@ -26,7 +26,7 @@ if ! command -v yosys >/dev/null 2>&1; then
 fi
 
 cd "$REPO_DIR"
-sed -e "171a\\      else reg_rdy_vec[0] <= 1'b1;" -e "189a\\        else reg_rdy_vec[i] <= 1'b1;" rtl/cheri_regfile.sv > /tmp/cheri_regfile_yosys.sv
+sed -e "171a\\      else reg_rdy_vec[0] <= 1'b1;" -e "189a\\        else reg_rdy_vec[i] <= 1'b1;" rtl/cheri_regfile.sv > "$SCRIPT_DIR/cheri_regfile_yosys.sv"
 set +e
 yosys -m slang -p "
 read_slang -DSYNTHESIS -DRV32M=ibex_pkg::RV32MFast \
@@ -51,7 +51,7 @@ read_slang -DSYNTHESIS -DRV32M=ibex_pkg::RV32MFast \
   rtl/cheri_stkz.sv \
   rtl/cheri_tbre_wrapper.sv \
   rtl/cheri_trvk_stage.sv \
-  /tmp/cheri_regfile_yosys.sv \
+  $SCRIPT_DIR/cheri_regfile_yosys.sv \
   rtl/ibex_alu.sv \
   rtl/ibex_branch_predict.sv \
   rtl/ibex_compressed_decoder.sv \

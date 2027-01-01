@@ -23,7 +23,7 @@ Full per-test breakdowns, GitHub provenance links, comparison limits, synthesis 
 | # | Architecture | Security Mechanism / Target | Report & Scripts |
 | :---: | :--- | :--- | :--- |
 | **1** | **Protego** | AXI4 I/O Physical Memory Protection (`axi_io_pmp`) | [`benchmarks_1to1/protego/result.md`](benchmarks_1to1/protego/result.md) |
-| **2** | **CHERIoT-Ibex** | 64-bit capabilities over a 33-bit tagged bus + `CheriPPLBC` + `CheriTBRE` on Ibex (RV32E) | [`benchmarks_1to1/cheriot_ibex/result.md`](benchmarks_1to1/cheriot_ibex/result.md) |
+| **2** | **CHERIoT-Ibex** | 64-bit capabilities over a 33-bit tagged bus + `CheriPPLBC` + `CheriTBRE` on Ibex (RV32E) | [Linux walkthrough](benchmarks_1to1/cheriot_ibex/LINUX.md) and [results](benchmarks_1to1/cheriot_ibex/result.md) |
 | **3** | **Donky** | CVA6, 10-bit Sv39 page keys, four DKRU slots with write-disable and a delegated user trap gate | [`benchmarks_1to1/donky/result.md`](benchmarks_1to1/donky/result.md) |
 | **4** | **Servas!** | RVAS CSRs and AXI tweak checks. Separate MEMSEC synthesis provisional. | [`benchmarks_1to1/servas/result.md`](benchmarks_1to1/servas/result.md) |
 | **5** | **D-RI5CY** | In-pipeline 1-bit DIFT (`TPR`/`TCR` CSRs) on RI5CY / PULPino | [`benchmarks_1to1/d_ri5cy/result.md`](benchmarks_1to1/d_ri5cy/result.md) |

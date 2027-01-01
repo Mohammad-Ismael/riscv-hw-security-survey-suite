@@ -1,0 +1,18 @@
+Selected output from bash reproduce.sh all
+Verilator 5.055 devel rev v5.054-550-g7d00ea0d7 (mod)
+Yosys 0.71+211 (git sha1 bc7e35f27, Release, Clang /usr/bin/clang++ 21.1.8)
+[OBSERVED] T1: fetches=58 data_reads=1 data_writes=0
+CHERI faults=1 mepc=00100094
+[OBSERVED] T2: data_reads=1 oob_reads(0x00100088)=0
+CHERI faults=1 mepc=0010008c
+[OBSERVED] T3 revoked=0 lookups=1 clears=0 c6_valid=1 target_reads=1 faults=0 mepc=00000000
+[OBSERVED] T3 revoked=1 lookups=1 clears=1 c6_valid=0 target_reads=0 faults=1 mepc=00100088
+[OBSERVED] T4: tbre_seen_active=1 range_reads=8 tsmap_lookups=0
+[OBSERVED] T5: stream_fetches=72 fatal_seen=0
+[VERDICT] PASS: 5 directed groups including paired T3 controls
+Matched wires: 34352
+Matched wire bits: 69059
+Matched cells: 40140
+Matched flip-flops: 3225
+Matched final problems: ['0']
+Review warnings: 422 unique messages, 422 total
